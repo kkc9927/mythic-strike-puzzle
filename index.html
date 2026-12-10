@@ -1144,7 +1144,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.38 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.39 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1609,7 +1609,6 @@
     }
 
     SFX.setBgm('title');
-    splashEl.addEventListener('pointerdown', () => { SFX.unlock(); }, { passive: true });
     setProgress(8, '🔍 서버 최신 데이터 확인 중...', '버전 및 패치 목록을 조회하고 있습니다...');
     await sleep(280);
 
@@ -1636,7 +1635,7 @@
 
     if ('caches' in window) {
       try {
-        const cache = await caches.open('mythic-offline-pack-v38');
+        const cache = await caches.open('mythic-offline-pack-v39');
         // Always refresh index.html when online so latest balance patches apply immediately
         try {
           const freshHtml = await fetch('./index.html', { cache: 'no-cache' });
@@ -1915,22 +1914,43 @@
       src.start(now);
     }
 
+    let bgmPlayLock = false;
+    let bgmUnlockedOnce = false;
+
     function tryPlayActiveBgm() {
-      if (muted || document.hidden || currentBgmMode === 'none') return;
-      if (activeBgmEl) {
-        const p = activeBgmEl.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {});
-        }
+      if (muted || document.hidden || currentBgmMode === 'none' || !activeBgmEl) return;
+      // Do NOT interrupt if already playing or currently starting playback
+      if (!activeBgmEl.paused || bgmPlayLock) return;
+      bgmPlayLock = true;
+      const p = activeBgmEl.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          bgmPlayLock = false;
+          bgmUnlockedOnce = true;
+        }).catch(() => {
+          bgmPlayLock = false;
+        });
+      } else {
+        bgmPlayLock = false;
       }
     }
 
     function setBgm(mode) {
-      if (currentBgmMode === mode && activeBgmEl && !activeBgmEl.paused) return;
+      // Never restart if the requested track is already selected and playing (or about to play)
+      if (currentBgmMode === mode && activeBgmEl === bgmTracks[mode]) {
+        if (activeBgmEl.paused) tryPlayActiveBgm();
+        return;
+      }
       currentBgmMode = mode;
+      bgmPlayLock = false;
 
-      Object.values(bgmTracks).forEach(a => {
-        try { a.pause(); } catch (e) {}
+      Object.entries(bgmTracks).forEach(([k, a]) => {
+        if (k !== mode) {
+          try {
+            a.pause();
+            a.currentTime = 0;
+          } catch (e) {}
+        }
       });
       activeBgmEl = null;
 
@@ -1944,6 +1964,7 @@
       unlock() {
         ensureCtx();
         updateMuteIcon();
+        if (bgmUnlockedOnce && activeBgmEl && !activeBgmEl.paused) return;
         const splashEl = document.getElementById('titleSplashScreen');
         const isSplashVisible = splashEl && !splashEl.classList.contains('hidden');
         if (currentBgmMode === 'none') {
