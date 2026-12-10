@@ -11,7 +11,235 @@
 <link rel="manifest" href="manifest.json" />
 <script>
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').catch(() => {
+
+  // =========================================================================
+  // 0-A. PROCEDURAL WEB AUDIO ENGINE (DYNAMIC BGM + 15 ACTION SFX)
+  // =========================================================================
+  const SFX = (() => {
+    let ctx = null;
+    let muted = false;
+    try { muted = localStorage.getItem('mythic_sound_muted') === '1'; } catch (e) {}
+
+    let bgmTimer = null;
+    let currentBgmMode = 'none'; // 'lobby' | 'battle' | 'none'
+    let stepIdx = 0;
+
+    function ensureCtx() {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) ctx = new AudioCtx();
+      }
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    function updateMuteIcon() {
+      const btn = document.getElementById('btnToggleSound');
+      if (btn) btn.textContent = muted ? '🔇' : '🔊';
+    }
+
+    function playTone(freq, type, dur, vol = 0.12, delay = 0, slideTo = null) {
+      if (muted) return;
+      const c = ensureCtx();
+      if (!c) return;
+      const now = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function playNoise(dur, vol = 0.14, delay = 0, filterFreq = 1200) {
+      if (muted) return;
+      const c = ensureCtx();
+      if (!c) return;
+      const now = c.currentTime + delay;
+      const bufSize = Math.floor(c.sampleRate * dur);
+      const buf = c.createBuffer(1, bufSize, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      const filter = c.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(filterFreq, now);
+      const gain = c.createGain();
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(c.destination);
+      src.start(now);
+    }
+
+    // Heroic Mythic Arpeggio BGM Sequencer (Lobby & Battle)
+    const LOBBY_MELODY = [
+      293.66, 0, 349.23, 440.00, 523.25, 440.00, 349.23, 329.63,
+      293.66, 0, 392.00, 440.00, 587.33, 523.25, 440.00, 392.00,
+      349.23, 0, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00,
+      392.00, 440.00, 349.23, 329.63, 293.66, 0, 220.00, 0
+    ];
+    const LOBBY_BASS = [
+      146.83, 146.83, 146.83, 146.83, 110.00, 110.00, 110.00, 110.00,
+      116.54, 116.54, 116.54, 116.54, 130.81, 130.81, 130.81, 130.81
+    ];
+
+    const BATTLE_MELODY = [
+      329.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
+      293.66, 293.66, 349.23, 440.00, 493.88, 440.00, 349.23, 293.66,
+      329.63, 493.88, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00,
+      369.99, 440.00, 493.88, 587.33, 659.25, 0, 493.88, 0
+    ];
+    const BATTLE_BASS = [
+      164.81, 164.81, 164.81, 164.81, 146.83, 146.83, 146.83, 146.83,
+      130.81, 130.81, 130.81, 130.81, 123.47, 123.47, 146.83, 164.81
+    ];
+
+    function setBgm(mode) {
+      if (currentBgmMode === mode) return;
+      currentBgmMode = mode;
+      clearInterval(bgmTimer);
+      stepIdx = 0;
+      if (mode === 'none') return;
+
+      const intervalMs = mode === 'battle' ? 195 : 270;
+      bgmTimer = setInterval(() => {
+        if (muted || !ctx || ctx.state !== 'running') return;
+        if (currentBgmMode === 'lobby') {
+          const m = LOBBY_MELODY[stepIdx % LOBBY_MELODY.length];
+          const b = LOBBY_BASS[Math.floor(stepIdx / 2) % LOBBY_BASS.length];
+          if (m > 0) playTone(m, 'triangle', 0.24, 0.032, 0);
+          if (stepIdx % 2 === 0 && b > 0) playTone(b, 'sine', 0.36, 0.04, 0);
+        } else if (currentBgmMode === 'battle') {
+          const m = BATTLE_MELODY[stepIdx % BATTLE_MELODY.length];
+          const b = BATTLE_BASS[Math.floor(stepIdx / 2) % BATTLE_BASS.length];
+          if (m > 0) playTone(m, 'sawtooth', 0.16, 0.024, 0);
+          if (stepIdx % 2 === 0 && b > 0) playTone(b, 'triangle', 0.22, 0.042, 0);
+          if (stepIdx % 4 === 0) playNoise(0.05, 0.03, 0, 900);
+        }
+        stepIdx++;
+      }, intervalMs);
+    }
+
+    return {
+      unlock() {
+        ensureCtx();
+        updateMuteIcon();
+        if (currentBgmMode === 'none') setBgm('lobby');
+      },
+      toggleMute() {
+        muted = !muted;
+        try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
+        updateMuteIcon();
+        if (!muted) {
+          ensureCtx();
+          this.click();
+        }
+      },
+      setBgm,
+      click() {
+        playTone(680, 'sine', 0.06, 0.08, 0, 920);
+      },
+      select() {
+        playTone(520, 'triangle', 0.07, 0.09, 0, 780);
+      },
+      swap() {
+        playTone(340, 'sine', 0.09, 0.08, 0, 510);
+      },
+      invalid() {
+        playTone(190, 'sawtooth', 0.12, 0.08, 0, 130);
+      },
+      iceBreak() {
+        playNoise(0.14, 0.15, 0, 3200);
+        playTone(1250, 'sine', 0.09, 0.09, 0, 1800);
+      },
+      match(combo = 1) {
+        const base = 440 * Math.pow(1.09, Math.min(10, combo - 1));
+        playTone(base, 'triangle', 0.15, 0.13, 0, base * 1.25);
+        playTone(base * 1.5, 'sine', 0.18, 0.10, 0.04);
+      },
+      specialBomb() {
+        playNoise(0.28, 0.22, 0, 480);
+        playTone(160, 'sawtooth', 0.26, 0.16, 0, 48);
+      },
+      hit(isCrit = false) {
+        playNoise(0.18, isCrit ? 0.24 : 0.16, 0, isCrit ? 900 : 1400);
+        playTone(isCrit ? 140 : 190, 'sawtooth', 0.18, 0.15, 0, 52);
+      },
+      ult() {
+        // Dramatic ascending power-up + heavy impact
+        [330, 440, 554.37, 659.25, 880].forEach((f, idx) => {
+          playTone(f, 'sawtooth', 0.22, 0.11, idx * 0.065);
+        });
+        playNoise(0.45, 0.24, 0.32, 700);
+        playTone(120, 'square', 0.35, 0.16, 0.34, 42);
+      },
+      dice() {
+        for (let i = 0; i < 6; i++) {
+          playTone(320 + (i % 3) * 140, 'triangle', 0.06, 0.08, i * 0.12);
+        }
+      },
+      gachaCharge() {
+        playTone(220, 'sine', 0.75, 0.11, 0, 660);
+        playTone(330, 'triangle', 0.75, 0.08, 0.05, 880);
+      },
+      gachaReveal(rarity) {
+        if (rarity === 'SSR') {
+          [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
+            playTone(f, 'triangle', 0.38, 0.15, i * 0.07);
+            playTone(f * 0.5, 'sine', 0.42, 0.11, i * 0.07);
+          });
+          playNoise(0.35, 0.16, 0.1, 2400);
+        } else if (rarity === 'SR') {
+          [440, 554.37, 659.25, 880].forEach((f, i) => {
+            playTone(f, 'triangle', 0.28, 0.13, i * 0.07);
+          });
+        } else {
+          playTone(440, 'sine', 0.18, 0.11, 0, 587.33);
+        }
+      },
+      upgrade() {
+        playTone(440, 'triangle', 0.12, 0.12, 0);
+        playTone(659.25, 'triangle', 0.22, 0.14, 0.09);
+      },
+      transcend() {
+        [392, 493.88, 587.33, 783.99, 987.77, 1174.66].forEach((f, i) => {
+          playTone(f, 'sawtooth', 0.34, 0.11, i * 0.06);
+        });
+        playNoise(0.4, 0.18, 0.18, 2200);
+      },
+      victory() {
+        const notes = [523.25, 523.25, 523.25, 659.25, 587.33, 659.25, 783.99];
+        const times = [0, 0.12, 0.24, 0.38, 0.54, 0.68, 0.84];
+        notes.forEach((f, i) => playTone(f, 'triangle', 0.28, 0.14, times[i]));
+      },
+      defeat() {
+        [349.23, 329.63, 293.66, 220.00].forEach((f, i) => {
+          playTone(f, 'sawtooth', 0.28, 0.10, i * 0.18);
+        });
+      }
+    };
+  })();
+
+  window.toggleGameSound = function() {
+    SFX.toggleMute();
+  };
+});
   }
 </script>
 <style>
@@ -891,6 +1119,7 @@
     <div class="ms-curr-row">
       <div class="ms-orb-pill">🪙 <span id="txtGold">1,600</span></div>
       <div class="ms-orb-pill">🔮 <span id="txtGems">800</span></div>
+      <div class="ms-orb-pill" id="btnToggleSound" onclick="toggleGameSound()" style="cursor:pointer; border-color:#38bdf8; padding:3px 6px;" title="배경음/효과음 켜기·끄기">🔊</div>
     </div>
   </div>
 
@@ -986,7 +1215,7 @@
           <b>🔥 강림 특수 던전 (초월석 & 조각 파밍)</b>
           <span style="background:#0f172a; border:1px solid #38bdf8; color:#7dd3fc; padding:2px 8px; border-radius:99px; font-weight:900;" id="txtAdventStoneCount">💎 보유 초월석: 0개</span>
         </div>
-        ★5 최대 각성을 달성한 영웅은 이곳에서 얻는 <b>💎 초월석</b>을 사용해 상위 등급으로 초월(일러스트 변경 + 특수능력 개방)할 수 있습니다!
+        ★5 최대 각성을 달성한 <b>SSR 영웅</b>은 이곳에서 얻는 <b>💎 초월석(8개)</b>을 사용해 <b>USR 등급으로 초월</b>(일러스트 진화 + 특수능력 개방)할 수 있습니다!
       </div>
       <div id="adventList"></div>
     </div>
@@ -1003,7 +1232,7 @@
       <div class="squad-overview-card" id="squadOverviewBox"></div>
       <div class="filter-row" id="rosterFilters">
         <button class="f-chip active" data-f="ALL">전체 (21)</button>
-        <button class="f-chip" data-f="USR">★5 USR</button>
+        <button class="f-chip" data-f="USR">★5 USR (초월)</button>
         <button class="f-chip" data-f="SSR">★4 SSR</button>
         <button class="f-chip" data-f="SR">★3 SR</button>
         <button class="f-chip" data-f="R">★2 R</button>
@@ -1964,13 +2193,13 @@
 
   const RARITY_ORDER = ['N', 'R', 'SR', 'SSR', 'USR'];
   const RARITY_BASE_STARS = { N: 1, R: 2, SR: 3, SSR: 4, USR: 5 };
-  const TRANSCEND_STONE_COST = { N: 2, R: 3, SR: 5, SSR: 8, USR: 99 };
+  const TRANSCEND_STONE_COST = { SSR: 8 };
   const SHARDS_PER_STAR = 1;
 
   function getNextRarity(curRar) {
-    const idx = RARITY_ORDER.indexOf(curRar);
-    if (idx === -1 || idx >= RARITY_ORDER.length - 1) return null;
-    return RARITY_ORDER[idx + 1];
+    // Only SSR can transcend into USR! (Base USR heroes are currently unreleased)
+    if (curRar === 'SSR') return 'USR';
+    return null;
   }
 
   function formatStarBar(curStars, maxStars = 5) {
@@ -2167,6 +2396,8 @@
     ['homeScreen', 'campaignScreen', 'adventScreen', 'rosterScreen', 'shopScreen', 'battleScreen'].forEach(s => {
       document.getElementById(s).classList.toggle('hidden', s !== id);
     });
+    if (id === 'battleScreen') SFX.setBgm('battle');
+    else SFX.setBgm('lobby');
     if (id === 'campaignScreen') {
       selectedChapter = Math.min(4, Math.floor(save.maxClearedStage / 10));
       renderCampaignScreen();
@@ -2310,6 +2541,13 @@
 
     const grid = document.getElementById('rosterGrid');
     const list = currentFilter === 'ALL' ? HEROES : HEROES.filter(h => getHeroStats(h.id).rarity === currentFilter);
+    if (list.length === 0 && currentFilter === 'USR') {
+      grid.innerHTML = `<div style="grid-column:1/-1; padding:26px 12px; text-align:center; background:#141824; border:1.5px dashed #475569; border-radius:14px; color:#94a3b8; font-size:0.76rem; line-height:1.6;">
+        👑 아직 보유한 <b>USR 등급</b> 영웅이 없습니다.<br/>
+        <span style="color:#fde047;">태생 USR 영웅은 추후 업데이트 예정</span>이며, 현재는 <b>SSR 영웅을 ★5 각성 후 초월석 8개로 초월</b>하여 USR을 획득할 수 있습니다!
+      </div>`;
+      return;
+    }
     grid.innerHTML = list.map(base => {
       const owned = save.owned[base.id];
       const h = getHeroStats(base.id);
@@ -2348,9 +2586,10 @@
     const isMaxStar = h.stars >= 5;
     const shNeed = SHARDS_PER_STAR;
     const unownedSh = save.unownedShards[id] || 0;
+    const isTranscendableHero = (h.baseRarity === 'SSR');
     const nextRar = getNextRarity(h.rarity);
-    const stoneCost = TRANSCEND_STONE_COST[h.rarity] || 5;
-    const canTranscend = !!owned && isMaxStar && !!nextRar && (save.transcendStones || 0) >= stoneCost;
+    const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
+    const canTranscend = !!owned && isTranscendableHero && isMaxStar && !!nextRar && (save.transcendStones || 0) >= stoneCost;
 
     const hpPct = Math.min(100, (h.hp / 3200) * 100);
     const atkPct = Math.min(100, (h.atk / 320) * 100);
@@ -2406,14 +2645,15 @@
           <span>${owned ? (isMaxStar ? `★5 최고 각성 완료 (보유 조각 ${h.shards}개)` : `각성 조각: ${h.shards} / ${shNeed}개`) : `미보유 (조각 ${unownedSh}개)`}</span>
         </div>
 
+        ${isTranscendableHero ? `
         <div class="ms-ab-box" style="border-color:${h.transcended ? '#facc15' : '#334155'}; background:${h.transcended ? 'linear-gradient(160deg,#2e1065,#0d1018)' : '#0d1018'};">
           <div>
             <span class="ms-ab-tag" style="background:${h.transcended ? '#eab308' : '#475569'}; color:${h.transcended ? '#1c1917' : '#fff'};">
-              ${h.transcended ? '👑 초월 특수능력 [활성]' : '🔒 초월 특수능력 [미개방]'}
+              ${h.transcended ? '👑 USR 초월 특수능력 [활성]' : '🔒 SSR→USR 초월 특수능력 [미개방]'}
             </span>
             <strong style="font-size:0.75rem; color:${h.transcended ? '#fde047' : '#94a3b8'};">${h.transcendDesc}</strong>
           </div>
-        </div>
+        </div>` : ''}
 
         <div class="ms-ab-box support-box">
           <div><span class="ms-ab-tag" style="background:#0284c7;">서브 편성 스킬</span><strong style="font-size:0.76rem; color:#7dd3fc;">${h.subDesc}</strong></div>
@@ -2432,9 +2672,11 @@
           <button class="c-btn" onclick="doLevelUp('${id}')" ${!owned || save.gold < lvCost ? 'disabled' : ''}>⬆️ 강화 (${lvCost}G)</button>
           ${!isMaxStar
             ? `<button class="c-btn awaken" onclick="doAwaken('${id}')" ${!owned || h.shards < shNeed ? 'disabled' : ''}>🌟 각성 (${shNeed}조각 → ★${h.stars + 1})</button>`
-            : (nextRar
-                ? `<button class="c-btn awaken" style="background:linear-gradient(180deg,#d97706,#991b1b); border-color:#fde047;" onclick="doTranscend('${id}')" ${!canTranscend ? 'disabled' : ''}>👑 등급 초월 (💎${save.transcendStones || 0}/${stoneCost} → ${nextRar})</button>`
-                : `<button class="c-btn awaken" disabled>👑 USR 최고 초월 완료</button>`)}
+            : (isTranscendableHero
+                ? (nextRar
+                    ? `<button class="c-btn awaken" style="background:linear-gradient(180deg,#d97706,#991b1b); border-color:#fde047;" onclick="doTranscend('${id}')" ${!canTranscend ? 'disabled' : ''}>👑 USR 초월 (💎${save.transcendStones || 0}/${stoneCost})</button>`
+                    : `<button class="c-btn awaken" disabled>👑 USR 최고 초월 완료</button>`)
+                : `<button class="c-btn awaken" disabled>👑 ★5 최고 각성 완료</button>`)}
         </div>
         <div style="display:flex; gap:5px; margin-top:2px;">
           <button class="c-btn deck" onclick="assignSquadSlot('${id}', 0)" ${!owned || sqIdx === 0 ? 'disabled' : ''}>
@@ -2463,6 +2705,7 @@
     renderRosterGrid();
     renderHomeLobby();
     openHeroDetail(id);
+    SFX.upgrade();
     toast(`⬆️ 강화 성공! LV ${st.lv}`);
   };
 
@@ -2470,7 +2713,7 @@
     const st = save.owned[id];
     if (!st) return;
     const h = getHeroStats(id);
-    if (h.stars >= 5) { toast('👑 이미 최고 ★5 각성에 도달했습니다! 초월석을 모아 등급 초월을 진행하세요.'); return; }
+    if (h.stars >= 5) { toast(h.baseRarity === 'SSR' ? '👑 ★5 달성! 초월석 8개로 USR 초월이 가능합니다.' : '👑 이미 최고 ★5 각성에 도달했습니다!'); return; }
     const need = SHARDS_PER_STAR;
     if ((st.shards || 0) < need) { toast(`각성 조각이 부족합니다! (필요: ${need}개)`); return; }
     st.shards -= need;
@@ -2479,6 +2722,7 @@
     renderRosterGrid();
     renderHomeLobby();
     openHeroDetail(id);
+    SFX.upgrade();
     toast(`🌟 별 각성 성공! ${formatStarBar(st.stars, 5)} (★${st.stars})`);
   };
 
@@ -2486,10 +2730,11 @@
     const st = save.owned[id];
     if (!st) return;
     const h = getHeroStats(id);
+    if (h.baseRarity !== 'SSR') { toast('초월은 SSR 등급 영웅만 가능합니다!'); return; }
     if (h.stars < 5) { toast('먼저 ★5까지 각성을 완료해 주세요!'); return; }
     const nextRar = getNextRarity(h.rarity);
     if (!nextRar) { toast('이미 최고 등급(USR)입니다!'); return; }
-    const stoneCost = TRANSCEND_STONE_COST[h.rarity] || 5;
+    const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
     if ((save.transcendStones || 0) < stoneCost) {
       toast(`💎 초월석이 부족합니다! 강림 퀘스트에서 획득하세요 (필요: ${stoneCost}개)`);
       return;
@@ -2502,6 +2747,7 @@
     renderRosterGrid();
     renderHomeLobby();
     openHeroDetail(id);
+    SFX.transcend();
     toast(`👑 [${h.name}] ${nextRar} 등급 초월 성공! 일러스트 진화 & 특수능력 개방!`);
   };
 
@@ -2596,6 +2842,7 @@
     ring.classList.add('hidden');
     subMsg.textContent = '신화 제단의 수정구에 마력을 주입하는 중...';
     animOv.classList.remove('hidden');
+    SFX.gachaCharge();
 
     await waitGachaStep(900);
 
@@ -2646,6 +2893,7 @@
     }
     animOv.classList.remove('stage-zoom');
     animOv.classList.add('hidden');
+    SFX.gachaReveal(bestTier);
 
     const box = document.getElementById('gachaResultGrid');
     box.innerHTML = pulled.map(({ h, statusText, isNew }) => {
@@ -3037,12 +3285,14 @@
     if (!cell) return;
     if (cell.frozen) {
       cell.frozen = false;
+      SFX.iceBreak();
       renderPuzzleBoard();
       toast('🧊 얼음 블록 해제!');
       return;
     }
     if (!sel) {
       sel = { r, c };
+      SFX.select();
       renderPuzzleBoard();
       return;
     }
@@ -3139,6 +3389,7 @@
     const tA = grid[r1][c1], tB = grid[r2][c2];
     grid[r1][c1] = tB;
     grid[r2][c2] = tA;
+    SFX.swap();
     renderPuzzleBoard();
 
     let forcedMatch = null;
@@ -3156,6 +3407,7 @@
 
     let res = forcedMatch ? { matched: forcedMatch, specialSpawns: [], matchedColors: [tA.type] } : detectMatches();
     if (res.matched.size === 0) {
+      SFX.invalid();
       await sleep(120);
       grid[r2][c2] = tB;
       grid[r1][c1] = tA;
@@ -3185,6 +3437,8 @@
         turnFreezeSend = Math.min(4, Math.floor(turnComboCount / 2) + (ally.links.extraFreeze || 0));
       }
 
+      SFX.match(turnComboCount);
+      if (res.matched.size >= 6) SFX.specialBomb();
       renderPuzzleBoard(res.matched);
       updateTurnHUD();
       await sleep(155);
@@ -3270,6 +3524,7 @@
     myDEl.textContent = '🎲';
     enDEl.textContent = '🎲';
     msgEl.textContent = '선공 / 후공 주사위를 굴리는 중...';
+    SFX.dice();
     diceModal.classList.remove('hidden');
 
     setTimeout(() => {
@@ -3448,6 +3703,7 @@
     ally.ult = 0;
     updateTurnHUD();
 
+    SFX.ult();
     const cutin = document.getElementById('ultCutin');
     const stripBox = document.getElementById('cutinStripBox');
     const bannerContent = document.getElementById('cutinBannerContent');
@@ -3519,6 +3775,7 @@
     arena.classList.remove('screen-shake');
     void arena.offsetWidth;
     arena.classList.add('screen-shake');
+    SFX.hit(isUltMotion || dmg >= 350);
 
     defender.classList.remove('hit-fx');
     void defender.offsetWidth;
@@ -3658,6 +3915,7 @@
       title.textContent = '퀘스트 실패...';
       desc.innerHTML = `몬스터 박스에서 영웅을 강화하거나 서포트 덱을 재편성해 보세요!<br/>참가 보상: 🪙 골드 +100 · EXP +15`;
     }
+    if (victory) SFX.victory(); else SFX.defeat();
     document.getElementById('endModal').classList.remove('hidden');
   }
 
@@ -3677,6 +3935,13 @@
   });
 
   function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  document.addEventListener('pointerdown', (e) => {
+    SFX.unlock();
+    if (e.target && e.target.closest('button, .ms-quest-btn, .ms-nav-btn, .f-chip, .stage-card, .ms-icon-tile, .advent-badge-btn, .tier-badge-btn, .account-badge-btn, .ms-stam-box')) {
+      SFX.click();
+    }
+  });
 
   document.addEventListener('pointerdown', function lockMobileView() {
     const el = document.documentElement;
