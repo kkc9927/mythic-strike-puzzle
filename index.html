@@ -979,7 +979,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.29 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.31 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1426,8 +1426,13 @@
     setProgress(8, '🔍 서버 최신 데이터 확인 중...', '버전 및 패치 목록을 조회하고 있습니다...');
     await sleep(280);
 
-    // Build full manifest of required game assets
-    const assetUrls = ['./', './index.html', './manifest.json', './images/gacha_altar.png'];
+    // Build full manifest of required game assets (images + audio files)
+    const assetUrls = [
+      './', './index.html', './manifest.json', './images/gacha_altar.png',
+      './audio/bgm_lobby.wav', './audio/bgm_battle.wav',
+      './audio/sfx_match.wav', './audio/sfx_hit.wav',
+      './audio/sfx_ult.wav', './audio/sfx_gacha.wav', './audio/sfx_victory.wav'
+    ];
     HEROES.forEach(h => {
       assetUrls.push(`images/${h.id}_sprite.png`);
       if (h.cutinFrames === 2) {
@@ -1609,16 +1614,53 @@
   });
 
   // =========================================================================
-  // 0-A. PROCEDURAL WEB AUDIO ENGINE (DYNAMIC BGM + 15 ACTION SFX)
+  // 0-A. HYBRID AUDIO ENGINE (CACHED LOCAL AUDIO FILES + SYNTH FALLBACK)
   // =========================================================================
   const SFX = (() => {
     let ctx = null;
     let muted = false;
     try { muted = localStorage.getItem('mythic_sound_muted') === '1'; } catch (e) {}
 
-    let bgmTimer = null;
     let currentBgmMode = 'none'; // 'lobby' | 'battle' | 'none'
-    let stepIdx = 0;
+    let activeBgmEl = null;
+
+    // Preload native HTML5 <audio> tracks from local Cache Storage / audio/ folder
+    const bgmTracks = {
+      lobby: new Audio('audio/bgm_lobby.wav'),
+      battle: new Audio('audio/bgm_battle.wav')
+    };
+    Object.values(bgmTracks).forEach(a => {
+      a.loop = true;
+      a.preload = 'auto';
+      a.volume = 0.42;
+    });
+
+    const sfxPaths = {
+      match: 'audio/sfx_match.wav',
+      hit: 'audio/sfx_hit.wav',
+      ult: 'audio/sfx_ult.wav',
+      gacha: 'audio/sfx_gacha.wav',
+      victory: 'audio/sfx_victory.wav'
+    };
+    const sfxReady = {};
+    Object.entries(sfxPaths).forEach(([key, src]) => {
+      const probe = new Audio(src);
+      probe.preload = 'auto';
+      probe.addEventListener('canplaythrough', () => { sfxReady[key] = true; }, { once: true });
+    });
+
+    function playClip(key, vol = 0.75, rate = 1.0) {
+      if (muted || document.hidden || !sfxReady[key]) return false;
+      try {
+        const a = new Audio(sfxPaths[key]);
+        a.volume = Math.min(1, Math.max(0, vol));
+        a.playbackRate = rate;
+        a.play().catch(() => {});
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
 
     function ensureCtx() {
       if (!ctx) {
@@ -1637,7 +1679,7 @@
     }
 
     function playTone(freq, type, dur, vol = 0.12, delay = 0, slideTo = null) {
-      if (muted) return;
+      if (muted || document.hidden) return;
       const c = ensureCtx();
       if (!c) return;
       const now = c.currentTime + delay;
@@ -1658,7 +1700,7 @@
     }
 
     function playNoise(dur, vol = 0.14, delay = 0, filterFreq = 1200) {
-      if (muted) return;
+      if (muted || document.hidden) return;
       const c = ensureCtx();
       if (!c) return;
       const now = c.currentTime + delay;
@@ -1682,71 +1724,66 @@
       src.start(now);
     }
 
-    // Heroic Mythic Arpeggio BGM Sequencer (Lobby & Battle)
-    const LOBBY_MELODY = [
-      293.66, 0, 349.23, 440.00, 523.25, 440.00, 349.23, 329.63,
-      293.66, 0, 392.00, 440.00, 587.33, 523.25, 440.00, 392.00,
-      349.23, 0, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00,
-      392.00, 440.00, 349.23, 329.63, 293.66, 0, 220.00, 0
-    ];
-    const LOBBY_BASS = [
-      146.83, 146.83, 146.83, 146.83, 110.00, 110.00, 110.00, 110.00,
-      116.54, 116.54, 116.54, 116.54, 130.81, 130.81, 130.81, 130.81
-    ];
-
-    const BATTLE_MELODY = [
-      329.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
-      293.66, 293.66, 349.23, 440.00, 493.88, 440.00, 349.23, 293.66,
-      329.63, 493.88, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00,
-      369.99, 440.00, 493.88, 587.33, 659.25, 0, 493.88, 0
-    ];
-    const BATTLE_BASS = [
-      164.81, 164.81, 164.81, 164.81, 146.83, 146.83, 146.83, 146.83,
-      130.81, 130.81, 130.81, 130.81, 123.47, 123.47, 146.83, 164.81
-    ];
-
     function setBgm(mode) {
-      if (currentBgmMode === mode) return;
+      if (currentBgmMode === mode && activeBgmEl && !activeBgmEl.paused) return;
       currentBgmMode = mode;
-      clearInterval(bgmTimer);
-      stepIdx = 0;
-      if (mode === 'none') return;
 
-      const intervalMs = mode === 'battle' ? 195 : 270;
-      bgmTimer = setInterval(() => {
-        if (muted || !ctx || ctx.state !== 'running') return;
-        if (currentBgmMode === 'lobby') {
-          const m = LOBBY_MELODY[stepIdx % LOBBY_MELODY.length];
-          const b = LOBBY_BASS[Math.floor(stepIdx / 2) % LOBBY_BASS.length];
-          if (m > 0) playTone(m, 'triangle', 0.24, 0.032, 0);
-          if (stepIdx % 2 === 0 && b > 0) playTone(b, 'sine', 0.36, 0.04, 0);
-        } else if (currentBgmMode === 'battle') {
-          const m = BATTLE_MELODY[stepIdx % BATTLE_MELODY.length];
-          const b = BATTLE_BASS[Math.floor(stepIdx / 2) % BATTLE_BASS.length];
-          if (m > 0) playTone(m, 'sawtooth', 0.16, 0.024, 0);
-          if (stepIdx % 2 === 0 && b > 0) playTone(b, 'triangle', 0.22, 0.042, 0);
-          if (stepIdx % 4 === 0) playNoise(0.05, 0.03, 0, 900);
-        }
-        stepIdx++;
-      }, intervalMs);
+      Object.values(bgmTracks).forEach(a => {
+        try { a.pause(); } catch (e) {}
+      });
+      activeBgmEl = null;
+
+      if (mode === 'none' || !bgmTracks[mode]) return;
+      activeBgmEl = bgmTracks[mode];
+      activeBgmEl.currentTime = 0;
+      if (!muted && !document.hidden) {
+        activeBgmEl.play().catch(() => {});
+      }
     }
 
     return {
       unlock() {
         ensureCtx();
         updateMuteIcon();
-        if (currentBgmMode === 'none') setBgm('lobby');
+        if (currentBgmMode === 'none') {
+          setBgm('lobby');
+        } else if (activeBgmEl && activeBgmEl.paused && !muted && !document.hidden) {
+          activeBgmEl.play().catch(() => {});
+        }
       },
       toggleMute() {
         muted = !muted;
         try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
         updateMuteIcon();
-        if (!muted) {
+        if (muted) {
+          if (activeBgmEl) activeBgmEl.pause();
+        } else {
           ensureCtx();
+          if (activeBgmEl && !document.hidden) {
+            activeBgmEl.play().catch(() => {});
+          }
           this.click();
         }
       },
       setBgm,
+      suspendForBackground() {
+        if (activeBgmEl && !activeBgmEl.paused) {
+          activeBgmEl.pause();
+        }
+        if (ctx && ctx.state === 'running') {
+          ctx.suspend().catch(() => {});
+        }
+      },
+      resumeFromBackground() {
+        if (!muted && !document.hidden) {
+          if (activeBgmEl && activeBgmEl.paused) {
+            activeBgmEl.play().catch(() => {});
+          }
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+        }
+      },
       click() {
         playTone(680, 'sine', 0.06, 0.08, 0, 920);
       },
@@ -1764,25 +1801,31 @@
         playTone(1250, 'sine', 0.09, 0.09, 0, 1800);
       },
       match(combo = 1) {
-        const base = 440 * Math.pow(1.09, Math.min(10, combo - 1));
-        playTone(base, 'triangle', 0.15, 0.13, 0, base * 1.25);
-        playTone(base * 1.5, 'sine', 0.18, 0.10, 0.04);
+        const pitchRate = Math.min(1.55, 1.0 + (combo - 1) * 0.07);
+        if (!playClip('match', 0.65, pitchRate)) {
+          const base = 440 * Math.pow(1.09, Math.min(10, combo - 1));
+          playTone(base, 'triangle', 0.15, 0.13, 0, base * 1.25);
+          playTone(base * 1.5, 'sine', 0.18, 0.10, 0.04);
+        }
       },
       specialBomb() {
         playNoise(0.28, 0.22, 0, 480);
         playTone(160, 'sawtooth', 0.26, 0.16, 0, 48);
       },
       hit(isCrit = false) {
-        playNoise(0.18, isCrit ? 0.24 : 0.16, 0, isCrit ? 900 : 1400);
-        playTone(isCrit ? 140 : 190, 'sawtooth', 0.18, 0.15, 0, 52);
+        if (!playClip('hit', isCrit ? 0.90 : 0.70, isCrit ? 0.92 : 1.05)) {
+          playNoise(0.18, isCrit ? 0.24 : 0.16, 0, isCrit ? 900 : 1400);
+          playTone(isCrit ? 140 : 190, 'sawtooth', 0.18, 0.15, 0, 52);
+        }
       },
       ult() {
-        // Dramatic ascending power-up + heavy impact
-        [330, 440, 554.37, 659.25, 880].forEach((f, idx) => {
-          playTone(f, 'sawtooth', 0.22, 0.11, idx * 0.065);
-        });
-        playNoise(0.45, 0.24, 0.32, 700);
-        playTone(120, 'square', 0.35, 0.16, 0.34, 42);
+        if (!playClip('ult', 0.88, 1.0)) {
+          [330, 440, 554.37, 659.25, 880].forEach((f, idx) => {
+            playTone(f, 'sawtooth', 0.22, 0.11, idx * 0.065);
+          });
+          playNoise(0.45, 0.24, 0.32, 700);
+          playTone(120, 'square', 0.35, 0.16, 0.34, 42);
+        }
       },
       dice() {
         for (let i = 0; i < 6; i++) {
@@ -1794,18 +1837,20 @@
         playTone(330, 'triangle', 0.75, 0.08, 0.05, 880);
       },
       gachaReveal(rarity) {
-        if (rarity === 'SSR') {
-          [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
-            playTone(f, 'triangle', 0.38, 0.15, i * 0.07);
-            playTone(f * 0.5, 'sine', 0.42, 0.11, i * 0.07);
-          });
-          playNoise(0.35, 0.16, 0.1, 2400);
-        } else if (rarity === 'SR') {
-          [440, 554.37, 659.25, 880].forEach((f, i) => {
-            playTone(f, 'triangle', 0.28, 0.13, i * 0.07);
-          });
-        } else {
-          playTone(440, 'sine', 0.18, 0.11, 0, 587.33);
+        if (!playClip('gacha', rarity === 'SSR' ? 0.90 : 0.72, rarity === 'SSR' ? 1.0 : 0.94)) {
+          if (rarity === 'SSR') {
+            [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
+              playTone(f, 'triangle', 0.38, 0.15, i * 0.07);
+              playTone(f * 0.5, 'sine', 0.42, 0.11, i * 0.07);
+            });
+            playNoise(0.35, 0.16, 0.1, 2400);
+          } else if (rarity === 'SR') {
+            [440, 554.37, 659.25, 880].forEach((f, i) => {
+              playTone(f, 'triangle', 0.28, 0.13, i * 0.07);
+            });
+          } else {
+            playTone(440, 'sine', 0.18, 0.11, 0, 587.33);
+          }
         }
       },
       upgrade() {
@@ -1819,9 +1864,11 @@
         playNoise(0.4, 0.18, 0.18, 2200);
       },
       victory() {
-        const notes = [523.25, 523.25, 523.25, 659.25, 587.33, 659.25, 783.99];
-        const times = [0, 0.12, 0.24, 0.38, 0.54, 0.68, 0.84];
-        notes.forEach((f, i) => playTone(f, 'triangle', 0.28, 0.14, times[i]));
+        if (!playClip('victory', 0.85, 1.0)) {
+          const notes = [523.25, 523.25, 523.25, 659.25, 587.33, 659.25, 783.99];
+          const times = [0, 0.12, 0.24, 0.38, 0.54, 0.68, 0.84];
+          notes.forEach((f, i) => playTone(f, 'triangle', 0.28, 0.14, times[i]));
+        }
       },
       defeat() {
         [349.23, 329.63, 293.66, 220.00].forEach((f, i) => {
@@ -1834,6 +1881,24 @@
   window.toggleGameSound = function() {
     SFX.toggleMute();
   };
+
+  // Suspend WebAudio immediately when app/browser tab goes to background or closes
+  function handleAppVisibilityAudio() {
+    if (document.hidden) {
+      SFX.suspendForBackground && SFX.suspendForBackground();
+    } else {
+      SFX.resumeFromBackground && SFX.resumeFromBackground();
+    }
+  }
+  document.addEventListener('visibilitychange', handleAppVisibilityAudio);
+  window.addEventListener('pagehide', () => {
+    SFX.suspendForBackground && SFX.suspendForBackground();
+  });
+  window.addEventListener('pageshow', () => {
+    if (!document.hidden) {
+      SFX.resumeFromBackground && SFX.resumeFromBackground();
+    }
+  });
 
   // =========================================================================
   // 0. FIREBASE INITIALIZATION (CLOUD SAVE + REALTIME LEADERBOARD)
