@@ -1140,7 +1140,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.34 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.35 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1613,7 +1613,7 @@
     const assetUrls = [
       './', './index.html', './manifest.json', './images/gacha_altar.png',
       './images/map_ch1.png', './images/map_ch2.png', './images/map_ch3.png', './images/map_ch4.png', './images/map_ch5.png',
-      './audio/bgm_title.wav', './audio/bgm_lobby.wav', './audio/bgm_battle.wav',
+      './audio/bgm_title.mp3', './audio/bgm_lobby.mp3', './audio/bgm_battle.mp3',
       './audio/sfx_match.wav', './audio/sfx_hit.wav',
       './audio/sfx_ult.wav', './audio/sfx_gacha.wav', './audio/sfx_victory.wav'
     ];
@@ -1812,9 +1812,9 @@
     const bgmFailed = { title: false, lobby: false, battle: false };
 
     const bgmTracks = {
-      title: new Audio('audio/bgm_title.wav'),
-      lobby: new Audio('audio/bgm_lobby.wav'),
-      battle: new Audio('audio/bgm_battle.wav')
+      title: new Audio('audio/bgm_title.mp3'),
+      lobby: new Audio('audio/bgm_lobby.mp3'),
+      battle: new Audio('audio/bgm_battle.mp3')
     };
     Object.entries(bgmTracks).forEach(([mode, a]) => {
       a.loop = true;
