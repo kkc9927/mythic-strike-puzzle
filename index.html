@@ -996,16 +996,27 @@
   .map-canvas-wrap {
     position: relative;
     border-radius: 18px;
-    padding: 16px 12px 24px 12px;
+    padding: 18px 12px 28px 12px;
     border: 2px solid #eab308;
     overflow: hidden;
-    box-shadow: inset 0 0 40px rgba(0,0,0,0.85), 0 8px 24px rgba(0,0,0,0.7);
+    box-shadow: inset 0 0 36px rgba(0,0,0,0.75), 0 8px 24px rgba(0,0,0,0.75);
+    background-size: cover;
+    background-position: center;
   }
-  .map-theme-0 { background: radial-gradient(circle at 50% 20%, #14532d 0%, #052e16 55%, #090d16 100%); }
-  .map-theme-1 { background: radial-gradient(circle at 50% 20%, #1e3a8a 0%, #172554 55%, #090d16 100%); }
-  .map-theme-2 { background: radial-gradient(circle at 50% 20%, #581c87 0%, #3b0764 55%, #090d16 100%); }
-  .map-theme-3 { background: radial-gradient(circle at 50% 20%, #7c2d12 0%, #431407 55%, #090d16 100%); }
-  .map-theme-4 { background: radial-gradient(circle at 50% 20%, #854d0e 0%, #422006 55%, #090d16 100%); }
+  .map-theme-0 { background-image: linear-gradient(180deg, rgba(6,24,14,0.35), rgba(5,16,12,0.55)), url('images/map_ch1.png'); background-color: #0b2918; }
+  .map-theme-1 { background-image: linear-gradient(180deg, rgba(10,18,42,0.35), rgba(8,14,32,0.55)), url('images/map_ch2.png'); background-color: #102147; }
+  .map-theme-2 { background-image: linear-gradient(180deg, rgba(28,10,48,0.35), rgba(18,7,34,0.55)), url('images/map_ch3.png'); background-color: #26103d; }
+  .map-theme-3 { background-image: linear-gradient(180deg, rgba(46,16,8,0.35), rgba(28,10,6,0.55)), url('images/map_ch4.png'); background-color: #3b160c; }
+  .map-theme-4 { background-image: linear-gradient(180deg, rgba(45,28,6,0.35), rgba(24,14,4,0.55)), url('images/map_ch5.png'); background-color: #3b2508; }
+
+  .map-bg-svg-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
 
   .map-path-list {
     position: relative;
@@ -1129,7 +1140,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.32 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.34 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1601,6 +1612,7 @@
     // Build full manifest of required game assets (images + audio files)
     const assetUrls = [
       './', './index.html', './manifest.json', './images/gacha_altar.png',
+      './images/map_ch1.png', './images/map_ch2.png', './images/map_ch3.png', './images/map_ch4.png', './images/map_ch5.png',
       './audio/bgm_title.wav', './audio/bgm_lobby.wav', './audio/bgm_battle.wav',
       './audio/sfx_match.wav', './audio/sfx_hit.wav',
       './audio/sfx_ult.wav', './audio/sfx_gacha.wav', './audio/sfx_victory.wav'
@@ -1786,26 +1798,32 @@
   });
 
   // =========================================================================
-  // 0-A. HYBRID AUDIO ENGINE (CACHED LOCAL AUDIO FILES + SYNTH FALLBACK)
+  // 0-A. HYBRID AUDIO ENGINE (HTML5 AUDIO + GUARANTEED WEBAUDIO BGM FALLBACK)
   // =========================================================================
   const SFX = (() => {
     let ctx = null;
     let muted = false;
     try { muted = localStorage.getItem('mythic_sound_muted') === '1'; } catch (e) {}
 
-    let currentBgmMode = 'none'; // 'lobby' | 'battle' | 'none'
+    let currentBgmMode = 'none'; // 'title' | 'lobby' | 'battle' | 'none'
     let activeBgmEl = null;
+    let fallbackBgmTimer = null;
+    let fallbackStep = 0;
+    const bgmFailed = { title: false, lobby: false, battle: false };
 
-    // Preload native HTML5 <audio> tracks from local Cache Storage / audio/ folder
     const bgmTracks = {
       title: new Audio('audio/bgm_title.wav'),
       lobby: new Audio('audio/bgm_lobby.wav'),
       battle: new Audio('audio/bgm_battle.wav')
     };
-    Object.values(bgmTracks).forEach(a => {
+    Object.entries(bgmTracks).forEach(([mode, a]) => {
       a.loop = true;
       a.preload = 'auto';
-      a.volume = 0.48;
+      a.volume = 0.52;
+      a.addEventListener('error', () => {
+        bgmFailed[mode] = true;
+        if (currentBgmMode === mode) startFallbackBgm(mode);
+      });
     });
 
     const sfxPaths = {
@@ -1822,7 +1840,7 @@
       probe.addEventListener('canplaythrough', () => { sfxReady[key] = true; }, { once: true });
     });
 
-    function playClip(key, vol = 0.75, rate = 1.0) {
+    function playClip(key, vol = 0.78, rate = 1.0) {
       if (muted || document.hidden || !sfxReady[key]) return false;
       try {
         const a = new Audio(sfxPaths[key]);
@@ -1897,9 +1915,75 @@
       src.start(now);
     }
 
+    const FALLBACK_TRACKS = {
+      title: {
+        ms: 340,
+        mel: [293.66, 0, 349.23, 392.00, 440.00, 0, 587.33, 0, 523.25, 440.00, 392.00, 0, 349.23, 392.00, 440.00, 0],
+        bass: [146.83, 146.83, 116.54, 116.54, 130.81, 130.81, 146.83, 146.83],
+        wave: 'sawtooth', vol: 0.045
+      },
+      lobby: {
+        ms: 210,
+        mel: [523.25, 659.25, 783.99, 659.25, 587.33, 0, 493.88, 587.33, 523.25, 440.00, 523.25, 0, 698.46, 659.25, 587.33, 523.25],
+        bass: [130.81, 196.00, 98.00, 146.83, 110.00, 164.81, 87.31, 130.81],
+        wave: 'triangle', vol: 0.055
+      },
+      battle: {
+        ms: 190,
+        mel: [329.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 293.66, 293.66, 349.23, 440.00, 493.88, 440.00, 349.23, 293.66],
+        bass: [164.81, 164.81, 146.83, 146.83, 130.81, 130.81, 123.47, 164.81],
+        wave: 'sawtooth', vol: 0.042
+      }
+    };
+
+    function stopFallbackBgm() {
+      clearInterval(fallbackBgmTimer);
+      fallbackBgmTimer = null;
+    }
+
+    function startFallbackBgm(mode) {
+      stopFallbackBgm();
+      const tr = FALLBACK_TRACKS[mode];
+      if (!tr) return;
+      fallbackStep = 0;
+      fallbackBgmTimer = setInterval(() => {
+        if (muted || document.hidden || currentBgmMode !== mode) return;
+        // If native <audio> started playing successfully, stop fallback synth
+        if (activeBgmEl && !activeBgmEl.paused && activeBgmEl.currentTime > 0.05) {
+          stopFallbackBgm();
+          return;
+        }
+        const m = tr.mel[fallbackStep % tr.mel.length];
+        const b = tr.bass[Math.floor(fallbackStep / 2) % tr.bass.length];
+        if (m > 0) playTone(m, tr.wave, (tr.ms / 1000) * 0.9, tr.vol, 0);
+        if (fallbackStep % 2 === 0 && b > 0) playTone(b, 'sine', (tr.ms / 1000) * 1.6, tr.vol * 1.15, 0);
+        fallbackStep++;
+      }, tr.ms);
+    }
+
+    function tryPlayActiveBgm() {
+      if (muted || document.hidden || currentBgmMode === 'none') return;
+      if (bgmFailed[currentBgmMode]) {
+        startFallbackBgm(currentBgmMode);
+        return;
+      }
+      if (activeBgmEl) {
+        const p = activeBgmEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            // Native WAV playing cleanly!
+          }).catch(() => {
+            // Autoplay blocked or file missing -> run fallback until next user gesture unlocks <audio>
+            startFallbackBgm(currentBgmMode);
+          });
+        }
+      }
+    }
+
     function setBgm(mode) {
       if (currentBgmMode === mode && activeBgmEl && !activeBgmEl.paused) return;
       currentBgmMode = mode;
+      stopFallbackBgm();
 
       Object.values(bgmTracks).forEach(a => {
         try { a.pause(); } catch (e) {}
@@ -1908,10 +1992,8 @@
 
       if (mode === 'none' || !bgmTracks[mode]) return;
       activeBgmEl = bgmTracks[mode];
-      activeBgmEl.currentTime = 0;
-      if (!muted && !document.hidden) {
-        activeBgmEl.play().catch(() => {});
-      }
+      try { activeBgmEl.currentTime = 0; } catch (e) {}
+      tryPlayActiveBgm();
     }
 
     return {
@@ -1923,7 +2005,7 @@
         if (currentBgmMode === 'none') {
           setBgm(isSplashVisible ? 'title' : 'lobby');
         } else if (activeBgmEl && activeBgmEl.paused && !muted && !document.hidden) {
-          activeBgmEl.play().catch(() => {});
+          tryPlayActiveBgm();
         }
       },
       toggleMute() {
@@ -1931,17 +2013,17 @@
         try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
         updateMuteIcon();
         if (muted) {
+          stopFallbackBgm();
           if (activeBgmEl) activeBgmEl.pause();
         } else {
           ensureCtx();
-          if (activeBgmEl && !document.hidden) {
-            activeBgmEl.play().catch(() => {});
-          }
+          tryPlayActiveBgm();
           this.click();
         }
       },
       setBgm,
       suspendForBackground() {
+        stopFallbackBgm();
         if (activeBgmEl && !activeBgmEl.paused) {
           activeBgmEl.pause();
         }
@@ -1950,13 +2032,11 @@
         }
       },
       resumeFromBackground() {
-        if (!muted && !document.hidden) {
-          if (activeBgmEl && activeBgmEl.paused) {
-            activeBgmEl.play().catch(() => {});
-          }
+        if (!muted && !document.hidden && currentBgmMode !== 'none') {
           if (ctx && ctx.state === 'suspended') {
             ctx.resume().catch(() => {});
           }
+          tryPlayActiveBgm();
         }
       },
       click() {
@@ -1977,7 +2057,7 @@
       },
       match(combo = 1) {
         const pitchRate = Math.min(1.55, 1.0 + (combo - 1) * 0.07);
-        if (!playClip('match', 0.65, pitchRate)) {
+        if (!playClip('match', 0.68, pitchRate)) {
           const base = 440 * Math.pow(1.09, Math.min(10, combo - 1));
           playTone(base, 'triangle', 0.15, 0.13, 0, base * 1.25);
           playTone(base * 1.5, 'sine', 0.18, 0.10, 0.04);
@@ -1988,13 +2068,13 @@
         playTone(160, 'sawtooth', 0.26, 0.16, 0, 48);
       },
       hit(isCrit = false) {
-        if (!playClip('hit', isCrit ? 0.90 : 0.70, isCrit ? 0.92 : 1.05)) {
+        if (!playClip('hit', isCrit ? 0.90 : 0.72, isCrit ? 0.92 : 1.05)) {
           playNoise(0.18, isCrit ? 0.24 : 0.16, 0, isCrit ? 900 : 1400);
           playTone(isCrit ? 140 : 190, 'sawtooth', 0.18, 0.15, 0, 52);
         }
       },
       ult() {
-        if (!playClip('ult', 0.88, 1.0)) {
+        if (!playClip('ult', 0.90, 1.0)) {
           [330, 440, 554.37, 659.25, 880].forEach((f, idx) => {
             playTone(f, 'sawtooth', 0.22, 0.11, idx * 0.065);
           });
@@ -2012,7 +2092,7 @@
         playTone(330, 'triangle', 0.75, 0.08, 0.05, 880);
       },
       gachaReveal(rarity) {
-        if (!playClip('gacha', rarity === 'SSR' ? 0.90 : 0.72, rarity === 'SSR' ? 1.0 : 0.94)) {
+        if (!playClip('gacha', rarity === 'SSR' ? 0.90 : 0.75, rarity === 'SSR' ? 1.0 : 0.94)) {
           if (rarity === 'SSR') {
             [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
               playTone(f, 'triangle', 0.38, 0.15, i * 0.07);
@@ -2039,7 +2119,7 @@
         playNoise(0.4, 0.18, 0.18, 2200);
       },
       victory() {
-        if (!playClip('victory', 0.85, 1.0)) {
+        if (!playClip('victory', 0.88, 1.0)) {
           const notes = [523.25, 523.25, 523.25, 659.25, 587.33, 659.25, 783.99];
           const times = [0, 0.12, 0.24, 0.38, 0.54, 0.68, 0.84];
           notes.forEach((f, i) => playTone(f, 'triangle', 0.28, 0.14, times[i]));
@@ -2052,7 +2132,6 @@
       }
     };
   })();
-
 
   window.toggleImmersiveFullscreen = function() {
     const el = document.documentElement;
@@ -3184,8 +3263,53 @@
     grid.className = `map-canvas-wrap map-theme-${selectedChapter}`;
     const stList = ALL_STAGES.filter(s => s.chIdx === selectedChapter);
 
-    // Winding S-curve horizontal positions (%) for clean adventure map progression
-    const xOffsets = [16, 48, 72, 46, 18, 44, 70, 48, 20, 46];
+    // Winding S-curve horizontal positions (%) + Illustrated World Map Trail & Scenery SVG
+    const xOffsets = [14, 46, 70, 44, 16, 44, 68, 46, 18, 44];
+    const chPalette = [
+      { bg1: '#14532d', bg2: '#052e16', road: '#d6b88d', deco: '🌲' },
+      { bg1: '#1e3a8a', bg2: '#0f172a', road: '#94a3b8', deco: '🏛️' },
+      { bg1: '#581c87', bg2: '#1e1b4b', road: '#c084fc', deco: '🔮' },
+      { bg1: '#9a3412', bg2: '#431407', road: '#fdba74', deco: '🔥' },
+      { bg1: '#a16207', bg2: '#422006', road: '#fde047', deco: '✨' }
+    ][selectedChapter] || { bg1: '#14532d', bg2: '#052e16', road: '#d6b88d', deco: '🌲' };
+
+    // Build SVG winding road connecting all 10 nodes + scenic landmarks
+    const pts = stList.map((_, idx) => {
+      const cx = xOffsets[idx % xOffsets.length] + 13;
+      const cy = 5 + idx * 9.8;
+      return `${cx},${cy}`;
+    });
+    const roadPathD = pts.reduce((acc, pt, idx) => {
+      if (idx === 0) return `M ${pt}`;
+      const [px, py] = pts[idx - 1].split(',').map(Number);
+      const [nx, ny] = pt.split(',').map(Number);
+      const midY = (py + ny) / 2;
+      return `${acc} C ${px},${midY} ${nx},${midY} ${nx},${ny}`;
+    }, '');
+
+    const decoSpots = [
+      { x: 8, y: 12 }, { x: 82, y: 18 }, { x: 10, y: 36 }, { x: 84, y: 42 },
+      { x: 8, y: 60 }, { x: 82, y: 66 }, { x: 12, y: 82 }, { x: 80, y: 88 }
+    ];
+    const decoHtml = decoSpots.map(s =>
+      `<div style="position:absolute; left:${s.x}%; top:${s.y}%; font-size:1.45rem; opacity:0.55; pointer-events:none; z-index:1; filter:drop-shadow(0 3px 4px #000);">${chPalette.deco}</div>`
+    ).join('');
+
+    const mapBgSvg = `
+      <svg class="map-bg-svg-layer" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="chMapGrad" cx="50%" cy="25%" r="80%">
+            <stop offset="0%" stop-color="${chPalette.bg1}" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="${chPalette.bg2}" stop-opacity="0.92"/>
+          </radialGradient>
+        </defs>
+        <rect width="100" height="100" fill="url(#chMapGrad)"/>
+        <path d="${roadPathD}" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="${roadPathD}" fill="none" stroke="${chPalette.road}" stroke-width="2.1" stroke-dasharray="2.2,1.6" stroke-linecap="round"/>
+      </svg>
+      ${decoHtml}
+    `;
+
     const nodesHtml = stList.map((st, idx) => {
       const cleared = st.stageNo <= save.maxClearedStage;
       const isCurrent = st.stageNo === save.maxClearedStage + 1;
@@ -3212,7 +3336,7 @@
       `;
     }).join('');
 
-    grid.innerHTML = `<div class="map-path-list">${nodesHtml}</div>`;
+    grid.innerHTML = `${mapBgSvg}<div class="map-path-list">${nodesHtml}</div>`;
   }
 
   function renderAdventList() {
