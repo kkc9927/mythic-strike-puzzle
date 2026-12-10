@@ -747,10 +747,16 @@
     touch-action: none;
   }
   .tile.dragging {
-    transform: scale(1.16);
+    transition: none !important;
     background: #fef9c3;
-    box-shadow: 0 0 0 3px #f59e0b, 0 8px 18px rgba(0, 0, 0, 0.45);
-    z-index: 12;
+    box-shadow: 0 0 0 3px #f59e0b, 0 10px 22px rgba(0, 0, 0, 0.55);
+    z-index: 20;
+    pointer-events: none;
+  }
+  .tile.drag-target-hover {
+    transform: scale(0.90);
+    background: #fde68a;
+    box-shadow: inset 0 0 0 2.5px #d97706;
   }
   .tile.snap-back {
     animation: tileSnapBack 0.24s ease-out;
@@ -973,7 +979,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.24 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.25 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -3617,6 +3623,7 @@
         }
       }
     }
+    ensurePlayableBoard(true);
   }
 
   function renderPuzzleBoard(poppingKeys = null) {
@@ -3674,54 +3681,108 @@
     }
 
     SFX.select();
+    const rect = node.getBoundingClientRect();
+    const maxPull = Math.max(36, rect.width * 0.92);
     node.classList.add('dragging');
+    node.style.transform = 'translate3d(0px, 0px, 0) scale(1.16)';
+
     dragState = {
       r,
       c,
       startX: ev.clientX,
       startY: ev.clientY,
+      maxPull,
       moved: false,
+      targetR: -1,
+      targetC: -1,
+      hoverNode: null,
       node
     };
   }
 
   window.addEventListener('pointermove', (ev) => {
-    if (!dragState || dragState.moved) return;
+    if (!dragState) return;
     if (!inBattle || !isMyTurn || resolving) {
       cleanupDragState();
       return;
     }
-    const dx = ev.clientX - dragState.startX;
-    const dy = ev.clientY - dragState.startY;
-    const dist = Math.hypot(dx, dy);
-    const THRESHOLD = 20; // 20px swipe threshold for snappy mobile drag
 
-    if (dist >= THRESHOLD) {
-      dragState.moved = true;
-      let tr = dragState.r;
-      let tc = dragState.c;
-      if (Math.abs(dx) > Math.abs(dy)) {
-        tc += (dx > 0 ? 1 : -1);
-      } else {
-        tr += (dy > 0 ? 1 : -1);
+    const rawDx = ev.clientX - dragState.startX;
+    const rawDy = ev.clientY - dragState.startY;
+    const dist = Math.hypot(rawDx, rawDy);
+    if (dist > 6) dragState.moved = true;
+
+    // Constrain visual drag along primary cardinal axis (horizontal or vertical) so it feels magnetic & tactile
+    let visualDx = 0;
+    let visualDy = 0;
+    let tr = dragState.r;
+    let tc = dragState.c;
+    const limit = dragState.maxPull;
+
+    if (Math.abs(rawDx) >= Math.abs(rawDy)) {
+      const dir = rawDx >= 0 ? 1 : -1;
+      const canMove = (tc + dir >= 0 && tc + dir < COLS);
+      const damp = canMove ? 1.0 : 0.25;
+      visualDx = Math.max(-limit, Math.min(limit, rawDx * damp));
+      if (canMove && Math.abs(rawDx) >= 16) tc += dir;
+    } else {
+      const dir = rawDy >= 0 ? 1 : -1;
+      const canMove = (tr + dir >= 0 && tr + dir < ROWS);
+      const damp = canMove ? 1.0 : 0.25;
+      visualDy = Math.max(-limit, Math.min(limit, rawDy * damp));
+      if (canMove && Math.abs(rawDy) >= 16) tr += dir;
+    }
+
+    dragState.node.style.transform = `translate3d(${visualDx.toFixed(1)}px, ${visualDy.toFixed(1)}px, 0) scale(1.16)`;
+
+    // Highlight hovered neighbor tile
+    const validTarget = (tr !== dragState.r || tc !== dragState.c);
+    if (!validTarget || tr !== dragState.targetR || tc !== dragState.targetC) {
+      if (dragState.hoverNode) {
+        dragState.hoverNode.classList.remove('drag-target-hover');
+        dragState.hoverNode = null;
       }
+      if (validTarget) {
+        const gridEl = document.getElementById('puzzleGrid');
+        const hNode = gridEl ? gridEl.querySelector(`.tile[data-r="${tr}"][data-c="${tc}"]`) : null;
+        if (hNode) {
+          hNode.classList.add('drag-target-hover');
+          dragState.hoverNode = hNode;
+        }
+        dragState.targetR = tr;
+        dragState.targetC = tc;
+      } else {
+        dragState.targetR = -1;
+        dragState.targetC = -1;
+      }
+    }
+
+    // Auto-trigger swap once dragged >= 72% of a tile width for fast combo chaining!
+    if (validTarget && dist >= dragState.maxPull * 0.72) {
       const sr = dragState.r;
       const sc = dragState.c;
       cleanupDragState();
       sel = null;
-
-      if (tr >= 0 && tr < ROWS && tc >= 0 && tc < COLS) {
-        executeSwap(sr, sc, tr, tc);
-      }
+      executeSwap(sr, sc, tr, tc);
     }
   });
 
   window.addEventListener('pointerup', () => {
     if (!dragState) return;
-    const { r, c, moved } = dragState;
+    const { r, c, moved, targetR, targetC } = dragState;
     cleanupDragState();
-    // Optional tap-to-swap fallback if user tapped without dragging
-    if (!moved && inBattle && isMyTurn && !resolving) {
+
+    if (!inBattle || !isMyTurn || resolving) return;
+
+    // If released while hovering over an adjacent tile -> execute swap immediately
+    if (targetR !== -1 && targetC !== -1) {
+      sel = null;
+      executeSwap(r, c, targetR, targetC);
+      return;
+    }
+
+    // Tap-to-swap fallback if user tapped without dragging
+    if (!moved) {
       if (!sel) {
         sel = { r, c };
         renderPuzzleBoard();
@@ -3746,10 +3807,92 @@
   window.addEventListener('pointercancel', cleanupDragState);
 
   function cleanupDragState() {
-    if (dragState && dragState.node) {
-      dragState.node.classList.remove('dragging');
+    if (dragState) {
+      if (dragState.node) {
+        dragState.node.classList.remove('dragging');
+        dragState.node.style.transform = '';
+      }
+      if (dragState.hoverNode) {
+        dragState.hoverNode.classList.remove('drag-target-hover');
+      }
     }
     dragState = null;
+  }
+
+
+  function hasPossibleMove() {
+    // Check every adjacent swap (right and down) to see if at least one valid match or Nova swap exists
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const a = grid[r][c];
+        if (!a) continue;
+        if (a.special === 'nova') return true;
+
+        const dirs = [[0, 1], [1, 0]];
+        for (const [dr, dc] of dirs) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= ROWS || nc >= COLS) continue;
+          const b = grid[nr][nc];
+          if (!b) continue;
+          if (b.special === 'nova') return true;
+          if (a.type === b.type) continue;
+
+          // Temporarily swap and test match
+          grid[r][c] = b;
+          grid[nr][nc] = a;
+          const found = detectMatches().matched.size > 0;
+          grid[r][c] = a;
+          grid[nr][nc] = b;
+          if (found) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  async function ensurePlayableBoard(silent = false) {
+    let tries = 0;
+    while (!hasPossibleMove() && tries < 25) {
+      tries++;
+      // Collect all existing tiles (preserving specials & frozen states) and Fisher-Yates shuffle
+      const pool = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (grid[r][c]) pool.push(grid[r][c]);
+        }
+      }
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      let idx = 0;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const tile = pool[idx++];
+          if (tile) tile.isNew = true;
+          grid[r][c] = tile;
+        }
+      }
+      // Avoid accidental pre-matched triples after shuffle
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          while (
+            (c >= 2 && grid[r][c].type === grid[r][c - 1].type && grid[r][c].type === grid[r][c - 2].type) ||
+            (r >= 2 && grid[r][c].type === grid[r - 1][c].type && grid[r][c].type === grid[r - 2][c].type)
+          ) {
+            grid[r][c].type = TILES[Math.floor(Math.random() * TILES.length)].id;
+          }
+        }
+      }
+    }
+    if (tries > 0) {
+      renderPuzzleBoard();
+      if (!silent) {
+        SFX.specialBomb();
+        toast('🔀 더 이상 깰 수 있는 블록이 없어 보드를 자동 재배열했습니다!');
+        await sleep(320);
+      }
+    }
   }
 
   function detectMatches() {
@@ -3920,6 +4063,7 @@
       res = detectMatches();
     }
 
+    await ensurePlayableBoard(false);
     resolving = false;
     updateTurnHUD();
   }
@@ -4028,6 +4172,7 @@
     document.getElementById('allyTurnBadge').textContent = '⚔️ 공격 턴';
     document.getElementById('enemyTurnBadge').textContent = '대기 중';
     renderPuzzleBoard();
+    ensurePlayableBoard(false);
     updateTurnHUD();
 
     clearInterval(turnInterval);
