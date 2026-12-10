@@ -120,6 +120,16 @@
     position: absolute; top: 12px; left: 10px; z-index: 8;
     display: flex; flex-direction: column; gap: 7px;
   }
+  .account-badge-btn {
+    background: linear-gradient(145deg, #065f46, #022c22);
+    border: 1.5px solid #34d399; border-radius: 12px;
+    padding: 6px 9px; color: #fff; text-align: left; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+  }
+  .account-badge-btn.guest {
+    background: linear-gradient(145deg, #334155, #0f172a);
+    border-color: #94a3b8;
+  }
   .advent-badge-btn {
     background: linear-gradient(145deg, #831843, #4c0519);
     border: 2px solid #facc15; border-radius: 14px;
@@ -540,6 +550,14 @@
     border: 2px solid #eab308; border-radius: 18px; padding: 18px;
     text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.9);
   }
+  .auth-input {
+    width: 100%; padding: 9px 11px; border-radius: 9px;
+    background: #0b0e17; border: 1.5px solid #475569;
+    color: #fff; font-size: 0.80rem; font-weight: 700;
+    margin-bottom: 8px; user-select: text; -webkit-user-select: text;
+  }
+  .auth-input:focus { outline: none; border-color: #38bdf8; }
+
   .dice-arena { display: flex; justify-content: space-around; align-items: center; margin: 18px 0; }
   .dice-box {
     width: 76px; height: 76px; border-radius: 16px;
@@ -550,6 +568,20 @@
   }
   .dice-rolling { animation: diceSpin 0.14s infinite linear; }
   @keyframes diceSpin { 0% { transform: rotate(-12deg) scale(1.06); } 50% { transform: rotate(12deg) scale(0.96); } 100% { transform: rotate(-12deg) scale(1.06); } }
+
+  /* ================= LEADERBOARD LIST ================= */
+  .lb-row {
+    display: flex; align-items: center; gap: 8px;
+    background: #0b0e17; border: 1px solid #334155; border-radius: 11px;
+    padding: 7px 10px; margin-bottom: 6px; text-align: left;
+  }
+  .lb-row.me { border-color: #facc15; background: rgba(250, 204, 21, 0.1); }
+  .lb-rank-num {
+    width: 26px; font-size: 0.86rem; font-weight: 900; text-align: center; color: #94a3b8;
+  }
+  .lb-rank-num.top1 { color: #fde047; font-size: 1.05rem; }
+  .lb-rank-num.top2 { color: #e2e8f0; font-size: 0.98rem; }
+  .lb-rank-num.top3 { color: #fb923c; font-size: 0.95rem; }
 
   /* ================= BATTLE SCREEN ================= */
   #battleScreen { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
@@ -844,10 +876,16 @@
     <div class="temple-pedestal-disc"></div>
 
     <div class="lobby-left-badges">
+      <div class="account-badge-btn guest" id="btnAccountBadge" onclick="openAccountModal()">
+        <strong style="font-size:0.70rem; color:#fde047; display:block;" id="txtAccountStatus">👤 게스트 (클라우드 미연동)</strong>
+        <span style="font-size:0.57rem; color:#cbd5e1; font-weight:800;" id="txtAccountSub">터치하여 로그인/영구저장</span>
+      </div>
+
       <div class="advent-badge-btn" onclick="openSubScreen('adventScreen')">
         <strong>🔥 강림 퀘스트</strong>
         <span>한정 조각 파밍</span>
       </div>
+
       <div class="tier-badge-btn" onclick="openMultiArenaModal()">
         <strong style="font-size:0.70rem; color:#7dd3fc; display:block;" id="txtLobbyTierBadge">🥉 브론즈 (1000 RP)</strong>
         <span style="font-size:0.58rem; color:#cbd5e1; font-weight:800;" id="txtLobbyPower">전투력 1,420</span>
@@ -877,7 +915,7 @@
         </button>
         <button class="ms-quest-btn multi" id="btnOpenMulti">
           <strong>🌐 멀티 1:1 아레나</strong>
-          <span>랭크 매칭 · 친구 대전</span>
+          <span>랭킹전 · 실시간 대전</span>
         </button>
       </div>
       <div class="ms-nav-grid">
@@ -951,7 +989,7 @@
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
       <strong style="font-size:0.88rem; color:#e879f9;">🔮 신화 소환 제단</strong>
-      <span style="font-size:0.70rem; color:#fde047;">SSR 8% · SR 24%</span>
+      <span style="font-size:0.70rem; color:#fde047;">SSR 5% · SR 10%</span>
     </div>
     <div class="scroll-area">
       <div class="hatcher-stage">
@@ -1053,6 +1091,56 @@
     </div>
   </div>
 
+  <!-- CLOUD ACCOUNT & LOGIN MODAL -->
+  <div id="accountModal" class="modal-overlay hidden">
+    <div class="modal-box" style="max-height:90dvh; overflow-y:auto;">
+      <div style="font-size:1.12rem; font-weight:900; color:#34d399; margin-bottom:4px;">☁️ 신화 클라우드 계정 연동</div>
+      <div style="font-size:0.70rem; color:#94a3b8; margin-bottom:12px;">로그인하면 다른 스마트폰·브라우저에서도 데이터가 영구 유지되고 전체 랭킹에 등록됩니다!</div>
+
+      <div id="accountLoggedOutView">
+        <input id="inpAuthEmail" type="email" class="auth-input" placeholder="이메일 주소 입력 (예: hero@myth.com)" />
+        <input id="inpAuthPass" type="password" class="auth-input" placeholder="비밀번호 6자 이상 입력" />
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <button class="s-btn" id="btnEmailLogin" style="padding:10px 6px; font-size:0.78rem;">🔑 이메일 로그인</button>
+          <button class="s-btn x5" id="btnEmailSignUp" style="padding:10px 6px; font-size:0.78rem;">✨ 신규 가입하기</button>
+        </div>
+        <button class="c-btn" id="btnGoogleLogin" style="width:100%; padding:10px; background:#fff; color:#1e293b; border-color:#cbd5e1; margin-bottom:8px;">
+          🌐 Google 계정으로 간편 로그인
+        </button>
+      </div>
+
+      <div id="accountLoggedInView" class="hidden">
+        <div style="background:#0b0e17; border:1px solid #34d399; border-radius:12px; padding:10px; margin-bottom:10px; text-align:left;">
+          <div style="font-size:0.72rem; color:#4ade80; font-weight:900;">✅ 클라우드 자동 동기화 활성중</div>
+          <div style="font-size:0.74rem; color:#cbd5e1; margin-top:3px;" id="txtLoggedEmail">이메일: -</div>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <input id="inpNickname" class="auth-input" style="margin-bottom:0; flex:1;" maxlength="10" placeholder="랭킹 표시 닉네임 (최대 10자)" />
+            <button class="c-btn deck" id="btnSaveNickname" style="flex:none; padding:0 12px;">닉네임 저장</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <button class="c-btn" id="btnForceCloudSync">☁️ 지금 즉시 백업</button>
+          <button class="c-btn awaken" id="btnLogout">로그아웃</button>
+        </div>
+      </div>
+
+      <div id="authStatusMsg" style="font-size:0.72rem; color:#fde047; font-weight:800; margin-bottom:10px;"></div>
+      <button class="back-btn" style="width:100%; padding:9px;" onclick="closeModals()">닫기</button>
+    </div>
+  </div>
+
+  <!-- REALTIME GLOBAL LEADERBOARD MODAL -->
+  <div id="leaderboardModal" class="modal-overlay hidden">
+    <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;">🏆 실시간 전체 유저 TOP 50 랭킹</div>
+      <div style="font-size:0.68rem; color:#94a3b8; margin-bottom:10px;">클라우드 계정에 연동된 전 세계 유저들의 실시간 아레나 순위입니다</div>
+      <div id="leaderboardList" style="flex:1; overflow-y:auto; max-height:54dvh; padding-right:2px; margin-bottom:10px;">
+        <div style="padding:20px; color:#94a3b8; font-size:0.78rem;">랭킹 데이터를 불러오는 중...</div>
+      </div>
+      <button class="back-btn" style="width:100%; padding:9px;" onclick="document.getElementById('leaderboardModal').classList.add('hidden')">닫기</button>
+    </div>
+  </div>
+
   <!-- STAMINA REFILL MODAL -->
   <div id="staminaModal" class="modal-overlay hidden">
     <div class="modal-box">
@@ -1065,21 +1153,22 @@
     </div>
   </div>
 
-  <!-- MULTIPLAYER 1:1 ARENA MODAL (RANK AUTO-MATCH + ASYNC + FRIEND CODE) -->
+  <!-- MULTIPLAYER 1:1 ARENA MODAL -->
   <div id="multiModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:92dvh; overflow-y:auto;">
-      <div style="font-size:1.12rem; font-weight:900; color:#38bdf8; margin-bottom:4px;">🌐 올림포스 1:1 아레나</div>
-      <div style="font-size:0.70rem; color:#94a3b8; margin-bottom:10px;">스태미나 소모 없음 · 승리 시 랭크 점수(RP) & 신화석 획득!</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <strong style="font-size:1.06rem; color:#38bdf8;">🌐 올림포스 1:1 아레나</strong>
+        <button class="c-btn" style="flex:none; padding:5px 10px; background:linear-gradient(135deg,#eab308,#b45309); border-color:#fef08a;" onclick="openLeaderboardModal()">🏆 전체 랭킹</button>
+      </div>
+      <div style="font-size:0.69rem; color:#94a3b8; margin-bottom:8px; text-align:left;">스태미나 소모 없음 · 승리 시 랭크 점수(RP) & 신화석 획득!</div>
 
       <div class="arena-tier-card" id="arenaTierSummary"></div>
 
-      <!-- 1. Similar-Rank Auto Match (Real-time + Async Fallback) -->
       <button class="s-btn x5" id="btnQuickRankMatch" style="width:100%; margin-bottom:10px; padding:13px 10px;">
         ⚡ 비슷한 랭크 자동 매칭 시작!
-        <span style="display:block; font-size:0.64rem; color:#fef9c3; font-weight:700; margin-top:2px;">실시간 유저 탐색 → 없으면 동급 랭커 AI와 즉시 대전</span>
+        <span style="display:block; font-size:0.64rem; color:#fef9c3; font-weight:700; margin-top:2px;">실시간 유저 탐색 → 없으면 실제 랭커/동급 라이벌과 즉시 대전</span>
       </button>
 
-      <!-- 2. Real-time Friend Room Code -->
       <div style="background:#0b0e17; border:1px solid #334155; border-radius:12px; padding:10px; margin-bottom:10px;">
         <div style="font-size:0.74rem; font-weight:900; color:#7dd3fc; margin-bottom:6px;">🤝 실시간 친구 1:1 친선 방 코드</div>
         <input id="inpMultiCode" value="MYTH77" maxlength="12" style="width:100%; padding:8px; border-radius:8px; background:#141824; border:1px solid #38bdf8; color:#fff; font-weight:800; text-align:center; margin-bottom:8px;" />
@@ -1127,14 +1216,44 @@
   </div>
 </div>
 
+<!-- PeerJS + Firebase Compat SDK (Auth & Realtime Database) -->
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
 <script>
 (() => {
+  // =========================================================================
+  // 0. FIREBASE INITIALIZATION (CLOUD SAVE + REALTIME LEADERBOARD)
+  // =========================================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyDpc44mIQZAGneAEnBu3iw22iPrLBCl26o",
+    authDomain: "mythic-strike-puzzle.firebaseapp.com",
+    databaseURL: "https://mythic-strike-puzzle-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "mythic-strike-puzzle",
+    storageBucket: "mythic-strike-puzzle.firebasestorage.app",
+    messagingSenderId: "1063537035148",
+    appId: "1:1063537035148:web:6f29ee7a1b98fd314c38a9"
+  };
+
+  let fbAuth = null, fbDb = null, currentUser = null;
+  let cachedCloudRivals = [];
+
+  try {
+    if (window.firebase && !firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+      fbAuth = firebase.auth();
+      fbDb = firebase.database();
+    }
+  } catch (e) {
+    console.warn('Firebase init fallback:', e);
+  }
+
   // =========================================================================
   // 1. ALL 21 HEROES & MONSTERS DATABASE
   // =========================================================================
   const HEROES = [
-    // --- SSR (★6 Supreme Gods & Archangel - 2-Frame Animated Cut-in) ---
     { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 밸런스형', rarity: 'SSR', starsDisp: '★★★★★★', elem: 'fire', baseHp: 1490, baseAtk: 148,
       sub: '#d97706', trim: '#ef4444', hasUlt: true, cutinFrames: 2,
       ult: '태양의 심판검', ultDesc: '공격력 320% 신성 화염 + 보드 전체 빙결 해제', passive: '화염 블록 위력 +32%',
@@ -1156,7 +1275,6 @@
       ult: '트라이던트 대격류', ultDesc: '공격력 285% 해일 강타 + 내 빙결 전부 해제', passive: '물/빙결 블록 데미지 +28%',
       subDesc: '수속 블록 데미지 +18% & 받는 피해 8% 감소', subMod: { elemBonus: { ice: 0.18 }, dmgReduce: 0.08 } },
 
-    // --- SR (★5 Olympian Gods & Legendary Heroes - 1-Frame Horizontal Cut-in) ---
     { id: 'apollo', no: 'No.005', name: '태양의 신 아폴론', cat: '신 / 밸런스형', rarity: 'SR', starsDisp: '★★★★★', elem: 'fire', baseHp: 1180, baseAtk: 122,
       sub: '#dc2626', trim: '#facc15', hasUlt: true, cutinFrames: 1,
       ult: '헬리오스 플레어', ultDesc: '공격력 255% 태양광선 + HP 16% 회복', passive: '화염 블록 데미지 +22%',
@@ -1182,7 +1300,6 @@
       ult: '석화의 마안', ultDesc: '공격력 235% 암흑 광선 + 상대 보드 3칸 빙결', passive: '암흑 블록 데미지 +20%',
       subDesc: '암흑 블록 데미지 +14% 증가', subMod: { elemBonus: { dark: 0.14 } } },
 
-    // --- R (★4 Mythic Elite Monsters) ---
     { id: 'centaur', no: 'No.015', name: '숲의 기수 켄타우로스', cat: '수인 / 밸런스형', rarity: 'R', starsDisp: '★★★★', elem: 'leaf', baseHp: 980, baseAtk: 102,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '질풍 연사', ultDesc: '공격력 210% 정밀 화살', passive: '숲 블록 데미지 +12%',
@@ -1204,7 +1321,6 @@
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', passive: '내 턴 시간 +0.5초',
       subDesc: '내 퍼즐 제한 시간 +0.6초 연장', subMod: { extraTime: 0.6 } },
 
-    // --- N (★3 Early-Stage Lesser Monsters) ---
     { id: 'slime', no: 'No.016', name: '푸른 초원 슬라임', cat: '슬라임 / 밸런스형', rarity: 'N', starsDisp: '★★★', elem: 'ice', baseHp: 880, baseAtk: 78,
       sub: '#0284c7', trim: '#bae6fd', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', passive: '받는 피해 5% 감소',
@@ -1399,12 +1515,13 @@
   }
 
   // =========================================================================
-  // 5. PLAYER SAVE DATA, ACCOUNT LEVEL, STAMINA & ARENA RANK
+  // 5. PLAYER SAVE DATA & FIREBASE CLOUD SYNC ENGINE
   // =========================================================================
-  const SAVE_KEY = 'mythic_strike_puz_final_v13';
+  const SAVE_KEY = 'mythic_strike_puz_cloud_v14';
   const STAM_REGEN_SEC = 180;
 
   let save = {
+    nickname: '신화도전자',
     accountLv: 1,
     accountExp: 0,
     stamina: 30,
@@ -1418,6 +1535,7 @@
     dailyPvpCount: 0,
     dailyPvpClaimed: false,
     lastDailyDate: new Date().toDateString(),
+    updatedAt: Date.now(),
     owned: {
       uriel:    { lv: 1, stars: 1, shards: 0, isNew: true },
       hermes:   { lv: 1, stars: 1, shards: 0, isNew: false },
@@ -1430,7 +1548,7 @@
   };
 
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('mythic_strike_puz_final_v13');
     if (raw) {
       const p = JSON.parse(raw);
       if (p && p.owned && Array.isArray(p.squad)) {
@@ -1443,9 +1561,241 @@
         if (typeof save.arenaRp !== 'number') save.arenaRp = 1000;
         if (typeof save.arenaStreak !== 'number') save.arenaStreak = 0;
         if (typeof save.highestTierIdx !== 'number') save.highestTierIdx = 0;
+        if (!save.nickname) save.nickname = '신화도전자';
       }
     }
   } catch (e) {}
+
+  let cloudSyncDebounce = null;
+  function scheduleCloudSync() {
+    if (!currentUser || !fbDb) return;
+    clearTimeout(cloudSyncDebounce);
+    cloudSyncDebounce = setTimeout(() => {
+      pushSaveToCloud(false);
+    }, 900);
+  }
+
+  async function pushSaveToCloud(showToast = false) {
+    if (!currentUser || !fbDb) return;
+    try {
+      save.updatedAt = Date.now();
+      await fbDb.ref(`users/${currentUser.uid}/save`).set(save);
+
+      const build = getSquadBuild();
+      const tier = getTierByRp(save.arenaRp);
+      await fbDb.ref(`leaderboard/${currentUser.uid}`).set({
+        uid: currentUser.uid,
+        nickname: save.nickname || '신화도전자',
+        rp: save.arenaRp,
+        tierName: `${tier.icon} ${tier.name}`,
+        streak: save.arenaStreak,
+        heroId: build.main.id,
+        maxHp: build.totalHp,
+        atk: build.totalAtk,
+        power: build.totalHp + build.totalAtk * 5,
+        updatedAt: Date.now()
+      });
+      if (showToast) toast('☁️ 클라우드 백업 및 랭킹 등록 완료!');
+    } catch (err) {
+      console.warn('Cloud push error:', err);
+      if (showToast) toast('⚠️ 클라우드 동기화 실패 (네트워크/규칙 확인)');
+    }
+  }
+
+  async function pullOrMergeCloudSave(user) {
+    if (!user || !fbDb) return;
+    try {
+      const snap = await fbDb.ref(`users/${user.uid}/save`).once('value');
+      const remote = snap.val();
+      if (remote && remote.owned && Array.isArray(remote.squad)) {
+        const localScore = (save.maxClearedStage * 100) + Object.keys(save.owned).length * 50 + save.arenaRp;
+        const remoteScore = (remote.maxClearedStage * 100) + Object.keys(remote.owned).length * 50 + remote.arenaRp;
+        if ((remote.updatedAt || 0) >= (save.updatedAt || 0) || remoteScore >= localScore) {
+          save = { ...save, ...remote };
+          localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+          syncStaminaRegen();
+          persist(false);
+          renderHomeLobby();
+          toast('☁️ 클라우드에서 기존 계정 데이터를 불러왔습니다!');
+        } else {
+          await pushSaveToCloud(true);
+        }
+      } else {
+        if (user.displayName && save.nickname === '신화도전자') {
+          save.nickname = user.displayName.slice(0, 10);
+        }
+        await pushSaveToCloud(true);
+      }
+    } catch (err) {
+      console.warn('Cloud pull error:', err);
+    }
+  }
+
+  if (fbAuth) {
+    fbAuth.onAuthStateChanged(async user => {
+      currentUser = user;
+      updateAccountLobbyBadge();
+      if (user) {
+        await pullOrMergeCloudSave(user);
+      }
+    });
+  }
+
+  function updateAccountLobbyBadge() {
+    const badge = document.getElementById('btnAccountBadge');
+    const stTxt = document.getElementById('txtAccountStatus');
+    const subTxt = document.getElementById('txtAccountSub');
+    if (!badge) return;
+    if (currentUser) {
+      badge.classList.remove('guest');
+      stTxt.textContent = `☁️ ${save.nickname || '신화도전자'}`;
+      subTxt.textContent = `클라우드 영구저장 ON`;
+    } else {
+      badge.classList.add('guest');
+      stTxt.textContent = `👤 게스트 (클라우드 미연동)`;
+      subTxt.textContent = `터치하여 로그인/영구저장`;
+    }
+  }
+
+  window.openAccountModal = function() {
+    const outView = document.getElementById('accountLoggedOutView');
+    const inView = document.getElementById('accountLoggedInView');
+    const msgEl = document.getElementById('authStatusMsg');
+    msgEl.textContent = '';
+
+    if (currentUser) {
+      outView.classList.add('hidden');
+      inView.classList.remove('hidden');
+      document.getElementById('txtLoggedEmail').textContent = `연동 계정: ${currentUser.email || currentUser.uid.slice(0, 10)}`;
+      document.getElementById('inpNickname').value = save.nickname || '신화도전자';
+    } else {
+      outView.classList.remove('hidden');
+      inView.classList.add('hidden');
+    }
+    document.getElementById('accountModal').classList.remove('hidden');
+  };
+
+  document.getElementById('btnEmailSignUp').addEventListener('click', async () => {
+    const email = document.getElementById('inpAuthEmail').value.trim();
+    const pass = document.getElementById('inpAuthPass').value.trim();
+    const msgEl = document.getElementById('authStatusMsg');
+    if (!email || pass.length < 6) {
+      msgEl.textContent = '⚠️ 이메일과 6자 이상의 비밀번호를 입력해 주세요.';
+      return;
+    }
+    try {
+      msgEl.textContent = '⏳ 신규 계정 생성 중...';
+      await fbAuth.createUserWithEmailAndPassword(email, pass);
+      msgEl.textContent = '✅ 가입 완료! 클라우드 연동되었습니다.';
+      setTimeout(closeModals, 800);
+    } catch (e) {
+      msgEl.textContent = `⚠️ 가입 오류: ${e.message}`;
+    }
+  });
+
+  document.getElementById('btnEmailLogin').addEventListener('click', async () => {
+    const email = document.getElementById('inpAuthEmail').value.trim();
+    const pass = document.getElementById('inpAuthPass').value.trim();
+    const msgEl = document.getElementById('authStatusMsg');
+    if (!email || !pass) {
+      msgEl.textContent = '⚠️ 이메일과 비밀번호를 입력해 주세요.';
+      return;
+    }
+    try {
+      msgEl.textContent = '⏳ 로그인 중...';
+      await fbAuth.signInWithEmailAndPassword(email, pass);
+      msgEl.textContent = '✅ 로그인 성공!';
+      setTimeout(closeModals, 800);
+    } catch (e) {
+      msgEl.textContent = `⚠️ 로그인 실패: ${e.message}`;
+    }
+  });
+
+  document.getElementById('btnGoogleLogin').addEventListener('click', async () => {
+    const msgEl = document.getElementById('authStatusMsg');
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      await fbAuth.signInWithPopup(provider);
+      msgEl.textContent = '✅ Google 로그인 성공!';
+      setTimeout(closeModals, 800);
+    } catch (e) {
+      msgEl.textContent = `⚠️ Google 로그인 안내: 카톡 등 인앱 브라우저에서는 위 이메일 로그인을 이용해 주세요. (${e.code || ''})`;
+    }
+  });
+
+  document.getElementById('btnSaveNickname').addEventListener('click', async () => {
+    const nick = document.getElementById('inpNickname').value.trim();
+    if (!nick) { toast('닉네임을 입력해 주세요!'); return; }
+    save.nickname = nick.slice(0, 10);
+    persist(false);
+    updateAccountLobbyBadge();
+    await pushSaveToCloud(true);
+  });
+
+  document.getElementById('btnForceCloudSync').addEventListener('click', () => pushSaveToCloud(true));
+
+  document.getElementById('btnLogout').addEventListener('click', async () => {
+    if (!fbAuth) return;
+    await fbAuth.signOut();
+    toast('로그아웃되었습니다.');
+    closeModals();
+  });
+
+  window.openLeaderboardModal = async function() {
+    document.getElementById('leaderboardModal').classList.remove('hidden');
+    const listEl = document.getElementById('leaderboardList');
+    listEl.innerHTML = `<div style="padding:20px; color:#94a3b8; font-size:0.78rem;">🏆 실시간 랭킹 집계 중...</div>`;
+
+    if (!fbDb) {
+      listEl.innerHTML = `<div style="padding:20px; color:#fb923c; font-size:0.78rem;">클라우드 연결을 확인할 수 없습니다.</div>`;
+      return;
+    }
+
+    try {
+      const snap = await fbDb.ref('leaderboard').orderByChild('rp').limitToLast(50).once('value');
+      const items = [];
+      snap.forEach(child => {
+        items.push(child.val());
+      });
+      items.sort((a, b) => (b.rp || 0) - (a.rp || 0));
+      cachedCloudRivals = items;
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div style="padding:20px; color:#94a3b8; font-size:0.78rem;">아직 등록된 랭커가 없습니다. 좌측 상단 계정 연동으로 첫 1위가 되어보세요!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((u, idx) => {
+        const rank = idx + 1;
+        const isMe = currentUser && u.uid === currentUser.uid;
+        const h = HEROES.find(x => x.id === u.heroId) || HEROES[0];
+        const topCls = rank === 1 ? 'top1' : (rank === 2 ? 'top2' : (rank === 3 ? 'top3' : ''));
+        const rankDisp = rank === 1 ? '👑1' : (rank === 2 ? '🥈2' : (rank === 3 ? '🥉3' : rank));
+        return `
+          <div class="lb-row ${isMe ? 'me' : ''}">
+            <div class="lb-rank-num ${topCls}">${rankDisp}</div>
+            <div style="width:36px; height:36px; border-radius:8px; overflow:hidden; flex-shrink:0; border:1.5px solid #eab308;">
+              ${renderMSBoxPortraitSVG(h)}
+            </div>
+            <div style="flex:1; overflow:hidden;">
+              <div style="font-size:0.78rem; font-weight:900; color:${isMe ? '#fde047' : '#fff'}; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">
+                ${u.nickname || '신화도전자'} ${isMe ? '(나)' : ''}
+              </div>
+              <div style="font-size:0.64rem; color:#94a3b8;">
+                ${u.tierName || '🥉 브론즈'} · 전투력 ${(u.power || 1400).toLocaleString()}
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.82rem; font-weight:900; color:#38bdf8;">${u.rp || 1000} RP</div>
+              <div style="font-size:0.60rem; color:#4ade80;">${u.streak > 0 ? `🔥${u.streak}연승` : ''}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    } catch (e) {
+      listEl.innerHTML = `<div style="padding:20px; color:#fb923c; font-size:0.76rem;">랭킹 불러오기 오류: ${e.message}</div>`;
+    }
+  };
 
   function checkDailyReset() {
     const today = new Date().toDateString();
@@ -1613,8 +1963,9 @@
     return { main, sub1, sub2, totalHp, totalAtk, links };
   }
 
-  function persist() {
+  function persist(triggerCloud = true) {
     checkDailyReset();
+    save.updatedAt = Date.now();
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
     document.getElementById('txtAccountRank').textContent = `LV.${save.accountLv}`;
     const expPct = Math.min(100, (save.accountExp / getNextLevelExp()) * 100);
@@ -1645,6 +1996,9 @@
     const lp = document.getElementById('txtLobbyPower');
     if (tb) tb.textContent = `${tier.icon} ${tier.name} (${save.arenaRp} RP)`;
     if (lp) lp.textContent = `전투력 ${power.toLocaleString()}`;
+
+    updateAccountLobbyBadge();
+    if (triggerCloud) scheduleCloudSync();
   }
 
   function addSpecialDungeonShards(heroId, count = 2) {
@@ -1722,6 +2076,8 @@
     document.getElementById('multiModal').classList.add('hidden');
     document.getElementById('detailModal').classList.add('hidden');
     document.getElementById('staminaModal').classList.add('hidden');
+    document.getElementById('accountModal').classList.add('hidden');
+    document.getElementById('leaderboardModal').classList.add('hidden');
   };
 
   let selectedChapter = 0;
@@ -2027,7 +2383,7 @@
 
   function rollHero() {
     const r = Math.random();
-    const rar = r < 0.08 ? 'SSR' : (r < 0.32 ? 'SR' : (r < 0.72 ? 'R' : 'N'));
+    const rar = r < 0.05 ? 'SSR' : (r < 0.15 ? 'SR' : (r < 0.60 ? 'R' : 'N'));
     const pool = HEROES.filter(h => h.rarity === rar);
     return pool[Math.floor(Math.random() * pool.length)];
   }
@@ -2175,7 +2531,7 @@
   document.getElementById('btnGacha5').addEventListener('click', () => summonHeroes(5, 450));
 
   // =========================================================================
-  // 7. HYBRID MULTIPLAYER: SIMILAR-RANK QUICK MATCH + ASYNC RIVAL + FRIEND ROOM
+  // 7. HYBRID MULTIPLAYER: REALTIME + CLOUD ASYNC RIVAL + FRIEND ROOM
   // =========================================================================
   let peer = null, conn = null, isMulti = false, isMultiHost = false;
   let quickMatchTimer = null;
@@ -2250,6 +2606,7 @@
         heroId: build.main.id,
         maxHp: build.totalHp,
         atk: build.totalAtk,
+        nickname: save.nickname || '신화도전자',
         tierName: `${tier.icon} ${tier.name}`,
         rp: save.arenaRp
       });
@@ -2257,6 +2614,7 @@
     conn.on('data', d => {
       if (!d) return;
       if (d.type === 'hello_p2p') {
+        const oppLabel = `${d.tierName} ${d.nickname || '유저'}`;
         if (isMultiHost) {
           const myD = Math.floor(Math.random() * 6) + 1;
           const enD = Math.floor(Math.random() * 6) + 1;
@@ -2264,11 +2622,11 @@
           conn.send({ type: 'dice_sync', hostDice: myD, guestDice: enD, hostFirst });
           beginMatch(
             { mode: 'multi', isAsyncRival: false },
-            { heroId: d.heroId, maxHp: d.maxHp, atk: d.atk, label: `${d.tierName} 유저` },
+            { heroId: d.heroId, maxHp: d.maxHp, atk: d.atk, label: oppLabel },
             { myD, enD, iGoFirst: hostFirst }
           );
         } else {
-          window._pendingEnemyInfo = { heroId: d.heroId, maxHp: d.maxHp, atk: d.atk, label: `${d.tierName} 유저` };
+          window._pendingEnemyInfo = { heroId: d.heroId, maxHp: d.maxHp, atk: d.atk, label: oppLabel };
         }
       } else if (d.type === 'dice_sync') {
         beginMatch(
@@ -2291,7 +2649,6 @@
     });
   }
 
-  // 1) SIMILAR-RANK QUICK MATCH (Tries Real-time Same-Tier Queue -> Falls back to Async Rank Rival)
   document.getElementById('btnQuickRankMatch').addEventListener('click', () => {
     cleanupPeerSafe();
     const tier = getTierByRp(save.arenaRp);
@@ -2329,8 +2686,8 @@
           if (!connected && !inBattle) {
             startAsyncRankRivalBattle();
           }
-        }, 2600);
-      }, 1600);
+        }, 2500);
+      }, 1500);
     });
 
     peer.on('error', () => {
@@ -2338,11 +2695,46 @@
     });
   });
 
-  function startAsyncRankRivalBattle() {
+  async function startAsyncRankRivalBattle() {
     cleanupPeerSafe();
     const build = getSquadBuild();
     const tier = getTierByRp(save.arenaRp);
 
+    // Try picking a real player's snapshot from Firebase leaderboard within ±280 RP
+    let chosenCloudRival = null;
+    if (fbDb) {
+      try {
+        const snap = await fbDb.ref('leaderboard').orderByChild('rp').limitToLast(40).once('value');
+        const candidates = [];
+        snap.forEach(c => {
+          const v = c.val();
+          if (v && (!currentUser || v.uid !== currentUser.uid)) {
+            candidates.push(v);
+          }
+        });
+        const closeOnes = candidates.filter(v => Math.abs((v.rp || 1000) - save.arenaRp) <= 280);
+        const pool = closeOnes.length > 0 ? closeOnes : candidates;
+        if (pool.length > 0) {
+          chosenCloudRival = pool[Math.floor(Math.random() * pool.length)];
+        }
+      } catch (e) {}
+    }
+
+    if (chosenCloudRival) {
+      const rHero = HEROES.find(h => h.id === chosenCloudRival.heroId) || HEROES[0];
+      const rHp = chosenCloudRival.maxHp || build.totalHp;
+      const rAtk = chosenCloudRival.atk || build.totalAtk;
+      const rName = chosenCloudRival.nickname || '랭커유저';
+      const rTier = chosenCloudRival.tierName || `${tier.icon} ${tier.name}`;
+      toast(`⚔️ 실제 유저 [${rTier} ${rName}] 덱과 비동기 매칭!`);
+      beginMatch(
+        { mode: 'async_pvp', isAsyncRival: true },
+        { heroId: rHero.id, maxHp: rHp, atk: rAtk, label: `${rTier} ${rName}` }
+      );
+      return;
+    }
+
+    // Fallback scaled rival if no other cloud players exist yet
     let pool = HEROES.filter(h => h.rarity === 'SR' || h.rarity === 'R');
     if (tier.id === 'gold' || tier.id === 'diamond' || tier.id === 'olympus') {
       pool = HEROES.filter(h => h.rarity === 'SSR' || h.rarity === 'SR');
@@ -2364,7 +2756,6 @@
     );
   }
 
-  // 2) REAL-TIME FRIEND CODE ROOM
   document.getElementById('btnHostMulti').addEventListener('click', () => {
     cleanupPeerSafe();
     const code = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase();
@@ -3131,7 +3522,7 @@
   function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
   syncStaminaRegen();
-  persist();
+  persist(false);
   renderHomeLobby();
 })();
 </script>
