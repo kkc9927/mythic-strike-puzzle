@@ -979,7 +979,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.25 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.26 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1508,22 +1508,31 @@
 
 
   // =========================================================================
-  // 0-B. HARDWARE BACK BUTTON NAVIGATION & PERMANENT EXIT LOCK (HISTORY API)
+  // 0-B. HARDWARE BACK BUTTON INTERCEPTOR (CHROME USER-ACTIVATION + NAVIGATION API)
   // =========================================================================
-  function pushNavGuardState() {
+  let navGuardDepth = 0;
+
+  function pushNavGuardState(force = false) {
     try {
-      window.history.pushState({ mythicNav: true, t: Date.now() }, '');
+      // Chrome/Android TWA ignores pushState entries without user activation unless pushed during/after tap
+      if (force || navGuardDepth < 2) {
+        window.history.pushState({ mythicGuard: true, step: Date.now() }, '', '#mythic');
+        navGuardDepth++;
+      }
     } catch (e) {}
   }
 
-  // Push two initial guard states so even rapid double/triple Back presses never escape the APK
-  pushNavGuardState();
-  pushNavGuardState();
+  // Initial state + re-arm on every user touch/gesture so Chrome's History Manipulation Intervention never skips it
+  pushNavGuardState(true);
+  ['pointerdown', 'touchstart', 'click'].forEach(evtName => {
+    window.addEventListener(evtName, () => {
+      if (navGuardDepth < 2) {
+        pushNavGuardState(true);
+      }
+    }, { passive: true });
+  });
 
-  window.addEventListener('popstate', () => {
-    // Always re-push guard state immediately so hardware Back NEVER exits the app
-    pushNavGuardState();
-
+  function handleInAppBackNavigation() {
     // 0. If Title Splash is open -> ignore Back button
     const splashEl = document.getElementById('titleSplashScreen');
     if (splashEl && !splashEl.classList.contains('hidden')) return;
@@ -1568,8 +1577,35 @@
       }
     }
 
-    // 5. Already on Home Lobby -> NEVER exit via Back button; instruct user to use Home/Recent Apps
-    toast('🏠 메인 로비입니다. 앱을 닫으려면 홈 버튼이나 최근 앱 목록에서 종료해 주세요.');
+    // 5. Already on Home Lobby -> stay in app & notify user
+    toast('🏠 메인 로비입니다. 앱을 닫으려면 홈 버튼이나 최근 앱에서 종료해 주세요.');
+  }
+
+  window.addEventListener('popstate', () => {
+    navGuardDepth = Math.max(0, navGuardDepth - 1);
+    pushNavGuardState(true);
+    handleInAppBackNavigation();
+  });
+
+  // Modern Chromium Navigation API backup intercept (supported in Android Chrome 102+ / TWA)
+  if (window.navigation && typeof window.navigation.addEventListener === 'function') {
+    window.navigation.addEventListener('navigate', (event) => {
+      if (event.navigationType === 'traverse' && event.canIntercept) {
+        event.intercept({
+          handler() {
+            handleInAppBackNavigation();
+          }
+        });
+      }
+    });
+  }
+
+  // Extra browser/WebView unload guard while playing
+  window.addEventListener('beforeunload', (e) => {
+    if (inBattle) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
   });
 
   // =========================================================================
@@ -3681,6 +3717,9 @@
     }
 
     SFX.select();
+    if (node.setPointerCapture && ev.pointerId !== undefined) {
+      try { node.setPointerCapture(ev.pointerId); } catch (e) {}
+    }
     const rect = node.getBoundingClientRect();
     const maxPull = Math.max(36, rect.width * 0.92);
     node.classList.add('dragging');
@@ -3712,7 +3751,7 @@
     const dist = Math.hypot(rawDx, rawDy);
     if (dist > 6) dragState.moved = true;
 
-    // Constrain visual drag along primary cardinal axis (horizontal or vertical) so it feels magnetic & tactile
+    // Follow finger smoothly along horizontal or vertical axis until user releases finger!
     let visualDx = 0;
     let visualDy = 0;
     let tr = dragState.r;
@@ -3724,18 +3763,18 @@
       const canMove = (tc + dir >= 0 && tc + dir < COLS);
       const damp = canMove ? 1.0 : 0.25;
       visualDx = Math.max(-limit, Math.min(limit, rawDx * damp));
-      if (canMove && Math.abs(rawDx) >= 16) tc += dir;
+      if (canMove && Math.abs(rawDx) >= 18) tc += dir;
     } else {
       const dir = rawDy >= 0 ? 1 : -1;
       const canMove = (tr + dir >= 0 && tr + dir < ROWS);
       const damp = canMove ? 1.0 : 0.25;
       visualDy = Math.max(-limit, Math.min(limit, rawDy * damp));
-      if (canMove && Math.abs(rawDy) >= 16) tr += dir;
+      if (canMove && Math.abs(rawDy) >= 18) tr += dir;
     }
 
     dragState.node.style.transform = `translate3d(${visualDx.toFixed(1)}px, ${visualDy.toFixed(1)}px, 0) scale(1.16)`;
 
-    // Highlight hovered neighbor tile
+    // Highlight hovered neighbor tile so user sees exact swap target before lifting finger
     const validTarget = (tr !== dragState.r || tc !== dragState.c);
     if (!validTarget || tr !== dragState.targetR || tc !== dragState.targetC) {
       if (dragState.hoverNode) {
@@ -3755,15 +3794,6 @@
         dragState.targetR = -1;
         dragState.targetC = -1;
       }
-    }
-
-    // Auto-trigger swap once dragged >= 72% of a tile width for fast combo chaining!
-    if (validTarget && dist >= dragState.maxPull * 0.72) {
-      const sr = dragState.r;
-      const sc = dragState.c;
-      cleanupDragState();
-      sel = null;
-      executeSwap(sr, sc, tr, tc);
     }
   });
 
