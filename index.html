@@ -19,18 +19,24 @@
 
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  html, body {
-    width: 100%; height: 100dvh; overflow: hidden;
-    background: #090b10; color: #f8fafc;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+  html {
+    background-color: #090b10 !important;
+    width: 100%; height: 100%;
+    overflow: hidden;
+  }
+  body {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%; overflow: hidden;
+    background-color: #090b10 !important; color: #f8fafc;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     touch-action: manipulation;
   }
   #app {
-    width: 100%; max-width: 520px; height: 100dvh;
+    width: 100%; max-width: 520px; height: 100%;
     margin: 0 auto; position: relative;
     background: #10121b;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     border-left: 2px solid #3f3828; border-right: 2px solid #3f3828;
     display: flex; flex-direction: column; overflow: hidden;
     box-shadow: 0 0 60px rgba(0,0,0,0.95);
@@ -1144,7 +1150,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.39 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.40 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1635,7 +1641,7 @@
 
     if ('caches' in window) {
       try {
-        const cache = await caches.open('mythic-offline-pack-v39');
+        const cache = await caches.open('mythic-offline-pack-v40');
         // Always refresh index.html when online so latest balance patches apply immediately
         try {
           const freshHtml = await fetch('./index.html', { cache: 'no-cache' });
@@ -1811,18 +1817,43 @@
     let currentBgmMode = 'none'; // 'title' | 'lobby' | 'battle' | 'none'
     let activeBgmEl = null;
 
-    const bgmTracks = {
-      title: new Audio('audio/bgm_title.mp3?v=37'),
-      lobby: new Audio('audio/bgm_lobby.mp3?v=37'),
-      battle: new Audio('audio/bgm_battle.mp3?v=37')
+    const bgmUrls = {
+      title: 'audio/bgm_title.mp3?v=40',
+      lobby: 'audio/bgm_lobby.mp3?v=40',
+      battle: 'audio/bgm_battle.mp3?v=40'
     };
-    Object.entries(bgmTracks).forEach(([mode, a]) => {
+    const bgmTracks = {
+      title: new Audio(),
+      lobby: new Audio(),
+      battle: new Audio()
+    };
+    const bgmLoadState = { title: 'loading', lobby: 'loading', battle: 'loading' };
+
+    Object.entries(bgmUrls).forEach(([mode, url]) => {
+      const a = bgmTracks[mode];
       a.loop = true;
-      a.preload = 'auto';
       a.volume = 0.58;
-      a.addEventListener('error', () => {
-        console.warn('MP3 BGM load error:', mode, a.src);
-      });
+      // Fetch as Blob URL to bypass Android Chrome / Service Worker HTTP Range (206) streaming bugs!
+      fetch(url, { cache: 'no-cache' })
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.blob();
+        })
+        .then(blob => {
+          a.src = URL.createObjectURL(blob);
+          bgmLoadState[mode] = 'ready';
+          if (currentBgmMode === mode && !muted && !document.hidden) {
+            tryPlayActiveBgm();
+          }
+        })
+        .catch(() => {
+          // Fallback to direct path if fetch blocked
+          a.src = url;
+          bgmLoadState[mode] = 'direct';
+          a.addEventListener('error', () => {
+            bgmLoadState[mode] = 'missing';
+          }, { once: true });
+        });
     });
 
     const sfxPaths = {
@@ -1919,7 +1950,7 @@
 
     function tryPlayActiveBgm() {
       if (muted || document.hidden || currentBgmMode === 'none' || !activeBgmEl) return;
-      // Do NOT interrupt if already playing or currently starting playback
+      if (!activeBgmEl.src) return;
       if (!activeBgmEl.paused || bgmPlayLock) return;
       bgmPlayLock = true;
       const p = activeBgmEl.play();
