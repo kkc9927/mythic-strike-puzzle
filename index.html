@@ -9,6 +9,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#090b10" />
 <meta name="msapplication-navbutton-color" content="#090b10" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="manifest" href="manifest.json" />
 <script>
   if ('serviceWorker' in navigator) {
@@ -90,24 +94,28 @@
     box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
   }
 
-  /* ================= TEMPLE PEDESTAL & COLUMNS BACKDROP ================= */
+  /* ================= CELESTIAL SANCTUARY ARENA BACKDROP ================= */
   .temple-stage-bg {
     position: absolute; inset: 0; pointer-events: none; z-index: 1;
     background:
-      radial-gradient(ellipse at 50% 42%, rgba(254, 240, 138, 0.28) 0%, rgba(30, 27, 20, 0.12) 48%, rgba(8, 9, 14, 0.94) 86%),
-      repeating-linear-gradient(90deg, #1a1815 0px, #2a2620 26px, #171512 52px, transparent 52px, transparent 130px);
+      linear-gradient(180deg, rgba(8, 10, 18, 0.22) 0%, rgba(8, 10, 18, 0.05) 55%, rgba(8, 10, 18, 0.72) 100%),
+      url('images/arena_bg.png') center 62% / cover no-repeat;
+  }
+  #battleScreen .temple-stage-bg {
+    background:
+      linear-gradient(180deg, rgba(8, 10, 18, 0.30) 0%, rgba(8, 10, 18, 0.08) 55%, rgba(8, 10, 18, 0.62) 100%),
+      url('images/arena_bg.png') center 68% / cover no-repeat !important;
+    opacity: 1 !important;
   }
   .temple-pedestal-disc {
     position: absolute; bottom: 13%; left: 50%; transform: translateX(-50%);
-    width: 390px; height: 112px; border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 45%, #575043 0%, #363128 60%, #1c1914 92%, #090806 100%);
-    border: 3px solid #786f5c;
-    box-shadow: 0 14px 30px rgba(0,0,0,0.9), inset 0 3px 10px rgba(254, 240, 138, 0.25);
+    width: 340px; height: 64px; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(253, 224, 71, 0.26) 0%, rgba(250, 204, 21, 0.08) 55%, transparent 78%);
+    box-shadow: 0 0 34px rgba(250, 204, 21, 0.28);
     pointer-events: none; z-index: 2;
   }
-  .temple-pedestal-disc::after {
-    content: ''; position: absolute; inset: 10px 26px; border-radius: 50%;
-    border: 1.5px dashed rgba(250, 204, 21, 0.45);
+  .arena-stage-ring {
+    display: none !important;
   }
 
   /* ================= HOME LOBBY ================= */
@@ -735,11 +743,13 @@
   }
   .puzzle-grid {
     width: min(92vw, 395px); aspect-ratio: 1 / 1;
-    background: #f5efe2;
-    border: 3px solid #d4c4a8; border-radius: 18px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.14) 0%, rgba(15, 23, 42, 0.94) 72%),
+      linear-gradient(145deg, #1e2538, #0d111c);
+    border: 3px solid #d97706; border-radius: 18px;
     padding: 6px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px;
     position: relative; touch-action: none;
-    box-shadow: inset 0 3px 8px rgba(120, 100, 70, 0.25), 0 8px 24px rgba(0,0,0,0.65);
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9), 0 0 24px rgba(217, 119, 6, 0.35), 0 10px 28px rgba(0,0,0,0.85);
   }
   .board-lock-mask {
     position: absolute; inset: 0; border-radius: 15px;
@@ -751,8 +761,9 @@
   .tile {
     border-radius: 12px; display: flex; align-items: center; justify-content: center;
     cursor: grab; position: relative;
-    background: #ebe2d0;
-    box-shadow: inset 0 -2px 0 rgba(160, 140, 110, 0.35);
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.92));
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 4px rgba(0, 0, 0, 0.65);
     padding: 2px;
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
     touch-action: none;
@@ -789,19 +800,26 @@
   .tile.pop { animation: popOut 0.18s ease-out forwards; }
   @keyframes popOut { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.15); opacity: 0; } }
   .tile.frozen::after {
-    content: '🧊'; position: absolute; inset: 0;
-    background: rgba(56, 189, 248, 0.45); border: 2px solid #0284c7;
-    border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+    content: ''; position: absolute; inset: -1px;
+    background:
+      linear-gradient(135deg, rgba(224, 242, 254, 0.74) 0%, rgba(56, 189, 248, 0.34) 45%, rgba(14, 116, 144, 0.65) 100%);
+    border: 2px solid #bae6fd;
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.85), 0 0 8px rgba(56, 189, 248, 0.7);
+    border-radius: 12px;
+    background-image:
+      linear-gradient(135deg, rgba(255,255,255,0.65) 0%, transparent 45%, rgba(125,211,252,0.5) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 2px, transparent 2px, transparent 8px);
   }
 
-  .tile.sp-line { background: #fef08a; box-shadow: 0 0 0 2.5px #eab308; }
-  .tile.sp-bomb { background: #ffe4e6; box-shadow: 0 0 0 2.5px #f43f5e; }
-  .tile.sp-nova { background: conic-gradient(#fca5a5, #fde047, #86efac, #7dd3fc, #d8b4fe, #fca5a5); box-shadow: 0 0 0 2.5px #fff; }
+  .tile.sp-line { background: radial-gradient(circle, #fef9c3, #f59e0b); box-shadow: 0 0 10px #facc15, 0 0 0 2.5px #fef08a; }
+  .tile.sp-bomb { background: radial-gradient(circle, #ffe4e6, #e11d48); box-shadow: 0 0 10px #fb7185, 0 0 0 2.5px #fda4af; }
+  .tile.sp-nova { background: conic-gradient(#fca5a5, #fde047, #86efac, #7dd3fc, #d8b4fe, #fca5a5); box-shadow: 0 0 14px #fff, 0 0 0 2.5px #fff; }
   .sp-tag {
-    position: absolute; bottom: 1px; right: 1px;
-    font-size: 0.72rem; background: #fff; border-radius: 50%;
-    width: 17px; height: 17px; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.45);
+    position: absolute; bottom: 0px; right: 0px;
+    background: radial-gradient(circle, #1e293b, #090d16);
+    border: 1.5px solid #fde047; border-radius: 50%;
+    width: 19px; height: 19px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.85);
   }
 
   .dmg-float {
@@ -1137,11 +1155,92 @@
     padding: 5px 14px; border-radius: 99px; font-size: 0.74rem; font-weight: 800;
     z-index: 50; pointer-events: none; opacity: 0; transition: opacity 0.2s; white-space: nowrap;
   }
+
+  /* ================= RPG VECTOR & ILLUSTRATION ICON SYSTEM ================= */
+  .splash-main-logo, .ms-gold-banner-text {
+    font-family: 'Cinzel', 'Pretendard', serif;
+  }
+  .rpg-ico {
+    width: 17px; height: 17px; object-fit: contain;
+    vertical-align: -3px; display: inline-block; border-radius: 4px;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85));
+  }
+  .rpg-ico-lg {
+    width: 24px; height: 24px; object-fit: contain;
+    vertical-align: -6px; display: inline-block; border-radius: 6px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.9));
+  }
+  .svg-ico {
+    width: 15px; height: 15px; display: inline-block; vertical-align: -2.5px; flex-shrink: 0;
+  }
+  .star-pip-row {
+    display: inline-flex; align-items: center; gap: 1px; vertical-align: middle;
+  }
+  .star-pip {
+    width: 13px; height: 13px; display: inline-block;
+  }
+  .combo-popup-banner {
+    position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 30; pointer-events: none; text-align: center;
+    font-family: 'Cinzel', 'Pretendard', sans-serif;
+    font-weight: 900; white-space: nowrap;
+    animation: comboPopBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .combo-popup-num {
+    font-size: 2.05rem; line-height: 1;
+    background: linear-gradient(180deg, #ffffff 0%, #fef08a 45%, #f97316 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #451a03) drop-shadow(0 0 14px rgba(250, 204, 21, 0.95));
+  }
+  .combo-popup-sub {
+    font-size: 0.78rem; letter-spacing: 2px; color: #38bdf8;
+    text-shadow: 0 2px 4px #000, 0 0 10px #0284c7;
+  }
+  @keyframes comboPopBurst {
+    0%   { transform: translate(-50%, -30%) scale(0.35); opacity: 0; }
+    25%  { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+    75%  { transform: translate(-50%, -56%) scale(1.0); opacity: 1; }
+    100% { transform: translate(-50%, -75%) scale(0.92); opacity: 0; }
+  }
+  .slash-cross-1, .slash-cross-2 {
+    position: absolute; top: 42%; width: 130px; height: 12px;
+    background: linear-gradient(90deg, transparent, #ffffff, #fde047, #f97316, transparent);
+    border-radius: 99px; pointer-events: none; z-index: 16;
+    box-shadow: 0 0 20px #fde047, 0 0 36px #ef4444;
+  }
+  .slash-cross-1 { animation: slashLineA 0.36s ease-out forwards; }
+  .slash-cross-2 { animation: slashLineB 0.36s ease-out forwards; }
+  @keyframes slashLineA {
+    0%   { transform: translate(-50%, -50%) rotate(-38deg) scaleX(0.1); opacity: 1; }
+    50%  { transform: translate(-50%, -50%) rotate(-38deg) scaleX(1.25); opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotate(-38deg) scaleX(1.4); opacity: 0; }
+  }
+  @keyframes slashLineB {
+    0%   { transform: translate(-50%, -50%) rotate(38deg) scaleX(0.1); opacity: 1; }
+    50%  { transform: translate(-50%, -50%) rotate(38deg) scaleX(1.25); opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotate(38deg) scaleX(1.4); opacity: 0; }
+  }
+  .dice-art-box {
+    width: 86px; height: 86px; border-radius: 18px;
+    background: radial-gradient(circle at 50% 35%, #1e293b, #090d16);
+    border: 2px solid #eab308;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.85), inset 0 0 14px rgba(56,189,248,0.35);
+    font-family: 'Cinzel', sans-serif; font-size: 2.3rem; font-weight: 900; color: #fde047;
+    text-shadow: 0 2px 8px #000, 0 0 14px #f59e0b;
+  }
+  .victory-crest-banner {
+    width: 240px; height: auto; margin: -6px auto 4px auto; display: block;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 4px 14px rgba(250, 204, 21, 0.7));
+  }
+
 </style>
 </head>
 <body>
 <div id="portraitGuard">
-  <div style="font-size:2.5rem; margin-bottom:10px;">📱</div>
+  <svg style="width:52px;height:52px;margin-bottom:10px;" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><circle cx="12" cy="18" r="1" fill="#fde047"/></svg>
   <div>이 게임은 세로 모드 전용입니다.<br/>스마트폰을 세로로 회전해 주세요!</div>
 </div>
 <div id="app">
@@ -1152,7 +1251,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.43 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.50 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1162,7 +1261,7 @@
 
     <div class="splash-loader-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; font-weight:900;">
-        <span id="txtSplashStatus" style="color:#fde047;">🔍 신규 리소스 및 버전 확인 중...</span>
+        <span id="txtSplashStatus" style="color:#fde047;">신규 리소스 및 버전 확인 중...</span>
         <span id="txtSplashPct" style="color:#38bdf8;">0%</span>
       </div>
       <div class="splash-bar-track">
@@ -1171,7 +1270,7 @@
       <div id="txtSplashDetail" style="font-size:0.64rem; color:#94a3b8; font-weight:700;">
         데이터 무결성 검사 준비 중...
       </div>
-      <button id="btnSplashStart" class="splash-touch-start hidden">⚔️ TOUCH TO START</button>
+      <button id="btnSplashStart" class="splash-touch-start hidden"><img src="images/ico_sword.png" class="rpg-ico" alt="" /> TOUCH TO START</button>
     </div>
   </div>
 
@@ -1182,22 +1281,22 @@
       <div class="ms-rank-wrap">
         <div class="ms-rank-top">
           <span class="ms-rank-gem" id="txtAccountRank">LV.1</span>
-          <span class="ms-power-txt" id="txtTierMini">🥉 브론즈</span>
+          <span class="ms-power-txt" id="txtTierMini"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 브론즈</span>
         </div>
         <div class="ms-exp-track"><div class="ms-exp-fill" id="barAccountExp" style="width:0%"></div></div>
       </div>
     </div>
 
     <div class="ms-stam-box" onclick="openStaminaRefillModal()" title="터치 시 스태미나 회복">
-      <div class="ms-stam-row">⚡ <span id="txtStamina">30/30</span> <span style="font-size:0.60rem; color:#fde047;">[+]</span></div>
+      <div class="ms-stam-row"><img src="images/ico_stam.png" class="rpg-ico" alt="" /> <span id="txtStamina">30/30</span> <span style="font-size:0.60rem; color:#fde047;">[+]</span></div>
       <div class="ms-stam-timer" id="txtStamTimer">MAX</div>
     </div>
 
     <div class="ms-curr-row">
-      <div class="ms-orb-pill">🪙 <span id="txtGold">1,600</span></div>
-      <div class="ms-orb-pill">🔮 <span id="txtGems">800</span></div>
-      <div class="ms-orb-pill" id="btnToggleSound" onclick="toggleGameSound()" style="cursor:pointer; border-color:#38bdf8; padding:3px 6px;" title="배경음/효과음 켜기·끄기">🔊</div>
-      <div class="ms-orb-pill" onclick="toggleImmersiveFullscreen()" style="cursor:pointer; border-color:#fde047; padding:3px 6px;" title="전체화면 전환 (하단바 숨김)">⛶</div>
+      <div class="ms-orb-pill"><img src="images/ico_gold.png" class="rpg-ico" alt="" /> <span id="txtGold">1,600</span></div>
+      <div class="ms-orb-pill"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> <span id="txtGems">800</span></div>
+      <div class="ms-orb-pill" id="btnToggleSound" onclick="toggleGameSound()" style="cursor:pointer; border-color:#38bdf8; padding:3px 6px;" title="배경음/효과음 켜기·끄기"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#38bdf8"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
+      <div class="ms-orb-pill" onclick="toggleImmersiveFullscreen()" style="cursor:pointer; border-color:#fde047; padding:3px 6px;" title="전체화면 전환 (하단바 숨김)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
     </div>
   </div>
 
@@ -1208,23 +1307,23 @@
 
     <div class="lobby-left-badges">
       <div class="account-badge-btn guest" id="btnAccountBadge" onclick="openAccountModal()">
-        <strong style="font-size:0.70rem; color:#fde047; display:block;" id="txtAccountStatus">👤 게스트 (클라우드 미연동)</strong>
+        <strong style="font-size:0.70rem; color:#fde047; display:block;" id="txtAccountStatus">게스트 (클라우드 미연동)</strong>
         <span style="font-size:0.57rem; color:#cbd5e1; font-weight:800;" id="txtAccountSub">터치하여 로그인/영구저장</span>
       </div>
 
       <div class="mission-badge-btn" onclick="openMissionModal()">
         <div class="mission-red-dot hidden" id="missionRedDot"></div>
-        <strong>🎯 일일/업적 미션</strong>
-        <span>🔮 신화석 & 소환권</span>
+        <strong><img src="images/ico_target.png" class="rpg-ico" alt="" /> 일일/업적 미션</strong>
+        <span>신화석 &amp; 소환권</span>
       </div>
 
       <div class="advent-badge-btn" onclick="openSubScreen('adventScreen')">
-        <strong>🔥 강림 퀘스트</strong>
+        <strong><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 강림 퀘스트</strong>
         <span>한정 조각 파밍</span>
       </div>
 
       <div class="tier-badge-btn" onclick="openMultiArenaModal()">
-        <strong style="font-size:0.70rem; color:#7dd3fc; display:block;" id="txtLobbyTierBadge">🥉 브론즈 (1000 RP)</strong>
+        <strong style="font-size:0.70rem; color:#7dd3fc; display:block;" id="txtLobbyTierBadge"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 브론즈 (1000 RP)</strong>
         <span style="font-size:0.58rem; color:#cbd5e1; font-weight:800;" id="txtLobbyPower">전투력 1,420</span>
       </div>
     </div>
@@ -1239,7 +1338,7 @@
     <div class="lobby-stage">
       <div class="hero-float-box" id="lobbyMainIllust" onclick="openSubScreen('rosterScreen')"></div>
       <div class="ms-title-plate" id="lobbyLeaderBanner">
-        <strong>★★★★★★ 심판의 대천사 우리엘</strong>
+        <strong>심판의 대천사 우리엘</strong>
         <span>팀 HP 2,420 · 팀 ATK 235</span>
       </div>
     </div>
@@ -1247,20 +1346,20 @@
     <div class="lobby-dock">
       <div class="quest-btn-grid">
         <button class="ms-quest-btn single" onclick="openSubScreen('campaignScreen')">
-          <strong>⚔️ 싱글 퀘스트</strong>
-          <span id="txtStageProgress">도전: 1 / 50 (⚡5)</span>
+          <strong><img src="images/ico_sword.png" class="rpg-ico" alt="" /> 싱글 퀘스트</strong>
+          <span id="txtStageProgress">도전: 1 / 50 (행동력 5)</span>
         </button>
         <button class="ms-quest-btn multi" id="btnOpenMulti">
-          <strong>🌐 멀티 1:1 아레나</strong>
+          <strong><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 멀티 1:1 아레나</strong>
           <span>랭킹전 · 실시간 대전</span>
         </button>
       </div>
       <div class="ms-nav-grid">
         <button class="ms-nav-btn" onclick="openSubScreen('rosterScreen')">
-          📜 몬스터 박스 (<span id="txtOwnedCount">5/21</span>)
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg> 몬스터 박스 (<span id="txtOwnedCount">5/21</span>)
         </button>
         <button class="ms-nav-btn gacha" onclick="openSubScreen('shopScreen')">
-          🔮 뽑기 (카드 즉시소환)
+          <img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화 소환 (즉시강림)
         </button>
       </div>
     </div>
@@ -1270,7 +1369,7 @@
   <div id="campaignScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#fde047;">⚔️ 차원 신화 퀘스트 (⚡5 소모)</strong>
+      <strong style="font-size:0.88rem; color:#fde047;"><img src="images/ico_sword.png" class="rpg-ico" alt="" /> 차원 신화 퀘스트 (행동력 5)</strong>
       <span style="font-size:0.70rem; color:#4ade80;" id="txtClearBadge">0/50</span>
     </div>
     <div class="scroll-area">
@@ -1290,16 +1389,16 @@
   <div id="adventScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#f472b6;">🔥 기간 한정 강림 (⚡8 소모)</strong>
+      <strong style="font-size:0.88rem; color:#f472b6;"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 기간 한정 강림 (행동력 8)</strong>
       <span style="font-size:0.68rem; color:#fde047;">조각 전용 던전</span>
     </div>
     <div class="scroll-area">
       <div style="background:rgba(131,24,67,0.35); border:1.5px solid #f472b6; border-radius:12px; padding:10px; font-size:0.73rem; color:#fce7f3; margin-bottom:10px; line-height:1.45;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-          <b>🔥 강림 특수 던전 (초월석 & 조각 파밍)</b>
-          <span style="background:#0f172a; border:1px solid #38bdf8; color:#7dd3fc; padding:2px 8px; border-radius:99px; font-weight:900;" id="txtAdventStoneCount">💎 보유 초월석: 0개</span>
+          <b><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 강림 특수 던전 (초월석 &amp; 조각 파밍)</b>
+          <span style="background:#0f172a; border:1px solid #38bdf8; color:#7dd3fc; padding:2px 8px; border-radius:99px; font-weight:900;" id="txtAdventStoneCount"><img src="images/ico_stone.png" class="rpg-ico" alt="" /> 보유 초월석: 0개</span>
         </div>
-        ★5 최대 각성을 달성한 <b>SSR 영웅</b>은 이곳에서 얻는 <b>💎 초월석(8개)</b>을 사용해 <b>USR 등급으로 초월</b>(일러스트 진화 + 특수능력 개방)할 수 있습니다!
+        최대 각성을 달성한 <b>SSR 영웅</b>은 이곳에서 얻는 <b><img src="images/ico_stone.png" class="rpg-ico" alt="" /> 초월석(8개)</b>을 사용해 <b>USR 등급으로 초월</b>(일러스트 진화 + 특수능력 개방)할 수 있습니다!
       </div>
       <div id="adventList"></div>
     </div>
@@ -1309,7 +1408,7 @@
   <div id="rosterScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#fde047;">📜 몬스터 박스 (<span id="txtBoxHeaderCnt">5/21</span>)</strong>
+      <strong style="font-size:0.88rem; color:#fde047;">몬스터 박스 (<span id="txtBoxHeaderCnt">5/21</span>)</strong>
       <span style="font-size:0.68rem; color:#bae6fd;">터치 시 상세·서포트 편성</span>
     </div>
     <div class="scroll-area">
@@ -1330,21 +1429,21 @@
   <div id="shopScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#e879f9;">🔮 신화 소환 제단</strong>
-      <button class="c-btn" style="flex:none; padding:4px 9px; font-size:0.68rem; background:linear-gradient(135deg,#7e22ce,#4c1d95); border-color:#e879f9;" onclick="openGachaHistoryModal()">📜 소환 이력</button>
+      <strong style="font-size:0.88rem; color:#e879f9;"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화 소환 제단</strong>
+      <button class="c-btn" style="flex:none; padding:4px 9px; font-size:0.68rem; background:linear-gradient(135deg,#7e22ce,#4c1d95); border-color:#e879f9;" onclick="openGachaHistoryModal()">소환 이력</button>
     </div>
     <div class="scroll-area">
       <div class="hatcher-stage">
-        <div style="font-size:1.12rem; font-weight:900; color:#fde047; text-shadow:0 2px 6px #000; position:relative; z-index:3;">✨ 차원 신화 카드 소환 ✨</div>
+        <div style="font-size:1.12rem; font-weight:900; color:#fde047; text-shadow:0 2px 6px #000; position:relative; z-index:3;">차원 신화 카드 소환</div>
         <div style="font-size:0.72rem; color:#e2e8f0; margin-top:4px; text-shadow:0 1px 4px #000; position:relative; z-index:3;">
           신화의 수정구가 빛나며 영웅 카드가 즉시 강림합니다!
         </div>
         <div id="txtSummonTicketBar" style="margin-top:84px; margin-bottom:8px; position:relative; z-index:3; display:inline-block; background:rgba(15,23,42,0.88); border:1.5px solid #38bdf8; border-radius:99px; padding:4px 14px; font-size:0.74rem; font-weight:900; color:#7dd3fc;">
-          🎟️ 보유 소환권: 20장
+          <img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 보유 소환권: 20장
         </div>
         <div class="summon-btns" style="margin-top:0;">
-          <button class="s-btn" id="btnGacha1">🔮 1회 소환<br/><span style="font-size:0.68rem; color:#bae6fd;" id="lblGacha1Cost">🎟️ 1장 또는 🔮 100개</span></button>
-          <button class="s-btn x5" id="btnGacha10">🌟 10연속 (10% 할인)<br/><span style="font-size:0.68rem; color:#fef08a;" id="lblGacha10Cost">🎟️ 10장 또는 🔮 900개</span></button>
+          <button class="s-btn" id="btnGacha1"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> 1회 소환<br/><span style="font-size:0.68rem; color:#bae6fd;" id="lblGacha1Cost">소환권 1장 또는 신화석 100개</span></button>
+          <button class="s-btn x5" id="btnGacha10"><img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 10연속 (10% 할인)<br/><span style="font-size:0.68rem; color:#fef08a;" id="lblGacha10Cost">소환권 10장 또는 신화석 900개</span></button>
         </div>
       </div>
       <div class="gacha-card-grid" id="gachaResultGrid"></div>
@@ -1388,13 +1487,13 @@
 
     <div class="turn-control-bar">
       <div class="turn-top-info">
-        <span id="txtTurnOwner" style="color:#fde047;">🎲 선공 결정 중...</span>
+        <span id="txtTurnOwner" style="color:#fde047;">선공 결정 중...</span>
         <span id="txtTurnClock" style="color:#38bdf8;">10.0s</span>
       </div>
       <div class="timer-track"><div class="timer-fill" id="barTurnTimer"></div></div>
       <div class="skill-action-row">
         <button class="ult-trigger" id="btnCastUlt">
-          <span id="txtUltTitle">⚡ STRIKE SHOT 충전 중</span>
+          <span id="txtUltTitle">STRIKE SHOT 충전 중</span>
           <span id="txtUltPct">0%</span>
         </button>
         <div class="turn-charge-pill" id="txtTurnCharge">누적 공격: 0</div>
@@ -1403,7 +1502,7 @@
 
     <div class="board-container">
       <div class="puzzle-grid" id="puzzleGrid"></div>
-      <div class="board-lock-mask hidden" id="boardLockMask">⏳ 상대방의 퍼즐 턴 진행 중...</div>
+      <div class="board-lock-mask hidden" id="boardLockMask">상대방의 퍼즐 턴 진행 중...</div>
     </div>
 
     <!-- HORIZONTAL SKILL CUT-IN -->
@@ -1439,27 +1538,27 @@
   <!-- CLOUD ACCOUNT & LOGIN MODAL -->
   <div id="accountModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; overflow-y:auto;">
-      <div style="font-size:1.12rem; font-weight:900; color:#34d399; margin-bottom:4px;">☁️ 신화 클라우드 계정 연동</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#34d399; margin-bottom:4px;">신화 클라우드 계정 연동</div>
       <div style="font-size:0.70rem; color:#94a3b8; margin-bottom:12px;">로그인하면 다른 스마트폰·브라우저에서도 데이터가 영구 유지되고 전체 랭킹에 등록됩니다!</div>
 
       <div id="accountLoggedOutView">
         <input id="inpAuthEmail" type="email" class="auth-input" placeholder="이메일 주소 입력 (예: hero@myth.com)" />
         <input id="inpAuthPass" type="password" class="auth-input" placeholder="비밀번호 6자 이상 입력" />
         <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <button class="s-btn" id="btnEmailLogin" style="padding:10px 6px; font-size:0.78rem;">🔑 이메일 로그인</button>
-          <button class="s-btn x5" id="btnEmailSignUp" style="padding:10px 6px; font-size:0.78rem;">✨ 신규 가입하기</button>
+          <button class="s-btn" id="btnEmailLogin" style="padding:10px 6px; font-size:0.78rem;">이메일 로그인</button>
+          <button class="s-btn x5" id="btnEmailSignUp" style="padding:10px 6px; font-size:0.78rem;">신규 가입하기</button>
         </div>
         <button class="c-btn" id="btnGoogleLogin" style="width:100%; padding:10px; background:#fff; color:#1e293b; border-color:#cbd5e1; margin-bottom:8px;">
-          🌐 Google 계정으로 간편 로그인
+          Google 계정으로 간편 로그인
         </button>
         <button class="c-btn" id="btnResetGuestData" style="width:100%; padding:9px; background:linear-gradient(180deg,#dc2626,#7f1d1d); border-color:#fca5a5; margin-top:4px;">
-          🔄 게스트 데이터 초기화 (리세마라 · 소환권 20장 재지급)
+          게스트 데이터 초기화 (리세마라 · 소환권 20장 재지급)
         </button>
       </div>
 
       <div id="accountLoggedInView" class="hidden">
         <div style="background:#0b0e17; border:1px solid #34d399; border-radius:12px; padding:10px; margin-bottom:10px; text-align:left;">
-          <div style="font-size:0.72rem; color:#4ade80; font-weight:900;">✅ 클라우드 자동 동기화 활성중</div>
+          <div style="font-size:0.72rem; color:#4ade80; font-weight:900;">클라우드 자동 동기화 활성중</div>
           <div style="font-size:0.74rem; color:#cbd5e1; margin-top:3px;" id="txtLoggedEmail">이메일: -</div>
           <div style="display:flex; gap:6px; margin-top:8px;">
             <input id="inpNickname" class="auth-input" style="margin-bottom:0; flex:1;" maxlength="10" placeholder="랭킹 표시 닉네임 (최대 10자)" />
@@ -1467,7 +1566,7 @@
           </div>
         </div>
         <div style="display:flex; gap:6px; margin-bottom:8px;">
-          <button class="c-btn" id="btnForceCloudSync">☁️ 지금 즉시 백업</button>
+          <button class="c-btn" id="btnForceCloudSync">지금 즉시 백업</button>
           <button class="c-btn awaken" id="btnLogout">로그아웃</button>
         </div>
       </div>
@@ -1480,7 +1579,7 @@
   <!-- REALTIME GLOBAL LEADERBOARD MODAL -->
   <div id="leaderboardModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
-      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;">🏆 실시간 전체 유저 TOP 50 랭킹</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 실시간 전체 유저 TOP 50 랭킹</div>
       <div style="font-size:0.68rem; color:#94a3b8; margin-bottom:10px;">클라우드 계정에 연동된 전 세계 유저들의 실시간 아레나 순위입니다</div>
       <div id="leaderboardList" style="flex:1; overflow-y:auto; max-height:54dvh; padding-right:2px; margin-bottom:10px;">
         <div style="padding:20px; color:#94a3b8; font-size:0.78rem;">랭킹 데이터를 불러오는 중...</div>
@@ -1492,7 +1591,7 @@
   <!-- GACHA SUMMON HISTORY MODAL -->
   <div id="gachaHistoryModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
-      <div style="font-size:1.12rem; font-weight:900; color:#e879f9; margin-bottom:4px;">📜 신화 소환 기록 (최근 100회)</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#e879f9; margin-bottom:4px;"><img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 신화 소환 기록 (최근 100회)</div>
       <div id="gachaHistorySummary" style="font-size:0.68rem; color:#cbd5e1; background:#0b0e17; border:1px solid #334155; border-radius:9px; padding:6px 8px; margin-bottom:8px;">
         누적 소환: 0회 · SSR 0 · SR 0 · R 0 · N 0
       </div>
@@ -1506,8 +1605,8 @@
   <!-- DAILY & ACHIEVEMENT MISSIONS MODAL -->
   <div id="missionModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
-      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;">🎯 신화 미션 & 소환석 수급처</div>
-      <div style="font-size:0.68rem; color:#94a3b8; margin-bottom:10px;">일일 미션과 업적을 달성해 🔮 신화석과 🎟️ 무료 소환권을 획득하세요!</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;"><img src="images/ico_target.png" class="rpg-ico" alt="" /> 신화 미션 &amp; 소환석 수급처</div>
+      <div style="font-size:0.68rem; color:#94a3b8; margin-bottom:10px;">일일 미션과 업적을 달성해 <img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화석과 <img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 무료 소환권을 획득하세요!</div>
       <div id="missionList" style="flex:1; overflow-y:auto; max-height:54dvh; padding-right:2px; margin-bottom:10px;"></div>
       <button class="back-btn" style="width:100%; padding:9px;" onclick="document.getElementById('missionModal').classList.add('hidden')">닫기</button>
     </div>
@@ -1516,10 +1615,10 @@
   <!-- STAMINA REFILL MODAL -->
   <div id="staminaModal" class="modal-overlay hidden">
     <div class="modal-box">
-      <div style="font-size:1.12rem; font-weight:900; color:#4ade80; margin-bottom:6px;">⚡ 스태미나 충전</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#4ade80; margin-bottom:6px;"><img src="images/ico_stam.png" class="rpg-ico" alt="" /> 스태미나 충전</div>
       <div id="stamModalInfo" style="font-size:0.78rem; color:#cbd5e1; line-height:1.5; margin-bottom:14px;"></div>
       <div style="display:flex; gap:8px;">
-        <button class="s-btn x5" id="btnRefillStamGems">🔮 신화석 20개로 풀충전</button>
+        <button class="s-btn x5" id="btnRefillStamGems"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화석 20개로 풀충전</button>
         <button class="back-btn" style="padding:10px 14px;" onclick="closeModals()">닫기</button>
       </div>
     </div>
@@ -1529,24 +1628,24 @@
   <div id="multiModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:92dvh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <strong style="font-size:1.06rem; color:#38bdf8;">🌐 차원 1:1 아레나</strong>
-        <button class="c-btn" style="flex:none; padding:5px 10px; background:linear-gradient(135deg,#eab308,#b45309); border-color:#fef08a;" onclick="openLeaderboardModal()">🏆 전체 랭킹</button>
+        <strong style="font-size:1.06rem; color:#38bdf8;"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 차원 1:1 아레나</strong>
+        <button class="c-btn" style="flex:none; padding:5px 10px; background:linear-gradient(135deg,#eab308,#b45309); border-color:#fef08a;" onclick="openLeaderboardModal()"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 전체 랭킹</button>
       </div>
       <div style="font-size:0.69rem; color:#94a3b8; margin-bottom:8px; text-align:left;">스태미나 소모 없음 · 승리 시 랭크 점수(RP) & 신화석 획득!</div>
 
       <div class="arena-tier-card" id="arenaTierSummary"></div>
 
       <button class="s-btn x5" id="btnQuickRankMatch" style="width:100%; margin-bottom:10px; padding:13px 10px;">
-        ⚡ 비슷한 랭크 자동 매칭 시작!
+        <img src="images/ico_sword.png" class="rpg-ico" alt="" /> 비슷한 랭크 자동 매칭 시작!
         <span style="display:block; font-size:0.64rem; color:#fef9c3; font-weight:700; margin-top:2px;">실시간 유저 탐색 → 없으면 실제 랭커/동급 라이벌과 즉시 대전</span>
       </button>
 
       <div style="background:#0b0e17; border:1px solid #334155; border-radius:12px; padding:10px; margin-bottom:10px;">
-        <div style="font-size:0.74rem; font-weight:900; color:#7dd3fc; margin-bottom:6px;">🤝 실시간 친구 1:1 친선 방 코드</div>
+        <div style="font-size:0.74rem; font-weight:900; color:#7dd3fc; margin-bottom:6px;">실시간 친구 1:1 친선 방 코드</div>
         <input id="inpMultiCode" value="MYTH77" maxlength="12" style="width:100%; padding:8px; border-radius:8px; background:#141824; border:1px solid #38bdf8; color:#fff; font-weight:800; text-align:center; margin-bottom:8px;" />
         <div style="display:flex; gap:6px;">
-          <button class="s-btn" id="btnHostMulti" style="padding:9px 6px; font-size:0.76rem;">👑 방 만들기</button>
-          <button class="s-btn" id="btnJoinMulti" style="padding:9px 6px; font-size:0.76rem; background:linear-gradient(135deg,#059669,#065f46); border-color:#6ee7b7;">⚡ 방 입장하기</button>
+          <button class="s-btn" id="btnHostMulti" style="padding:9px 6px; font-size:0.76rem;">방 만들기</button>
+          <button class="s-btn" id="btnJoinMulti" style="padding:9px 6px; font-size:0.76rem; background:linear-gradient(135deg,#059669,#065f46); border-color:#6ee7b7;">방 입장하기</button>
         </div>
       </div>
 
@@ -1561,29 +1660,42 @@
   <!-- FIRST-TURN DICE ROLL MODAL -->
   <div id="diceModal" class="modal-overlay hidden">
     <div class="modal-box">
-      <div style="font-size:1.12rem; font-weight:900; color:#fde047;">🎲 선공 / 후공 주사위 결정!</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047;">선공 / 후공 룬 주사위 결정!</div>
       <div style="font-size:0.74rem; color:#cbd5e1; margin-top:4px;">후공에게는 <b>초기 필살기 게이지 +10%</b> 보정이 주어집니다!</div>
       <div class="dice-arena">
         <div>
           <div style="font-size:0.74rem; color:#4ade80; font-weight:900; margin-bottom:6px;">나 (MY)</div>
-          <div class="dice-box dice-rolling" id="myDiceEl">🎲</div>
+          <div class="dice-art-box dice-rolling" id="myDiceEl"><img src="images/rune_dice.png" style="width:74px;height:74px;object-fit:contain;" alt="" /></div>
         </div>
-        <div style="font-size:1.2rem; font-weight:900; color:#94a3b8;">VS</div>
+        <div style="font-size:1.2rem; font-weight:900; color:#94a3b8; font-family:'Cinzel',serif;">VS</div>
         <div>
           <div style="font-size:0.74rem; color:#fb923c; font-weight:900; margin-bottom:6px;">상대 (ENEMY)</div>
-          <div class="dice-box dice-rolling" id="enemyDiceEl">🎲</div>
+          <div class="dice-art-box dice-rolling" id="enemyDiceEl"><img src="images/rune_dice.png" style="width:74px;height:74px;object-fit:contain;" alt="" /></div>
         </div>
       </div>
-      <div id="diceResultMsg" style="font-size:0.92rem; font-weight:900; color:#38bdf8;">주사위를 굴리는 중...</div>
+      <div id="diceResultMsg" style="font-size:0.92rem; font-weight:900; color:#38bdf8;">마법 룬 주사위를 굴리는 중...</div>
     </div>
   </div>
 
   <!-- BATTLE END MODAL -->
   <div id="endModal" class="modal-overlay hidden">
     <div class="modal-box">
+      <img id="endCrestImg" src="images/victory_crest.png" class="victory-crest-banner" alt="" />
       <div class="ms-gold-banner-text" id="endTitle" style="margin-bottom:6px;">퀘스트 클리어!</div>
       <div id="endDesc" style="font-size:0.80rem; color:#cbd5e1; line-height:1.55; margin-bottom:14px;"></div>
       <button class="s-btn x5" style="width:100%;" onclick="finishBattleToHome()">계속하기</button>
+    </div>
+  </div>
+
+  <!-- CUSTOM MYTHIC CONFIRM DIALOG -->
+  <div id="mythicConfirmModal" class="modal-overlay hidden" style="z-index:60;">
+    <div class="modal-box" style="max-width:340px;">
+      <div id="mythicConfirmTitle" style="font-size:1.04rem; font-weight:900; color:#fde047; margin-bottom:8px;">확인</div>
+      <div id="mythicConfirmBody" style="font-size:0.80rem; color:#cbd5e1; line-height:1.5; margin-bottom:16px;"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="back-btn" id="btnMythicConfirmCancel" style="flex:1; padding:10px; background:#334155; border-color:#64748b;">취소</button>
+        <button class="s-btn x5" id="btnMythicConfirmOk" style="flex:1; padding:10px;">확인</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1598,6 +1710,65 @@
 (() => {
 
   // =========================================================================
+  
+  // =========================================================================
+  // 0-D. MYTHIC VECTOR ICONS, STAR PIPS & CUSTOM CONFIRM HELPER
+  // =========================================================================
+  const ICO = {
+    gold:   `<img src="images/ico_gold.png" class="rpg-ico" alt="" />`,
+    gem:    `<img src="images/ico_gem.png" class="rpg-ico" alt="" />`,
+    stam:   `<img src="images/ico_stam.png" class="rpg-ico" alt="" />`,
+    sword:  `<img src="images/ico_sword.png" class="rpg-ico" alt="" />`,
+    flame:  `<img src="images/ico_flame.png" class="rpg-ico" alt="" />`,
+    target: `<img src="images/ico_target.png" class="rpg-ico" alt="" />`,
+    ticket: `<img src="images/ico_ticket.png" class="rpg-ico" alt="" />`,
+    stone:  `<img src="images/ico_stone.png" class="rpg-ico" alt="" />`,
+    crown:  `<img src="images/ico_crown.png" class="rpg-ico" alt="" />`,
+    dice:   `<img src="images/rune_dice.png" style="width:74px;height:74px;object-fit:contain;" alt="" />`,
+    check:  `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    lock:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+    link:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+    shield: `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    bolt:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="#facc15" stroke="#fef08a" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+    bomb:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="#fb7185" stroke="#fff" stroke-width="1.6"><circle cx="11" cy="13" r="7"/><path d="M16 8l3-3m-1-2l3 3"/></svg>`,
+    nova:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="#fef08a" stroke="#fff" stroke-width="1.5"><polygon points="12 2 14.8 9.2 22 12 14.8 14.8 12 22 9.2 14.8 2 12 9.2 9.2 12 2"/></svg>`,
+    elemFire: `<svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C9 6 6 9.5 6 14a6 6 0 0 0 12 0c0-3.5-2-6.5-4-9-1 2-2 3-2 3s1-3 0-6z"/></svg>`,
+    elemIce:  `<svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+    elemLeaf: `<svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="#fff"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>`,
+    elemBolt: `<svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="#fff"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+    elemDark: `<svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="#fff"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+  };
+
+  function showMythicConfirm(title, bodyText, onConfirm) {
+    const modal = document.getElementById('mythicConfirmModal');
+    document.getElementById('mythicConfirmTitle').textContent = title;
+    document.getElementById('mythicConfirmBody').textContent = bodyText;
+    modal.classList.remove('hidden');
+    const okBtn = document.getElementById('btnMythicConfirmOk');
+    const cancelBtn = document.getElementById('btnMythicConfirmCancel');
+    const cleanup = () => {
+      modal.classList.add('hidden');
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+    };
+    cancelBtn.onclick = () => { SFX.click(); cleanup(); };
+    okBtn.onclick = () => { SFX.click(); cleanup(); onConfirm(); };
+  }
+
+  function showBoardComboPopup(combo) {
+    if (combo < 2) return;
+    const gridEl = document.getElementById('puzzleGrid');
+    if (!gridEl) return;
+    const old = gridEl.querySelector('.combo-popup-banner');
+    if (old) old.remove();
+    const banner = document.createElement('div');
+    banner.className = 'combo-popup-banner';
+    const subLabel = combo >= 7 ? 'MYTHIC CHAIN!!' : (combo >= 5 ? 'EXCELLENT!' : (combo >= 3 ? 'GREAT CHAIN!' : 'COMBO!'));
+    banner.innerHTML = `<div class="combo-popup-num">${combo} COMBO</div><div class="combo-popup-sub">${subLabel}</div>`;
+    gridEl.appendChild(banner);
+    setTimeout(() => banner.remove(), 750);
+  }
+
   // 0-C. TITLE SPLASH & REALTIME RESOURCE PATCH DOWNLOADER
   // =========================================================================
   async function runTitleResourcePatcher() {
@@ -1617,12 +1788,16 @@
     }
 
     SFX.setBgm('title');
-    setProgress(8, '🔍 서버 최신 데이터 확인 중...', '버전 및 패치 목록을 조회하고 있습니다...');
+    setProgress(8, '서버 최신 데이터 확인 중...', '버전 및 패치 목록을 조회하고 있습니다...');
     await sleep(280);
 
     // Build full manifest of required game assets (images + audio files)
     const assetUrls = [
       './', './index.html', './manifest.json', './images/title_bg.png', './images/gacha_altar.png',
+      './images/arena_bg.png', './images/rune_dice.png', './images/victory_crest.png',
+      './images/ico_gold.png', './images/ico_gem.png', './images/ico_stam.png',
+      './images/ico_sword.png', './images/ico_flame.png', './images/ico_target.png',
+      './images/ico_ticket.png', './images/ico_stone.png', './images/ico_crown.png',
       './images/map_ch1.png', './images/map_ch2.png', './images/map_ch3.png', './images/map_ch4.png', './images/map_ch5.png',
       './Audio/bgm_title.mp3', './Audio/bgm_lobby.mp3', './Audio/bgm_battle.mp3',
       './Audio/sfx_match.wav', './Audio/sfx_hit.wav',
@@ -1643,7 +1818,7 @@
 
     if ('caches' in window) {
       try {
-        const cache = await caches.open('mythic-offline-pack-v43');
+        const cache = await caches.open('mythic-offline-pack-v50');
         // Always refresh index.html when online so latest balance patches apply immediately
         try {
           const freshHtml = await fetch('./index.html', { cache: 'no-cache' });
@@ -1658,7 +1833,7 @@
           if (!hit) {
             setProgress(
               12 + ((i + 1) / total) * 85,
-              '📥 신규 리소스 다운로드 중...',
+              '신규 리소스 다운로드 중...',
               `리소스 다운로드 (${i + 1}/${total}): ${fileName}`
             );
             try {
@@ -1673,7 +1848,7 @@
             if (i % 4 === 0 || i === total - 1) {
               setProgress(
                 12 + ((i + 1) / total) * 85,
-                '⚡ 로컬 리소스 무결성 확인 중...',
+                '로컬 리소스 무결성 확인 중...',
                 `기기 저장소 확인 (${i + 1}/${total}) 완료`
               );
               await sleep(25);
@@ -1682,13 +1857,13 @@
         }
       } catch (e) {}
     } else {
-      setProgress(100, '✅ 리소스 준비 완료!', '게임 데이터를 불러왔습니다.');
+      setProgress(100, '리소스 준비 완료!', '게임 데이터를 불러왔습니다.');
     }
 
     const doneMsg = newlyDownloaded > 0
       ? `신규 리소스 ${newlyDownloaded}개 다운로드 및 기기 저장 완료!`
       : '모든 리소스가 최신 상태입니다! (기기 저장소 로드 준비 완료)';
-    setProgress(100, '✨ 패치 확인 완료!', doneMsg);
+    setProgress(100, '패치 확인 완료!', doneMsg);
 
     if (startBtn) {
       startBtn.classList.remove('hidden');
@@ -1757,10 +1932,10 @@
 
     // 3. If currently in Battle -> ask to surrender/retreat
     if (inBattle) {
-      if (confirm('전투를 포기하고 로비로 돌아가시겠습니까? (패배 처리됩니다)')) {
+      showMythicConfirm('전투 포기 확인', '전투를 포기하고 로비로 돌아가시겠습니까? (패배 처리됩니다)', () => {
         if (isMulti && conn && conn.open) conn.send({ type: 'surrender' });
         finishBattle(false);
-      }
+      });
       return;
     }
 
@@ -1776,7 +1951,7 @@
     }
 
     // 5. Already on Home Lobby -> stay in app & notify user
-    toast('🏠 메인 로비입니다. 앱을 닫으려면 홈 버튼이나 최근 앱에서 종료해 주세요.');
+    toast('메인 로비입니다. 앱을 닫으려면 홈 버튼이나 최근 앱에서 종료해 주세요.');
   }
 
   window.addEventListener('popstate', () => {
@@ -1855,7 +2030,7 @@
           a.addEventListener('error', () => {
             bgmLoadState[mode] = 'missing';
             if (currentBgmMode === mode) {
-              toast(`⚠️ Audio/bgm_${mode}.mp3 파일을 찾을 수 없습니다 (${bgmErrorReason[mode]})`);
+              toast(`Audio/bgm_${mode}.mp3 파일을 찾을 수 없습니다 (${bgmErrorReason[mode]})`);
             }
           }, { once: true });
         });
@@ -1901,7 +2076,11 @@
 
     function updateMuteIcon() {
       const btn = document.getElementById('btnToggleSound');
-      if (btn) btn.textContent = muted ? '🔇' : '🔊';
+      if (btn) {
+        btn.innerHTML = muted
+          ? `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#475569"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+          : `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#38bdf8"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+      }
     }
 
     function playTone(freq, type, dur, vol = 0.12, delay = 0, slideTo = null) {
@@ -2015,15 +2194,15 @@
         updateMuteIcon();
         if (muted) {
           if (activeBgmEl) activeBgmEl.pause();
-          toast('🔇 사운드 OFF');
+          toast('사운드 OFF');
         } else {
           ensureCtx();
           tryPlayActiveBgm();
           this.click();
           if (currentBgmMode !== 'none' && bgmLoadState[currentBgmMode] === 'missing') {
-            toast(`⚠️ Audio/bgm_${currentBgmMode}.mp3 없음 (${bgmErrorReason[currentBgmMode]})`);
+            toast(`Audio/bgm_${currentBgmMode}.mp3 없음 (${bgmErrorReason[currentBgmMode]})`);
           } else {
-            toast('🔊 사운드 ON');
+            toast('사운드 ON');
           }
         }
       },
@@ -2149,7 +2328,7 @@
       if (screen.orientation && screen.orientation.lock) {
         screen.orientation.lock('portrait').catch(() => {});
       }
-      toast('📱 전체화면 모드 적용 (하단 시스템 바 숨김)');
+      toast('전체화면 모드 적용 (하단 시스템 바 숨김)');
     } else {
       if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
     }
@@ -2207,90 +2386,90 @@
   // 1. ALL 21 HEROES & MONSTERS DATABASE
   // =========================================================================
   const HEROES = [
-    { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 밸런스형', rarity: 'SSR', theme: '천계', starsDisp: '☆☆☆☆', elem: 'fire', baseHp: 1490, baseAtk: 148,
+    { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 밸런스형', rarity: 'SSR', theme: '천계', starsDisp: '4성', elem: 'fire', baseHp: 1490, baseAtk: 148,
       sub: '#d97706', trim: '#ef4444', hasUlt: true, cutinFrames: 2,
       ult: '태양의 심판검', ultDesc: '공격력 320% 신성 화염 + 보드 전체 빙결 해제', transcendDesc: '태양의 대천사 각성: 화염 블록 데미지 +35% & 턴 시작 시 HP 4% 회복', transcendMod: {"elemBonus": {"fire": 0.35}, "regenPct": 0.04},
       subDesc: '화염 블록 데미지 +18% & 초기 필살 게이지 +10%', subMod: { elemBonus: { fire: 0.18 }, initUlt: 10 } },
-    { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'bolt', baseHp: 1380, baseAtk: 145,
+    { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '', elem: 'bolt', baseHp: 1380, baseAtk: 145,
       sub: '#0284c7', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
       ult: '케라우노스 천벌', ultDesc: '공격력 310% 뇌격 + 보드 십자 폭파', transcendDesc: '천공의 패왕 각성: 번개 블록 데미지 +35% & 전투 시작 게이지 +20%', transcendMod: {"elemBonus": {"bolt": 0.35}, "initUlt": 20},
       subDesc: '전투 시작 시 필살기 게이지 +10% 충전', subMod: { initUlt: 18 } },
-    { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'ice', baseHp: 1520, baseAtk: 130,
+    { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '', elem: 'ice', baseHp: 1520, baseAtk: 130,
       sub: '#ca8a04', trim: '#eab308', hasUlt: true, cutinFrames: 2,
       ult: '이지스의 성광', ultDesc: '공격력 275% 신성 일격 + HP 28% 회복', transcendDesc: '전쟁의 여신 각성: 팀 최대 HP +22% & 받는 피해 12% 감소', transcendMod: {"hpMult": 0.22, "dmgReduce": 0.12},
       subDesc: '매 내 턴 종료 시 최대 HP 5% 자동 회복', subMod: { regenPct: 0.05 } },
-    { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 파워형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'dark', baseHp: 1440, baseAtk: 142,
+    { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 파워형', rarity: 'SSR', theme: '그리스', starsDisp: '', elem: 'dark', baseHp: 1440, baseAtk: 142,
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
       ult: '타르타로스 심연', ultDesc: '공격력 295% 암흑 피해 + 상대 보드 3칸 빙결', transcendDesc: '명계의 지배자 각성: 암흑 블록 데미지 +30% & 3콤보 시 빙결 +2칸', transcendMod: {"elemBonus": {"dark": 0.3}, "extraFreeze": 2},
       subDesc: '3콤보 이상 달성 시 상대 블록 1칸 추가 빙결', subMod: { extraFreeze: 1 } },
-    { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 포격형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'ice', baseHp: 1560, baseAtk: 135,
+    { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 포격형', rarity: 'SSR', theme: '그리스', starsDisp: '', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
       ult: '트라이던트 대격류', ultDesc: '공격력 285% 해일 강타 + 내 빙결 전부 해제', transcendDesc: '대해의 지배자 각성: 수속 블록 데미지 +35% & 팀 최대 HP +15%', transcendMod: {"elemBonus": {"ice": 0.35}, "hpMult": 0.15},
       subDesc: '수속 블록 데미지 +18% & 받는 피해 8% 감소', subMod: { elemBonus: { ice: 0.18 }, dmgReduce: 0.08 } },
 
-    { id: 'apollo', no: 'No.005', name: '태양의 신 아폴론', cat: '신 / 밸런스형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'fire', baseHp: 1180, baseAtk: 122,
+    { id: 'apollo', no: 'No.005', name: '태양의 신 아폴론', cat: '신 / 밸런스형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1180, baseAtk: 122,
       sub: '#dc2626', trim: '#facc15', hasUlt: true, cutinFrames: 1,
       ult: '헬리오스 플레어', ultDesc: '공격력 255% 태양광선 + HP 16% 회복', transcendDesc: '태양신 각성: 화염 블록 데미지 +28% & 턴 종료 HP 4% 회복', transcendMod: {"elemBonus": {"fire": 0.28}, "regenPct": 0.04},
       subDesc: '매 내 턴 종료 시 최대 HP 3% 자동 회복', subMod: { regenPct: 0.03 } },
-    { id: 'artemis', no: 'No.006', name: '달빛 사냥꾼 아르테미스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'leaf', baseHp: 1140, baseAtk: 120,
+    { id: 'artemis', no: 'No.006', name: '달빛 사냥꾼 아르테미스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'leaf', baseHp: 1140, baseAtk: 120,
       sub: '#059669', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '은빛 유성우', ultDesc: '공격력 245% 관통 사격 + 무작위 5칸 폭파', transcendDesc: '달빛 사냥꾼 각성: 목속 블록 데미지 +28% & 콤보 배율 +25%', transcendMod: {"elemBonus": {"leaf": 0.28}, "comboBonus": 0.25},
       subDesc: '연쇄(콤보) 공격 배율 +15% 증가', subMod: { comboBonus: 0.15 } },
-    { id: 'hermes', no: 'No.007', name: '신속의 전령신 헤르메스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'bolt', baseHp: 1100, baseAtk: 122,
+    { id: 'hermes', no: 'No.007', name: '신속의 전령신 헤르메스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'bolt', baseHp: 1100, baseAtk: 122,
       sub: '#b45309', trim: '#fef08a', hasUlt: true, cutinFrames: 1,
       ult: '케리케이온 질주', ultDesc: '공격력 240% 연속 타격 + 게이지 20% 반환', transcendDesc: '신속의 전령 각성: 번개 블록 데미지 +25% & 턴 제한시간 +1.2초', transcendMod: {"elemBonus": {"bolt": 0.25}, "extraTime": 1.2},
       subDesc: '내 퍼즐 제한 시간 +1.0초 연장', subMod: { extraTime: 1.0 } },
-    { id: 'hephaestus', no: 'No.008', name: '불꽃 대장장이 헤파이스토스', cat: '신 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'fire', baseHp: 1220, baseAtk: 118,
+    { id: 'hephaestus', no: 'No.008', name: '불꽃 대장장이 헤파이스토스', cat: '신 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'fire', baseHp: 1220, baseAtk: 118,
       sub: '#7c2d12', trim: '#f97316', hasUlt: true, cutinFrames: 1,
       ult: '신화 대장간 폭발', ultDesc: '공격력 250% 용광로 망치 + 가로 1줄 폭파', transcendDesc: '대장장이 신 각성: 화염 블록 데미지 +30% & 팀 공격력 +12%', transcendMod: {"elemBonus": {"fire": 0.3}, "atkMult": 0.12},
       subDesc: '화염 블록 데미지 +14% 증가', subMod: { elemBonus: { fire: 0.14 } } },
-    { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'fire', baseHp: 1280, baseAtk: 126,
+    { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'fire', baseHp: 1280, baseAtk: 126,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '네메아 사자 파쇄격', ultDesc: '공격력 270% 초강력 일격', transcendDesc: '불굴의 영웅 각성: 팀 최종 공격력 +22% & 최대 HP +12%', transcendMod: {"atkMult": 0.22, "hpMult": 0.12},
       subDesc: '팀 최종 공격력 +10% 추가 증폭', subMod: { atkMult: 0.10 } },
-    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 포격형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'dark', baseHp: 1120, baseAtk: 120,
+    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 포격형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'dark', baseHp: 1120, baseAtk: 120,
       sub: '#15803d', trim: '#a855f7', hasUlt: true, cutinFrames: 1,
       ult: '석화의 마안', ultDesc: '공격력 235% 암흑 광선 + 상대 보드 3칸 빙결', transcendDesc: '석화의 여왕 각성: 암흑 블록 데미지 +28% & 3콤보 시 빙결 +1칸', transcendMod: {"elemBonus": {"dark": 0.28}, "extraFreeze": 1},
       subDesc: '암흑 블록 데미지 +14% 증가', subMod: { elemBonus: { dark: 0.14 } } },
 
-    { id: 'centaur', no: 'No.015', name: '숲의 기수 켄타우로스', cat: '수인 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '☆☆', elem: 'leaf', baseHp: 980, baseAtk: 102,
+    { id: 'centaur', no: 'No.015', name: '숲의 기수 켄타우로스', cat: '수인 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 980, baseAtk: 102,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '질풍 연사', ultDesc: '공격력 210% 정밀 화살', transcendDesc: '질풍의 기수 각성: 목속 블록 데미지 +24% & 콤보 배율 +15%', transcendMod: {"elemBonus": {"leaf": 0.24}, "comboBonus": 0.15},
       subDesc: '목속 블록 데미지 +12% 증가', subMod: { elemBonus: { leaf: 0.12 } } },
-    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 파워형', rarity: 'R', theme: '그리스', starsDisp: '☆☆', elem: 'fire', baseHp: 1050, baseAtk: 98,
+    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 파워형', rarity: 'R', theme: '그리스', starsDisp: '', elem: 'fire', baseHp: 1050, baseAtk: 98,
       sub: '#451a03', trim: '#f59e0b', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '미궁의 패자 각성: 팀 최대 HP +20% & 팀 공격력 +10%', transcendMod: {"hpMult": 0.2, "atkMult": 0.1},
       subDesc: '팀 최종 공격력 +7% 추가 증폭', subMod: { atkMult: 0.07 } },
-    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 스피드형', rarity: 'R', theme: '마계', starsDisp: '☆☆', elem: 'dark', baseHp: 1020, baseAtk: 104,
+    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 스피드형', rarity: 'R', theme: '마계', starsDisp: '', elem: 'dark', baseHp: 1020, baseAtk: 104,
       sub: '#0f172a', trim: '#ef4444', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '지옥의 파수견 각성: 암흑 블록 데미지 +24% & 초기 게이지 +15%', transcendMod: {"elemBonus": {"dark": 0.24}, "initUlt": 15},
       subDesc: '전투 시작 시 필살기 게이지 +10% 충전', subMod: { initUlt: 10 } },
-    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '☆☆', elem: 'leaf', baseHp: 1090, baseAtk: 96,
+    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '', elem: 'leaf', baseHp: 1090, baseAtk: 96,
       sub: '#14532d', trim: '#a3e635', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '불사의 히드라 각성: 목속 블록 데미지 +22% & 매 턴 HP 4% 재생', transcendMod: {"elemBonus": {"leaf": 0.22}, "regenPct": 0.04},
       subDesc: '매 내 턴 종료 시 최대 HP 2.5% 재생', subMod: { regenPct: 0.025 } },
-    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 스피드형', rarity: 'R', theme: '환수', starsDisp: '☆☆', elem: 'bolt', baseHp: 1000, baseAtk: 102,
+    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 스피드형', rarity: 'R', theme: '환수', starsDisp: '', elem: 'bolt', baseHp: 1000, baseAtk: 102,
       sub: '#d97706', trim: '#fde047', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '폭풍의 환수 각성: 번개 블록 데미지 +22% & 턴 시간 +0.9초', transcendMod: {"elemBonus": {"bolt": 0.22}, "extraTime": 0.9},
       subDesc: '내 퍼즐 제한 시간 +0.6초 연장', subMod: { extraTime: 0.6 } },
 
-    { id: 'slime', no: 'No.016', name: '푸른 초원 슬라임', cat: '슬라임 / 밸런스형', rarity: 'N', theme: '몬스터', starsDisp: '☆', elem: 'ice', baseHp: 880, baseAtk: 78,
+    { id: 'slime', no: 'No.016', name: '푸른 초원 슬라임', cat: '슬라임 / 밸런스형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'ice', baseHp: 880, baseAtk: 78,
       sub: '#0284c7', trim: '#bae6fd', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '킹 슬라임 각성: 받는 피해 14% 감소 & 팀 최대 HP +14%', transcendMod: {"dmgReduce": 0.14, "hpMult": 0.14},
       subDesc: '적에게 받는 피해 7% 감소', subMod: { dmgReduce: 0.07 } },
-    { id: 'goblin', no: 'No.017', name: '숲속 약탈자 고블린', cat: '아인 / 스피드형', rarity: 'N', theme: '몬스터', starsDisp: '☆', elem: 'leaf', baseHp: 830, baseAtk: 84,
+    { id: 'goblin', no: 'No.017', name: '숲속 약탈자 고블린', cat: '아인 / 스피드형', rarity: 'N', theme: '몬스터', starsDisp: '', elem: 'leaf', baseHp: 830, baseAtk: 84,
       sub: '#15803d', trim: '#fde047', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고블린 로드 각성: 골드 획득 +35% & 팀 공격력 +12%', transcendMod: {"goldBonus": 0.35, "atkMult": 0.12},
       subDesc: '전투 승리 시 골드 획득량 +20% 증가', subMod: { goldBonus: 0.20 } },
-    { id: 'skeleton', no: 'No.018', name: '고대 묘지 스켈레톤', cat: '언데드 / 밸런스형', rarity: 'N', theme: '언데드', starsDisp: '☆', elem: 'dark', baseHp: 850, baseAtk: 82,
+    { id: 'skeleton', no: 'No.018', name: '고대 묘지 스켈레톤', cat: '언데드 / 밸런스형', rarity: 'N', theme: '언데드', starsDisp: '', elem: 'dark', baseHp: 850, baseAtk: 82,
       sub: '#64748b', trim: '#cbd5e1', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '데스 나이트 각성: 암흑 블록 데미지 +20% & 초기 게이지 +12%', transcendMod: {"elemBonus": {"dark": 0.2}, "initUlt": 12},
       subDesc: '전투 시작 시 필살기 게이지 +6% 충전', subMod: { initUlt: 6 } },
-    { id: 'harpy', no: 'No.019', name: '절벽 새인간 하피', cat: '조인 / 스피드형', rarity: 'N', theme: '환수', starsDisp: '☆', elem: 'bolt', baseHp: 820, baseAtk: 85,
+    { id: 'harpy', no: 'No.019', name: '절벽 새인간 하피', cat: '조인 / 스피드형', rarity: 'N', theme: '환수', starsDisp: '', elem: 'bolt', baseHp: 820, baseAtk: 85,
       sub: '#be185d', trim: '#fbcfe8', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '폭풍의 하피 각성: 번개 블록 데미지 +20% & 턴 시간 +0.8초', transcendMod: {"elemBonus": {"bolt": 0.2}, "extraTime": 0.8},
       subDesc: '내 퍼즐 제한 시간 +0.4초 연장', subMod: { extraTime: 0.4 } },
-    { id: 'golem', no: 'No.020', name: '이끼 낀 돌 골렘', cat: '광물 / 파워형', rarity: 'N', theme: '몬스터', starsDisp: '☆', elem: 'fire', baseHp: 940, baseAtk: 76,
+    { id: 'golem', no: 'No.020', name: '이끼 낀 돌 골렘', cat: '광물 / 파워형', rarity: 'N', theme: '몬스터', starsDisp: '', elem: 'fire', baseHp: 940, baseAtk: 76,
       sub: '#475569', trim: '#38bdf8', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고대 수호 골렘 각성: 팀 최대 HP +22% & 받는 피해 10% 감소', transcendMod: {"hpMult": 0.22, "dmgReduce": 0.1},
       subDesc: '팀 최대 HP +8% 추가 증가', subMod: { hpMult: 0.08 } }
@@ -2439,7 +2618,7 @@
     const exp = isBoss ? (65 + i * 6) : (30 + i * 4);
     ALL_STAGES.push({
       stageNo: i, chIdx, isBoss, bossId,
-      name: `${isBoss ? '👑 [BOSS] ' : ''}${heroRef.name}`,
+      name: `${isBoss ? '[BOSS] ' : ''}${heroRef.name}`,
       hp, atk, gems, gold, exp, stamCost: 5
     });
   }
@@ -2463,11 +2642,11 @@
   ];
 
   const ARENA_TIERS = [
-    { id: 'bronze',  name: '브론즈',   icon: '🥉', minRp: 0,    promoGems: 0 },
-    { id: 'silver',  name: '실버',     icon: '🥈', minRp: 1200, promoGems: 150 },
-    { id: 'gold',    name: '골드',     icon: '🥇', minRp: 1500, promoGems: 300 },
-    { id: 'diamond', name: '다이아',   icon: '💎', minRp: 1900, promoGems: 500 },
-    { id: 'olympus', name: '미식(MYTHIC)', icon: '👑', minRp: 2400, promoGems: 1000 }
+    { id: 'bronze',  name: '브론즈',   icon: '<img src="images/ico_crown.png" class="rpg-ico" alt="" />', minRp: 0,    promoGems: 0 },
+    { id: 'silver',  name: '실버',     icon: '<img src="images/ico_crown.png" class="rpg-ico" alt="" />', minRp: 1200, promoGems: 150 },
+    { id: 'gold',    name: '골드',     icon: '<img src="images/ico_crown.png" class="rpg-ico" alt="" />', minRp: 1500, promoGems: 300 },
+    { id: 'diamond', name: '다이아',   icon: '<img src="images/ico_stone.png" class="rpg-ico" alt="" />', minRp: 1900, promoGems: 500 },
+    { id: 'olympus', name: '미식(MYTHIC)', icon: '<img src="images/ico_crown.png" class="rpg-ico" alt="" />', minRp: 2400, promoGems: 1000 }
   ];
 
   const ASYNC_RIVAL_NAMES = [
@@ -2573,10 +2752,10 @@
         power: build.totalHp + build.totalAtk * 5,
         updatedAt: Date.now()
       });
-      if (showToast) toast('☁️ 클라우드 백업 및 랭킹 등록 완료!');
+      if (showToast) toast('클라우드 백업 및 랭킹 등록 완료!');
     } catch (err) {
       console.warn('Cloud push error:', err);
-      if (showToast) toast('⚠️ 클라우드 동기화 실패 (네트워크/규칙 확인)');
+      if (showToast) toast('클라우드 동기화 실패 (네트워크/규칙 확인)');
     }
   }
 
@@ -2594,7 +2773,7 @@
           syncStaminaRegen();
           persist(false);
           renderHomeLobby();
-          toast('☁️ 클라우드에서 기존 계정 데이터를 불러왔습니다!');
+          toast('클라우드에서 기존 계정 데이터를 불러왔습니다!');
         } else {
           await pushSaveToCloud(true);
         }
@@ -2626,11 +2805,11 @@
     if (!badge) return;
     if (currentUser) {
       badge.classList.remove('guest');
-      stTxt.textContent = `☁️ ${save.nickname || '신화도전자'}`;
+      stTxt.textContent = `${save.nickname || '신화도전자'}`;
       subTxt.textContent = `클라우드 영구저장 ON`;
     } else {
       badge.classList.add('guest');
-      stTxt.textContent = `👤 게스트 (클라우드 미연동)`;
+      stTxt.textContent = `게스트 (클라우드 미연동)`;
       subTxt.textContent = `터치하여 로그인/영구저장`;
     }
   }
@@ -2658,16 +2837,16 @@
     const pass = document.getElementById('inpAuthPass').value.trim();
     const msgEl = document.getElementById('authStatusMsg');
     if (!email || pass.length < 6) {
-      msgEl.textContent = '⚠️ 이메일과 6자 이상의 비밀번호를 입력해 주세요.';
+      msgEl.textContent = '이메일과 6자 이상의 비밀번호를 입력해 주세요.';
       return;
     }
     try {
       msgEl.textContent = '⏳ 신규 계정 생성 중...';
       await fbAuth.createUserWithEmailAndPassword(email, pass);
-      msgEl.textContent = '✅ 가입 완료! 클라우드 연동되었습니다.';
+      msgEl.textContent = '가입 완료! 클라우드 연동되었습니다.';
       setTimeout(closeModals, 800);
     } catch (e) {
-      msgEl.textContent = `⚠️ 가입 오류: ${e.message}`;
+      msgEl.textContent = `가입 오류: ${e.message}`;
     }
   });
 
@@ -2676,16 +2855,16 @@
     const pass = document.getElementById('inpAuthPass').value.trim();
     const msgEl = document.getElementById('authStatusMsg');
     if (!email || !pass) {
-      msgEl.textContent = '⚠️ 이메일과 비밀번호를 입력해 주세요.';
+      msgEl.textContent = '이메일과 비밀번호를 입력해 주세요.';
       return;
     }
     try {
       msgEl.textContent = '⏳ 로그인 중...';
       await fbAuth.signInWithEmailAndPassword(email, pass);
-      msgEl.textContent = '✅ 로그인 성공!';
+      msgEl.textContent = '로그인 성공!';
       setTimeout(closeModals, 800);
     } catch (e) {
-      msgEl.textContent = `⚠️ 로그인 실패: ${e.message}`;
+      msgEl.textContent = `로그인 실패: ${e.message}`;
     }
   });
 
@@ -2694,10 +2873,10 @@
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
       await fbAuth.signInWithPopup(provider);
-      msgEl.textContent = '✅ Google 로그인 성공!';
+      msgEl.textContent = 'Google 로그인 성공!';
       setTimeout(closeModals, 800);
     } catch (e) {
-      msgEl.textContent = `⚠️ Google 로그인 안내: 카톡 등 인앱 브라우저에서는 위 이메일 로그인을 이용해 주세요. (${e.code || ''})`;
+      msgEl.textContent = `Google 로그인 안내: 카톡 등 인앱 브라우저에서는 위 이메일 로그인을 이용해 주세요. (${e.code || ''})`;
     }
   });
 
@@ -2722,7 +2901,7 @@
   window.openLeaderboardModal = async function() {
     document.getElementById('leaderboardModal').classList.remove('hidden');
     const listEl = document.getElementById('leaderboardList');
-    listEl.innerHTML = `<div style="padding:20px; color:#94a3b8; font-size:0.78rem;">🏆 실시간 랭킹 집계 중...</div>`;
+    listEl.innerHTML = `<div style="padding:20px; color:#94a3b8; font-size:0.78rem;">실시간 랭킹 집계 중...</div>`;
 
     if (!fbDb) {
       listEl.innerHTML = `<div style="padding:20px; color:#fb923c; font-size:0.78rem;">클라우드 연결을 확인할 수 없습니다.</div>`;
@@ -2748,7 +2927,7 @@
         const isMe = currentUser && u.uid === currentUser.uid;
         const h = HEROES.find(x => x.id === u.heroId) || HEROES[0];
         const topCls = rank === 1 ? 'top1' : (rank === 2 ? 'top2' : (rank === 3 ? 'top3' : ''));
-        const rankDisp = rank === 1 ? '👑1' : (rank === 2 ? '🥈2' : (rank === 3 ? '🥉3' : rank));
+        const rankDisp = rank === 1 ? '1위' : (rank === 2 ? '2위' : (rank === 3 ? '3위' : rank));
         return `
           <div class="lb-row ${isMe ? 'me' : ''}">
             <div class="lb-rank-num ${topCls}">${rankDisp}</div>
@@ -2760,12 +2939,12 @@
                 ${u.nickname || '신화도전자'} ${isMe ? '(나)' : ''}
               </div>
               <div style="font-size:0.64rem; color:#94a3b8;">
-                ${u.tierName || '🥉 브론즈'} · 전투력 ${(u.power || 1400).toLocaleString()}
+                ${u.tierName || '브론즈'} · 전투력 ${(u.power || 1400).toLocaleString()}
               </div>
             </div>
             <div style="text-align:right;">
               <div style="font-size:0.82rem; font-weight:900; color:#38bdf8;">${u.rp || 1000} RP</div>
-              <div style="font-size:0.60rem; color:#4ade80;">${u.streak > 0 ? `🔥${u.streak}연승` : ''}</div>
+              <div style="font-size:0.60rem; color:#4ade80;">${u.streak > 0 ? `${u.streak}연승` : ''}</div>
             </div>
           </div>
         `;
@@ -2823,7 +3002,7 @@
     syncStaminaRegen();
     if (save.stamina < cost) {
       openStaminaRefillModal();
-      toast(`⚡ 스태미나가 부족합니다! (필요: ${cost})`);
+      toast(`스태미나가 부족합니다! (필요: ${cost})`);
       return false;
     }
     const wasMax = save.stamina >= getMaxStamina();
@@ -2854,7 +3033,7 @@
     const maxStam = getMaxStamina();
     const info = document.getElementById('stamModalInfo');
     info.innerHTML = `
-      현재 보유 스태미나: <b style="color:#4ade80; font-size:0.95rem;">⚡ ${save.stamina} / ${maxStam}</b><br/>
+      현재 보유 스태미나: <b style="color:#4ade80; font-size:0.95rem;">${ICO.stam} ${save.stamina} / ${maxStam}</b><br/>
       • 3분마다 자동으로 1씩 회복됩니다.<br/>
       • <b>계정 LV UP</b> 시 최대치까지 즉시 가득 충전됩니다!
     `;
@@ -2864,11 +3043,11 @@
   document.getElementById('btnRefillStamGems').addEventListener('click', () => {
     const maxStam = getMaxStamina();
     if (save.stamina >= maxStam) {
-      toast('⚡ 이미 스태미나가 가득 차 있습니다!');
+      toast('이미 스태미나가 가득 차 있습니다!');
       return;
     }
     if (save.gems < 20) {
-      toast('🔮 신화석이 부족합니다! (20개 필요)');
+      toast('신화석이 부족합니다! (20개 필요)');
       return;
     }
     save.gems -= 20;
@@ -2876,7 +3055,7 @@
     save.lastStamTimestamp = Date.now();
     persist();
     closeModals();
-    toast(`⚡ 스태미나가 ${maxStam}/${maxStam}으로 가득 충전되었습니다!`);
+    toast(`스태미나가 ${maxStam}/${maxStam}으로 가득 충전되었습니다!`);
   });
 
   setInterval(() => {
@@ -2906,11 +3085,13 @@
     return null;
   }
 
-  // Filled stars ('★') = awakened count (starts at 0), Empty stars ('☆') = remaining up to rarity's star count (1~5)
+  // Filled stars ('') = awakened count (starts at 0), Empty stars ('') = remaining up to rarity's star count (1~5)
   function formatStarBar(filledStars, totalStars) {
     const t = Math.max(1, Math.min(5, totalStars));
     const f = Math.max(0, Math.min(t, filledStars));
-    return '★'.repeat(f) + '☆'.repeat(t - f);
+    const fullSvg = `<svg class="star-pip" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/></svg>`;
+    const emptySvg = `<svg class="star-pip" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="rgba(15,23,42,0.7)" stroke="#64748b" stroke-width="1.8"/></svg>`;
+    return `<span class="star-pip-row">${fullSvg.repeat(f)}${emptySvg.repeat(t - f)}</span>`;
   }
 
   function getHeroStats(id) {
@@ -3071,7 +3252,7 @@
       const done = !!save.claimedMissions[m.id];
       const canClaim = !done && m.cur >= m.max;
       const pct = Math.min(100, Math.round((Math.min(m.cur, m.max) / m.max) * 100));
-      const rewTxt = `🔮 +${m.rewardGems}${m.rewardTickets > 0 ? ` · 🎟️ +${m.rewardTickets}장` : ''}`;
+      const rewTxt = `${ICO.gem} +${m.rewardGems}${m.rewardTickets > 0 ? ` · ${ICO.ticket} +${m.rewardTickets}장` : ''}`;
       return `
         <div class="mission-row-card ${canClaim ? 'claimable' : ''} ${done ? 'done' : ''}">
           <div style="flex:1;">
@@ -3082,7 +3263,7 @@
           </div>
           <div>
             ${done
-              ? `<button class="c-btn" disabled style="padding:7px 10px;">✅ 완료</button>`
+              ? `<button class="c-btn" disabled style="padding:7px 10px;">${ICO.check} 완료</button>`
               : (canClaim
                   ? `<button class="c-btn deck" style="padding:8px 12px;" onclick="claimMissionReward('${m.id}')">수령하기</button>`
                   : `<button class="c-btn" disabled style="padding:7px 10px;">진행중</button>`)}
@@ -3102,7 +3283,7 @@
     SFX.victory();
     persist();
     openMissionModal();
-    toast(`🎁 미션 보상 획득! 🔮 +${m.rewardGems}${m.rewardTickets > 0 ? ` · 🎟️ +${m.rewardTickets}장` : ''}`);
+    toast(`미션 보상 획득! +${m.rewardGems}${m.rewardTickets > 0 ? ` · +${m.rewardTickets}장` : ''}`);
   };
 
   function persist(triggerCloud = true) {
@@ -3114,7 +3295,7 @@
     document.getElementById('barAccountExp').style.width = `${expPct}%`;
 
     const tier = getTierByRp(save.arenaRp);
-    document.getElementById('txtTierMini').textContent = `${tier.icon} ${tier.name}`;
+    document.getElementById('txtTierMini').innerHTML = `${tier.icon} ${tier.name}`;
 
     const maxStam = getMaxStamina();
     document.getElementById('txtStamina').textContent = `${save.stamina}/${maxStam}`;
@@ -3128,27 +3309,27 @@
 
     const nextSt = Math.min(50, save.maxClearedStage + 1);
     document.getElementById('txtStageProgress').textContent = save.maxClearedStage >= 50
-      ? `🎉 전 50스테이지 정복 완료!`
-      : `도전: ${nextSt} / 50 (⚡5)`;
+      ? `전 50스테이지 정복 완료!`
+      : `도전: ${nextSt} / 50 (행동력 5)`;
     document.getElementById('txtClearBadge').textContent = `${save.maxClearedStage}/50`;
 
     const build = getSquadBuild();
     const power = build.totalHp + build.totalAtk * 5;
     const tb = document.getElementById('txtLobbyTierBadge');
     const lp = document.getElementById('txtLobbyPower');
-    if (tb) tb.textContent = `${tier.icon} ${tier.name} (${save.arenaRp} RP)`;
+    if (tb) tb.innerHTML = `${tier.icon} ${tier.name} (${save.arenaRp} RP)`;
     if (lp) lp.textContent = `전투력 ${power.toLocaleString()}`;
 
     const tBar = document.getElementById('txtSummonTicketBar');
     const lbl1 = document.getElementById('lblGacha1Cost');
     const lbl10 = document.getElementById('lblGacha10Cost');
     const tk = save.summonTickets || 0;
-    if (tBar) tBar.textContent = `🎟️ 보유 무료 소환권: ${tk}장`;
-    if (lbl1) lbl1.textContent = tk >= 1 ? `🎟️ 소환권 1장 사용` : `🔮 신화석 100개`;
-    if (lbl10) lbl10.textContent = tk >= 10 ? `🎟️ 소환권 10장 사용` : `🔮 900개 (10% 할인)`;
+    if (tBar) tBar.innerHTML = `${ICO.ticket} 보유 무료 소환권: ${tk}장`;
+    if (lbl1) lbl1.textContent = tk >= 1 ? `소환권 1장 사용` : `신화석 100개`;
+    if (lbl10) lbl10.textContent = tk >= 10 ? `소환권 10장 사용` : `900개 (10% 할인)`;
 
     const stEl = document.getElementById('txtAdventStoneCount');
-    if (stEl) stEl.textContent = `💎 보유 초월석: ${save.transcendStones || 0}개`;
+    if (stEl) stEl.innerHTML = `${ICO.stone} 보유 초월석: ${save.transcendStones || 0}개`;
 
     updateAccountLobbyBadge();
     updateMissionRedDot();
@@ -3174,7 +3355,7 @@
     persist();
     renderAdventList();
     renderRosterGrid();
-    toast(`🎉 [${hRef.name}] 조각 ${req}개로 해금 완료!`);
+    toast(`[${hRef.name}] 조각 ${req}개로 해금 완료!`);
   };
 
   function toast(msg) {
@@ -3189,11 +3370,11 @@
   // 6. LOBBY, CAMPAIGN, ADVENT, BOX & GACHA
   // =========================================================================
   const ELEM_META = {
-    fire: { icon: '🔥', bg: '#dc2626', frame: 'frame-fire' },
-    ice:  { icon: '💧', bg: '#0284c7', frame: 'frame-ice'  },
-    leaf: { icon: '🌱', bg: '#16a34a', frame: 'frame-leaf' },
-    bolt: { icon: '⭐', bg: '#eab308', frame: 'frame-bolt' },
-    dark: { icon: '😈', bg: '#9333ea', frame: 'frame-dark' }
+    fire: { icon: ICO.elemFire, bg: '#dc2626', frame: 'frame-fire' },
+    ice:  { icon: ICO.elemIce,  bg: '#0284c7', frame: 'frame-ice'  },
+    leaf: { icon: ICO.elemLeaf, bg: '#16a34a', frame: 'frame-leaf' },
+    bolt: { icon: ICO.elemBolt, bg: '#eab308', frame: 'frame-bolt' },
+    dark: { icon: ICO.elemDark, bg: '#9333ea', frame: 'frame-dark' }
   };
 
   function renderHomeLobby() {
@@ -3271,12 +3452,12 @@
     // Winding S-curve horizontal positions (%) + Illustrated World Map Trail & Scenery SVG
     const xOffsets = [14, 46, 70, 44, 16, 44, 68, 46, 18, 44];
     const chPalette = [
-      { bg1: '#14532d', bg2: '#052e16', road: '#d6b88d', deco: '🌲' },
-      { bg1: '#1e3a8a', bg2: '#0f172a', road: '#94a3b8', deco: '🏛️' },
-      { bg1: '#581c87', bg2: '#1e1b4b', road: '#c084fc', deco: '🔮' },
-      { bg1: '#9a3412', bg2: '#431407', road: '#fdba74', deco: '🔥' },
-      { bg1: '#a16207', bg2: '#422006', road: '#fde047', deco: '✨' }
-    ][selectedChapter] || { bg1: '#14532d', bg2: '#052e16', road: '#d6b88d', deco: '🌲' };
+      { bg1: '#14532d', bg2: '#052e16', road: '#d6b88d', deco: '' },
+      { bg1: '#1e3a8a', bg2: '#0f172a', road: '#94a3b8', deco: '' },
+      { bg1: '#581c87', bg2: '#1e1b4b', road: '#c084fc', deco: '' },
+      { bg1: '#9a3412', bg2: '#431407', road: '#fdba74', deco: '' },
+      { bg1: '#a16207', bg2: '#422006', road: '#fde047', deco: '' }
+    ][selectedChapter] || { bg1: '#14532d', bg2: '#052e16', road: '#d6b88d', deco: '' };
 
     // Build SVG winding road connecting all 10 nodes + scenic landmarks
     const pts = stList.map((_, idx) => {
@@ -3310,15 +3491,15 @@
         <div class="map-node-row" style="justify-content:flex-start; padding-left:${leftPct}%;">
           <div class="map-node-btn ${cleared ? 'cleared' : ''} ${isCurrent ? 'current' : ''} ${st.isBoss ? 'boss' : ''} ${!unlocked ? 'locked' : ''}"
             onclick="${unlocked ? `startSingleStage(${st.stageNo})` : `toast('이전 스테이지를 먼저 클리어하세요!')`}">
-            ${st.isBoss ? `<div class="map-boss-crown">👑 BOSS</div>` : (isCurrent ? `<div class="map-here-tag">⚔️ 도전</div>` : '')}
+            ${st.isBoss ? `<div class="map-boss-crown">${ICO.crown} BOSS</div>` : (isCurrent ? `<div class="map-here-tag">${ICO.sword} 도전</div>` : '')}
             <div class="map-circle">
               ${renderCharacterArtSVG(bossHero, st.isBoss ? 66 : 52, true)}
             </div>
             <div class="map-stage-pill">
-              ${cleared ? '✅ ' : (!unlocked ? '🔒 ' : '')}ST.${st.stageNo}
+              ${cleared ? ICO.check + ' ' : (!unlocked ? ICO.lock + ' ' : '')}ST.${st.stageNo}
             </div>
             <div style="font-size:0.62rem; color:#fef08a; font-weight:900; margin-top:3px; background:rgba(9,11,16,0.78); padding:1px 6px; border-radius:6px; border:1px solid rgba(234,179,8,0.45);">
-              🔮${st.gems} · ⚡5
+              ${ICO.gem}${st.gems} · 행동력 5
             </div>
           </div>
         </div>
@@ -3351,9 +3532,9 @@
           </div>
           <div class="shard-bar"><div class="shard-fill" style="width:${pct}%"></div></div>
           <div style="display:flex; gap:6px; margin-top:6px;">
-            <button class="c-btn" onclick="startAdventRaid('${adv.id}')">⚔️ 토벌 (⚡${adv.stamCost} · 💎초월석+${adv.stoneDrop} · 조각 10%)</button>
+            <button class="c-btn" onclick="startAdventRaid('${adv.id}')">${ICO.sword} 토벌 (행동력 ${adv.stamCost} · 초월석+${adv.stoneDrop} · 조각 10%)</button>
             ${!isOwned && curShards >= reqUnlock
-              ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${adv.heroId}', ${reqUnlock})">✨ 조각 해금!</button>`
+              ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${adv.heroId}', ${reqUnlock})">조각 해금!</button>`
               : ''}
           </div>
         </div>
@@ -3376,28 +3557,28 @@
     const sqBox = document.getElementById('squadOverviewBox');
     sqBox.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; font-weight:900;">
-        <span style="color:#fde047;">⚔️ 현재 출전 & 서포트 편성 (스탯 35% 합산)</span>
+        <span style="color:#fde047;">${ICO.sword} 현재 출전 &amp; 서포트 편성 (스탯 35% 합산)</span>
         <span style="color:#4ade80;">HP ${build.totalHp.toLocaleString()} · ATK ${build.totalAtk.toLocaleString()}</span>
       </div>
       <div class="squad-slots-row">
         <div class="sq-slot-pill main" onclick="openHeroDetail('${build.main.id}')">
           <div style="width:32px; height:32px; border-radius:7px; overflow:hidden; flex-shrink:0;">${renderMSBoxPortraitSVG(build.main)}</div>
           <div style="overflow:hidden;">
-            <div style="font-size:0.60rem; color:#fde047; font-weight:900;">👑 메인 출격</div>
+            <div style="font-size:0.60rem; color:#fde047; font-weight:900;">${ICO.crown} 메인 출격</div>
             <div style="font-size:0.68rem; color:#fff; font-weight:900; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${build.main.name.split(' ').pop()}</div>
           </div>
         </div>
         <div class="sq-slot-pill sub" onclick="openHeroDetail('${build.sub1.id}')">
           <div style="width:32px; height:32px; border-radius:7px; overflow:hidden; flex-shrink:0;">${renderMSBoxPortraitSVG(build.sub1)}</div>
           <div style="overflow:hidden;">
-            <div style="font-size:0.60rem; color:#38bdf8; font-weight:900;">🔗 서브 1</div>
+            <div style="font-size:0.60rem; color:#38bdf8; font-weight:900;">${ICO.link} 서브 1</div>
             <div style="font-size:0.68rem; color:#fff; font-weight:900; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${build.sub1.name.split(' ').pop()}</div>
           </div>
         </div>
         <div class="sq-slot-pill sub" onclick="openHeroDetail('${build.sub2.id}')">
           <div style="width:32px; height:32px; border-radius:7px; overflow:hidden; flex-shrink:0;">${renderMSBoxPortraitSVG(build.sub2)}</div>
           <div style="overflow:hidden;">
-            <div style="font-size:0.60rem; color:#38bdf8; font-weight:900;">🔗 서브 2</div>
+            <div style="font-size:0.60rem; color:#38bdf8; font-weight:900;">${ICO.link} 서브 2</div>
             <div style="font-size:0.68rem; color:#fff; font-weight:900; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${build.sub2.name.split(' ').pop()}</div>
           </div>
         </div>
@@ -3412,8 +3593,8 @@
     const list = currentFilter === 'ALL' ? HEROES : HEROES.filter(h => getHeroStats(h.id).rarity === currentFilter);
     if (list.length === 0 && currentFilter === 'USR') {
       grid.innerHTML = `<div style="grid-column:1/-1; padding:26px 12px; text-align:center; background:#141824; border:1.5px dashed #475569; border-radius:14px; color:#94a3b8; font-size:0.76rem; line-height:1.6;">
-        👑 아직 보유한 <b>USR 등급</b> 영웅이 없습니다.<br/>
-        <span style="color:#fde047;">태생 USR 영웅은 추후 업데이트 예정</span>이며, 현재는 <b>SSR 영웅을 ★5 각성 후 초월석 8개로 초월</b>하여 USR을 획득할 수 있습니다!
+        ${ICO.crown} 아직 보유한 <b>USR 등급</b> 영웅이 없습니다.<br/>
+        <span style="color:#fde047;">태생 USR 영웅은 추후 업데이트 예정</span>이며, 현재는 <b>SSR 영웅을 최대 각성 후 초월석 8개로 초월</b>하여 USR을 획득할 수 있습니다!
       </div>`;
       return;
     }
@@ -3433,7 +3614,7 @@
         <div class="ms-tile-elem" style="background:${em.bg};">${em.icon}</div>
         ${ribbonHTML}
         ${renderMSBoxPortraitSVG(h)}
-        ${owned ? `<div class="ms-tile-luck" style="width:auto; padding:0 3px; border-radius:4px;">${h.stars}/${h.maxStars}★</div>` : ''}
+        ${owned ? `<div class="ms-tile-luck" style="width:auto; padding:0 3px; border-radius:4px;">${h.stars}/${h.maxStars}성</div>` : ''}
         <div class="ms-tile-lv ${isKiwami ? 'max-kiwami' : ''}">
           ${owned ? (isKiwami ? 'USR MAX' : 'LV' + h.lv) : '미보유'}
         </div>
@@ -3465,8 +3646,8 @@
     const atkPct = Math.min(100, (h.atk / 320) * 100);
 
     const cutinBadge = h.cutinFrames === 2
-      ? `<span style="background:#be185d; color:#fff; font-size:0.60rem; padding:1px 6px; border-radius:4px; margin-left:6px;">🎬 2프레임 컷인</span>`
-      : (h.cutinFrames === 1 ? `<span style="background:#b45309; color:#fef08a; font-size:0.60rem; padding:1px 6px; border-radius:4px; margin-left:6px;">⚡ 전용 컷인</span>` : '');
+      ? `<span style="background:#be185d; color:#fff; font-size:0.60rem; padding:1px 6px; border-radius:4px; margin-left:6px;">2프레임 컷인</span>`
+      : (h.cutinFrames === 1 ? `<span style="background:#b45309; color:#fef08a; font-size:0.60rem; padding:1px 6px; border-radius:4px; margin-left:6px;">전용 컷인</span>` : '');
 
     const modal = document.getElementById('detailModal');
     modal.innerHTML = `
@@ -3519,7 +3700,7 @@
         <div class="ms-ab-box" style="border-color:${h.transcended ? '#facc15' : '#334155'}; background:${h.transcended ? 'linear-gradient(160deg,#2e1065,#0d1018)' : '#0d1018'};">
           <div>
             <span class="ms-ab-tag" style="background:${h.transcended ? '#eab308' : '#475569'}; color:${h.transcended ? '#1c1917' : '#fff'};">
-              ${h.transcended ? '👑 USR 초월 특수능력 [활성]' : '🔒 SSR→USR 초월 특수능력 [미개방]'}
+              ${h.transcended ? ICO.crown + ' USR 초월 특수능력 [활성]' : ICO.lock + ' SSR→USR 초월 특수능력 [미개방]'}
             </span>
             <strong style="font-size:0.75rem; color:${h.transcended ? '#fde047' : '#94a3b8'};">${h.transcendDesc}</strong>
           </div>
@@ -3541,24 +3722,24 @@
         <div style="display:flex; gap:5px; margin-top:2px;">
           <button class="c-btn" onclick="doLevelUp('${id}')" ${!owned || save.gold < lvCost ? 'disabled' : ''}>⬆️ 강화 (${lvCost}G)</button>
           ${!owned
-            ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${id}', ${unlockNeed}); openHeroDetail('${id}');" ${unownedSh < unlockNeed ? 'disabled' : ''}>✨ 조각 해금 (${unownedSh}/${unlockNeed}개)</button>`
+            ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${id}', ${unlockNeed}); openHeroDetail('${id}');" ${unownedSh < unlockNeed ? 'disabled' : ''}>조각 해금 (${unownedSh}/${unlockNeed}개)</button>`
             : (!isMaxStar
-                ? `<button class="c-btn awaken" onclick="doAwaken('${id}')" ${h.shards < shNeed ? 'disabled' : ''}>🌟 각성 (${shNeed}조각 → ${h.stars + 1}/${h.maxStars}★)</button>`
+                ? `<button class="c-btn awaken" onclick="doAwaken('${id}')" ${h.shards < shNeed ? 'disabled' : ''}>각성 (${shNeed}조각 → ${h.stars + 1}/${h.maxStars}성)</button>`
                 : (isTranscendableHero
                     ? (nextRar
-                        ? `<button class="c-btn awaken" style="background:linear-gradient(180deg,#d97706,#991b1b); border-color:#fde047;" onclick="doTranscend('${id}')" ${!canTranscend ? 'disabled' : ''}>👑 USR 초월 (💎${save.transcendStones || 0}/${stoneCost})</button>`
-                        : `<button class="c-btn awaken" disabled>👑 USR 최고 초월 완료</button>`)
-                    : `<button class="c-btn awaken" disabled>👑 ${h.maxStars}성 각성 완료</button>`))}
+                        ? `<button class="c-btn awaken" style="background:linear-gradient(180deg,#d97706,#991b1b); border-color:#fde047;" onclick="doTranscend('${id}')" ${!canTranscend ? 'disabled' : ''}>USR 초월 (초월석 ${save.transcendStones || 0}/${stoneCost})</button>`
+                        : `<button class="c-btn awaken" disabled>USR 최고 초월 완료</button>`)
+                    : `<button class="c-btn awaken" disabled>${h.maxStars}성 각성 완료</button>`))}
         </div>
         <div style="display:flex; gap:5px; margin-top:2px;">
           <button class="c-btn deck" onclick="assignSquadSlot('${id}', 0)" ${!owned || sqIdx === 0 ? 'disabled' : ''}>
-            ${sqIdx === 0 ? '👑 메인 출격중' : '👑 메인으로 지정'}
+            ${sqIdx === 0 ? '메인 출격중' : '메인으로 지정'}
           </button>
           <button class="c-btn subslot" onclick="assignSquadSlot('${id}', 1)" ${!owned || sqIdx === 1 ? 'disabled' : ''}>
-            ${sqIdx === 1 ? '🔗 서브1 장착중' : '🔗 서브1 등록'}
+            ${sqIdx === 1 ? '서브1 장착중' : '서브1 등록'}
           </button>
           <button class="c-btn subslot" onclick="assignSquadSlot('${id}', 2)" ${!owned || sqIdx === 2 ? 'disabled' : ''}>
-            ${sqIdx === 2 ? '🔗 서브2 장착중' : '🔗 서브2 등록'}
+            ${sqIdx === 2 ? '서브2 장착중' : '서브2 등록'}
           </button>
         </div>
       </div>
@@ -3586,7 +3767,7 @@
     if (!st) return;
     const h = getHeroStats(id);
     if (h.stars >= h.maxStars) {
-      toast(h.baseRarity === 'SSR' && !h.transcended ? '👑 모든 별 각성 완료! 초월석 8개로 USR 초월이 가능합니다.' : '👑 이미 모든 별 각성을 완료했습니다!');
+      toast(h.baseRarity === 'SSR' && !h.transcended ? '모든 별 각성 완료! 초월석 8개로 USR 초월이 가능합니다.' : '이미 모든 별 각성을 완료했습니다!');
       return;
     }
     const need = SHARDS_PER_STAR;
@@ -3598,7 +3779,7 @@
     renderHomeLobby();
     openHeroDetail(id);
     SFX.upgrade();
-    toast(`🌟 별 각성 성공! ${formatStarBar(st.awakenLv, h.maxStars)} (${st.awakenLv}/${h.maxStars}성)`);
+    toast(`별 각성 성공! ${formatStarBar(st.awakenLv, h.maxStars)} (${st.awakenLv}/${h.maxStars}성)`);
   };
 
   window.doTranscend = function(id) {
@@ -3606,12 +3787,12 @@
     if (!st) return;
     const h = getHeroStats(id);
     if (h.baseRarity !== 'SSR') { toast('초월은 SSR 등급 영웅만 가능합니다!'); return; }
-    if (h.stars < h.maxStars) { toast('먼저 4성(★★★★)까지 모든 별 각성을 완료해 주세요!'); return; }
+    if (h.stars < h.maxStars) { toast('먼저 4성()까지 모든 별 각성을 완료해 주세요!'); return; }
     const nextRar = getNextRarity(h.rarity);
     if (!nextRar) { toast('이미 최고 등급(USR)입니다!'); return; }
     const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
     if ((save.transcendStones || 0) < stoneCost) {
-      toast(`💎 초월석이 부족합니다! 강림 퀘스트에서 획득하세요 (필요: ${stoneCost}개)`);
+      toast(`초월석이 부족합니다! 강림 퀘스트에서 획득하세요 (필요: ${stoneCost}개)`);
       return;
     }
     save.transcendStones -= stoneCost;
@@ -3623,7 +3804,7 @@
     renderHomeLobby();
     openHeroDetail(id);
     SFX.transcend();
-    toast(`👑 [${h.name}] ${nextRar} 등급 초월 성공! (★★★★★) 일러스트 진화 & 특수능력 개방!`);
+    toast(`[${h.name}] ${nextRar} 등급 초월 성공! () 일러스트 진화 & 특수능력 개방!`);
   };
 
   window.assignSquadSlot = function(id, targetSlot) {
@@ -3641,7 +3822,7 @@
     renderHomeLobby();
     openHeroDetail(id);
     const slotNames = ['메인 출격', '서브 1 서포트', '서브 2 서포트'];
-    toast(`✅ [${slotNames[targetSlot]}] 슬롯에 편성되었습니다!`);
+    toast(`[${slotNames[targetSlot]}] 슬롯에 편성되었습니다!`);
   };
 
   function rollHero() {
@@ -3670,10 +3851,10 @@
     const curTickets = save.summonTickets || 0;
     if (curTickets >= cnt) {
       save.summonTickets -= cnt;
-      toast(`🎟️ 소환권 ${cnt}장 사용! (남은 소환권: ${save.summonTickets}장)`);
+      toast(`소환권 ${cnt}장 사용! (남은 소환권: ${save.summonTickets}장)`);
     } else {
       if (save.gems < gemCost) {
-        toast(`🔮 신화석(${gemCost}개) 또는 소환권(${cnt}장)이 부족합니다!`);
+        toast(`신화석(${gemCost}개) 또는 소환권(${cnt}장)이 부족합니다!`);
         return;
       }
       save.gems -= gemCost;
@@ -3694,11 +3875,11 @@
         const carryShards = save.unownedShards[h.id] || 0;
         delete save.unownedShards[h.id];
         save.owned[h.id] = { lv: 1, awakenLv: 0, shards: carryShards, isNew: true };
-        pulled.push({ h, statusText: `🎉 신규 획득! (${formatStarBar(0, maxSt)})`, isNew: true });
+        pulled.push({ h, statusText: `신규 획득! (${formatStarBar(0, maxSt)})`, isNew: true });
       } else {
         save.owned[h.id].shards = (save.owned[h.id].shards || 0) + 1;
         save.gold += 200;
-        pulled.push({ h, statusText: `🧩 중복! 각성 조각 +1개 (보유 ${save.owned[h.id].shards}개)`, isNew: false });
+        pulled.push({ h, statusText: `중복! 각성 조각 +1개 (보유 ${save.owned[h.id].shards}개)`, isNew: false });
       }
       if (!Array.isArray(save.gachaHistory)) save.gachaHistory = [];
       save.gachaHistory.unshift({
@@ -3736,7 +3917,7 @@
         triggerGachaFlash(animOv);
         animOv.classList.add('stage-zoom');
         core.className = 'altar-energy-core core-sr';
-        hdr.textContent = '✨ 승격 징조 감지!! ✨';
+        hdr.textContent = '승격 징조 감지!!';
         ring.classList.remove('hidden');
         subMsg.textContent = '제단의 룬 문자가 황금빛으로 폭주합니다...!';
         await waitGachaStep(950);
@@ -3745,8 +3926,8 @@
           triggerGachaFlash(animOv);
           triggerGachaShockwave(animOv);
           core.className = 'altar-energy-core core-ssr';
-          hdr.textContent = '🌈 SSR 등급 강림 확정!! 🌈';
-          rarBan.textContent = '★★★★☆ SSR 등급 확정 연출!!';
+          hdr.textContent = 'SSR 등급 강림 확정!!';
+          rarBan.textContent = 'SSR 등급 확정 연출!!';
           rarBan.style.background = 'linear-gradient(90deg, #ec4899, #eab308, #38bdf8)';
           rarBan.style.color = '#fff';
           rarBan.classList.remove('hidden');
@@ -3758,9 +3939,9 @@
         triggerGachaShockwave(animOv);
         animOv.classList.add('stage-zoom');
         core.className = 'altar-energy-core core-sr';
-        hdr.textContent = '✨ SR 등급 확정!! ✨';
+        hdr.textContent = 'SR 등급 확정!!';
         ring.classList.remove('hidden');
-        rarBan.textContent = '★★★☆☆ SR 등급 확정 연출!!';
+        rarBan.textContent = 'SR 등급 확정 연출!!';
         rarBan.style.background = 'linear-gradient(90deg, #d97706, #facc15)';
         rarBan.style.color = '#1c1917';
         rarBan.classList.remove('hidden');
@@ -3845,7 +4026,7 @@
                 <span style="font-size:0.76rem; font-weight:900; color:#fff; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${h.name}</span>
               </div>
               <div style="font-size:0.62rem; color:${item.isNew ? '#4ade80' : '#94a3b8'}; font-weight:800; margin-top:2px;">
-                ${item.isNew ? '🎉 신규 획득' : '🧩 중복 (조각 +1)'} · ${em.icon} ${h.theme || '신화'}
+                ${item.isNew ? '신규 획득' : '중복 (조각 +1)'} · ${em.icon} ${h.theme || '신화'}
               </div>
             </div>
             <div style="font-size:0.62rem; color:#94a3b8; text-align:right; white-space:nowrap;">${timeStr}</div>
@@ -3879,18 +4060,18 @@
           <span style="font-size:1.05rem; font-weight:900; color:#fde047;">${tier.icon} ${tier.name} 티어</span>
           <span style="font-size:0.74rem; color:#38bdf8; font-weight:900; margin-left:6px;">${save.arenaRp} RP</span>
         </div>
-        <span style="font-size:0.70rem; color:#4ade80; font-weight:900;">${save.arenaStreak > 0 ? `🔥 ${save.arenaStreak}연승 중!` : '연승 도전!'}</span>
+        <span style="font-size:0.70rem; color:#4ade80; font-weight:900;">${save.arenaStreak > 0 ? `${ICO.flame} ${save.arenaStreak}연승 중!` : '연승 도전!'}</span>
       </div>
       <div style="font-size:0.65rem; color:#94a3b8; margin-top:3px;">
-        ${nextTier ? `다음 승급 [${nextTier.icon} ${nextTier.name}]: ${nextTier.minRp} RP (승급 보상 🔮+${nextTier.promoGems})` : '👑 최고 등급 미식(MYTHIC) 달성!'}
+        ${nextTier ? `다음 승급 [${nextTier.icon} ${nextTier.name}]: ${nextTier.minRp} RP (승급 보상 ${ICO.gem}+${nextTier.promoGems})` : `${ICO.crown} 최고 등급 미식(MYTHIC) 달성!`}
       </div>
       <div class="arena-mission-bar">
-        <span>🎁 일일 아레나 3판 참여 (${Math.min(3, save.dailyPvpCount)}/3)</span>
+        <span>일일 아레나 3판 참여 (${Math.min(3, save.dailyPvpCount)}/3)</span>
         ${save.dailyPvpClaimed
-          ? `<span style="color:#4ade80; font-weight:900;">✅ 수령 완료</span>`
+          ? `<span style="color:#4ade80; font-weight:900;">${ICO.check} 수령 완료</span>`
           : (save.dailyPvpCount >= 3
-              ? `<button class="c-btn deck" style="flex:none; padding:4px 10px;" onclick="claimDailyPvpReward()">🔮 60개 받기!</button>`
-              : `<span style="color:#fde047; font-weight:900;">보상: 🔮 60개</span>`)}
+              ? `<button class="c-btn deck" style="flex:none; padding:4px 10px;" onclick="claimDailyPvpReward()">${ICO.gem} 60개 받기!</button>`
+              : `<span style="color:#fde047; font-weight:900;">보상: ${ICO.gem} 60개</span>`)}
       </div>
     `;
     document.getElementById('multiStatusTxt').textContent = '비슷한 랭크 자동 매칭 또는 친구 방 코드를 선택하세요';
@@ -3903,7 +4084,7 @@
     save.gems += 60;
     persist();
     openMultiArenaModal();
-    toast('🎁 일일 1:1 아레나 미션 보상: 신화석 +60개 획득!');
+    toast('일일 1:1 아레나 미션 보상: 신화석 +60개 획득!');
   };
 
   document.getElementById('btnOpenMulti').addEventListener('click', openMultiArenaModal);
@@ -3927,7 +4108,7 @@
     conn = c;
     conn.on('open', () => {
       clearTimeout(quickMatchTimer);
-      document.getElementById('multiStatusTxt').textContent = '✅ 실시간 유저 매칭 성사! 주사위로 선공 결정!';
+      document.getElementById('multiStatusTxt').textContent = '실시간 유저 매칭 성사! 주사위로 선공 결정!';
       const build = getSquadBuild();
       const tier = getTierByRp(save.arenaRp);
       conn.send({
@@ -3966,13 +4147,13 @@
       } else if (d.type === 'turn_attack') {
         onEnemyTurnComplete(d.dmg, d.freeze, d.isUlt, d.ultName);
       } else if (d.type === 'surrender') {
-        toast('🏳️ 상대방이 항복했습니다!');
+        toast('상대방이 항복했습니다!');
         finishBattle(true);
       }
     });
     conn.on('close', () => {
       if (inBattle && isMulti) {
-        toast('⚡ 상대방 연결이 끊어져 부전승 처리됩니다!');
+        toast('상대방 연결이 끊어져 부전승 처리됩니다!');
         finishBattle(true);
       }
     });
@@ -3983,7 +4164,7 @@
     const tier = getTierByRp(save.arenaRp);
     const tierQueueId = `myth-rank-q-${tier.id}-slot1`;
     const statusEl = document.getElementById('multiStatusTxt');
-    statusEl.textContent = `🔍 [${tier.icon} ${tier.name} 티어] 비슷한 랭크 실시간 상대를 찾는 중...`;
+    statusEl.textContent = `[${tier.icon} ${tier.name} 티어] 비슷한 랭크 실시간 상대를 찾는 중...`;
 
     peer = new Peer();
     peer.on('open', () => {
@@ -4055,7 +4236,7 @@
       const rAtk = chosenCloudRival.atk || build.totalAtk;
       const rName = chosenCloudRival.nickname || '랭커유저';
       const rTier = chosenCloudRival.tierName || `${tier.icon} ${tier.name}`;
-      toast(`⚔️ 실제 유저 [${rTier} ${rName}] 덱과 비동기 매칭!`);
+      toast(`실제 유저 [${rTier} ${rName}] 덱과 비동기 매칭!`);
       beginMatch(
         { mode: 'async_pvp', isAsyncRival: true },
         { heroId: rHero.id, maxHp: rHp, atk: rAtk, label: `${rTier} ${rName}` }
@@ -4078,7 +4259,7 @@
     const rivalAtk = Math.round(build.totalAtk * scaleFactor);
     const rivalRp = Math.max(800, save.arenaRp + Math.round((Math.random() - 0.45) * 90));
 
-    toast(`⚔️ [${tier.icon} ${tier.name}] ${rivalName} (${rivalRp} RP) 매칭 완료!`);
+    toast(`[${tier.icon} ${tier.name}] ${rivalName} (${rivalRp} RP) 매칭 완료!`);
     beginMatch(
       { mode: 'async_pvp', isAsyncRival: true },
       { heroId: rivalHero.id, maxHp: rivalHp, atk: rivalAtk, label: `${tier.icon} ${rivalName}` }
@@ -4093,7 +4274,7 @@
     document.getElementById('multiStatusTxt').textContent = `⏳ 친구 방 [${code}] 개설 완료 · 상대 입장 대기 중...`;
     peer.on('connection', c => bindP2p(c));
     peer.on('error', () => {
-      document.getElementById('multiStatusTxt').textContent = `⚠️ 이미 사용 중인 방 코드입니다. 입장하기를 누르거나 다른 코드를 입력하세요.`;
+      document.getElementById('multiStatusTxt').textContent = `이미 사용 중인 방 코드입니다. 입장하기를 누르거나 다른 코드를 입력하세요.`;
     });
   });
 
@@ -4102,7 +4283,7 @@
     const code = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase();
     peer = new Peer();
     isMultiHost = false;
-    document.getElementById('multiStatusTxt').textContent = `⚡ 친구 방 [${code}] 접속 중...`;
+    document.getElementById('multiStatusTxt').textContent = `친구 방 [${code}] 접속 중...`;
     peer.on('open', () => {
       const c = peer.connect('myth-turn-' + code, { reliable: true });
       bindP2p(c);
@@ -4189,9 +4370,9 @@
 
         let spCls = '';
         let spBadge = '';
-        if (cell.special === 'line') { spCls = 'sp-line'; spBadge = `<span class="sp-tag">⚡</span>`; }
-        else if (cell.special === 'bomb') { spCls = 'sp-bomb'; spBadge = `<span class="sp-tag">💣</span>`; }
-        else if (cell.special === 'nova') { spCls = 'sp-nova'; spBadge = `<span class="sp-tag">🌈</span>`; }
+        if (cell.special === 'line') { spCls = 'sp-line'; spBadge = `<span class="sp-tag">${ICO.bolt}</span>`; }
+        else if (cell.special === 'bomb') { spCls = 'sp-bomb'; spBadge = `<span class="sp-tag">${ICO.bomb}</span>`; }
+        else if (cell.special === 'nova') { spCls = 'sp-nova'; spBadge = `<span class="sp-tag">${ICO.nova}</span>`; }
 
         html += `<div class="tile ${spCls} ${dropCls} ${isSel ? 'sel' : ''} ${isPop ? 'pop' : ''} ${cell.frozen ? 'frozen' : ''}"
           data-r="${r}" data-c="${c}">${renderCuteBlockSVG(cell.type)}${spBadge}</div>`;
@@ -4222,7 +4403,7 @@
       sel = null;
       SFX.iceBreak();
       renderPuzzleBoard();
-      toast('🧊 얼음 블록 해제!');
+      toast('얼음 블록 해제!');
       return;
     }
 
@@ -4446,7 +4627,7 @@
       renderPuzzleBoard();
       if (!silent) {
         SFX.specialBomb();
-        toast('🔀 더 이상 깰 수 있는 블록이 없어 보드를 자동 재배열했습니다!');
+        toast('더 이상 깰 수 있는 블록이 없어 보드를 자동 재배열했습니다!');
         await sleep(320);
       }
     }
@@ -4589,6 +4770,7 @@
       }
 
       SFX.match(turnComboCount);
+      showBoardComboPopup(turnComboCount);
       if (res.matched.size >= 6) SFX.specialBomb();
       renderPuzzleBoard(res.matched);
       updateTurnHUD();
@@ -4673,8 +4855,8 @@
     const msgEl = document.getElementById('diceResultMsg');
     myDEl.classList.add('dice-rolling');
     enDEl.classList.add('dice-rolling');
-    myDEl.textContent = '🎲';
-    enDEl.textContent = '🎲';
+    myDEl.innerHTML = ICO.dice;
+    enDEl.innerHTML = ICO.dice;
     msgEl.textContent = '선공 / 후공 주사위를 굴리는 중...';
     SFX.dice();
     diceModal.classList.remove('hidden');
@@ -4692,13 +4874,13 @@
 
       if (iGoFirst) {
         if (enemy.hero.hasUlt) enemy.ult = 10;
-        msgEl.innerHTML = `🎉 <span style="color:#4ade80;">선공 당첨!</span> 먼저 퍼즐을 시작합니다!`;
+        msgEl.innerHTML = `<span style="color:#4ade80;">선공 당첨!</span> 먼저 퍼즐을 시작합니다!`;
       } else {
         if (ally.hero.hasUlt) {
           ally.ult = Math.min(100, ally.ult + 10);
-          msgEl.innerHTML = `⚡ <span style="color:#38bdf8;">후공 배정!</span> 보정으로 <b>필살기 게이지 +10%</b> 충전!`;
+          msgEl.innerHTML = `<span style="color:#38bdf8;">후공 배정!</span> 보정으로 <b>필살기 게이지 +10%</b> 충전!`;
         } else {
-          msgEl.innerHTML = `🛡️ <span style="color:#38bdf8;">후공 배정!</span> 상대 턴 종료 후 공격합니다!`;
+          msgEl.innerHTML = `<span style="color:#38bdf8;">후공 배정!</span> 상대 턴 종료 후 공격합니다!`;
         }
       }
 
@@ -4725,9 +4907,9 @@
     turnTimeLeft = totalSec;
 
     document.getElementById('boardLockMask').classList.add('hidden');
-    document.getElementById('txtTurnOwner').textContent = `🔥 내 퍼즐 턴 (${totalSec}초)! 블록을 드래그해 연쇄 폭파하세요!`;
+    document.getElementById('txtTurnOwner').textContent = `내 퍼즐 턴 (${totalSec}초)! 블록을 드래그해 연쇄 폭파하세요!`;
     document.getElementById('txtTurnOwner').style.color = '#4ade80';
-    document.getElementById('allyTurnBadge').textContent = '⚔️ 공격 턴';
+    document.getElementById('allyTurnBadge').innerHTML = `${ICO.sword} 공격 턴`;
     document.getElementById('enemyTurnBadge').textContent = '대기 중';
     renderPuzzleBoard();
     ensurePlayableBoard(false);
@@ -4754,7 +4936,7 @@
     while (resolving) await sleep(50);
 
     const finalDmg = Math.max(Math.round(ally.atk * 0.35), turnScoreDmg);
-    document.getElementById('txtTurnOwner').textContent = `⚡ 퍼즐 종료! 공격 준비 중... (${finalDmg.toLocaleString()} DMG)`;
+    document.getElementById('txtTurnOwner').textContent = `퍼즐 종료! 공격 준비 중... (${finalDmg.toLocaleString()} DMG)`;
     document.getElementById('txtTurnOwner').style.color = '#fde047';
     document.getElementById('boardLockMask').textContent = `⏱️ 퍼즐 종료! 누적 공격력 ${finalDmg.toLocaleString()} 집중 중...`;
     document.getElementById('boardLockMask').classList.remove('hidden');
@@ -4763,14 +4945,14 @@
     await sleep(850);
     if (!inBattle) return;
 
-    document.getElementById('boardLockMask').textContent = `💥 ${ally.hero.name.split(' ').pop()}의 일격!`;
-    await animateStrike(true, finalDmg, turnComboCount >= 3 ? `💥 ${turnComboCount}연쇄 -${finalDmg}` : `-${finalDmg}`);
+    document.getElementById('boardLockMask').textContent = `${ally.hero.name.split(' ').pop()}의 일격!`;
+    await animateStrike(true, finalDmg, turnComboCount >= 3 ? `${turnComboCount}연쇄 -${finalDmg}` : `-${finalDmg}`);
     enemy.hp = Math.max(0, enemy.hp - finalDmg);
 
     if (ally.links.regenPct > 0 && ally.hp < ally.maxHp) {
       const healAmt = Math.round(ally.maxHp * ally.links.regenPct);
       ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
-      toast(`💚 서포트 링크 효과: HP +${healAmt} 회복!`);
+      toast(`서포트 링크 효과: HP +${healAmt} 회복!`);
     }
     updateBattleBars();
 
@@ -4795,13 +4977,13 @@
     document.getElementById('boardLockMask').textContent = isMulti
       ? '⏳ 실시간 상대 유저의 10초 퍼즐 턴 진행 중...'
       : (activeBattleContext.isAsyncRival
-          ? '⚔️ 랭커 라이벌이 퍼즐 연쇄를 계산 중...'
-          : '🤖 상대가 퍼즐 에너지를 모으는 중...');
+          ? '랭커 라이벌이 퍼즐 연쇄를 계산 중...'
+          : '상대가 퍼즐 에너지를 모으는 중...');
     document.getElementById('boardLockMask').classList.remove('hidden');
-    document.getElementById('txtTurnOwner').textContent = '🛡️ 상대방의 퍼즐 턴! 방어 준비!';
+    document.getElementById('txtTurnOwner').innerHTML = `${ICO.shield} 상대방의 퍼즐 턴! 방어 준비!`;
     document.getElementById('txtTurnOwner').style.color = '#fb923c';
     document.getElementById('allyTurnBadge').textContent = '방어 중';
-    document.getElementById('enemyTurnBadge').textContent = '⚔️ 공격 턴';
+    document.getElementById('enemyTurnBadge').innerHTML = `${ICO.sword} 공격 턴`;
 
     const simSec = isMulti ? 10.0 : 3.4;
     let eSec = simSec;
@@ -4832,11 +5014,11 @@
     if (!inBattle) return;
     clearInterval(turnInterval);
 
-    document.getElementById('boardLockMask').textContent = `⚠️ ${enemy.name}의 공격 발동!`;
+    document.getElementById('boardLockMask').textContent = `${enemy.name}의 공격 발동!`;
     await sleep(450);
     if (!inBattle) return;
 
-    await animateStrike(false, dmg, isUlt ? `🔥 ${ultName} -${dmg}` : `-${dmg}`);
+    await animateStrike(false, dmg, isUlt ? `${ultName} -${dmg}` : `-${dmg}`);
     ally.hp = Math.max(0, ally.hp - dmg);
     updateBattleBars();
 
@@ -4847,7 +5029,7 @@
         if (grid[rr][cc]) grid[rr][cc].frozen = true;
       }
       renderPuzzleBoard();
-      toast(`🧊 상대 공격으로 블록 ${freezeCnt}칸이 빙결되었습니다!`);
+      toast(`상대 공격으로 블록 ${freezeCnt}칸이 빙결되었습니다!`);
     }
 
     if (ally.hp <= 0) {
@@ -4875,12 +5057,12 @@
     const stripBox = document.getElementById('cutinStripBox');
     const bannerContent = document.getElementById('cutinBannerContent');
 
-    document.getElementById('cutinTitle').textContent = `⚡ ${h.ult}!`;
+    document.getElementById('cutinTitle').textContent = `${h.ult}!`;
     document.getElementById('cutinDesc').textContent = h.ultDesc;
 
     if (h.cutinFrames === 2) {
       stripBox.classList.add('ssr-tier');
-      document.getElementById('cutinTierTag').textContent = '🌈 SSR MYTHIC STRIKE!!';
+      document.getElementById('cutinTierTag').textContent = 'SSR MYTHIC STRIKE!!';
       bannerContent.innerHTML = `<img src="images/${h.id}_cutin_1.png" class="cutin-strip-img" alt="" />`;
       cutin.classList.remove('hidden');
 
@@ -4893,7 +5075,7 @@
       await sleep(680);
     } else {
       stripBox.classList.remove('ssr-tier');
-      document.getElementById('cutinTierTag').textContent = '⚡ STRIKE SHOT!!';
+      document.getElementById('cutinTierTag').textContent = 'STRIKE SHOT!!';
       bannerContent.innerHTML = `<img src="images/${h.id}_cutin.png" class="cutin-strip-img" alt="" />`;
       cutin.classList.remove('hidden');
 
@@ -4904,7 +5086,7 @@
 
     const ultMult = h.rarity === 'SSR' ? 2.85 : 2.35;
     const ultBonus = Math.round(ally.atk * ultMult);
-    await animateStrike(true, ultBonus, `🔥 ${h.ult} -${ultBonus}`, true);
+    await animateStrike(true, ultBonus, `${h.ult} -${ultBonus}`, true);
 
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       if (grid[r][c]) grid[r][c].frozen = false;
@@ -4916,7 +5098,7 @@
     ally.hp = Math.min(ally.maxHp, ally.hp + Math.round(ally.maxHp * 0.2));
     updateBattleBars();
     updateTurnHUD();
-    toast(`🔥 STRIKE SHOT! 즉발 피해 ${ultBonus} & 빙결 모두 해제!`);
+    toast(`STRIKE SHOT! 즉발 피해 ${ultBonus} & 빙결 모두 해제!`);
     resolving = false;
 
     if (enemy.hp <= 0) {
@@ -4948,11 +5130,20 @@
     void defender.offsetWidth;
     defender.classList.add('hit-fx');
 
+    const targetX = isAllyAttacking ? '75%' : '25%';
     const slashVfx = document.createElement('div');
     slashVfx.className = 'slash-impact-vfx';
-    slashVfx.style.left = isAllyAttacking ? '75%' : '25%';
+    slashVfx.style.left = targetX;
     arena.appendChild(slashVfx);
-    setTimeout(() => slashVfx.remove(), 480);
+    const sc1 = document.createElement('div');
+    sc1.className = 'slash-cross-1';
+    sc1.style.left = targetX;
+    arena.appendChild(sc1);
+    const sc2 = document.createElement('div');
+    sc2.className = 'slash-cross-2';
+    sc2.style.left = targetX;
+    arena.appendChild(sc2);
+    setTimeout(() => { slashVfx.remove(); sc1.remove(); sc2.remove(); }, 480);
 
     const pop = document.createElement('div');
     pop.className = 'dmg-float';
@@ -4981,7 +5172,7 @@
     if (!ally.hero.hasUlt) {
       btn.classList.remove('ready');
       btn.classList.add('no-skill');
-      document.getElementById('txtUltTitle').textContent = `⚪ 전용 필살기 없음 (${ally.hero.rarity}등급)`;
+      document.getElementById('txtUltTitle').textContent = `전용 필살기 없음 (${ally.hero.rarity}등급)`;
       document.getElementById('txtUltPct').textContent = `-`;
       document.getElementById('txtTurnCharge').textContent = `누적 공격: ${turnScoreDmg}`;
       return;
@@ -4991,8 +5182,8 @@
     const ready = ally.ult >= 100 && isMyTurn;
     btn.classList.toggle('ready', ready);
     document.getElementById('txtUltTitle').textContent = ready
-      ? `🔥 [터치] STRIKE SHOT 발동!`
-      : `⚡ STRIKE SHOT: ${ally.hero.ult}`;
+      ? `[터치] STRIKE SHOT 발동!`
+      : `STRIKE SHOT: ${ally.hero.ult}`;
     document.getElementById('txtUltPct').textContent = `${Math.floor(ally.ult)}%`;
     document.getElementById('txtTurnCharge').textContent = `누적 공격: ${turnScoreDmg}`;
   }
@@ -5029,14 +5220,14 @@
           save.highestTierIdx = newTierIdx;
           save.gems += newTier.promoGems;
           persist();
-          promoMsg = `<br/><span style="color:#fde047; font-weight:900;">🎊 [${newTier.icon} ${newTier.name}] 최초 승급! 보너스 🔮+${newTier.promoGems}!</span>`;
+          promoMsg = `<br/><span style="color:#fde047; font-weight:900;">[${newTier.icon} ${newTier.name}] 최초 승급! 보너스 ${ICO.gem}+${newTier.promoGems}!</span>`;
         }
 
         title.textContent = '1:1 아레나 승리!';
         desc.innerHTML = `${activeBattleContext.mode === 'multi' ? '실시간 유저' : '랭커 라이벌'}를 제압했습니다! (${save.arenaStreak}연승)<br/>
-          <b>보상: 🏆 +${rpGain} RP (${save.arenaRp}) · 🔮 +${rGems} · 🪙 +${rGold}</b>
+          <b>보상: ${ICO.crown} +${rpGain} RP (${save.arenaRp}) · ${ICO.gem} +${rGems} · ${ICO.gold} +${rGold}</b>
           ${promoMsg}
-          ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">🎉 계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
+          ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
       } else {
         save.arenaStreak = 0;
         const rpLoss = 14;
@@ -5045,7 +5236,7 @@
         grantAccountExp(35);
         title.textContent = '아레나 석패...';
         desc.innerHTML = `아쉽게 패배했습니다. (참가 보상 지급)<br/>
-          <b>결과: 🏆 -${rpLoss} RP (${save.arenaRp}) · 🪙 +180 · EXP +35</b>`;
+          <b>결과: ${ICO.crown} -${rpLoss} RP (${save.arenaRp}) · ${ICO.gold} +180 · EXP +35</b>`;
       }
       cleanupPeerSafe();
     } else if (victory) {
@@ -5063,11 +5254,11 @@
         const rankedUp = grantAccountExp(adv.exp);
         title.textContent = '강림 퀘스트 클리어!';
         desc.innerHTML = `[${h.name}] 토벌에 성공했습니다!<br/>
-          <b>보상: 💎 초월석 +${stones} · 🪙 +${rGold} · EXP +${adv.exp}</b><br/>
+          <b>보상: ${ICO.stone} 초월석 +${stones} · ${ICO.gold} +${rGold} · EXP +${adv.exp}</b><br/>
           ${gotShard
-            ? `<span style="color:#f472b6; font-weight:900;">🎊 [10% 확률 당첨!] ${h.name} 조각 +1개 획득!</span>`
-            : `<span style="color:#94a3b8;">🧩 조각 드랍 실패 (드랍 확률 10%)</span>`}
-          ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">🎉 계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
+            ? `<span style="color:#f472b6; font-weight:900;">[10% 확률 당첨!] ${h.name} 조각 +1개 획득!</span>`
+            : `<span style="color:#94a3b8;">조각 드랍 실패 (드랍 확률 10%)</span>`}
+          ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
       } else {
         const st = ALL_STAGES[activeBattleContext.stageNo - 1] || ALL_STAGES[0];
         const firstClear = st.stageNo > save.maxClearedStage;
@@ -5078,16 +5269,18 @@
         save.gold += rGold;
         const rankedUp = grantAccountExp(st.exp);
         title.textContent = `STAGE ${st.stageNo} 클리어!`;
-        desc.innerHTML = `${firstClear ? '✨ 최초 클리어 보상 지급!' : '반복 클리어 보상 지급!'}<br/>
-          <b>보상: 🔮 +${rGems} · 🪙 +${rGold} · EXP +${st.exp}</b>
-          ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">🎉 계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
+        desc.innerHTML = `${firstClear ? '최초 클리어 보상 지급!' : '반복 클리어 보상 지급!'}<br/>
+          <b>보상: ${ICO.gem} +${rGems} · ${ICO.gold} +${rGold} · EXP +${st.exp}</b>
+          ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
       }
     } else {
       save.gold += 100;
       grantAccountExp(15);
       title.textContent = '퀘스트 실패...';
-      desc.innerHTML = `몬스터 박스에서 영웅을 강화하거나 서포트 덱을 재편성해 보세요!<br/>참가 보상: 🪙 골드 +100 · EXP +15`;
+      desc.innerHTML = `몬스터 박스에서 영웅을 강화하거나 서포트 덱을 재편성해 보세요!<br/>참가 보상: ${ICO.gold} 골드 +100 · EXP +15`;
     }
+    const crestEl = document.getElementById('endCrestImg');
+    if (crestEl) crestEl.classList.toggle('hidden', !victory);
     if (victory) { save.dailyBattleWins = (save.dailyBattleWins || 0) + 1; persist(); SFX.victory(); } else { SFX.defeat(); }
     document.getElementById('endModal').classList.remove('hidden');
   }
@@ -5132,12 +5325,13 @@
 
   document.getElementById('btnResetGuestData').addEventListener('click', () => {
     if (currentUser) {
-      toast('⚠️ 로그아웃 후 게스트 상태에서만 초기화할 수 있습니다.');
+      toast('로그아웃 후 게스트 상태에서만 초기화할 수 있습니다.');
       return;
     }
-    if (!confirm('현재 게스트 데이터를 초기화하고 소환권 20장으로 처음부터 다시 시작할까요?')) return;
-    localStorage.removeItem(SAVE_KEY);
-    location.reload();
+    showMythicConfirm('게스트 데이터 초기화', '현재 게스트 데이터를 초기화하고 소환권 20장으로 처음부터 다시 시작할까요?', () => {
+      localStorage.removeItem(SAVE_KEY);
+      location.reload();
+    });
   });
 
   syncStaminaRegen();
