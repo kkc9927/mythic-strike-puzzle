@@ -1,18 +1,48 @@
+const CACHE_NAME = 'mythic-offline-pack-v1';
 
-const CACHE_NAME = 'mythic-strike-cache-v1';
+const HERO_IDS = [
+  'uriel', 'zeus', 'athena', 'hades', 'poseidon',
+  'apollo', 'artemis', 'hermes', 'hephaestus', 'heracles', 'medusa',
+  'centaur', 'minotaur', 'cerberus', 'hydra', 'griffin',
+  'slime', 'goblin', 'skeleton', 'harpy', 'golem'
+];
 
-// 최초 설치 시 핵심 게임 파일 미리 다운로드
-const CORE_ASSETS = [
+const SSR_IDS = ['uriel', 'zeus', 'athena', 'hades', 'poseidon'];
+const SR_R_CUTIN_IDS = ['apollo', 'artemis', 'hermes', 'hephaestus', 'heracles', 'medusa', 'centaur'];
+
+const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './images/gacha_altar.png'
 ];
 
+HERO_IDS.forEach(id => {
+  PRECACHE_URLS.push(`./images/${id}_sprite.png`);
+  PRECACHE_URLS.push(`./images/${id}_transcend.png`);
+});
+SSR_IDS.forEach(id => {
+  PRECACHE_URLS.push(`./images/${id}_cutin_1.png`);
+  PRECACHE_URLS.push(`./images/${id}_cutin_2.png`);
+});
+SR_R_CUTIN_IDS.forEach(id => {
+  PRECACHE_URLS.push(`./images/${id}_cutin.png`);
+});
+
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS).catch(() => {}))
+    caches.open(CACHE_NAME).then(async cache => {
+      // Cache core shell first, then attempt all hero images individually (ignore missing optional transcend files)
+      await cache.addAll(['./', './index.html', './manifest.json']).catch(() => {});
+      await Promise.all(
+        PRECACHE_URLS.map(url =>
+          fetch(url).then(res => {
+            if (res && res.ok) return cache.put(url, res);
+          }).catch(() => {})
+        )
+      );
+    })
   );
 });
 
@@ -25,24 +55,25 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
-// 이미지 및 정적 파일은 스마트폰 내부 캐시에서 즉시 로드 (없으면 1회 다운로드 후 저장)
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Firebase 실시간 DB/인증 및 PeerJS 통신은 캐시하지 않고 실시간 네트워크 사용
+  // Keep Firebase Auth/DB and PeerJS multiplayer realtime
   if (req.url.includes('firebase') || req.url.includes('peerjs') || req.url.includes('googleapis')) {
     return;
   }
 
-  // 이미지는 스마트폰 내부 저장소 우선(Cache-First)으로 0.1초 즉시 로딩
+  // Serve images directly from local device storage first (0ms load, works offline)
   if (req.destination === 'image' || req.url.includes('/images/')) {
     event.respondWith(
-      caches.match(req).then(cached => {
+      caches.match(req, { ignoreSearch: true }).then(cached => {
         if (cached) return cached;
         return fetch(req).then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+          }
           return res;
         });
       })
@@ -50,14 +81,16 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // index.html 등은 온라인일 땐 최신 버전 확인, 오프라인일 땐 저장된 버전 실행
+  // App shell (index.html): Network-first when online to get patches, instant local fallback when offline
   event.respondWith(
     fetch(req)
       .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+        }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() => caches.match(req, { ignoreSearch: true }))
   );
 });
