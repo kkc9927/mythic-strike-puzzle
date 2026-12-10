@@ -973,7 +973,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.21 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.23 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1127,11 +1127,11 @@
       <div class="squad-overview-card" id="squadOverviewBox"></div>
       <div class="filter-row" id="rosterFilters">
         <button class="f-chip active" data-f="ALL">전체 (21)</button>
-        <button class="f-chip" data-f="USR">★5 USR (초월)</button>
-        <button class="f-chip" data-f="SSR">★4 SSR</button>
-        <button class="f-chip" data-f="SR">★3 SR</button>
-        <button class="f-chip" data-f="R">★2 R</button>
-        <button class="f-chip" data-f="N">★1 N</button>
+        <button class="f-chip" data-f="USR">5성 USR (초월)</button>
+        <button class="f-chip" data-f="SSR">4성 SSR</button>
+        <button class="f-chip" data-f="SR">3성 SR</button>
+        <button class="f-chip" data-f="R">2성 R</button>
+        <button class="f-chip" data-f="N">1성 N</button>
       </div>
       <div class="ms-box-grid" id="rosterGrid"></div>
     </div>
@@ -1809,90 +1809,90 @@
   // 1. ALL 21 HEROES & MONSTERS DATABASE
   // =========================================================================
   const HEROES = [
-    { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 밸런스형', rarity: 'SSR', theme: '천계', starsDisp: '★★★★☆', elem: 'fire', baseHp: 1490, baseAtk: 148,
+    { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 밸런스형', rarity: 'SSR', theme: '천계', starsDisp: '☆☆☆☆', elem: 'fire', baseHp: 1490, baseAtk: 148,
       sub: '#d97706', trim: '#ef4444', hasUlt: true, cutinFrames: 2,
       ult: '태양의 심판검', ultDesc: '공격력 320% 신성 화염 + 보드 전체 빙결 해제', transcendDesc: '태양의 대천사 각성: 화염 블록 데미지 +35% & 턴 시작 시 HP 4% 회복', transcendMod: {"elemBonus": {"fire": 0.35}, "regenPct": 0.04},
       subDesc: '화염 블록 데미지 +18% & 초기 필살 게이지 +10%', subMod: { elemBonus: { fire: 0.18 }, initUlt: 10 } },
-    { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '★★★★☆', elem: 'bolt', baseHp: 1380, baseAtk: 145,
+    { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'bolt', baseHp: 1380, baseAtk: 145,
       sub: '#0284c7', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
       ult: '케라우노스 천벌', ultDesc: '공격력 310% 뇌격 + 보드 십자 폭파', transcendDesc: '천공의 패왕 각성: 번개 블록 데미지 +35% & 전투 시작 게이지 +20%', transcendMod: {"elemBonus": {"bolt": 0.35}, "initUlt": 20},
       subDesc: '전투 시작 시 필살기 게이지 +18% 충전', subMod: { initUlt: 18 } },
-    { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '★★★★☆', elem: 'ice', baseHp: 1520, baseAtk: 130,
+    { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'ice', baseHp: 1520, baseAtk: 130,
       sub: '#ca8a04', trim: '#eab308', hasUlt: true, cutinFrames: 2,
       ult: '이지스의 성광', ultDesc: '공격력 275% 신성 일격 + HP 28% 회복', transcendDesc: '전쟁의 여신 각성: 팀 최대 HP +22% & 받는 피해 12% 감소', transcendMod: {"hpMult": 0.22, "dmgReduce": 0.12},
       subDesc: '매 내 턴 종료 시 최대 HP 5% 자동 회복', subMod: { regenPct: 0.05 } },
-    { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 파워형', rarity: 'SSR', theme: '그리스', starsDisp: '★★★★☆', elem: 'dark', baseHp: 1440, baseAtk: 142,
+    { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 파워형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'dark', baseHp: 1440, baseAtk: 142,
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
       ult: '타르타로스 심연', ultDesc: '공격력 295% 암흑 피해 + 상대 보드 3칸 빙결', transcendDesc: '명계의 지배자 각성: 암흑 블록 데미지 +30% & 3콤보 시 빙결 +2칸', transcendMod: {"elemBonus": {"dark": 0.3}, "extraFreeze": 2},
       subDesc: '3콤보 이상 달성 시 상대 블록 1칸 추가 빙결', subMod: { extraFreeze: 1 } },
-    { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 포격형', rarity: 'SSR', theme: '그리스', starsDisp: '★★★★☆', elem: 'ice', baseHp: 1560, baseAtk: 135,
+    { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 포격형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
       ult: '트라이던트 대격류', ultDesc: '공격력 285% 해일 강타 + 내 빙결 전부 해제', transcendDesc: '대해의 지배자 각성: 수속 블록 데미지 +35% & 팀 최대 HP +15%', transcendMod: {"elemBonus": {"ice": 0.35}, "hpMult": 0.15},
       subDesc: '수속 블록 데미지 +18% & 받는 피해 8% 감소', subMod: { elemBonus: { ice: 0.18 }, dmgReduce: 0.08 } },
 
-    { id: 'apollo', no: 'No.005', name: '태양의 신 아폴론', cat: '신 / 밸런스형', rarity: 'SR', theme: '그리스', starsDisp: '★★★☆☆', elem: 'fire', baseHp: 1180, baseAtk: 122,
+    { id: 'apollo', no: 'No.005', name: '태양의 신 아폴론', cat: '신 / 밸런스형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'fire', baseHp: 1180, baseAtk: 122,
       sub: '#dc2626', trim: '#facc15', hasUlt: true, cutinFrames: 1,
       ult: '헬리오스 플레어', ultDesc: '공격력 255% 태양광선 + HP 16% 회복', transcendDesc: '태양신 각성: 화염 블록 데미지 +28% & 턴 종료 HP 4% 회복', transcendMod: {"elemBonus": {"fire": 0.28}, "regenPct": 0.04},
       subDesc: '매 내 턴 종료 시 최대 HP 3% 자동 회복', subMod: { regenPct: 0.03 } },
-    { id: 'artemis', no: 'No.006', name: '달빛 사냥꾼 아르테미스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '★★★☆☆', elem: 'leaf', baseHp: 1140, baseAtk: 120,
+    { id: 'artemis', no: 'No.006', name: '달빛 사냥꾼 아르테미스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'leaf', baseHp: 1140, baseAtk: 120,
       sub: '#059669', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '은빛 유성우', ultDesc: '공격력 245% 관통 사격 + 무작위 5칸 폭파', transcendDesc: '달빛 사냥꾼 각성: 목속 블록 데미지 +28% & 콤보 배율 +25%', transcendMod: {"elemBonus": {"leaf": 0.28}, "comboBonus": 0.25},
       subDesc: '연쇄(콤보) 공격 배율 +15% 증가', subMod: { comboBonus: 0.15 } },
-    { id: 'hermes', no: 'No.007', name: '신속의 전령신 헤르메스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '★★★☆☆', elem: 'bolt', baseHp: 1100, baseAtk: 122,
+    { id: 'hermes', no: 'No.007', name: '신속의 전령신 헤르메스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'bolt', baseHp: 1100, baseAtk: 122,
       sub: '#b45309', trim: '#fef08a', hasUlt: true, cutinFrames: 1,
       ult: '케리케이온 질주', ultDesc: '공격력 240% 연속 타격 + 게이지 20% 반환', transcendDesc: '신속의 전령 각성: 번개 블록 데미지 +25% & 턴 제한시간 +1.2초', transcendMod: {"elemBonus": {"bolt": 0.25}, "extraTime": 1.2},
       subDesc: '내 퍼즐 제한 시간 +1.0초 연장', subMod: { extraTime: 1.0 } },
-    { id: 'hephaestus', no: 'No.008', name: '불꽃 대장장이 헤파이스토스', cat: '신 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '★★★☆☆', elem: 'fire', baseHp: 1220, baseAtk: 118,
+    { id: 'hephaestus', no: 'No.008', name: '불꽃 대장장이 헤파이스토스', cat: '신 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'fire', baseHp: 1220, baseAtk: 118,
       sub: '#7c2d12', trim: '#f97316', hasUlt: true, cutinFrames: 1,
       ult: '신화 대장간 폭발', ultDesc: '공격력 250% 용광로 망치 + 가로 1줄 폭파', transcendDesc: '대장장이 신 각성: 화염 블록 데미지 +30% & 팀 공격력 +12%', transcendMod: {"elemBonus": {"fire": 0.3}, "atkMult": 0.12},
       subDesc: '화염 블록 데미지 +14% 증가', subMod: { elemBonus: { fire: 0.14 } } },
-    { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '★★★☆☆', elem: 'fire', baseHp: 1280, baseAtk: 126,
+    { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'fire', baseHp: 1280, baseAtk: 126,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '네메아 사자 파쇄격', ultDesc: '공격력 270% 초강력 일격', transcendDesc: '불굴의 영웅 각성: 팀 최종 공격력 +22% & 최대 HP +12%', transcendMod: {"atkMult": 0.22, "hpMult": 0.12},
       subDesc: '팀 최종 공격력 +10% 추가 증폭', subMod: { atkMult: 0.10 } },
-    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 포격형', rarity: 'SR', theme: '그리스', starsDisp: '★★★☆☆', elem: 'dark', baseHp: 1120, baseAtk: 120,
+    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 포격형', rarity: 'SR', theme: '그리스', starsDisp: '☆☆☆', elem: 'dark', baseHp: 1120, baseAtk: 120,
       sub: '#15803d', trim: '#a855f7', hasUlt: true, cutinFrames: 1,
       ult: '석화의 마안', ultDesc: '공격력 235% 암흑 광선 + 상대 보드 3칸 빙결', transcendDesc: '석화의 여왕 각성: 암흑 블록 데미지 +28% & 3콤보 시 빙결 +1칸', transcendMod: {"elemBonus": {"dark": 0.28}, "extraFreeze": 1},
       subDesc: '암흑 블록 데미지 +14% 증가', subMod: { elemBonus: { dark: 0.14 } } },
 
-    { id: 'centaur', no: 'No.015', name: '숲의 기수 켄타우로스', cat: '수인 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '★★☆☆☆', elem: 'leaf', baseHp: 980, baseAtk: 102,
+    { id: 'centaur', no: 'No.015', name: '숲의 기수 켄타우로스', cat: '수인 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '☆☆', elem: 'leaf', baseHp: 980, baseAtk: 102,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '질풍 연사', ultDesc: '공격력 210% 정밀 화살', transcendDesc: '질풍의 기수 각성: 목속 블록 데미지 +24% & 콤보 배율 +15%', transcendMod: {"elemBonus": {"leaf": 0.24}, "comboBonus": 0.15},
       subDesc: '목속 블록 데미지 +12% 증가', subMod: { elemBonus: { leaf: 0.12 } } },
-    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 파워형', rarity: 'R', theme: '그리스', starsDisp: '★★☆☆☆', elem: 'fire', baseHp: 1050, baseAtk: 98,
+    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 파워형', rarity: 'R', theme: '그리스', starsDisp: '☆☆', elem: 'fire', baseHp: 1050, baseAtk: 98,
       sub: '#451a03', trim: '#f59e0b', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '미궁의 패자 각성: 팀 최대 HP +20% & 팀 공격력 +10%', transcendMod: {"hpMult": 0.2, "atkMult": 0.1},
       subDesc: '팀 최종 공격력 +7% 추가 증폭', subMod: { atkMult: 0.07 } },
-    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 스피드형', rarity: 'R', theme: '마계', starsDisp: '★★☆☆☆', elem: 'dark', baseHp: 1020, baseAtk: 104,
+    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 스피드형', rarity: 'R', theme: '마계', starsDisp: '☆☆', elem: 'dark', baseHp: 1020, baseAtk: 104,
       sub: '#0f172a', trim: '#ef4444', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '지옥의 파수견 각성: 암흑 블록 데미지 +24% & 초기 게이지 +15%', transcendMod: {"elemBonus": {"dark": 0.24}, "initUlt": 15},
       subDesc: '전투 시작 시 필살기 게이지 +10% 충전', subMod: { initUlt: 10 } },
-    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '★★☆☆☆', elem: 'leaf', baseHp: 1090, baseAtk: 96,
+    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '☆☆', elem: 'leaf', baseHp: 1090, baseAtk: 96,
       sub: '#14532d', trim: '#a3e635', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '불사의 히드라 각성: 목속 블록 데미지 +22% & 매 턴 HP 4% 재생', transcendMod: {"elemBonus": {"leaf": 0.22}, "regenPct": 0.04},
       subDesc: '매 내 턴 종료 시 최대 HP 2.5% 재생', subMod: { regenPct: 0.025 } },
-    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 스피드형', rarity: 'R', theme: '환수', starsDisp: '★★☆☆☆', elem: 'bolt', baseHp: 1000, baseAtk: 102,
+    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 스피드형', rarity: 'R', theme: '환수', starsDisp: '☆☆', elem: 'bolt', baseHp: 1000, baseAtk: 102,
       sub: '#d97706', trim: '#fde047', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '폭풍의 환수 각성: 번개 블록 데미지 +22% & 턴 시간 +0.9초', transcendMod: {"elemBonus": {"bolt": 0.22}, "extraTime": 0.9},
       subDesc: '내 퍼즐 제한 시간 +0.6초 연장', subMod: { extraTime: 0.6 } },
 
-    { id: 'slime', no: 'No.016', name: '푸른 초원 슬라임', cat: '슬라임 / 밸런스형', rarity: 'N', theme: '몬스터', starsDisp: '★☆☆☆☆', elem: 'ice', baseHp: 880, baseAtk: 78,
+    { id: 'slime', no: 'No.016', name: '푸른 초원 슬라임', cat: '슬라임 / 밸런스형', rarity: 'N', theme: '몬스터', starsDisp: '☆', elem: 'ice', baseHp: 880, baseAtk: 78,
       sub: '#0284c7', trim: '#bae6fd', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '킹 슬라임 각성: 받는 피해 14% 감소 & 팀 최대 HP +14%', transcendMod: {"dmgReduce": 0.14, "hpMult": 0.14},
       subDesc: '적에게 받는 피해 7% 감소', subMod: { dmgReduce: 0.07 } },
-    { id: 'goblin', no: 'No.017', name: '숲속 약탈자 고블린', cat: '아인 / 스피드형', rarity: 'N', theme: '몬스터', starsDisp: '★☆☆☆☆', elem: 'leaf', baseHp: 830, baseAtk: 84,
+    { id: 'goblin', no: 'No.017', name: '숲속 약탈자 고블린', cat: '아인 / 스피드형', rarity: 'N', theme: '몬스터', starsDisp: '☆', elem: 'leaf', baseHp: 830, baseAtk: 84,
       sub: '#15803d', trim: '#fde047', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고블린 로드 각성: 골드 획득 +35% & 팀 공격력 +12%', transcendMod: {"goldBonus": 0.35, "atkMult": 0.12},
       subDesc: '전투 승리 시 골드 획득량 +20% 증가', subMod: { goldBonus: 0.20 } },
-    { id: 'skeleton', no: 'No.018', name: '고대 묘지 스켈레톤', cat: '언데드 / 밸런스형', rarity: 'N', theme: '언데드', starsDisp: '★☆☆☆☆', elem: 'dark', baseHp: 850, baseAtk: 82,
+    { id: 'skeleton', no: 'No.018', name: '고대 묘지 스켈레톤', cat: '언데드 / 밸런스형', rarity: 'N', theme: '언데드', starsDisp: '☆', elem: 'dark', baseHp: 850, baseAtk: 82,
       sub: '#64748b', trim: '#cbd5e1', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '데스 나이트 각성: 암흑 블록 데미지 +20% & 초기 게이지 +12%', transcendMod: {"elemBonus": {"dark": 0.2}, "initUlt": 12},
       subDesc: '전투 시작 시 필살기 게이지 +6% 충전', subMod: { initUlt: 6 } },
-    { id: 'harpy', no: 'No.019', name: '절벽 새인간 하피', cat: '조인 / 스피드형', rarity: 'N', theme: '환수', starsDisp: '★☆☆☆☆', elem: 'bolt', baseHp: 820, baseAtk: 85,
+    { id: 'harpy', no: 'No.019', name: '절벽 새인간 하피', cat: '조인 / 스피드형', rarity: 'N', theme: '환수', starsDisp: '☆', elem: 'bolt', baseHp: 820, baseAtk: 85,
       sub: '#be185d', trim: '#fbcfe8', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '폭풍의 하피 각성: 번개 블록 데미지 +20% & 턴 시간 +0.8초', transcendMod: {"elemBonus": {"bolt": 0.2}, "extraTime": 0.8},
       subDesc: '내 퍼즐 제한 시간 +0.4초 연장', subMod: { extraTime: 0.4 } },
-    { id: 'golem', no: 'No.020', name: '이끼 낀 돌 골렘', cat: '광물 / 파워형', rarity: 'N', theme: '몬스터', starsDisp: '★☆☆☆☆', elem: 'fire', baseHp: 940, baseAtk: 76,
+    { id: 'golem', no: 'No.020', name: '이끼 낀 돌 골렘', cat: '광물 / 파워형', rarity: 'N', theme: '몬스터', starsDisp: '☆', elem: 'fire', baseHp: 940, baseAtk: 76,
       sub: '#475569', trim: '#38bdf8', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고대 수호 골렘 각성: 팀 최대 HP +22% & 받는 피해 10% 감소', transcendMod: {"hpMult": 0.22, "dmgReduce": 0.1},
       subDesc: '팀 최대 HP +8% 추가 증가', subMod: { hpMult: 0.08 } }
@@ -2049,17 +2049,17 @@
   const ADVENT_RAIDS = [
     {
       id: 'adv_medusa', heroId: 'medusa', title: '[강림] 석화의 여왕 메두사 토벌',
-      diffLabel: '상급+ · 초월석 1개 + 조각', hp: 5800, atk: 305, shardDrop: 2, stoneDrop: 1, needShards: 10, gold: 560, exp: 110, stamCost: 8,
+      diffLabel: '상급+ · 초월석 1개 · 조각 10%', hp: 5800, atk: 305, shardChance: 0.10, stoneDrop: 1, needShards: 3, gold: 560, exp: 110, stamCost: 8,
       gimmick: '매 턴 종료 시 보드 2칸 추가 빙결'
     },
     {
       id: 'adv_heracles', heroId: 'heracles', title: '[강림] 불굴의 반신 헤라클레스',
-      diffLabel: '초상급+ · 초월석 2개 + 조각', hp: 7900, atk: 385, shardDrop: 2, stoneDrop: 2, needShards: 10, gold: 820, exp: 150, stamCost: 8,
+      diffLabel: '초상급+ · 초월석 2개 · 조각 10%', hp: 7900, atk: 385, shardChance: 0.10, stoneDrop: 2, needShards: 3, gold: 820, exp: 150, stamCost: 8,
       gimmick: '강력한 단일 분쇄 강타 + 보드 1칸 빙결'
     },
     {
       id: 'adv_hades', heroId: 'hades', title: '[초절강림] 명계왕 하데스 강림',
-      diffLabel: '초절급+ · 초월석 3개 + 조각', hp: 11200, atk: 480, shardDrop: 3, stoneDrop: 3, needShards: 15, gold: 1450, exp: 210, stamCost: 8,
+      diffLabel: '초절급+ · 초월석 3개 · 조각 10%', hp: 11200, atk: 480, shardChance: 0.10, stoneDrop: 3, needShards: 4, gold: 1450, exp: 210, stamCost: 8,
       gimmick: '매 턴 1칸 & 필살기 피격 시 빙결 3칸 투하'
     }
   ];
@@ -2088,7 +2088,7 @@
   // =========================================================================
   // 5. PLAYER SAVE DATA & FIREBASE CLOUD SYNC ENGINE
   // =========================================================================
-  const SAVE_KEY = 'mythic_strike_puz_cloud_v17';
+  const SAVE_KEY = 'mythic_strike_puz_cloud_v18';
   const STAM_REGEN_SEC = 180;
 
   let save = {
@@ -2110,11 +2110,11 @@
     lastDailyDate: new Date().toDateString(),
     updatedAt: Date.now(),
     owned: {
-      slime:    { lv: 1, stars: 1, shards: 0, isNew: false },
-      goblin:   { lv: 1, stars: 1, shards: 0, isNew: false },
-      skeleton: { lv: 1, stars: 1, shards: 0, isNew: false },
-      harpy:    { lv: 1, stars: 1, shards: 0, isNew: false },
-      golem:    { lv: 1, stars: 1, shards: 0, isNew: false }
+      slime:    { lv: 1, awakenLv: 0, shards: 0, isNew: false },
+      goblin:   { lv: 1, awakenLv: 0, shards: 0, isNew: false },
+      skeleton: { lv: 1, awakenLv: 0, shards: 0, isNew: false },
+      harpy:    { lv: 1, awakenLv: 0, shards: 0, isNew: false },
+      golem:    { lv: 1, awakenLv: 0, shards: 0, isNew: false }
     },
     unownedShards: {},
     squad: ['goblin', 'slime', 'golem']
@@ -2493,9 +2493,11 @@
     return null;
   }
 
-  function formatStarBar(curStars, maxStars = 5) {
-    const c = Math.max(1, Math.min(maxStars, curStars));
-    return '★'.repeat(c) + '☆'.repeat(maxStars - c);
+  // Filled stars ('★') = awakened count (starts at 0), Empty stars ('☆') = remaining up to rarity's star count (1~5)
+  function formatStarBar(filledStars, totalStars) {
+    const t = Math.max(1, Math.min(5, totalStars));
+    const f = Math.max(0, Math.min(t, filledStars));
+    return '★'.repeat(f) + '☆'.repeat(t - f);
   }
 
   function getHeroStats(id) {
@@ -2503,20 +2505,28 @@
     const st = save.owned[id];
     const effRarity = (st && st.rarity) ? st.rarity : base.rarity;
     const isTranscended = !!(st && st.transcended);
-    const initStars = RARITY_BASE_STARS[effRarity] || 1;
-    const curStars = st ? Math.max(initStars, Math.min(5, st.stars || initStars)) : initStars;
-    const awakenSteps = Math.max(0, curStars - initStars);
+    const maxStars = RARITY_BASE_STARS[effRarity] || 1;
+    // `awakenLv` tracks colored/filled stars (0 up to maxStars). Migrate legacy `stars` cleanly.
+    let filledStars = 0;
+    if (st) {
+      if (typeof st.awakenLv === 'number') {
+        filledStars = Math.max(0, Math.min(maxStars, st.awakenLv));
+      } else {
+        filledStars = isTranscended ? maxStars : 0;
+      }
+    }
     const trMult = isTranscended ? 1.28 : 1.0;
-    const mult = (1 + (st ? st.lv - 1 : 0) * 0.14) * (1 + awakenSteps * 0.22) * trMult;
+    const mult = (1 + (st ? st.lv - 1 : 0) * 0.14) * (1 + filledStars * 0.22) * trMult;
     return {
       ...base,
       rarity: effRarity,
       baseRarity: base.rarity,
       transcended: isTranscended,
       lv: st ? st.lv : 1,
-      stars: curStars,
+      stars: filledStars,
+      maxStars: maxStars,
       shards: st ? (st.shards || 0) : (save.unownedShards[id] || 0),
-      starsVisual: formatStarBar(curStars, 5),
+      starsVisual: formatStarBar(filledStars, maxStars),
       hp: Math.round(base.baseHp * mult),
       atk: Math.round(base.baseAtk * mult)
     };
@@ -2633,17 +2643,16 @@
 
   window.unlockHeroWithShards = function(heroId, needShards) {
     const cur = save.unownedShards[heroId] || 0;
-    if (cur < needShards) { toast('조각이 부족합니다!'); return; }
     const hRef = HEROES.find(x => x.id === heroId);
-    const initStars = RARITY_BASE_STARS[hRef?.rarity] || 1;
-    save.unownedShards[heroId] = cur - needShards;
-    save.owned[heroId] = { lv: 1, stars: initStars, shards: save.unownedShards[heroId], isNew: true };
+    const req = needShards || (RARITY_BASE_STARS[hRef?.rarity] || 1);
+    if (cur < req) { toast(`해금 조각이 부족합니다! (${cur}/${req}개)`); return; }
+    save.unownedShards[heroId] = cur - req;
+    save.owned[heroId] = { lv: 1, awakenLv: 0, shards: save.unownedShards[heroId], isNew: true };
     delete save.unownedShards[heroId];
     persist();
     renderAdventList();
     renderRosterGrid();
-    const h = HEROES.find(x => x.id === heroId);
-    toast(`🎉 [${h.name}] 조각 소환 완료!`);
+    toast(`🎉 [${hRef.name}] 조각 ${req}개로 해금 완료!`);
   };
 
   function toast(msg) {
@@ -2756,26 +2765,27 @@
     box.innerHTML = ADVENT_RAIDS.map(adv => {
       const h = HEROES.find(x => x.id === adv.heroId);
       const isOwned = !!save.owned[adv.heroId];
+      const reqUnlock = RARITY_BASE_STARS[h.rarity] || adv.needShards;
       const curShards = isOwned ? save.owned[adv.heroId].shards : (save.unownedShards[adv.heroId] || 0);
-      const pct = Math.min(100, (curShards / adv.needShards) * 100);
+      const pct = Math.min(100, (curShards / reqUnlock) * 100);
 
       return `<div class="advent-card">
         <div>${renderCharacterArtSVG(h, 76, true)}</div>
         <div class="advent-info">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.66rem; color:#fde047; font-weight:900;">${h.starsDisp}</span>
+            <span style="font-size:0.66rem; color:#fde047; font-weight:900;">${h.starsDisp} (${reqUnlock}성)</span>
             <span style="font-size:0.64rem; color:#f472b6; font-weight:800;">${adv.diffLabel}</span>
           </div>
           <div style="font-size:0.84rem; font-weight:900; color:#fde047; margin-top:3px;">${adv.title}</div>
           <div style="font-size:0.66rem; color:#cbd5e1; margin-top:2px;">기믹: ${adv.gimmick}</div>
           <div style="font-size:0.65rem; color:#7dd3fc; margin-top:4px;">
-            던전 조각: <b>${curShards} / ${adv.needShards}개</b> ${isOwned ? '(보유중 · 각성재료)' : '(모으면 확정 소환!)'}
+            ${isOwned ? `보유 각성 조각: <b>${curShards}개</b> (조각 1개당 별 +1 각성)` : `미보유 해금 조각: <b>${curShards} / ${reqUnlock}개</b> (${reqUnlock}성 성급만큼 모으면 해금!)`}
           </div>
           <div class="shard-bar"><div class="shard-fill" style="width:${pct}%"></div></div>
           <div style="display:flex; gap:6px; margin-top:6px;">
-            <button class="c-btn" onclick="startAdventRaid('${adv.id}')">⚔️ 토벌 (⚡${adv.stamCost} · 💎초월석+${adv.stoneDrop} · 조각+${adv.shardDrop})</button>
-            ${!isOwned && curShards >= adv.needShards
-              ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${adv.heroId}', ${adv.needShards})">✨ 확정 소환!</button>`
+            <button class="c-btn" onclick="startAdventRaid('${adv.id}')">⚔️ 토벌 (⚡${adv.stamCost} · 💎초월석+${adv.stoneDrop} · 조각 10%)</button>
+            ${!isOwned && curShards >= reqUnlock
+              ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${adv.heroId}', ${reqUnlock})">✨ 조각 해금!</button>`
               : ''}
           </div>
         </div>
@@ -2844,7 +2854,7 @@
       const h = getHeroStats(base.id);
       const em = ELEM_META[base.elem] || ELEM_META.fire;
       const sqIdx = save.squad.indexOf(base.id);
-      const isKiwami = owned && owned.stars >= 5;
+      const isKiwami = owned && h.transcended;
 
       let ribbonHTML = '';
       if (sqIdx === 0) ribbonHTML = `<div class="ms-tile-ribbon rib-main">메인중</div>`;
@@ -2855,9 +2865,9 @@
         <div class="ms-tile-elem" style="background:${em.bg};">${em.icon}</div>
         ${ribbonHTML}
         ${renderMSBoxPortraitSVG(h)}
-        ${owned ? `<div class="ms-tile-luck">${h.stars}★</div>` : ''}
+        ${owned ? `<div class="ms-tile-luck" style="width:auto; padding:0 3px; border-radius:4px;">${h.stars}/${h.maxStars}★</div>` : ''}
         <div class="ms-tile-lv ${isKiwami ? 'max-kiwami' : ''}">
-          ${owned ? (isKiwami ? '★5 MAX' : 'LV' + h.lv) : '미보유'}
+          ${owned ? (isKiwami ? 'USR MAX' : 'LV' + h.lv) : '미보유'}
         </div>
       </div>`;
     }).join('');
@@ -2874,9 +2884,10 @@
     const em = ELEM_META[h.elem] || ELEM_META.fire;
     const sqIdx = save.squad.indexOf(id);
     const lvCost = h.lv * 150;
-    const isMaxStar = h.stars >= 5;
+    const isMaxStar = h.stars >= h.maxStars;
     const shNeed = SHARDS_PER_STAR;
     const unownedSh = save.unownedShards[id] || 0;
+    const unlockNeed = RARITY_BASE_STARS[h.baseRarity] || 1;
     const isTranscendableHero = (h.baseRarity === 'SSR');
     const nextRar = getNextRarity(h.rarity);
     const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
@@ -2933,7 +2944,7 @@
       <div class="ms-ability-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:#fde047; font-weight:900;">
           <span>테마/유형: [${h.theme || '신화'}] ${h.cat}</span>
-          <span>${owned ? (isMaxStar ? `★5 최고 각성 완료 (보유 조각 ${h.shards}개)` : `각성 조각: ${h.shards} / ${shNeed}개`) : `미보유 (조각 ${unownedSh}개)`}</span>
+          <span>${owned ? (isMaxStar ? `전체 별 각성 완료 (${h.starsVisual} · 보유 조각 ${h.shards}개)` : `각성 조각: ${h.shards} / ${shNeed}개 (${h.stars}/${h.maxStars}성)`) : `미보유 (해금 조각: ${unownedSh} / ${unlockNeed}개)`}</span>
         </div>
 
         ${isTranscendableHero ? `
@@ -2961,13 +2972,15 @@
 
         <div style="display:flex; gap:5px; margin-top:2px;">
           <button class="c-btn" onclick="doLevelUp('${id}')" ${!owned || save.gold < lvCost ? 'disabled' : ''}>⬆️ 강화 (${lvCost}G)</button>
-          ${!isMaxStar
-            ? `<button class="c-btn awaken" onclick="doAwaken('${id}')" ${!owned || h.shards < shNeed ? 'disabled' : ''}>🌟 각성 (${shNeed}조각 → ★${h.stars + 1})</button>`
-            : (isTranscendableHero
-                ? (nextRar
-                    ? `<button class="c-btn awaken" style="background:linear-gradient(180deg,#d97706,#991b1b); border-color:#fde047;" onclick="doTranscend('${id}')" ${!canTranscend ? 'disabled' : ''}>👑 USR 초월 (💎${save.transcendStones || 0}/${stoneCost})</button>`
-                    : `<button class="c-btn awaken" disabled>👑 USR 최고 초월 완료</button>`)
-                : `<button class="c-btn awaken" disabled>👑 ★5 최고 각성 완료</button>`)}
+          ${!owned
+            ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${id}', ${unlockNeed}); openHeroDetail('${id}');" ${unownedSh < unlockNeed ? 'disabled' : ''}>✨ 조각 해금 (${unownedSh}/${unlockNeed}개)</button>`
+            : (!isMaxStar
+                ? `<button class="c-btn awaken" onclick="doAwaken('${id}')" ${h.shards < shNeed ? 'disabled' : ''}>🌟 각성 (${shNeed}조각 → ${h.stars + 1}/${h.maxStars}★)</button>`
+                : (isTranscendableHero
+                    ? (nextRar
+                        ? `<button class="c-btn awaken" style="background:linear-gradient(180deg,#d97706,#991b1b); border-color:#fde047;" onclick="doTranscend('${id}')" ${!canTranscend ? 'disabled' : ''}>👑 USR 초월 (💎${save.transcendStones || 0}/${stoneCost})</button>`
+                        : `<button class="c-btn awaken" disabled>👑 USR 최고 초월 완료</button>`)
+                    : `<button class="c-btn awaken" disabled>👑 ${h.maxStars}성 각성 완료</button>`))}
         </div>
         <div style="display:flex; gap:5px; margin-top:2px;">
           <button class="c-btn deck" onclick="assignSquadSlot('${id}', 0)" ${!owned || sqIdx === 0 ? 'disabled' : ''}>
@@ -3004,17 +3017,20 @@
     const st = save.owned[id];
     if (!st) return;
     const h = getHeroStats(id);
-    if (h.stars >= 5) { toast(h.baseRarity === 'SSR' ? '👑 ★5 달성! 초월석 8개로 USR 초월이 가능합니다.' : '👑 이미 최고 ★5 각성에 도달했습니다!'); return; }
+    if (h.stars >= h.maxStars) {
+      toast(h.baseRarity === 'SSR' && !h.transcended ? '👑 모든 별 각성 완료! 초월석 8개로 USR 초월이 가능합니다.' : '👑 이미 모든 별 각성을 완료했습니다!');
+      return;
+    }
     const need = SHARDS_PER_STAR;
     if ((st.shards || 0) < need) { toast(`각성 조각이 부족합니다! (필요: ${need}개)`); return; }
     st.shards -= need;
-    st.stars = h.stars + 1;
+    st.awakenLv = h.stars + 1;
     persist();
     renderRosterGrid();
     renderHomeLobby();
     openHeroDetail(id);
     SFX.upgrade();
-    toast(`🌟 별 각성 성공! ${formatStarBar(st.stars, 5)} (★${st.stars})`);
+    toast(`🌟 별 각성 성공! ${formatStarBar(st.awakenLv, h.maxStars)} (${st.awakenLv}/${h.maxStars}성)`);
   };
 
   window.doTranscend = function(id) {
@@ -3022,7 +3038,7 @@
     if (!st) return;
     const h = getHeroStats(id);
     if (h.baseRarity !== 'SSR') { toast('초월은 SSR 등급 영웅만 가능합니다!'); return; }
-    if (h.stars < 5) { toast('먼저 ★5까지 각성을 완료해 주세요!'); return; }
+    if (h.stars < h.maxStars) { toast('먼저 4성(★★★★)까지 모든 별 각성을 완료해 주세요!'); return; }
     const nextRar = getNextRarity(h.rarity);
     if (!nextRar) { toast('이미 최고 등급(USR)입니다!'); return; }
     const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
@@ -3033,13 +3049,13 @@
     save.transcendStones -= stoneCost;
     st.rarity = nextRar;
     st.transcended = true;
-    st.stars = RARITY_BASE_STARS[nextRar] || 5;
+    st.awakenLv = RARITY_BASE_STARS[nextRar] || 5;
     persist();
     renderRosterGrid();
     renderHomeLobby();
     openHeroDetail(id);
     SFX.transcend();
-    toast(`👑 [${h.name}] ${nextRar} 등급 초월 성공! 일러스트 진화 & 특수능력 개방!`);
+    toast(`👑 [${h.name}] ${nextRar} 등급 초월 성공! (★★★★★) 일러스트 진화 & 특수능력 개방!`);
   };
 
   window.assignSquadSlot = function(id, targetSlot) {
@@ -3104,17 +3120,16 @@
       else if (h.rarity === 'SR' && bestTier !== 'SSR') bestTier = 'SR';
 
       const isNew = !save.owned[h.id];
-      const initStars = RARITY_BASE_STARS[h.rarity] || 1;
+      const maxSt = RARITY_BASE_STARS[h.rarity] || 1;
       if (isNew) {
         const carryShards = save.unownedShards[h.id] || 0;
         delete save.unownedShards[h.id];
-        save.owned[h.id] = { lv: 1, stars: initStars, shards: carryShards, isNew: true };
-        pulled.push({ h, statusText: `🎉 신규 획득! (${formatStarBar(initStars, 5)})`, isNew: true });
+        save.owned[h.id] = { lv: 1, awakenLv: 0, shards: carryShards, isNew: true };
+        pulled.push({ h, statusText: `🎉 신규 획득! (${formatStarBar(0, maxSt)})`, isNew: true });
       } else {
-        const dupShards = initStars;
-        save.owned[h.id].shards = (save.owned[h.id].shards || 0) + dupShards;
+        save.owned[h.id].shards = (save.owned[h.id].shards || 0) + 1;
         save.gold += 200;
-        pulled.push({ h, statusText: `🧩 ${initStars}성 중복! 각성 조각 +${dupShards}개 (보유 ${save.owned[h.id].shards}개)`, isNew: false });
+        pulled.push({ h, statusText: `🧩 중복! 각성 조각 +1개 (보유 ${save.owned[h.id].shards}개)`, isNew: false });
       }
     }
     persist();
@@ -4267,12 +4282,18 @@
         const rGold = Math.round(adv.gold * goldMult);
         const stones = adv.stoneDrop || 1;
         save.transcendStones = (save.transcendStones || 0) + stones;
-        addSpecialDungeonShards(adv.heroId, adv.shardDrop);
+        const gotShard = Math.random() < (adv.shardChance || 0.10);
+        if (gotShard) {
+          addSpecialDungeonShards(adv.heroId, 1);
+        }
         save.gold += rGold;
         const rankedUp = grantAccountExp(adv.exp);
         title.textContent = '강림 퀘스트 클리어!';
         desc.innerHTML = `[${h.name}] 토벌에 성공했습니다!<br/>
-          <b>보상: 💎 초월석 +${stones} · 🧩 조각 +${adv.shardDrop} · 🪙 +${rGold} · EXP +${adv.exp}</b>
+          <b>보상: 💎 초월석 +${stones} · 🪙 +${rGold} · EXP +${adv.exp}</b><br/>
+          ${gotShard
+            ? `<span style="color:#f472b6; font-weight:900;">🎊 [10% 확률 당첨!] ${h.name} 조각 +1개 획득!</span>`
+            : `<span style="color:#94a3b8;">🧩 조각 드랍 실패 (드랍 확률 10%)</span>`}
           ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">🎉 계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
       } else {
         const st = ALL_STAGES[activeBattleContext.stageNo - 1] || ALL_STAGES[0];
