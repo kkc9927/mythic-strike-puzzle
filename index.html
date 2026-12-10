@@ -12,7 +12,9 @@
 <link rel="manifest" href="manifest.json" />
 <script>
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.getRegistrations().then(regs => {
+      regs.forEach(r => r.unregister());
+    }).catch(() => {});
   }
 </script>
 
@@ -1150,7 +1152,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.40 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.42 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1622,9 +1624,9 @@
     const assetUrls = [
       './', './index.html', './manifest.json', './images/title_bg.png', './images/gacha_altar.png',
       './images/map_ch1.png', './images/map_ch2.png', './images/map_ch3.png', './images/map_ch4.png', './images/map_ch5.png',
-      './audio/bgm_title.mp3', './audio/bgm_lobby.mp3', './audio/bgm_battle.mp3',
-      './audio/sfx_match.wav', './audio/sfx_hit.wav',
-      './audio/sfx_ult.wav', './audio/sfx_gacha.wav', './audio/sfx_victory.wav'
+      './Audio/bgm_title.mp3', './Audio/bgm_lobby.mp3', './Audio/bgm_battle.mp3',
+      './Audio/sfx_match.wav', './Audio/sfx_hit.wav',
+      './Audio/sfx_ult.wav', './Audio/sfx_gacha.wav', './Audio/sfx_victory.wav'
     ];
     HEROES.forEach(h => {
       assetUrls.push(`images/${h.id}_sprite.png`);
@@ -1641,7 +1643,7 @@
 
     if ('caches' in window) {
       try {
-        const cache = await caches.open('mythic-offline-pack-v40');
+        const cache = await caches.open('mythic-offline-pack-v42');
         // Always refresh index.html when online so latest balance patches apply immediately
         try {
           const freshHtml = await fetch('./index.html', { cache: 'no-cache' });
@@ -1818,9 +1820,9 @@
     let activeBgmEl = null;
 
     const bgmUrls = {
-      title: 'audio/bgm_title.mp3?v=40',
-      lobby: 'audio/bgm_lobby.mp3?v=40',
-      battle: 'audio/bgm_battle.mp3?v=40'
+      title: './Audio/bgm_title.mp3?v=41',
+      lobby: './Audio/bgm_lobby.mp3?v=41',
+      battle: './Audio/bgm_battle.mp3?v=41'
     };
     const bgmTracks = {
       title: new Audio(),
@@ -1828,40 +1830,45 @@
       battle: new Audio()
     };
     const bgmLoadState = { title: 'loading', lobby: 'loading', battle: 'loading' };
+    const bgmErrorReason = { title: '', lobby: '', battle: '' };
 
     Object.entries(bgmUrls).forEach(([mode, url]) => {
       const a = bgmTracks[mode];
       a.loop = true;
-      a.volume = 0.58;
-      // Fetch as Blob URL to bypass Android Chrome / Service Worker HTTP Range (206) streaming bugs!
-      fetch(url, { cache: 'no-cache' })
+      a.volume = 0.65;
+      a.preload = 'auto';
+      fetch(url, { cache: 'reload' })
         .then(res => {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.blob();
         })
         .then(blob => {
+          if (!blob || blob.size < 100) throw new Error('빈 파일');
           a.src = URL.createObjectURL(blob);
           bgmLoadState[mode] = 'ready';
           if (currentBgmMode === mode && !muted && !document.hidden) {
             tryPlayActiveBgm();
           }
         })
-        .catch(() => {
-          // Fallback to direct path if fetch blocked
+        .catch(err => {
+          bgmErrorReason[mode] = err.message || '로드실패';
           a.src = url;
           bgmLoadState[mode] = 'direct';
           a.addEventListener('error', () => {
             bgmLoadState[mode] = 'missing';
+            if (currentBgmMode === mode) {
+              toast(`⚠️ Audio/bgm_${mode}.mp3 파일을 찾을 수 없습니다 (${bgmErrorReason[mode]})`);
+            }
           }, { once: true });
         });
     });
 
     const sfxPaths = {
-      match: 'audio/sfx_match.wav',
-      hit: 'audio/sfx_hit.wav',
-      ult: 'audio/sfx_ult.wav',
-      gacha: 'audio/sfx_gacha.wav',
-      victory: 'audio/sfx_victory.wav'
+      match: 'Audio/sfx_match.wav',
+      hit: 'Audio/sfx_hit.wav',
+      ult: 'Audio/sfx_ult.wav',
+      gacha: 'Audio/sfx_gacha.wav',
+      victory: 'Audio/sfx_victory.wav'
     };
     const sfxReady = {};
     Object.entries(sfxPaths).forEach(([key, src]) => {
@@ -2009,11 +2016,17 @@
         try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
         updateMuteIcon();
         if (muted) {
-            if (activeBgmEl) activeBgmEl.pause();
+          if (activeBgmEl) activeBgmEl.pause();
+          toast('🔇 사운드 OFF');
         } else {
           ensureCtx();
           tryPlayActiveBgm();
           this.click();
+          if (currentBgmMode !== 'none' && bgmLoadState[currentBgmMode] === 'missing') {
+            toast(`⚠️ Audio/bgm_${currentBgmMode}.mp3 없음 (${bgmErrorReason[currentBgmMode]})`);
+          } else {
+            toast('🔊 사운드 ON');
+          }
         }
       },
       setBgm,
