@@ -973,7 +973,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.23 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.24 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1142,7 +1142,7 @@
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
       <strong style="font-size:0.88rem; color:#e879f9;">🔮 신화 소환 제단</strong>
-      <span style="font-size:0.70rem; color:#fde047;">SSR 5% · SR 10%</span>
+      <button class="c-btn" style="flex:none; padding:4px 9px; font-size:0.68rem; background:linear-gradient(135deg,#7e22ce,#4c1d95); border-color:#e879f9;" onclick="openGachaHistoryModal()">📜 소환 이력</button>
     </div>
     <div class="scroll-area">
       <div class="hatcher-stage">
@@ -1297,6 +1297,20 @@
         <div style="padding:20px; color:#94a3b8; font-size:0.78rem;">랭킹 데이터를 불러오는 중...</div>
       </div>
       <button class="back-btn" style="width:100%; padding:9px;" onclick="document.getElementById('leaderboardModal').classList.add('hidden')">닫기</button>
+    </div>
+  </div>
+
+  <!-- GACHA SUMMON HISTORY MODAL -->
+  <div id="gachaHistoryModal" class="modal-overlay hidden">
+    <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
+      <div style="font-size:1.12rem; font-weight:900; color:#e879f9; margin-bottom:4px;">📜 신화 소환 기록 (최근 100회)</div>
+      <div id="gachaHistorySummary" style="font-size:0.68rem; color:#cbd5e1; background:#0b0e17; border:1px solid #334155; border-radius:9px; padding:6px 8px; margin-bottom:8px;">
+        누적 소환: 0회 · SSR 0 · SR 0 · R 0 · N 0
+      </div>
+      <div id="gachaHistoryList" style="flex:1; overflow-y:auto; max-height:52dvh; padding-right:2px; margin-bottom:10px;">
+        <div style="padding:20px; color:#94a3b8; font-size:0.78rem;">소환 기록이 없습니다.</div>
+      </div>
+      <button class="back-btn" style="width:100%; padding:9px;" onclick="document.getElementById('gachaHistoryModal').classList.add('hidden')">닫기</button>
     </div>
   </div>
 
@@ -1509,7 +1523,7 @@
     if (splashEl && !splashEl.classList.contains('hidden')) return;
 
     // 1. Check if any modal or detail sheet is open -> close it
-    const openModals = ['detailModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
+    const openModals = ['detailModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
     for (const mid of openModals) {
       const mEl = document.getElementById(mid);
       if (mEl && !mEl.classList.contains('hidden')) {
@@ -2117,6 +2131,7 @@
       golem:    { lv: 1, awakenLv: 0, shards: 0, isNew: false }
     },
     unownedShards: {},
+    gachaHistory: [],
     squad: ['goblin', 'slime', 'golem']
   };
 
@@ -2137,6 +2152,7 @@
         if (!save.nickname) save.nickname = '신화도전자';
         if (typeof save.summonTickets !== 'number') save.summonTickets = 0;
         if (typeof save.transcendStones !== 'number') save.transcendStones = 0;
+        if (!Array.isArray(save.gachaHistory)) save.gachaHistory = [];
       }
     }
   } catch (e) {}
@@ -2713,6 +2729,7 @@
     document.getElementById('staminaModal').classList.add('hidden');
     document.getElementById('accountModal').classList.add('hidden');
     document.getElementById('leaderboardModal').classList.add('hidden');
+    document.getElementById('gachaHistoryModal').classList.add('hidden');
   };
 
   let selectedChapter = 0;
@@ -3131,6 +3148,16 @@
         save.gold += 200;
         pulled.push({ h, statusText: `🧩 중복! 각성 조각 +1개 (보유 ${save.owned[h.id].shards}개)`, isNew: false });
       }
+      if (!Array.isArray(save.gachaHistory)) save.gachaHistory = [];
+      save.gachaHistory.unshift({
+        heroId: h.id,
+        rarity: h.rarity,
+        isNew,
+        ts: Date.now()
+      });
+      if (save.gachaHistory.length > 100) {
+        save.gachaHistory.length = 100;
+      }
     }
     persist();
 
@@ -3233,6 +3260,49 @@
     parent.appendChild(s);
     setTimeout(() => s.remove(), 750);
   }
+
+  window.openGachaHistoryModal = function() {
+    const hist = Array.isArray(save.gachaHistory) ? save.gachaHistory : [];
+    const counts = { SSR: 0, SR: 0, R: 0, N: 0, USR: 0 };
+    hist.forEach(item => {
+      if (counts[item.rarity] !== undefined) counts[item.rarity]++;
+    });
+    const sumEl = document.getElementById('gachaHistorySummary');
+    sumEl.innerHTML = `최근 기록 <b>${hist.length}회</b> · <span style="color:#f472b6; font-weight:900;">SSR ${counts.SSR}</span> · <span style="color:#fde047; font-weight:900;">SR ${counts.SR}</span> · <span style="color:#38bdf8;">R ${counts.R}</span> · N ${counts.N}`;
+
+    const listEl = document.getElementById('gachaHistoryList');
+    if (hist.length === 0) {
+      listEl.innerHTML = `<div style="padding:24px; color:#94a3b8; font-size:0.78rem;">아직 소환한 기록이 없습니다. 소환 제단에서 카드를 소환해 보세요!</div>`;
+    } else {
+      listEl.innerHTML = hist.map((item, idx) => {
+        const h = HEROES.find(x => x.id === item.heroId) || HEROES[0];
+        const em = ELEM_META[h.elem] || ELEM_META.fire;
+        const rarColor = item.rarity === 'SSR' ? '#f472b6' : (item.rarity === 'SR' ? '#fde047' : (item.rarity === 'R' ? '#38bdf8' : '#94a3b8'));
+        const borderCol = item.rarity === 'SSR' ? '#f472b6' : (item.rarity === 'SR' ? '#eab308' : '#334155');
+        const dt = new Date(item.ts || Date.now());
+        const timeStr = `${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+        return `
+          <div class="lb-row" style="border-color:${borderCol}; cursor:pointer;" onclick="openHeroDetail('${h.id}')">
+            <div style="width:22px; font-size:0.68rem; font-weight:900; color:#64748b; text-align:center;">#${idx + 1}</div>
+            <div style="width:36px; height:36px; border-radius:8px; overflow:hidden; flex-shrink:0; border:1.5px solid ${rarColor};">
+              ${renderMSBoxPortraitSVG(h)}
+            </div>
+            <div style="flex:1; overflow:hidden;">
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span style="font-size:0.66rem; font-weight:900; color:${rarColor};">[${item.rarity}]</span>
+                <span style="font-size:0.76rem; font-weight:900; color:#fff; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${h.name}</span>
+              </div>
+              <div style="font-size:0.62rem; color:${item.isNew ? '#4ade80' : '#94a3b8'}; font-weight:800; margin-top:2px;">
+                ${item.isNew ? '🎉 신규 획득' : '🧩 중복 (조각 +1)'} · ${em.icon} ${h.theme || '신화'}
+              </div>
+            </div>
+            <div style="font-size:0.62rem; color:#94a3b8; text-align:right; white-space:nowrap;">${timeStr}</div>
+          </div>
+        `;
+      }).join('');
+    }
+    document.getElementById('gachaHistoryModal').classList.remove('hidden');
+  };
 
   document.getElementById('btnGacha1').addEventListener('click', () => summonHeroes(1, 100));
   document.getElementById('btnGacha10').addEventListener('click', () => summonHeroes(10, 900));
