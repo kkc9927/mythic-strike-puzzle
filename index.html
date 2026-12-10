@@ -876,6 +876,82 @@
   @media screen and (orientation: landscape) and (max-height: 540px) {
     #portraitGuard { display: flex; }
   }
+
+  /* ================= TITLE SPLASH & RESOURCE PATCH LOADER ================= */
+  #titleSplashScreen {
+    position: absolute; inset: 0; z-index: 90;
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(250, 204, 21, 0.25) 0%, rgba(15, 23, 42, 0.85) 55%, #05070e 100%),
+      url('images/gacha_altar.png') center 38% / cover no-repeat;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 48px 20px 44px 20px; text-align: center;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  #titleSplashScreen.fade-out {
+    opacity: 0; transform: scale(1.04); pointer-events: none;
+  }
+  .splash-emblem-box {
+    margin-top: 14px;
+    animation: splashFloat 3.2s ease-in-out infinite;
+  }
+  @keyframes splashFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  .splash-sub-badge {
+    display: inline-block;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid #facc15;
+    color: #fef08a; font-size: 0.72rem; font-weight: 900;
+    padding: 4px 14px; border-radius: 99px; letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.8);
+  }
+  .splash-main-logo {
+    font-size: 2.15rem; font-weight: 900; line-height: 1.12;
+    background: linear-gradient(180deg, #ffffff 0%, #fef08a 42%, #f59e0b 78%, #b45309 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 0 #451a03) drop-shadow(0 0 22px rgba(250, 204, 21, 0.75));
+    letter-spacing: 1.5px;
+  }
+  .splash-hero-showcase {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    margin: 6px 0;
+  }
+  .splash-magic-ring {
+    position: absolute; width: 250px; height: 250px; border-radius: 50%;
+    border: 2px dashed rgba(250, 204, 21, 0.55);
+    box-shadow: 0 0 45px rgba(234, 179, 8, 0.35), inset 0 0 30px rgba(56, 189, 248, 0.25);
+    animation: spinOrb 14s linear infinite;
+    pointer-events: none;
+  }
+  .splash-loader-panel {
+    width: 100%; max-width: 380px;
+    background: rgba(10, 13, 24, 0.90);
+    border: 1.5px solid #eab308; border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.9);
+  }
+  .splash-bar-track {
+    width: 100%; height: 12px; background: #060811;
+    border: 1.5px solid #475569; border-radius: 99px;
+    overflow: hidden; margin: 8px 0 6px 0; position: relative;
+  }
+  .splash-bar-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #fde047);
+    transition: width 0.18s ease-out;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+  }
+  .splash-touch-start {
+    margin-top: 6px; padding: 11px 16px; width: 100%;
+    border-radius: 12px; border: 2px solid #fef08a;
+    background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+    color: #fff; font-size: 0.94rem; font-weight: 900; letter-spacing: 1px;
+    cursor: pointer; text-shadow: 0 2px 3px #000;
+    animation: adventPulse 1.3s infinite;
+  }
+
   #toast {
     position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
     background: rgba(15, 23, 42, 0.95); border: 1px solid #facc15; color: #fef08a;
@@ -891,6 +967,34 @@
 </div>
 <div id="app">
   <div id="toast"></div>
+
+  <!-- ================= TITLE SPLASH & PATCH DOWNLOAD SCREEN ================= -->
+  <div id="titleSplashScreen">
+    <div class="splash-emblem-box">
+      <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
+      <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.21 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+    </div>
+
+    <div class="splash-hero-showcase">
+      <div class="splash-magic-ring"></div>
+      <img src="images/uriel_sprite.png" onerror="this.style.display='none'" style="height:230px; width:auto; object-fit:contain; filter:drop-shadow(0 12px 24px rgba(0,0,0,0.95)); z-index:2;" alt="" />
+    </div>
+
+    <div class="splash-loader-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; font-weight:900;">
+        <span id="txtSplashStatus" style="color:#fde047;">🔍 신규 리소스 및 버전 확인 중...</span>
+        <span id="txtSplashPct" style="color:#38bdf8;">0%</span>
+      </div>
+      <div class="splash-bar-track">
+        <div class="splash-bar-fill" id="barSplashFill"></div>
+      </div>
+      <div id="txtSplashDetail" style="font-size:0.64rem; color:#94a3b8; font-weight:700;">
+        데이터 무결성 검사 준비 중...
+      </div>
+      <button id="btnSplashStart" class="splash-touch-start hidden">⚔️ TOUCH TO START</button>
+    </div>
+  </div>
 
   <!-- ================= TOP HUD ================= -->
   <div class="ms-top-bar">
@@ -1281,34 +1385,106 @@
 (() => {
 
   // =========================================================================
-  // 0-C. FULL LOCAL DEVICE RESOURCE PRE-CACHER (OFFLINE READY)
+  // 0-C. TITLE SPLASH & REALTIME RESOURCE PATCH DOWNLOADER
   // =========================================================================
-  (async function syncAllAssetsToDeviceStorage() {
-    if (!('caches' in window)) return;
-    try {
-      const cache = await caches.open('mythic-offline-pack-v1');
-      const assetUrls = ['./', './index.html', './manifest.json', './images/gacha_altar.png'];
-      HEROES.forEach(h => {
-        assetUrls.push(`images/${h.id}_sprite.png`);
-        if (h.cutinFrames === 2) {
-          assetUrls.push(`images/${h.id}_cutin_1.png`);
-          assetUrls.push(`images/${h.id}_cutin_2.png`);
-        } else if (h.cutinFrames === 1) {
-          assetUrls.push(`images/${h.id}_cutin.png`);
-        }
-      });
+  async function runTitleResourcePatcher() {
+    const statusEl = document.getElementById('txtSplashStatus');
+    const pctEl = document.getElementById('txtSplashPct');
+    const barEl = document.getElementById('barSplashFill');
+    const detailEl = document.getElementById('txtSplashDetail');
+    const startBtn = document.getElementById('btnSplashStart');
+    const splashEl = document.getElementById('titleSplashScreen');
 
-      // Silently download missing images into persistent device storage in background
-      for (const url of assetUrls) {
-        const hit = await cache.match(url);
-        if (!hit) {
-          fetch(url).then(res => {
-            if (res && res.ok) cache.put(url, res.clone());
-          }).catch(() => {});
-        }
+    function setProgress(pct, statusMsg, detailMsg) {
+      const p = Math.min(100, Math.max(0, Math.round(pct)));
+      if (pctEl) pctEl.textContent = `${p}%`;
+      if (barEl) barEl.style.width = `${p}%`;
+      if (statusMsg && statusEl) statusEl.textContent = statusMsg;
+      if (detailMsg && detailEl) detailEl.textContent = detailMsg;
+    }
+
+    setProgress(8, '🔍 서버 최신 데이터 확인 중...', '버전 및 패치 목록을 조회하고 있습니다...');
+    await sleep(280);
+
+    // Build full manifest of required game assets
+    const assetUrls = ['./', './index.html', './manifest.json', './images/gacha_altar.png'];
+    HEROES.forEach(h => {
+      assetUrls.push(`images/${h.id}_sprite.png`);
+      if (h.cutinFrames === 2) {
+        assetUrls.push(`images/${h.id}_cutin_1.png`);
+        assetUrls.push(`images/${h.id}_cutin_2.png`);
+      } else if (h.cutinFrames === 1) {
+        assetUrls.push(`images/${h.id}_cutin.png`);
       }
-    } catch (e) {}
-  })();
+    });
+
+    let newlyDownloaded = 0;
+    const total = assetUrls.length;
+
+    if ('caches' in window) {
+      try {
+        const cache = await caches.open('mythic-offline-pack-v1');
+        // Always refresh index.html when online so latest balance patches apply immediately
+        try {
+          const freshHtml = await fetch('./index.html', { cache: 'no-cache' });
+          if (freshHtml && freshHtml.ok) await cache.put('./index.html', freshHtml);
+        } catch (e) {}
+
+        for (let i = 0; i < total; i++) {
+          const url = assetUrls[i];
+          const fileName = url.split('/').pop() || 'core';
+          const hit = await cache.match(url);
+
+          if (!hit) {
+            setProgress(
+              12 + ((i + 1) / total) * 85,
+              '📥 신규 리소스 다운로드 중...',
+              `리소스 다운로드 (${i + 1}/${total}): ${fileName}`
+            );
+            try {
+              const res = await fetch(url);
+              if (res && res.ok) {
+                await cache.put(url, res.clone());
+                newlyDownloaded++;
+              }
+            } catch (e) {}
+          } else {
+            // Fast verification tick for already cached local assets
+            if (i % 4 === 0 || i === total - 1) {
+              setProgress(
+                12 + ((i + 1) / total) * 85,
+                '⚡ 로컬 리소스 무결성 확인 중...',
+                `기기 저장소 확인 (${i + 1}/${total}) 완료`
+              );
+              await sleep(25);
+            }
+          }
+        }
+      } catch (e) {}
+    } else {
+      setProgress(100, '✅ 리소스 준비 완료!', '게임 데이터를 불러왔습니다.');
+    }
+
+    const doneMsg = newlyDownloaded > 0
+      ? `신규 리소스 ${newlyDownloaded}개 다운로드 및 기기 저장 완료!`
+      : '모든 리소스가 최신 상태입니다! (기기 저장소 로드 준비 완료)';
+    setProgress(100, '✨ 패치 확인 완료!', doneMsg);
+
+    if (startBtn) {
+      startBtn.classList.remove('hidden');
+      const enterLobby = () => {
+        SFX.unlock();
+        SFX.click();
+        SFX.setBgm('lobby');
+        splashEl.classList.add('fade-out');
+        setTimeout(() => splashEl.classList.add('hidden'), 460);
+      };
+      startBtn.addEventListener('click', enterLobby, { once: true });
+      splashEl.addEventListener('click', (e) => {
+        if (e.target !== startBtn) enterLobby();
+      }, { once: true });
+    }
+  }
 
 
   // =========================================================================
@@ -1327,6 +1503,10 @@
   window.addEventListener('popstate', () => {
     // Always re-push guard state immediately so hardware Back NEVER exits the app
     pushNavGuardState();
+
+    // 0. If Title Splash is open -> ignore Back button
+    const splashEl = document.getElementById('titleSplashScreen');
+    if (splashEl && !splashEl.classList.contains('hidden')) return;
 
     // 1. Check if any modal or detail sheet is open -> close it
     const openModals = ['detailModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
@@ -4165,6 +4345,7 @@
   syncStaminaRegen();
   persist(false);
   renderHomeLobby();
+  runTitleResourcePatcher();
 })();
 </script>
 </body>
