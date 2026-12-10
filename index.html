@@ -11,237 +11,11 @@
 <link rel="manifest" href="manifest.json" />
 <script>
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {
-
-  // =========================================================================
-  // 0-A. PROCEDURAL WEB AUDIO ENGINE (DYNAMIC BGM + 15 ACTION SFX)
-  // =========================================================================
-  const SFX = (() => {
-    let ctx = null;
-    let muted = false;
-    try { muted = localStorage.getItem('mythic_sound_muted') === '1'; } catch (e) {}
-
-    let bgmTimer = null;
-    let currentBgmMode = 'none'; // 'lobby' | 'battle' | 'none'
-    let stepIdx = 0;
-
-    function ensureCtx() {
-      if (!ctx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) ctx = new AudioCtx();
-      }
-      if (ctx && ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
-      }
-      return ctx;
-    }
-
-    function updateMuteIcon() {
-      const btn = document.getElementById('btnToggleSound');
-      if (btn) btn.textContent = muted ? '🔇' : '🔊';
-    }
-
-    function playTone(freq, type, dur, vol = 0.12, delay = 0, slideTo = null) {
-      if (muted) return;
-      const c = ensureCtx();
-      if (!c) return;
-      const now = c.currentTime + delay;
-      const osc = c.createOscillator();
-      const gain = c.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      if (slideTo) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
-      }
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(vol, now + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(gain);
-      gain.connect(c.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
-    }
-
-    function playNoise(dur, vol = 0.14, delay = 0, filterFreq = 1200) {
-      if (muted) return;
-      const c = ensureCtx();
-      if (!c) return;
-      const now = c.currentTime + delay;
-      const bufSize = Math.floor(c.sampleRate * dur);
-      const buf = c.createBuffer(1, bufSize, c.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
-
-      const src = c.createBufferSource();
-      src.buffer = buf;
-      const filter = c.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(filterFreq, now);
-      const gain = c.createGain();
-      gain.gain.setValueAtTime(vol, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-      src.connect(filter);
-      filter.connect(gain);
-      gain.connect(c.destination);
-      src.start(now);
-    }
-
-    // Heroic Mythic Arpeggio BGM Sequencer (Lobby & Battle)
-    const LOBBY_MELODY = [
-      293.66, 0, 349.23, 440.00, 523.25, 440.00, 349.23, 329.63,
-      293.66, 0, 392.00, 440.00, 587.33, 523.25, 440.00, 392.00,
-      349.23, 0, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00,
-      392.00, 440.00, 349.23, 329.63, 293.66, 0, 220.00, 0
-    ];
-    const LOBBY_BASS = [
-      146.83, 146.83, 146.83, 146.83, 110.00, 110.00, 110.00, 110.00,
-      116.54, 116.54, 116.54, 116.54, 130.81, 130.81, 130.81, 130.81
-    ];
-
-    const BATTLE_MELODY = [
-      329.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
-      293.66, 293.66, 349.23, 440.00, 493.88, 440.00, 349.23, 293.66,
-      329.63, 493.88, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00,
-      369.99, 440.00, 493.88, 587.33, 659.25, 0, 493.88, 0
-    ];
-    const BATTLE_BASS = [
-      164.81, 164.81, 164.81, 164.81, 146.83, 146.83, 146.83, 146.83,
-      130.81, 130.81, 130.81, 130.81, 123.47, 123.47, 146.83, 164.81
-    ];
-
-    function setBgm(mode) {
-      if (currentBgmMode === mode) return;
-      currentBgmMode = mode;
-      clearInterval(bgmTimer);
-      stepIdx = 0;
-      if (mode === 'none') return;
-
-      const intervalMs = mode === 'battle' ? 195 : 270;
-      bgmTimer = setInterval(() => {
-        if (muted || !ctx || ctx.state !== 'running') return;
-        if (currentBgmMode === 'lobby') {
-          const m = LOBBY_MELODY[stepIdx % LOBBY_MELODY.length];
-          const b = LOBBY_BASS[Math.floor(stepIdx / 2) % LOBBY_BASS.length];
-          if (m > 0) playTone(m, 'triangle', 0.24, 0.032, 0);
-          if (stepIdx % 2 === 0 && b > 0) playTone(b, 'sine', 0.36, 0.04, 0);
-        } else if (currentBgmMode === 'battle') {
-          const m = BATTLE_MELODY[stepIdx % BATTLE_MELODY.length];
-          const b = BATTLE_BASS[Math.floor(stepIdx / 2) % BATTLE_BASS.length];
-          if (m > 0) playTone(m, 'sawtooth', 0.16, 0.024, 0);
-          if (stepIdx % 2 === 0 && b > 0) playTone(b, 'triangle', 0.22, 0.042, 0);
-          if (stepIdx % 4 === 0) playNoise(0.05, 0.03, 0, 900);
-        }
-        stepIdx++;
-      }, intervalMs);
-    }
-
-    return {
-      unlock() {
-        ensureCtx();
-        updateMuteIcon();
-        if (currentBgmMode === 'none') setBgm('lobby');
-      },
-      toggleMute() {
-        muted = !muted;
-        try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
-        updateMuteIcon();
-        if (!muted) {
-          ensureCtx();
-          this.click();
-        }
-      },
-      setBgm,
-      click() {
-        playTone(680, 'sine', 0.06, 0.08, 0, 920);
-      },
-      select() {
-        playTone(520, 'triangle', 0.07, 0.09, 0, 780);
-      },
-      swap() {
-        playTone(340, 'sine', 0.09, 0.08, 0, 510);
-      },
-      invalid() {
-        playTone(190, 'sawtooth', 0.12, 0.08, 0, 130);
-      },
-      iceBreak() {
-        playNoise(0.14, 0.15, 0, 3200);
-        playTone(1250, 'sine', 0.09, 0.09, 0, 1800);
-      },
-      match(combo = 1) {
-        const base = 440 * Math.pow(1.09, Math.min(10, combo - 1));
-        playTone(base, 'triangle', 0.15, 0.13, 0, base * 1.25);
-        playTone(base * 1.5, 'sine', 0.18, 0.10, 0.04);
-      },
-      specialBomb() {
-        playNoise(0.28, 0.22, 0, 480);
-        playTone(160, 'sawtooth', 0.26, 0.16, 0, 48);
-      },
-      hit(isCrit = false) {
-        playNoise(0.18, isCrit ? 0.24 : 0.16, 0, isCrit ? 900 : 1400);
-        playTone(isCrit ? 140 : 190, 'sawtooth', 0.18, 0.15, 0, 52);
-      },
-      ult() {
-        // Dramatic ascending power-up + heavy impact
-        [330, 440, 554.37, 659.25, 880].forEach((f, idx) => {
-          playTone(f, 'sawtooth', 0.22, 0.11, idx * 0.065);
-        });
-        playNoise(0.45, 0.24, 0.32, 700);
-        playTone(120, 'square', 0.35, 0.16, 0.34, 42);
-      },
-      dice() {
-        for (let i = 0; i < 6; i++) {
-          playTone(320 + (i % 3) * 140, 'triangle', 0.06, 0.08, i * 0.12);
-        }
-      },
-      gachaCharge() {
-        playTone(220, 'sine', 0.75, 0.11, 0, 660);
-        playTone(330, 'triangle', 0.75, 0.08, 0.05, 880);
-      },
-      gachaReveal(rarity) {
-        if (rarity === 'SSR') {
-          [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
-            playTone(f, 'triangle', 0.38, 0.15, i * 0.07);
-            playTone(f * 0.5, 'sine', 0.42, 0.11, i * 0.07);
-          });
-          playNoise(0.35, 0.16, 0.1, 2400);
-        } else if (rarity === 'SR') {
-          [440, 554.37, 659.25, 880].forEach((f, i) => {
-            playTone(f, 'triangle', 0.28, 0.13, i * 0.07);
-          });
-        } else {
-          playTone(440, 'sine', 0.18, 0.11, 0, 587.33);
-        }
-      },
-      upgrade() {
-        playTone(440, 'triangle', 0.12, 0.12, 0);
-        playTone(659.25, 'triangle', 0.22, 0.14, 0.09);
-      },
-      transcend() {
-        [392, 493.88, 587.33, 783.99, 987.77, 1174.66].forEach((f, i) => {
-          playTone(f, 'sawtooth', 0.34, 0.11, i * 0.06);
-        });
-        playNoise(0.4, 0.18, 0.18, 2200);
-      },
-      victory() {
-        const notes = [523.25, 523.25, 523.25, 659.25, 587.33, 659.25, 783.99];
-        const times = [0, 0.12, 0.24, 0.38, 0.54, 0.68, 0.84];
-        notes.forEach((f, i) => playTone(f, 'triangle', 0.28, 0.14, times[i]));
-      },
-      defeat() {
-        [349.23, 329.63, 293.66, 220.00].forEach((f, i) => {
-          playTone(f, 'sawtooth', 0.28, 0.10, i * 0.18);
-        });
-      }
-    };
-  })();
-
-  window.toggleGameSound = function() {
-    SFX.toggleMute();
-  };
-});
+    navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 </script>
+
+
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body {
@@ -868,8 +642,8 @@
     50% { transform: translateY(-6px) scaleY(1.03) scaleX(0.985); }
   }
 
-  .sd-unit.atk-r { animation: charAttackRight 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
-  .sd-unit.atk-l { animation: charAttackLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sd-unit.atk-r { animation: charAttackRight 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sd-unit.atk-l { animation: charAttackLeft 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes charAttackRight {
     0%   { transform: translateX(0) scale(1) rotate(0deg); }
     22%  { transform: translateX(-16px) scale(0.94) rotate(-6deg); }
@@ -885,7 +659,7 @@
     100% { transform: translateX(0) scale(1) rotate(0deg); }
   }
 
-  .sd-unit.ult-motion { animation: charUltBurst 0.78s cubic-bezier(0.16, 1, 0.3, 1); }
+  .sd-unit.ult-motion { animation: charUltBurst 1.05s cubic-bezier(0.16, 1, 0.3, 1); }
   @keyframes charUltBurst {
     0%   { transform: translateX(0) translateY(0) scale(1); filter: brightness(1); }
     20%  { transform: translateX(-14px) translateY(-28px) scale(1.32); filter: brightness(1.8) drop-shadow(0 0 26px #facc15); }
@@ -965,10 +739,27 @@
   }
   .tile {
     border-radius: 12px; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; position: relative;
+    cursor: grab; position: relative;
     background: #ebe2d0;
     box-shadow: inset 0 -2px 0 rgba(160, 140, 110, 0.35);
     padding: 2px;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    touch-action: none;
+  }
+  .tile.dragging {
+    transform: scale(1.16);
+    background: #fef9c3;
+    box-shadow: 0 0 0 3px #f59e0b, 0 8px 18px rgba(0, 0, 0, 0.45);
+    z-index: 12;
+  }
+  .tile.snap-back {
+    animation: tileSnapBack 0.24s ease-out;
+  }
+  @keyframes tileSnapBack {
+    0%   { transform: scale(1.12); background: #fee2e2; box-shadow: 0 0 0 3px #ef4444; }
+    40%  { transform: translateX(-5px) scale(1.04); }
+    75%  { transform: translateX(4px) scale(1.02); }
+    100% { transform: translateX(0) scale(1); }
   }
   .tile.drop-in { animation: tileDrop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes tileDrop { 0% { transform: translateY(-28px) scale(0.85); opacity: 0.4; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
@@ -1488,6 +1279,326 @@
 
 <script>
 (() => {
+
+  // =========================================================================
+  // 0-C. FULL LOCAL DEVICE RESOURCE PRE-CACHER (OFFLINE READY)
+  // =========================================================================
+  (async function syncAllAssetsToDeviceStorage() {
+    if (!('caches' in window)) return;
+    try {
+      const cache = await caches.open('mythic-offline-pack-v1');
+      const assetUrls = ['./', './index.html', './manifest.json', './images/gacha_altar.png'];
+      HEROES.forEach(h => {
+        assetUrls.push(`images/${h.id}_sprite.png`);
+        if (h.cutinFrames === 2) {
+          assetUrls.push(`images/${h.id}_cutin_1.png`);
+          assetUrls.push(`images/${h.id}_cutin_2.png`);
+        } else if (h.cutinFrames === 1) {
+          assetUrls.push(`images/${h.id}_cutin.png`);
+        }
+      });
+
+      // Silently download missing images into persistent device storage in background
+      for (const url of assetUrls) {
+        const hit = await cache.match(url);
+        if (!hit) {
+          fetch(url).then(res => {
+            if (res && res.ok) cache.put(url, res.clone());
+          }).catch(() => {});
+        }
+      }
+    } catch (e) {}
+  })();
+
+
+  // =========================================================================
+  // 0-B. HARDWARE BACK BUTTON NAVIGATION & PERMANENT EXIT LOCK (HISTORY API)
+  // =========================================================================
+  function pushNavGuardState() {
+    try {
+      window.history.pushState({ mythicNav: true, t: Date.now() }, '');
+    } catch (e) {}
+  }
+
+  // Push two initial guard states so even rapid double/triple Back presses never escape the APK
+  pushNavGuardState();
+  pushNavGuardState();
+
+  window.addEventListener('popstate', () => {
+    // Always re-push guard state immediately so hardware Back NEVER exits the app
+    pushNavGuardState();
+
+    // 1. Check if any modal or detail sheet is open -> close it
+    const openModals = ['detailModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
+    for (const mid of openModals) {
+      const mEl = document.getElementById(mid);
+      if (mEl && !mEl.classList.contains('hidden')) {
+        if (mid === 'multiModal') cancelMultiAndClose();
+        else closeModals();
+        SFX.click();
+        return;
+      }
+    }
+
+    // 2. If battle end modal is open -> finish battle to home
+    const endEl = document.getElementById('endModal');
+    if (endEl && !endEl.classList.contains('hidden')) {
+      finishBattleToHome();
+      SFX.click();
+      return;
+    }
+
+    // 3. If currently in Battle -> ask to surrender/retreat
+    if (inBattle) {
+      if (confirm('전투를 포기하고 로비로 돌아가시겠습니까? (패배 처리됩니다)')) {
+        if (isMulti && conn && conn.open) conn.send({ type: 'surrender' });
+        finishBattle(false);
+      }
+      return;
+    }
+
+    // 4. If in a sub-screen (Campaign, Advent, Roster, Shop) -> go back to Home Lobby
+    const subScreens = ['campaignScreen', 'adventScreen', 'rosterScreen', 'shopScreen'];
+    for (const sid of subScreens) {
+      const sEl = document.getElementById(sid);
+      if (sEl && !sEl.classList.contains('hidden')) {
+        goHome();
+        SFX.click();
+        return;
+      }
+    }
+
+    // 5. Already on Home Lobby -> NEVER exit via Back button; instruct user to use Home/Recent Apps
+    toast('🏠 메인 로비입니다. 앱을 닫으려면 홈 버튼이나 최근 앱 목록에서 종료해 주세요.');
+  });
+
+  // =========================================================================
+  // 0-A. PROCEDURAL WEB AUDIO ENGINE (DYNAMIC BGM + 15 ACTION SFX)
+  // =========================================================================
+  const SFX = (() => {
+    let ctx = null;
+    let muted = false;
+    try { muted = localStorage.getItem('mythic_sound_muted') === '1'; } catch (e) {}
+
+    let bgmTimer = null;
+    let currentBgmMode = 'none'; // 'lobby' | 'battle' | 'none'
+    let stepIdx = 0;
+
+    function ensureCtx() {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) ctx = new AudioCtx();
+      }
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    function updateMuteIcon() {
+      const btn = document.getElementById('btnToggleSound');
+      if (btn) btn.textContent = muted ? '🔇' : '🔊';
+    }
+
+    function playTone(freq, type, dur, vol = 0.12, delay = 0, slideTo = null) {
+      if (muted) return;
+      const c = ensureCtx();
+      if (!c) return;
+      const now = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function playNoise(dur, vol = 0.14, delay = 0, filterFreq = 1200) {
+      if (muted) return;
+      const c = ensureCtx();
+      if (!c) return;
+      const now = c.currentTime + delay;
+      const bufSize = Math.floor(c.sampleRate * dur);
+      const buf = c.createBuffer(1, bufSize, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      const filter = c.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(filterFreq, now);
+      const gain = c.createGain();
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(c.destination);
+      src.start(now);
+    }
+
+    // Heroic Mythic Arpeggio BGM Sequencer (Lobby & Battle)
+    const LOBBY_MELODY = [
+      293.66, 0, 349.23, 440.00, 523.25, 440.00, 349.23, 329.63,
+      293.66, 0, 392.00, 440.00, 587.33, 523.25, 440.00, 392.00,
+      349.23, 0, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00,
+      392.00, 440.00, 349.23, 329.63, 293.66, 0, 220.00, 0
+    ];
+    const LOBBY_BASS = [
+      146.83, 146.83, 146.83, 146.83, 110.00, 110.00, 110.00, 110.00,
+      116.54, 116.54, 116.54, 116.54, 130.81, 130.81, 130.81, 130.81
+    ];
+
+    const BATTLE_MELODY = [
+      329.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
+      293.66, 293.66, 349.23, 440.00, 493.88, 440.00, 349.23, 293.66,
+      329.63, 493.88, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00,
+      369.99, 440.00, 493.88, 587.33, 659.25, 0, 493.88, 0
+    ];
+    const BATTLE_BASS = [
+      164.81, 164.81, 164.81, 164.81, 146.83, 146.83, 146.83, 146.83,
+      130.81, 130.81, 130.81, 130.81, 123.47, 123.47, 146.83, 164.81
+    ];
+
+    function setBgm(mode) {
+      if (currentBgmMode === mode) return;
+      currentBgmMode = mode;
+      clearInterval(bgmTimer);
+      stepIdx = 0;
+      if (mode === 'none') return;
+
+      const intervalMs = mode === 'battle' ? 195 : 270;
+      bgmTimer = setInterval(() => {
+        if (muted || !ctx || ctx.state !== 'running') return;
+        if (currentBgmMode === 'lobby') {
+          const m = LOBBY_MELODY[stepIdx % LOBBY_MELODY.length];
+          const b = LOBBY_BASS[Math.floor(stepIdx / 2) % LOBBY_BASS.length];
+          if (m > 0) playTone(m, 'triangle', 0.24, 0.032, 0);
+          if (stepIdx % 2 === 0 && b > 0) playTone(b, 'sine', 0.36, 0.04, 0);
+        } else if (currentBgmMode === 'battle') {
+          const m = BATTLE_MELODY[stepIdx % BATTLE_MELODY.length];
+          const b = BATTLE_BASS[Math.floor(stepIdx / 2) % BATTLE_BASS.length];
+          if (m > 0) playTone(m, 'sawtooth', 0.16, 0.024, 0);
+          if (stepIdx % 2 === 0 && b > 0) playTone(b, 'triangle', 0.22, 0.042, 0);
+          if (stepIdx % 4 === 0) playNoise(0.05, 0.03, 0, 900);
+        }
+        stepIdx++;
+      }, intervalMs);
+    }
+
+    return {
+      unlock() {
+        ensureCtx();
+        updateMuteIcon();
+        if (currentBgmMode === 'none') setBgm('lobby');
+      },
+      toggleMute() {
+        muted = !muted;
+        try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
+        updateMuteIcon();
+        if (!muted) {
+          ensureCtx();
+          this.click();
+        }
+      },
+      setBgm,
+      click() {
+        playTone(680, 'sine', 0.06, 0.08, 0, 920);
+      },
+      select() {
+        playTone(520, 'triangle', 0.07, 0.09, 0, 780);
+      },
+      swap() {
+        playTone(340, 'sine', 0.09, 0.08, 0, 510);
+      },
+      invalid() {
+        playTone(190, 'sawtooth', 0.12, 0.08, 0, 130);
+      },
+      iceBreak() {
+        playNoise(0.14, 0.15, 0, 3200);
+        playTone(1250, 'sine', 0.09, 0.09, 0, 1800);
+      },
+      match(combo = 1) {
+        const base = 440 * Math.pow(1.09, Math.min(10, combo - 1));
+        playTone(base, 'triangle', 0.15, 0.13, 0, base * 1.25);
+        playTone(base * 1.5, 'sine', 0.18, 0.10, 0.04);
+      },
+      specialBomb() {
+        playNoise(0.28, 0.22, 0, 480);
+        playTone(160, 'sawtooth', 0.26, 0.16, 0, 48);
+      },
+      hit(isCrit = false) {
+        playNoise(0.18, isCrit ? 0.24 : 0.16, 0, isCrit ? 900 : 1400);
+        playTone(isCrit ? 140 : 190, 'sawtooth', 0.18, 0.15, 0, 52);
+      },
+      ult() {
+        // Dramatic ascending power-up + heavy impact
+        [330, 440, 554.37, 659.25, 880].forEach((f, idx) => {
+          playTone(f, 'sawtooth', 0.22, 0.11, idx * 0.065);
+        });
+        playNoise(0.45, 0.24, 0.32, 700);
+        playTone(120, 'square', 0.35, 0.16, 0.34, 42);
+      },
+      dice() {
+        for (let i = 0; i < 6; i++) {
+          playTone(320 + (i % 3) * 140, 'triangle', 0.06, 0.08, i * 0.12);
+        }
+      },
+      gachaCharge() {
+        playTone(220, 'sine', 0.75, 0.11, 0, 660);
+        playTone(330, 'triangle', 0.75, 0.08, 0.05, 880);
+      },
+      gachaReveal(rarity) {
+        if (rarity === 'SSR') {
+          [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
+            playTone(f, 'triangle', 0.38, 0.15, i * 0.07);
+            playTone(f * 0.5, 'sine', 0.42, 0.11, i * 0.07);
+          });
+          playNoise(0.35, 0.16, 0.1, 2400);
+        } else if (rarity === 'SR') {
+          [440, 554.37, 659.25, 880].forEach((f, i) => {
+            playTone(f, 'triangle', 0.28, 0.13, i * 0.07);
+          });
+        } else {
+          playTone(440, 'sine', 0.18, 0.11, 0, 587.33);
+        }
+      },
+      upgrade() {
+        playTone(440, 'triangle', 0.12, 0.12, 0);
+        playTone(659.25, 'triangle', 0.22, 0.14, 0.09);
+      },
+      transcend() {
+        [392, 493.88, 587.33, 783.99, 987.77, 1174.66].forEach((f, i) => {
+          playTone(f, 'sawtooth', 0.34, 0.11, i * 0.06);
+        });
+        playNoise(0.4, 0.18, 0.18, 2200);
+      },
+      victory() {
+        const notes = [523.25, 523.25, 523.25, 659.25, 587.33, 659.25, 783.99];
+        const times = [0, 0.12, 0.24, 0.38, 0.54, 0.68, 0.84];
+        notes.forEach((f, i) => playTone(f, 'triangle', 0.28, 0.14, times[i]));
+      },
+      defeat() {
+        [349.23, 329.63, 293.66, 220.00].forEach((f, i) => {
+          playTone(f, 'sawtooth', 0.28, 0.10, i * 0.18);
+        });
+      }
+    };
+  })();
+
+  window.toggleGameSound = function() {
+    SFX.toggleMute();
+  };
+
   // =========================================================================
   // 0. FIREBASE INITIALIZATION (CLOUD SAVE + REALTIME LEADERBOARD)
   // =========================================================================
@@ -3271,41 +3382,109 @@
     el.innerHTML = html;
 
     el.querySelectorAll('.tile').forEach(node => {
-      node.addEventListener('pointerdown', () => {
+      node.addEventListener('pointerdown', (ev) => {
         if (!inBattle || !isMyTurn || resolving) return;
+        ev.preventDefault();
         const r = parseInt(node.dataset.r, 10);
         const c = parseInt(node.dataset.c, 10);
-        handleTileClick(r, c);
+        startTileDrag(r, c, ev, node);
       });
     });
   }
 
-  function handleTileClick(r, c) {
+  let dragState = null;
+
+  function startTileDrag(r, c, ev, node) {
     const cell = grid[r][c];
     if (!cell) return;
+
+    // Frozen tile breaks immediately on touch/drag attempt
     if (cell.frozen) {
       cell.frozen = false;
+      sel = null;
       SFX.iceBreak();
       renderPuzzleBoard();
       toast('🧊 얼음 블록 해제!');
       return;
     }
-    if (!sel) {
-      sel = { r, c };
-      SFX.select();
-      renderPuzzleBoard();
+
+    SFX.select();
+    node.classList.add('dragging');
+    dragState = {
+      r,
+      c,
+      startX: ev.clientX,
+      startY: ev.clientY,
+      moved: false,
+      node
+    };
+  }
+
+  window.addEventListener('pointermove', (ev) => {
+    if (!dragState || dragState.moved) return;
+    if (!inBattle || !isMyTurn || resolving) {
+      cleanupDragState();
       return;
     }
-    const dr = Math.abs(sel.r - r);
-    const dc = Math.abs(sel.c - c);
-    if (dr + dc === 1) {
-      const r1 = sel.r, c1 = sel.c;
+    const dx = ev.clientX - dragState.startX;
+    const dy = ev.clientY - dragState.startY;
+    const dist = Math.hypot(dx, dy);
+    const THRESHOLD = 20; // 20px swipe threshold for snappy mobile drag
+
+    if (dist >= THRESHOLD) {
+      dragState.moved = true;
+      let tr = dragState.r;
+      let tc = dragState.c;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        tc += (dx > 0 ? 1 : -1);
+      } else {
+        tr += (dy > 0 ? 1 : -1);
+      }
+      const sr = dragState.r;
+      const sc = dragState.c;
+      cleanupDragState();
       sel = null;
-      executeSwap(r1, c1, r, c);
-    } else {
-      sel = { r, c };
-      renderPuzzleBoard();
+
+      if (tr >= 0 && tr < ROWS && tc >= 0 && tc < COLS) {
+        executeSwap(sr, sc, tr, tc);
+      }
     }
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!dragState) return;
+    const { r, c, moved } = dragState;
+    cleanupDragState();
+    // Optional tap-to-swap fallback if user tapped without dragging
+    if (!moved && inBattle && isMyTurn && !resolving) {
+      if (!sel) {
+        sel = { r, c };
+        renderPuzzleBoard();
+      } else {
+        const dr = Math.abs(sel.r - r);
+        const dc = Math.abs(sel.c - c);
+        if (dr + dc === 1) {
+          const r1 = sel.r, c1 = sel.c;
+          sel = null;
+          executeSwap(r1, c1, r, c);
+        } else if (sel.r === r && sel.c === c) {
+          sel = null;
+          renderPuzzleBoard();
+        } else {
+          sel = { r, c };
+          renderPuzzleBoard();
+        }
+      }
+    }
+  });
+
+  window.addEventListener('pointercancel', cleanupDragState);
+
+  function cleanupDragState() {
+    if (dragState && dragState.node) {
+      dragState.node.classList.remove('dragging');
+    }
+    dragState = null;
   }
 
   function detectMatches() {
@@ -3408,10 +3587,16 @@
     let res = forcedMatch ? { matched: forcedMatch, specialSpawns: [], matchedColors: [tA.type] } : detectMatches();
     if (res.matched.size === 0) {
       SFX.invalid();
-      await sleep(120);
+      await sleep(190);
       grid[r2][c2] = tB;
       grid[r1][c1] = tA;
       renderPuzzleBoard();
+      const gridEl = document.getElementById('puzzleGrid');
+      const n1 = gridEl.querySelector(`.tile[data-r="${r1}"][data-c="${c1}"]`);
+      const n2 = gridEl.querySelector(`.tile[data-r="${r2}"][data-c="${c2}"]`);
+      if (n1) n1.classList.add('snap-back');
+      if (n2) n2.classList.add('snap-back');
+      await sleep(160);
       resolving = false;
       return;
     }
@@ -3573,7 +3758,7 @@
     turnTimeLeft = totalSec;
 
     document.getElementById('boardLockMask').classList.add('hidden');
-    document.getElementById('txtTurnOwner').textContent = `🔥 내 퍼즐 턴 (${totalSec}초)! 블록을 연쇄 폭파하세요!`;
+    document.getElementById('txtTurnOwner').textContent = `🔥 내 퍼즐 턴 (${totalSec}초)! 블록을 드래그해 연쇄 폭파하세요!`;
     document.getElementById('txtTurnOwner').style.color = '#4ade80';
     document.getElementById('allyTurnBadge').textContent = '⚔️ 공격 턴';
     document.getElementById('enemyTurnBadge').textContent = '대기 중';
@@ -3597,12 +3782,20 @@
   async function endMyTurnAndStrike() {
     isMyTurn = false;
     sel = null;
+    cleanupDragState();
     while (resolving) await sleep(50);
 
-    document.getElementById('boardLockMask').textContent = '💥 누적 에너지 일제 발사!';
+    const finalDmg = Math.max(Math.round(ally.atk * 0.35), turnScoreDmg);
+    document.getElementById('txtTurnOwner').textContent = `⚡ 퍼즐 종료! 공격 준비 중... (${finalDmg.toLocaleString()} DMG)`;
+    document.getElementById('txtTurnOwner').style.color = '#fde047';
+    document.getElementById('boardLockMask').textContent = `⏱️ 퍼즐 종료! 누적 공격력 ${finalDmg.toLocaleString()} 집중 중...`;
     document.getElementById('boardLockMask').classList.remove('hidden');
 
-    const finalDmg = Math.max(Math.round(ally.atk * 0.35), turnScoreDmg);
+    // Pause so player's eyes shift smoothly from puzzle board to top battle arena
+    await sleep(850);
+    if (!inBattle) return;
+
+    document.getElementById('boardLockMask').textContent = `💥 ${ally.hero.name.split(' ').pop()}의 일격!`;
     await animateStrike(true, finalDmg, turnComboCount >= 3 ? `💥 ${turnComboCount}연쇄 -${finalDmg}` : `-${finalDmg}`);
     enemy.hp = Math.max(0, enemy.hp - finalDmg);
 
@@ -3618,11 +3811,12 @@
     }
 
     if (enemy.hp <= 0) {
+      await sleep(550);
       finishBattle(true);
       return;
     }
 
-    await sleep(550);
+    await sleep(900);
     startEnemyTurn();
   }
 
@@ -3670,6 +3864,10 @@
     if (!inBattle) return;
     clearInterval(turnInterval);
 
+    document.getElementById('boardLockMask').textContent = `⚠️ ${enemy.name}의 공격 발동!`;
+    await sleep(450);
+    if (!inBattle) return;
+
     await animateStrike(false, dmg, isUlt ? `🔥 ${ultName} -${dmg}` : `-${dmg}`);
     ally.hp = Math.max(0, ally.hp - dmg);
     updateBattleBars();
@@ -3685,11 +3883,12 @@
     }
 
     if (ally.hp <= 0) {
+      await sleep(550);
       finishBattle(false);
       return;
     }
 
-    await sleep(550);
+    await sleep(850);
     startMyTurn();
   }
 
@@ -3766,10 +3965,10 @@
 
     if (isUltMotion && isAllyAttacking) {
       attacker.classList.add('ult-motion');
-      await sleep(340);
+      await sleep(480);
     } else {
       attacker.classList.add(isAllyAttacking ? 'atk-r' : 'atk-l');
-      await sleep(220);
+      await sleep(330);
     }
 
     arena.classList.remove('screen-shake');
@@ -3785,16 +3984,16 @@
     slashVfx.className = 'slash-impact-vfx';
     slashVfx.style.left = isAllyAttacking ? '75%' : '25%';
     arena.appendChild(slashVfx);
-    setTimeout(() => slashVfx.remove(), 400);
+    setTimeout(() => slashVfx.remove(), 480);
 
     const pop = document.createElement('div');
     pop.className = 'dmg-float';
     pop.style.left = isAllyAttacking ? '75%' : '25%';
     pop.textContent = label;
     arena.appendChild(pop);
-    setTimeout(() => pop.remove(), 860);
+    setTimeout(() => pop.remove(), 1050);
 
-    await sleep(isUltMotion ? 440 : 260);
+    await sleep(isUltMotion ? 620 : 450);
     attacker.classList.remove('atk-r', 'atk-l', 'ult-motion');
     attacker.classList.add('sd-idle');
   }
