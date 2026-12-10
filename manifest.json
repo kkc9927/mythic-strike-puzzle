@@ -1,8 +1,8 @@
 {
-  "name": "Mythic Strike Puzzle",
-  "short_name": "MythicPuzzle",
+  "name": "MYTHIC STRIKE PUZZLE",
+  "short_name": "MythicStrike",
   "start_url": "./index.html",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#06070c",
   "theme_color": "#10121b",
@@ -10,8 +10,7 @@
     {
       "src": "images/uriel_sprite.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }

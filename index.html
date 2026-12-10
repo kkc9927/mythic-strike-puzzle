@@ -958,6 +958,156 @@
     animation: adventPulse 1.3s infinite;
   }
 
+
+  /* ================= FULLSCREEN & IN-GAME BACK NAV BAR ================= */
+  .ms-ingame-back-btn {
+    background: linear-gradient(180deg, #334155, #0f172a);
+    border: 1.5px solid #94a3b8;
+    color: #f8fafc;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 0.68rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.65);
+  }
+  .ms-ingame-back-btn:active { transform: scale(0.94); }
+
+  .mission-badge-btn {
+    background: linear-gradient(145deg, #b45309, #78350f);
+    border: 2px solid #fde047; border-radius: 14px;
+    padding: 7px 10px; color: #fff; text-align: center; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+    position: relative;
+  }
+  .mission-badge-btn strong { display: block; font-size: 0.74rem; font-weight: 900; color: #fef08a; }
+  .mission-badge-btn span { display: block; font-size: 0.59rem; color: #fde68a; font-weight: 800; margin-top: 2px; }
+  .mission-red-dot {
+    position: absolute; top: -4px; right: -4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #ef4444; border: 2px solid #fff;
+    animation: adventPulse 1.1s infinite;
+  }
+
+  /* ================= ADVENTURE MAP PATH UI (CAMPAIGN) ================= */
+  .map-canvas-wrap {
+    position: relative;
+    border-radius: 18px;
+    padding: 16px 12px 24px 12px;
+    border: 2px solid #eab308;
+    overflow: hidden;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.85), 0 8px 24px rgba(0,0,0,0.7);
+  }
+  .map-theme-0 { background: radial-gradient(circle at 50% 20%, #14532d 0%, #052e16 55%, #090d16 100%); }
+  .map-theme-1 { background: radial-gradient(circle at 50% 20%, #1e3a8a 0%, #172554 55%, #090d16 100%); }
+  .map-theme-2 { background: radial-gradient(circle at 50% 20%, #581c87 0%, #3b0764 55%, #090d16 100%); }
+  .map-theme-3 { background: radial-gradient(circle at 50% 20%, #7c2d12 0%, #431407 55%, #090d16 100%); }
+  .map-theme-4 { background: radial-gradient(circle at 50% 20%, #854d0e 0%, #422006 55%, #090d16 100%); }
+
+  .map-path-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 2;
+  }
+  .map-node-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+  }
+  .map-node-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.14s;
+    width: 112px;
+  }
+  .map-node-btn:active { transform: scale(0.93); }
+  .map-node-btn.locked { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.8); }
+
+  .map-circle {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #334155, #0f172a);
+    border: 3px solid #64748b;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.85);
+    overflow: hidden;
+  }
+  .map-node-btn.cleared .map-circle {
+    border-color: #10b981;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.65), 0 6px 14px rgba(0,0,0,0.85);
+  }
+  .map-node-btn.current .map-circle {
+    border-color: #fde047;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.95), 0 0 36px rgba(249, 115, 22, 0.7);
+    animation: adventPulse 1.4s infinite;
+  }
+  .map-node-btn.boss .map-circle {
+    width: 78px; height: 78px;
+    border: 3.5px solid #f59e0b;
+    background: radial-gradient(circle at 35% 30%, #7c2d12, #1c1917);
+  }
+  .map-stage-pill {
+    margin-top: -8px;
+    z-index: 3;
+    background: #0f172a;
+    border: 1.5px solid #eab308;
+    color: #fde047;
+    font-size: 0.66rem;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 99px;
+    box-shadow: 0 2px 6px #000;
+  }
+  .map-node-btn.cleared .map-stage-pill {
+    border-color: #10b981;
+    color: #6ee7b7;
+  }
+  .map-boss-crown {
+    position: absolute; top: -10px;
+    font-size: 0.95rem;
+    z-index: 4;
+    filter: drop-shadow(0 2px 3px #000);
+  }
+  .map-here-tag {
+    position: absolute; top: -12px;
+    background: linear-gradient(90deg, #ef4444, #f97316);
+    color: #fff; font-size: 0.56rem; font-weight: 900;
+    padding: 1px 7px; border-radius: 99px; border: 1px solid #fff;
+    z-index: 5; white-space: nowrap;
+  }
+
+  /* ================= MISSION LIST CARDS ================= */
+  .mission-row-card {
+    background: #0b0e17;
+    border: 1.5px solid #334155;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  .mission-row-card.claimable {
+    border-color: #facc15;
+    background: linear-gradient(145deg, #291d09, #0b0e17);
+  }
+  .mission-row-card.done {
+    opacity: 0.55;
+    border-color: #10b981;
+  }
+
   #toast {
     position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
     background: rgba(15, 23, 42, 0.95); border: 1px solid #facc15; color: #fef08a;
@@ -979,7 +1129,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.31 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.32 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1004,12 +1154,15 @@
 
   <!-- ================= TOP HUD ================= -->
   <div class="ms-top-bar">
-    <div class="ms-rank-wrap">
-      <div class="ms-rank-top">
-        <span class="ms-rank-gem" id="txtAccountRank">LV.1</span>
-        <span class="ms-power-txt" id="txtTierMini">🥉 브론즈</span>
+    <div style="display:flex; align-items:center; gap:5px;">
+      <button class="ms-ingame-back-btn hidden" id="btnGlobalInGameBack" onclick="handleInAppBackNavigation()" title="이전 화면으로 돌아가기">◀ 뒤로</button>
+      <div class="ms-rank-wrap">
+        <div class="ms-rank-top">
+          <span class="ms-rank-gem" id="txtAccountRank">LV.1</span>
+          <span class="ms-power-txt" id="txtTierMini">🥉 브론즈</span>
+        </div>
+        <div class="ms-exp-track"><div class="ms-exp-fill" id="barAccountExp" style="width:0%"></div></div>
       </div>
-      <div class="ms-exp-track"><div class="ms-exp-fill" id="barAccountExp" style="width:0%"></div></div>
     </div>
 
     <div class="ms-stam-box" onclick="openStaminaRefillModal()" title="터치 시 스태미나 회복">
@@ -1021,6 +1174,7 @@
       <div class="ms-orb-pill">🪙 <span id="txtGold">1,600</span></div>
       <div class="ms-orb-pill">🔮 <span id="txtGems">800</span></div>
       <div class="ms-orb-pill" id="btnToggleSound" onclick="toggleGameSound()" style="cursor:pointer; border-color:#38bdf8; padding:3px 6px;" title="배경음/효과음 켜기·끄기">🔊</div>
+      <div class="ms-orb-pill" onclick="toggleImmersiveFullscreen()" style="cursor:pointer; border-color:#fde047; padding:3px 6px;" title="전체화면 전환 (하단바 숨김)">⛶</div>
     </div>
   </div>
 
@@ -1033,6 +1187,12 @@
       <div class="account-badge-btn guest" id="btnAccountBadge" onclick="openAccountModal()">
         <strong style="font-size:0.70rem; color:#fde047; display:block;" id="txtAccountStatus">👤 게스트 (클라우드 미연동)</strong>
         <span style="font-size:0.57rem; color:#cbd5e1; font-weight:800;" id="txtAccountSub">터치하여 로그인/영구저장</span>
+      </div>
+
+      <div class="mission-badge-btn" onclick="openMissionModal()">
+        <div class="mission-red-dot hidden" id="missionRedDot"></div>
+        <strong>🎯 일일/업적 미션</strong>
+        <span>🔮 신화석 & 소환권</span>
       </div>
 
       <div class="advent-badge-btn" onclick="openSubScreen('adventScreen')">
@@ -1320,6 +1480,16 @@
     </div>
   </div>
 
+  <!-- DAILY & ACHIEVEMENT MISSIONS MODAL -->
+  <div id="missionModal" class="modal-overlay hidden">
+    <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;">🎯 신화 미션 & 소환석 수급처</div>
+      <div style="font-size:0.68rem; color:#94a3b8; margin-bottom:10px;">일일 미션과 업적을 달성해 🔮 신화석과 🎟️ 무료 소환권을 획득하세요!</div>
+      <div id="missionList" style="flex:1; overflow-y:auto; max-height:54dvh; padding-right:2px; margin-bottom:10px;"></div>
+      <button class="back-btn" style="width:100%; padding:9px;" onclick="document.getElementById('missionModal').classList.add('hidden')">닫기</button>
+    </div>
+  </div>
+
   <!-- STAMINA REFILL MODAL -->
   <div id="staminaModal" class="modal-overlay hidden">
     <div class="modal-box">
@@ -1423,13 +1593,15 @@
       if (detailMsg && detailEl) detailEl.textContent = detailMsg;
     }
 
+    SFX.setBgm('title');
+    splashEl.addEventListener('pointerdown', () => { SFX.unlock(); }, { passive: true });
     setProgress(8, '🔍 서버 최신 데이터 확인 중...', '버전 및 패치 목록을 조회하고 있습니다...');
     await sleep(280);
 
     // Build full manifest of required game assets (images + audio files)
     const assetUrls = [
       './', './index.html', './manifest.json', './images/gacha_altar.png',
-      './audio/bgm_lobby.wav', './audio/bgm_battle.wav',
+      './audio/bgm_title.wav', './audio/bgm_lobby.wav', './audio/bgm_battle.wav',
       './audio/sfx_match.wav', './audio/sfx_hit.wav',
       './audio/sfx_ult.wav', './audio/sfx_gacha.wav', './audio/sfx_victory.wav'
     ];
@@ -1543,7 +1715,7 @@
     if (splashEl && !splashEl.classList.contains('hidden')) return;
 
     // 1. Check if any modal or detail sheet is open -> close it
-    const openModals = ['detailModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
+    const openModals = ['detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
     for (const mid of openModals) {
       const mEl = document.getElementById(mid);
       if (mEl && !mEl.classList.contains('hidden')) {
@@ -1626,13 +1798,14 @@
 
     // Preload native HTML5 <audio> tracks from local Cache Storage / audio/ folder
     const bgmTracks = {
+      title: new Audio('audio/bgm_title.wav'),
       lobby: new Audio('audio/bgm_lobby.wav'),
       battle: new Audio('audio/bgm_battle.wav')
     };
     Object.values(bgmTracks).forEach(a => {
       a.loop = true;
       a.preload = 'auto';
-      a.volume = 0.42;
+      a.volume = 0.48;
     });
 
     const sfxPaths = {
@@ -1745,8 +1918,10 @@
       unlock() {
         ensureCtx();
         updateMuteIcon();
+        const splashEl = document.getElementById('titleSplashScreen');
+        const isSplashVisible = splashEl && !splashEl.classList.contains('hidden');
         if (currentBgmMode === 'none') {
-          setBgm('lobby');
+          setBgm(isSplashVisible ? 'title' : 'lobby');
         } else if (activeBgmEl && activeBgmEl.paused && !muted && !document.hidden) {
           activeBgmEl.play().catch(() => {});
         }
@@ -1877,6 +2052,24 @@
       }
     };
   })();
+
+
+  window.toggleImmersiveFullscreen = function() {
+    const el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) {
+        el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('portrait').catch(() => {});
+      }
+      toast('📱 전체화면 모드 적용 (하단 시스템 바 숨김)');
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    }
+  };
 
   window.toggleGameSound = function() {
     SFX.toggleMute();
@@ -2228,6 +2421,9 @@
     highestTierIdx: 0,
     dailyPvpCount: 0,
     dailyPvpClaimed: false,
+    dailyBattleWins: 0,
+    dailyGachaCount: 0,
+    claimedMissions: {},
     lastDailyDate: new Date().toDateString(),
     updatedAt: Date.now(),
     owned: {
@@ -2501,7 +2697,17 @@
       save.lastDailyDate = today;
       save.dailyPvpCount = 0;
       save.dailyPvpClaimed = false;
+      save.dailyBattleWins = 0;
+      save.dailyGachaCount = 0;
+      if (save.claimedMissions) {
+        Object.keys(save.claimedMissions).forEach(k => {
+          if (k.startsWith('daily_')) delete save.claimedMissions[k];
+        });
+      }
     }
+    if (!save.claimedMissions) save.claimedMissions = {};
+    if (typeof save.dailyBattleWins !== 'number') save.dailyBattleWins = 0;
+    if (typeof save.dailyGachaCount !== 'number') save.dailyGachaCount = 0;
   }
 
   function getMaxStamina() {
@@ -2707,6 +2913,114 @@
     return { main, sub1, sub2, totalHp, totalAtk, links };
   }
 
+
+  // =========================================================================
+  // 5-B. DAILY & ACHIEVEMENT MISSIONS (SUMMON STONE & TICKET GENERATOR)
+  // =========================================================================
+  function getMissionList() {
+    checkDailyReset();
+    const ownedCount = Object.keys(save.owned).length;
+    return [
+      {
+        id: 'daily_login',
+        title: '[일일] 신화 제단 출석 체크',
+        desc: '오늘 게임에 접속하기',
+        cur: 1, max: 1,
+        rewardGems: 50, rewardTickets: 1
+      },
+      {
+        id: 'daily_win3',
+        title: '[일일] 전투 3회 승리 달성',
+        desc: '싱글·강림·아레나 어떤 모드든 3승 달성',
+        cur: save.dailyBattleWins || 0, max: 3,
+        rewardGems: 80, rewardTickets: 1
+      },
+      {
+        id: 'daily_gacha1',
+        title: '[일일] 영웅 소환 1회 진행',
+        desc: '신화 소환 제단에서 카드 소환하기',
+        cur: save.dailyGachaCount || 0, max: 1,
+        rewardGems: 40, rewardTickets: 0
+      },
+      {
+        id: 'ach_stage10',
+        title: '[업적] 1장 잊혀진 숲 정복',
+        desc: '싱글 퀘스트 STAGE 10 클리어',
+        cur: save.maxClearedStage, max: 10,
+        rewardGems: 200, rewardTickets: 3
+      },
+      {
+        id: 'ach_stage25',
+        title: '[업적] 차원 개척자 (STAGE 25)',
+        desc: '싱글 퀘스트 STAGE 25 클리어',
+        cur: save.maxClearedStage, max: 25,
+        rewardGems: 350, rewardTickets: 5
+      },
+      {
+        id: 'ach_collect10',
+        title: '[업적] 신화 도감 수집가 (10종)',
+        desc: '서로 다른 영웅/몬스터 10종 보유',
+        cur: ownedCount, max: 10,
+        rewardGems: 250, rewardTickets: 3
+      },
+      {
+        id: 'ach_collect18',
+        title: '[업적] 대영웅 컬렉터 (18종)',
+        desc: '서로 다른 영웅/몬스터 18종 보유',
+        cur: ownedCount, max: 18,
+        rewardGems: 500, rewardTickets: 5
+      }
+    ];
+  }
+
+  function updateMissionRedDot() {
+    const dot = document.getElementById('missionRedDot');
+    if (!dot) return;
+    const hasClaimable = getMissionList().some(m => !save.claimedMissions[m.id] && m.cur >= m.max);
+    dot.classList.toggle('hidden', !hasClaimable);
+  }
+
+  window.openMissionModal = function() {
+    const list = getMissionList();
+    const box = document.getElementById('missionList');
+    box.innerHTML = list.map(m => {
+      const done = !!save.claimedMissions[m.id];
+      const canClaim = !done && m.cur >= m.max;
+      const pct = Math.min(100, Math.round((Math.min(m.cur, m.max) / m.max) * 100));
+      const rewTxt = `🔮 +${m.rewardGems}${m.rewardTickets > 0 ? ` · 🎟️ +${m.rewardTickets}장` : ''}`;
+      return `
+        <div class="mission-row-card ${canClaim ? 'claimable' : ''} ${done ? 'done' : ''}">
+          <div style="flex:1;">
+            <div style="font-size:0.78rem; font-weight:900; color:${canClaim ? '#fde047' : '#fff'};">${m.title}</div>
+            <div style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">${m.desc} (${Math.min(m.cur, m.max)}/${m.max})</div>
+            <div class="shard-bar" style="margin-top:5px;"><div class="shard-fill" style="width:${pct}%; background:linear-gradient(90deg,#f59e0b,#fde047);"></div></div>
+            <div style="font-size:0.66rem; color:#38bdf8; font-weight:900; margin-top:3px;">보상: ${rewTxt}</div>
+          </div>
+          <div>
+            ${done
+              ? `<button class="c-btn" disabled style="padding:7px 10px;">✅ 완료</button>`
+              : (canClaim
+                  ? `<button class="c-btn deck" style="padding:8px 12px;" onclick="claimMissionReward('${m.id}')">수령하기</button>`
+                  : `<button class="c-btn" disabled style="padding:7px 10px;">진행중</button>`)}
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('missionModal').classList.remove('hidden');
+  };
+
+  window.claimMissionReward = function(missionId) {
+    const m = getMissionList().find(x => x.id === missionId);
+    if (!m || save.claimedMissions[missionId] || m.cur < m.max) return;
+    save.claimedMissions[missionId] = true;
+    save.gems += m.rewardGems;
+    save.summonTickets = (save.summonTickets || 0) + m.rewardTickets;
+    SFX.victory();
+    persist();
+    openMissionModal();
+    toast(`🎁 미션 보상 획득! 🔮 +${m.rewardGems}${m.rewardTickets > 0 ? ` · 🎟️ +${m.rewardTickets}장` : ''}`);
+  };
+
   function persist(triggerCloud = true) {
     checkDailyReset();
     save.updatedAt = Date.now();
@@ -2753,6 +3067,7 @@
     if (stEl) stEl.textContent = `💎 보유 초월석: ${save.transcendStones || 0}개`;
 
     updateAccountLobbyBadge();
+    updateMissionRedDot();
     if (triggerCloud) scheduleCloudSync();
   }
 
@@ -2819,6 +3134,10 @@
     ['homeScreen', 'campaignScreen', 'adventScreen', 'rosterScreen', 'shopScreen', 'battleScreen'].forEach(s => {
       document.getElementById(s).classList.toggle('hidden', s !== id);
     });
+    const backBtn = document.getElementById('btnGlobalInGameBack');
+    if (backBtn) {
+      backBtn.classList.toggle('hidden', id === 'homeScreen');
+    }
     if (id === 'battleScreen') SFX.setBgm('battle');
     else SFX.setBgm('lobby');
     if (id === 'campaignScreen') {
@@ -2837,6 +3156,7 @@
     document.getElementById('accountModal').classList.add('hidden');
     document.getElementById('leaderboardModal').classList.add('hidden');
     document.getElementById('gachaHistoryModal').classList.add('hidden');
+    document.getElementById('missionModal').classList.add('hidden');
   };
 
   let selectedChapter = 0;
@@ -2861,27 +3181,38 @@
     `;
 
     const grid = document.getElementById('stageGrid');
+    grid.className = `map-canvas-wrap map-theme-${selectedChapter}`;
     const stList = ALL_STAGES.filter(s => s.chIdx === selectedChapter);
-    grid.innerHTML = stList.map(st => {
+
+    // Winding S-curve horizontal positions (%) for clean adventure map progression
+    const xOffsets = [16, 48, 72, 46, 18, 44, 70, 48, 20, 46];
+    const nodesHtml = stList.map((st, idx) => {
       const cleared = st.stageNo <= save.maxClearedStage;
+      const isCurrent = st.stageNo === save.maxClearedStage + 1;
       const unlocked = st.stageNo <= save.maxClearedStage + 1;
       const bossHero = HEROES.find(h => h.id === st.bossId) || HEROES[0];
-      return `<div class="stage-card ${cleared ? 'cleared' : ''} ${st.isBoss ? 'boss' : ''} ${!unlocked ? 'locked' : ''}"
-        onclick="${unlocked ? `startSingleStage(${st.stageNo})` : `toast('이전 스테이지를 먼저 클리어하세요!')`}">
-        <div class="st-num">
-          <span>STAGE ${st.stageNo}</span>
-          <span>${cleared ? '✅ 클리어' : (unlocked ? '⚡5 도전' : '🔒 잠금')}</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:7px; margin:6px 0;">
-          ${renderCharacterArtSVG(bossHero, 48, true)}
-          <div>
-            <div style="font-size:0.74rem; font-weight:900; color:#f8fafc;">${st.name}</div>
-            <div style="font-size:0.62rem; color:#94a3b8;">HP ${st.hp.toLocaleString()} · ATK ${st.atk}</div>
+      const leftPct = xOffsets[idx % xOffsets.length];
+
+      return `
+        <div class="map-node-row" style="justify-content:flex-start; padding-left:${leftPct}%;">
+          <div class="map-node-btn ${cleared ? 'cleared' : ''} ${isCurrent ? 'current' : ''} ${st.isBoss ? 'boss' : ''} ${!unlocked ? 'locked' : ''}"
+            onclick="${unlocked ? `startSingleStage(${st.stageNo})` : `toast('이전 스테이지를 먼저 클리어하세요!')`}">
+            ${st.isBoss ? `<div class="map-boss-crown">👑 BOSS</div>` : (isCurrent ? `<div class="map-here-tag">⚔️ 도전</div>` : '')}
+            <div class="map-circle">
+              ${renderCharacterArtSVG(bossHero, st.isBoss ? 66 : 52, true)}
+            </div>
+            <div class="map-stage-pill">
+              ${cleared ? '✅ ' : (!unlocked ? '🔒 ' : '')}ST.${st.stageNo}
+            </div>
+            <div style="font-size:0.62rem; color:#fef08a; font-weight:900; margin-top:2px; text-shadow:0 1px 3px #000;">
+              🔮${st.gems} · ⚡5
+            </div>
           </div>
         </div>
-        <div style="font-size:0.66rem; color:#fde047; font-weight:800;">보상: 🔮${st.gems} · 🪙${st.gold} · EXP+${st.exp}</div>
-      </div>`;
+      `;
     }).join('');
+
+    grid.innerHTML = `<div class="map-path-list">${nodesHtml}</div>`;
   }
 
   function renderAdventList() {
@@ -3235,6 +3566,7 @@
       save.gems -= gemCost;
     }
     gachaSkipRequested = false;
+    save.dailyGachaCount = (save.dailyGachaCount || 0) + cnt;
 
     const pulled = [];
     let bestTier = 'N';
@@ -4643,7 +4975,7 @@
       title.textContent = '퀘스트 실패...';
       desc.innerHTML = `몬스터 박스에서 영웅을 강화하거나 서포트 덱을 재편성해 보세요!<br/>참가 보상: 🪙 골드 +100 · EXP +15`;
     }
-    if (victory) SFX.victory(); else SFX.defeat();
+    if (victory) { save.dailyBattleWins = (save.dailyBattleWins || 0) + 1; persist(); SFX.victory(); } else { SFX.defeat(); }
     document.getElementById('endModal').classList.remove('hidden');
   }
 
