@@ -4,6 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>MYTHIC STRIKE PUZZLE - 올림포스 & 몬스터 1:1 턴제 퍼즐 RPG</title>
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#10121b" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body {
@@ -837,6 +841,16 @@
     font-size: 0.72rem;
   }
 
+  #portraitGuard {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: #06070c; color: #fde047;
+    flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; font-weight: 900; font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  @media screen and (orientation: landscape) and (max-height: 540px) {
+    #portraitGuard { display: flex; }
+  }
   #toast {
     position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
     background: rgba(15, 23, 42, 0.95); border: 1px solid #facc15; color: #fef08a;
@@ -846,6 +860,10 @@
 </style>
 </head>
 <body>
+<div id="portraitGuard">
+  <div style="font-size:2.5rem; margin-bottom:10px;">📱</div>
+  <div>이 게임은 세로 모드 전용입니다.<br/>스마트폰을 세로로 회전해 주세요!</div>
+</div>
 <div id="app">
   <div id="toast"></div>
 
@@ -997,9 +1015,12 @@
         <div style="font-size:0.72rem; color:#e2e8f0; margin-top:4px; text-shadow:0 1px 4px #000; position:relative; z-index:3;">
           신화의 수정구가 빛나며 영웅 카드가 즉시 강림합니다!
         </div>
-        <div class="summon-btns">
-          <button class="s-btn" id="btnGacha1">🔮 1회 소환 (100개)</button>
-          <button class="s-btn x5" id="btnGacha5">🌟 5연속 소환 (450개)</button>
+        <div id="txtSummonTicketBar" style="margin-top:84px; margin-bottom:8px; position:relative; z-index:3; display:inline-block; background:rgba(15,23,42,0.88); border:1.5px solid #38bdf8; border-radius:99px; padding:4px 14px; font-size:0.74rem; font-weight:900; color:#7dd3fc;">
+          🎟️ 보유 소환권: 20장
+        </div>
+        <div class="summon-btns" style="margin-top:0;">
+          <button class="s-btn" id="btnGacha1">🔮 1회 소환<br/><span style="font-size:0.68rem; color:#bae6fd;" id="lblGacha1Cost">🎟️ 1장 또는 🔮 100개</span></button>
+          <button class="s-btn x5" id="btnGacha10">🌟 10연속 (10% 할인)<br/><span style="font-size:0.68rem; color:#fef08a;" id="lblGacha10Cost">🎟️ 10장 또는 🔮 900개</span></button>
         </div>
       </div>
       <div class="gacha-card-grid" id="gachaResultGrid"></div>
@@ -1478,18 +1499,18 @@
   const ADVENT_RAIDS = [
     {
       id: 'adv_medusa', heroId: 'medusa', title: '[강림] 석화의 여왕 메두사 토벌',
-      diffLabel: '상급 · SR 조각 드랍', hp: 4600, atk: 245, shardDrop: 2, needShards: 10, gold: 480, exp: 95, stamCost: 8,
-      gimmick: '매 턴 종료 시 보드 1칸 추가 빙결'
+      diffLabel: '상급+ · SR 조각 드랍', hp: 5800, atk: 305, shardDrop: 2, needShards: 10, gold: 560, exp: 110, stamCost: 8,
+      gimmick: '매 턴 종료 시 보드 2칸 추가 빙결'
     },
     {
       id: 'adv_heracles', heroId: 'heracles', title: '[강림] 불굴의 반신 헤라클레스',
-      diffLabel: '초상급 · SR 조각 드랍', hp: 6200, atk: 310, shardDrop: 2, needShards: 10, gold: 700, exp: 130, stamCost: 8,
-      gimmick: '강력한 단일 물리 강타'
+      diffLabel: '초상급+ · SR 조각 드랍', hp: 7900, atk: 385, shardDrop: 2, needShards: 10, gold: 820, exp: 150, stamCost: 8,
+      gimmick: '강력한 단일 분쇄 강타 + 보드 1칸 빙결'
     },
     {
       id: 'adv_hades', heroId: 'hades', title: '[초절강림] 명계왕 하데스 강림',
-      diffLabel: '초절급 · SSR 조각 드랍', hp: 8800, atk: 390, shardDrop: 3, needShards: 15, gold: 1200, exp: 180, stamCost: 8,
-      gimmick: '필살기 피격 시 빙결 3칸 투하'
+      diffLabel: '초절급+ · SSR 조각 드랍', hp: 11200, atk: 480, shardDrop: 3, needShards: 15, gold: 1450, exp: 210, stamCost: 8,
+      gimmick: '매 턴 1칸 & 필살기 피격 시 빙결 3칸 투하'
     }
   ];
 
@@ -1517,7 +1538,7 @@
   // =========================================================================
   // 5. PLAYER SAVE DATA & FIREBASE CLOUD SYNC ENGINE
   // =========================================================================
-  const SAVE_KEY = 'mythic_strike_puz_cloud_v14';
+  const SAVE_KEY = 'mythic_strike_puz_cloud_v15';
   const STAM_REGEN_SEC = 180;
 
   let save = {
@@ -1527,7 +1548,8 @@
     stamina: 30,
     lastStamTimestamp: Date.now(),
     gold: 1600,
-    gems: 800,
+    gems: 300,
+    summonTickets: 20,
     maxClearedStage: 0,
     arenaRp: 1000,
     arenaStreak: 0,
@@ -1537,18 +1559,18 @@
     lastDailyDate: new Date().toDateString(),
     updatedAt: Date.now(),
     owned: {
-      uriel:    { lv: 1, stars: 1, shards: 0, isNew: true },
-      hermes:   { lv: 1, stars: 1, shards: 0, isNew: false },
-      centaur:  { lv: 1, stars: 1, shards: 0, isNew: false },
       slime:    { lv: 1, stars: 1, shards: 0, isNew: false },
-      goblin:   { lv: 1, stars: 1, shards: 0, isNew: false }
+      goblin:   { lv: 1, stars: 1, shards: 0, isNew: false },
+      skeleton: { lv: 1, stars: 1, shards: 0, isNew: false },
+      harpy:    { lv: 1, stars: 1, shards: 0, isNew: false },
+      golem:    { lv: 1, stars: 1, shards: 0, isNew: false }
     },
     unownedShards: {},
-    squad: ['uriel', 'hermes', 'centaur']
+    squad: ['goblin', 'slime', 'golem']
   };
 
   try {
-    const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('mythic_strike_puz_final_v13');
+    const raw = localStorage.getItem(SAVE_KEY);
     if (raw) {
       const p = JSON.parse(raw);
       if (p && p.owned && Array.isArray(p.squad)) {
@@ -1562,6 +1584,7 @@
         if (typeof save.arenaStreak !== 'number') save.arenaStreak = 0;
         if (typeof save.highestTierIdx !== 'number') save.highestTierIdx = 0;
         if (!save.nickname) save.nickname = '신화도전자';
+        if (typeof save.summonTickets !== 'number') save.summonTickets = 0;
       }
     }
   } catch (e) {}
@@ -1997,6 +2020,14 @@
     if (tb) tb.textContent = `${tier.icon} ${tier.name} (${save.arenaRp} RP)`;
     if (lp) lp.textContent = `전투력 ${power.toLocaleString()}`;
 
+    const tBar = document.getElementById('txtSummonTicketBar');
+    const lbl1 = document.getElementById('lblGacha1Cost');
+    const lbl10 = document.getElementById('lblGacha10Cost');
+    const tk = save.summonTickets || 0;
+    if (tBar) tBar.textContent = `🎟️ 보유 무료 소환권: ${tk}장`;
+    if (lbl1) lbl1.textContent = tk >= 1 ? `🎟️ 소환권 1장 사용` : `🔮 신화석 100개`;
+    if (lbl10) lbl10.textContent = tk >= 10 ? `🎟️ 소환권 10장 사용` : `🔮 900개 (10% 할인)`;
+
     updateAccountLobbyBadge();
     if (triggerCloud) scheduleCloudSync();
   }
@@ -2404,8 +2435,17 @@
   }
 
   async function summonHeroes(cnt, gemCost) {
-    if (save.gems < gemCost) { toast('🔮 신화석이 부족합니다!'); return; }
-    save.gems -= gemCost;
+    const curTickets = save.summonTickets || 0;
+    if (curTickets >= cnt) {
+      save.summonTickets -= cnt;
+      toast(`🎟️ 소환권 ${cnt}장 사용! (남은 소환권: ${save.summonTickets}장)`);
+    } else {
+      if (save.gems < gemCost) {
+        toast(`🔮 신화석(${gemCost}개) 또는 소환권(${cnt}장)이 부족합니다!`);
+        return;
+      }
+      save.gems -= gemCost;
+    }
     gachaSkipRequested = false;
 
     const pulled = [];
@@ -2528,7 +2568,7 @@
   }
 
   document.getElementById('btnGacha1').addEventListener('click', () => summonHeroes(1, 100));
-  document.getElementById('btnGacha5').addEventListener('click', () => summonHeroes(5, 450));
+  document.getElementById('btnGacha10').addEventListener('click', () => summonHeroes(10, 900));
 
   // =========================================================================
   // 7. HYBRID MULTIPLAYER: REALTIME + CLOUD ASYNC RIVAL + FRIEND ROOM
@@ -3248,9 +3288,11 @@
         if (isUlt) enemy.ult = 0;
         const rawEnemyDmg = Math.round(enemy.atk * (isUlt ? 1.85 : (0.9 + Math.random() * 0.45)));
         const dmg = Math.max(10, Math.round(rawEnemyDmg * (1 - Math.min(0.4, ally.links.dmgReduce || 0))));
-        const freeze = (activeBattleContext.adventId === 'adv_medusa')
-          ? 1
-          : (isUlt ? 2 : (activeBattleContext.isAsyncRival && Math.random() < 0.45 ? 1 : 0));
+        let freeze = 0;
+        if (activeBattleContext.adventId === 'adv_medusa') freeze = 2;
+        else if (activeBattleContext.adventId === 'adv_heracles') freeze = 1;
+        else if (activeBattleContext.adventId === 'adv_hades') freeze = isUlt ? 3 : 1;
+        else freeze = isUlt ? 2 : (activeBattleContext.isAsyncRival && Math.random() < 0.45 ? 1 : 0);
         onEnemyTurnComplete(dmg, freeze, isUlt, enemy.hero.ult);
       }
     }, 100);
@@ -3520,6 +3562,16 @@
   });
 
   function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  document.addEventListener('pointerdown', function lockMobileView() {
+    const el = document.documentElement;
+    if (el.requestFullscreen && !document.fullscreenElement) {
+      el.requestFullscreen().catch(() => {});
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock('portrait').catch(() => {});
+    }
+  }, { once: true });
 
   syncStaminaRegen();
   persist(false);
