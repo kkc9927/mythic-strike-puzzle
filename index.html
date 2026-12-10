@@ -7,7 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#10121b" />
+<meta name="theme-color" content="#090b10" />
+<meta name="msapplication-navbutton-color" content="#090b10" />
 <link rel="manifest" href="manifest.json" />
 <script>
   if ('serviceWorker' in navigator) {
@@ -20,7 +21,9 @@
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body {
     width: 100%; height: 100dvh; overflow: hidden;
-    background: #06070c; color: #f8fafc;
+    background: #090b10; color: #f8fafc;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     touch-action: manipulation;
   }
@@ -1004,11 +1007,11 @@
     background-size: cover;
     background-position: center;
   }
-  .map-theme-0 { background-image: linear-gradient(180deg, rgba(6,24,14,0.35), rgba(5,16,12,0.55)), url('images/map_ch1.png'); background-color: #0b2918; }
-  .map-theme-1 { background-image: linear-gradient(180deg, rgba(10,18,42,0.35), rgba(8,14,32,0.55)), url('images/map_ch2.png'); background-color: #102147; }
-  .map-theme-2 { background-image: linear-gradient(180deg, rgba(28,10,48,0.35), rgba(18,7,34,0.55)), url('images/map_ch3.png'); background-color: #26103d; }
-  .map-theme-3 { background-image: linear-gradient(180deg, rgba(46,16,8,0.35), rgba(28,10,6,0.55)), url('images/map_ch4.png'); background-color: #3b160c; }
-  .map-theme-4 { background-image: linear-gradient(180deg, rgba(45,28,6,0.35), rgba(24,14,4,0.55)), url('images/map_ch5.png'); background-color: #3b2508; }
+  .map-theme-0 { background-image: url('images/map_ch1.png?v=38'); background-color: #0b2918; }
+  .map-theme-1 { background-image: url('images/map_ch2.png?v=38'); background-color: #102147; }
+  .map-theme-2 { background-image: url('images/map_ch3.png?v=38'); background-color: #26103d; }
+  .map-theme-3 { background-image: url('images/map_ch4.png?v=38'); background-color: #3b160c; }
+  .map-theme-4 { background-image: url('images/map_ch5.png?v=38'); background-color: #3b2508; }
 
   .map-bg-svg-layer {
     position: absolute;
@@ -1141,7 +1144,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.36 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.38 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1633,7 +1636,7 @@
 
     if ('caches' in window) {
       try {
-        const cache = await caches.open('mythic-offline-pack-v1');
+        const cache = await caches.open('mythic-offline-pack-v38');
         // Always refresh index.html when online so latest balance patches apply immediately
         try {
           const freshHtml = await fetch('./index.html', { cache: 'no-cache' });
@@ -1808,22 +1811,18 @@
 
     let currentBgmMode = 'none'; // 'title' | 'lobby' | 'battle' | 'none'
     let activeBgmEl = null;
-    let fallbackBgmTimer = null;
-    let fallbackStep = 0;
-    const bgmFailed = { title: false, lobby: false, battle: false };
 
     const bgmTracks = {
-      title: new Audio('audio/bgm_title.mp3'),
-      lobby: new Audio('audio/bgm_lobby.mp3'),
-      battle: new Audio('audio/bgm_battle.mp3')
+      title: new Audio('audio/bgm_title.mp3?v=37'),
+      lobby: new Audio('audio/bgm_lobby.mp3?v=37'),
+      battle: new Audio('audio/bgm_battle.mp3?v=37')
     };
     Object.entries(bgmTracks).forEach(([mode, a]) => {
       a.loop = true;
       a.preload = 'auto';
-      a.volume = 0.52;
+      a.volume = 0.58;
       a.addEventListener('error', () => {
-        bgmFailed[mode] = true;
-        if (currentBgmMode === mode) startFallbackBgm(mode);
+        console.warn('MP3 BGM load error:', mode, a.src);
       });
     });
 
@@ -1916,67 +1915,12 @@
       src.start(now);
     }
 
-    const FALLBACK_TRACKS = {
-      title: {
-        ms: 340,
-        mel: [293.66, 0, 349.23, 392.00, 440.00, 0, 587.33, 0, 523.25, 440.00, 392.00, 0, 349.23, 392.00, 440.00, 0],
-        bass: [146.83, 146.83, 116.54, 116.54, 130.81, 130.81, 146.83, 146.83],
-        wave: 'sawtooth', vol: 0.045
-      },
-      lobby: {
-        ms: 210,
-        mel: [523.25, 659.25, 783.99, 659.25, 587.33, 0, 493.88, 587.33, 523.25, 440.00, 523.25, 0, 698.46, 659.25, 587.33, 523.25],
-        bass: [130.81, 196.00, 98.00, 146.83, 110.00, 164.81, 87.31, 130.81],
-        wave: 'triangle', vol: 0.055
-      },
-      battle: {
-        ms: 190,
-        mel: [329.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 293.66, 293.66, 349.23, 440.00, 493.88, 440.00, 349.23, 293.66],
-        bass: [164.81, 164.81, 146.83, 146.83, 130.81, 130.81, 123.47, 164.81],
-        wave: 'sawtooth', vol: 0.042
-      }
-    };
-
-    function stopFallbackBgm() {
-      clearInterval(fallbackBgmTimer);
-      fallbackBgmTimer = null;
-    }
-
-    function startFallbackBgm(mode) {
-      stopFallbackBgm();
-      const tr = FALLBACK_TRACKS[mode];
-      if (!tr) return;
-      fallbackStep = 0;
-      fallbackBgmTimer = setInterval(() => {
-        if (muted || document.hidden || currentBgmMode !== mode) return;
-        // If native <audio> started playing successfully, stop fallback synth
-        if (activeBgmEl && !activeBgmEl.paused && activeBgmEl.currentTime > 0.05) {
-          stopFallbackBgm();
-          return;
-        }
-        const m = tr.mel[fallbackStep % tr.mel.length];
-        const b = tr.bass[Math.floor(fallbackStep / 2) % tr.bass.length];
-        if (m > 0) playTone(m, tr.wave, (tr.ms / 1000) * 0.9, tr.vol, 0);
-        if (fallbackStep % 2 === 0 && b > 0) playTone(b, 'sine', (tr.ms / 1000) * 1.6, tr.vol * 1.15, 0);
-        fallbackStep++;
-      }, tr.ms);
-    }
-
     function tryPlayActiveBgm() {
       if (muted || document.hidden || currentBgmMode === 'none') return;
-      if (bgmFailed[currentBgmMode]) {
-        startFallbackBgm(currentBgmMode);
-        return;
-      }
       if (activeBgmEl) {
         const p = activeBgmEl.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => {
-            // Native WAV playing cleanly!
-          }).catch(() => {
-            // Autoplay blocked or file missing -> run fallback until next user gesture unlocks <audio>
-            startFallbackBgm(currentBgmMode);
-          });
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {});
         }
       }
     }
@@ -1984,7 +1928,6 @@
     function setBgm(mode) {
       if (currentBgmMode === mode && activeBgmEl && !activeBgmEl.paused) return;
       currentBgmMode = mode;
-      stopFallbackBgm();
 
       Object.values(bgmTracks).forEach(a => {
         try { a.pause(); } catch (e) {}
@@ -2014,8 +1957,7 @@
         try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
         updateMuteIcon();
         if (muted) {
-          stopFallbackBgm();
-          if (activeBgmEl) activeBgmEl.pause();
+            if (activeBgmEl) activeBgmEl.pause();
         } else {
           ensureCtx();
           tryPlayActiveBgm();
@@ -2024,7 +1966,6 @@
       },
       setBgm,
       suspendForBackground() {
-        stopFallbackBgm();
         if (activeBgmEl && !activeBgmEl.paused) {
           activeBgmEl.pause();
         }
@@ -3288,27 +3229,11 @@
       return `${acc} C ${px},${midY} ${nx},${midY} ${nx},${ny}`;
     }, '');
 
-    const decoSpots = [
-      { x: 8, y: 12 }, { x: 82, y: 18 }, { x: 10, y: 36 }, { x: 84, y: 42 },
-      { x: 8, y: 60 }, { x: 82, y: 66 }, { x: 12, y: 82 }, { x: 80, y: 88 }
-    ];
-    const decoHtml = decoSpots.map(s =>
-      `<div style="position:absolute; left:${s.x}%; top:${s.y}%; font-size:1.45rem; opacity:0.55; pointer-events:none; z-index:1; filter:drop-shadow(0 3px 4px #000);">${chPalette.deco}</div>`
-    ).join('');
-
     const mapBgSvg = `
       <svg class="map-bg-svg-layer" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <defs>
-          <radialGradient id="chMapGrad" cx="50%" cy="25%" r="80%">
-            <stop offset="0%" stop-color="${chPalette.bg1}" stop-opacity="0.72"/>
-            <stop offset="100%" stop-color="${chPalette.bg2}" stop-opacity="0.92"/>
-          </radialGradient>
-        </defs>
-        <rect width="100" height="100" fill="url(#chMapGrad)"/>
-        <path d="${roadPathD}" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="3.6" stroke-linecap="round"/>
-        <path d="${roadPathD}" fill="none" stroke="${chPalette.road}" stroke-width="2.1" stroke-dasharray="2.2,1.6" stroke-linecap="round"/>
+        <path d="${roadPathD}" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="${roadPathD}" fill="none" stroke="${chPalette.road}" stroke-width="1.5" stroke-dasharray="2.2,1.8" stroke-linecap="round"/>
       </svg>
-      ${decoHtml}
     `;
 
     const nodesHtml = stList.map((st, idx) => {
@@ -3329,7 +3254,7 @@
             <div class="map-stage-pill">
               ${cleared ? '✅ ' : (!unlocked ? '🔒 ' : '')}ST.${st.stageNo}
             </div>
-            <div style="font-size:0.62rem; color:#fef08a; font-weight:900; margin-top:2px; text-shadow:0 1px 3px #000;">
+            <div style="font-size:0.62rem; color:#fef08a; font-weight:900; margin-top:3px; background:rgba(9,11,16,0.78); padding:1px 6px; border-radius:6px; border:1px solid rgba(234,179,8,0.45);">
               🔮${st.gems} · ⚡5
             </div>
           </div>
