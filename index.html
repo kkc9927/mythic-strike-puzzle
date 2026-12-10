@@ -979,7 +979,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.27 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.29 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1369,7 +1369,7 @@
   <div id="diceModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div style="font-size:1.12rem; font-weight:900; color:#fde047;">🎲 선공 / 후공 주사위 결정!</div>
-      <div style="font-size:0.74rem; color:#cbd5e1; margin-top:4px;">후공에게는 <b>초기 필살기 게이지 +18%</b> 보정이 주어집니다!</div>
+      <div style="font-size:0.74rem; color:#cbd5e1; margin-top:4px;">후공에게는 <b>초기 필살기 게이지 +10%</b> 보정이 주어집니다!</div>
       <div class="dice-arena">
         <div>
           <div style="font-size:0.74rem; color:#4ade80; font-weight:900; margin-bottom:6px;">나 (MY)</div>
@@ -1872,7 +1872,7 @@
     { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'bolt', baseHp: 1380, baseAtk: 145,
       sub: '#0284c7', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
       ult: '케라우노스 천벌', ultDesc: '공격력 310% 뇌격 + 보드 십자 폭파', transcendDesc: '천공의 패왕 각성: 번개 블록 데미지 +35% & 전투 시작 게이지 +20%', transcendMod: {"elemBonus": {"bolt": 0.35}, "initUlt": 20},
-      subDesc: '전투 시작 시 필살기 게이지 +18% 충전', subMod: { initUlt: 18 } },
+      subDesc: '전투 시작 시 필살기 게이지 +10% 충전', subMod: { initUlt: 18 } },
     { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '☆☆☆☆', elem: 'ice', baseHp: 1520, baseAtk: 130,
       sub: '#ca8a04', trim: '#eab308', hasUlt: true, cutinFrames: 2,
       ult: '이지스의 성광', ultDesc: '공격력 275% 신성 일격 + HP 28% 회복', transcendDesc: '전쟁의 여신 각성: 팀 최대 HP +22% & 받는 피해 12% 감소', transcendMod: {"hpMult": 0.22, "dmgReduce": 0.12},
@@ -3752,33 +3752,29 @@
     const dist = Math.hypot(rawDx, rawDy);
     if (dist > 6) dragState.moved = true;
 
-    // Follow finger freely in 2D within the board bounds so user can change direction anytime before releasing!
-    const gr = dragState.gridRect;
-    const nr = dragState.node.getBoundingClientRect();
-    // Clamp visual translation so the dragged tile stays cleanly inside the board area
-    const minDx = gr.left - (dragState.startX - nr.width * 0.4);
-    const maxDx = gr.right - (dragState.startX + nr.width * 0.4);
-    const minDy = gr.top - (dragState.startY - nr.height * 0.4);
-    const maxDy = gr.bottom - (dragState.startY + nr.height * 0.4);
-
-    const visualDx = Math.max(minDx, Math.min(maxDx, rawDx));
-    const visualDy = Math.max(minDy, Math.min(maxDy, rawDy));
-    dragState.node.style.transform = `translate3d(${visualDx.toFixed(1)}px, ${visualDy.toFixed(1)}px, 0) scale(1.16)`;
-
-    // Determine which adjacent tile (up/down/left/right) the finger is currently pointing toward
+    // Clamp visual preview strictly to 1 adjacent cell along the primary cardinal axis (up/down/left/right)
+    const maxStep = dragState.cellStep;
+    let visualDx = 0;
+    let visualDy = 0;
     let tr = dragState.r;
     let tc = dragState.c;
     const DEADZONE = 16;
 
-    if (dist >= DEADZONE) {
-      if (Math.abs(rawDx) >= Math.abs(rawDy)) {
-        const dir = rawDx > 0 ? 1 : -1;
-        if (tc + dir >= 0 && tc + dir < COLS) tc += dir;
-      } else {
-        const dir = rawDy > 0 ? 1 : -1;
-        if (tr + dir >= 0 && tr + dir < ROWS) tr += dir;
-      }
+    if (Math.abs(rawDx) >= Math.abs(rawDy)) {
+      const dir = rawDx >= 0 ? 1 : -1;
+      const canMove = (tc + dir >= 0 && tc + dir < COLS);
+      const damp = canMove ? 1.0 : 0.22;
+      visualDx = Math.max(-maxStep, Math.min(maxStep, rawDx * damp));
+      if (canMove && Math.abs(rawDx) >= DEADZONE) tc += dir;
+    } else {
+      const dir = rawDy >= 0 ? 1 : -1;
+      const canMove = (tr + dir >= 0 && tr + dir < ROWS);
+      const damp = canMove ? 1.0 : 0.22;
+      visualDy = Math.max(-maxStep, Math.min(maxStep, rawDy * damp));
+      if (canMove && Math.abs(rawDy) >= DEADZONE) tr += dir;
     }
+
+    dragState.node.style.transform = `translate3d(${visualDx.toFixed(1)}px, ${visualDy.toFixed(1)}px, 0) scale(1.16)`;
 
     // Update hover highlight on the currently aimed neighbor tile (or clear it if dragged back to origin!)
     const validTarget = (tr !== dragState.r || tc !== dragState.c);
@@ -4075,7 +4071,8 @@
       const addDmg = Math.round(ally.atk * (0.16 + count * 0.065) * mult * elemMult);
       turnScoreDmg += addDmg;
       if (ally.hero.hasUlt) {
-        ally.ult = Math.min(100, ally.ult + 4 + count * 2 + turnComboCount * 2);
+        const gainUlt = 2 + count * 0.9 + Math.min(4, turnComboCount - 1) * 1.0;
+        ally.ult = Math.min(100, ally.ult + gainUlt);
       }
       if (turnComboCount >= 3) {
         turnFreezeSend = Math.min(4, Math.floor(turnComboCount / 2) + (ally.links.extraFreeze || 0));
@@ -4184,12 +4181,12 @@
       enDEl.textContent = enD;
 
       if (iGoFirst) {
-        if (enemy.hero.hasUlt) enemy.ult = 18;
+        if (enemy.hero.hasUlt) enemy.ult = 10;
         msgEl.innerHTML = `🎉 <span style="color:#4ade80;">선공 당첨!</span> 먼저 퍼즐을 시작합니다!`;
       } else {
         if (ally.hero.hasUlt) {
-          ally.ult = Math.min(100, ally.ult + 18);
-          msgEl.innerHTML = `⚡ <span style="color:#38bdf8;">후공 배정!</span> 보정으로 <b>필살기 게이지 +18%</b> 충전!`;
+          ally.ult = Math.min(100, ally.ult + 10);
+          msgEl.innerHTML = `⚡ <span style="color:#38bdf8;">후공 배정!</span> 보정으로 <b>필살기 게이지 +10%</b> 충전!`;
         } else {
           msgEl.innerHTML = `🛡️ <span style="color:#38bdf8;">후공 배정!</span> 상대 턴 종료 후 공격합니다!`;
         }
