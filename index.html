@@ -1152,7 +1152,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.42 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.43 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1643,7 +1643,7 @@
 
     if ('caches' in window) {
       try {
-        const cache = await caches.open('mythic-offline-pack-v42');
+        const cache = await caches.open('mythic-offline-pack-v43');
         // Always refresh index.html when online so latest balance patches apply immediately
         try {
           const freshHtml = await fetch('./index.html', { cache: 'no-cache' });
@@ -1692,7 +1692,8 @@
 
     if (startBtn) {
       startBtn.classList.remove('hidden');
-      const enterLobby = () => {
+      const enterLobby = (e) => {
+        if (e) e.stopPropagation();
         SFX.unlock();
         SFX.click();
         SFX.setBgm('lobby');
@@ -1700,9 +1701,6 @@
         setTimeout(() => splashEl.classList.add('hidden'), 460);
       };
       startBtn.addEventListener('click', enterLobby, { once: true });
-      splashEl.addEventListener('click', (e) => {
-        if (e.target !== startBtn) enterLobby();
-      }, { once: true });
     }
   }
 
@@ -5111,8 +5109,12 @@
 
   function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
+  ['pointerdown', 'touchstart', 'click'].forEach(evtName => {
+    document.addEventListener(evtName, () => {
+      SFX.unlock();
+    }, { passive: true });
+  });
   document.addEventListener('pointerdown', (e) => {
-    SFX.unlock();
     if (e.target && e.target.closest('button, .ms-quest-btn, .ms-nav-btn, .f-chip, .stage-card, .ms-icon-tile, .advent-badge-btn, .tier-badge-btn, .account-badge-btn, .ms-stam-box')) {
       SFX.click();
     }
