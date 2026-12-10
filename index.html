@@ -979,7 +979,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.26 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.27 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -3717,20 +3717,21 @@
     }
 
     SFX.select();
-    if (node.setPointerCapture && ev.pointerId !== undefined) {
-      try { node.setPointerCapture(ev.pointerId); } catch (e) {}
-    }
+    const gridEl = document.getElementById('puzzleGrid');
+    const gridRect = gridEl.getBoundingClientRect();
     const rect = node.getBoundingClientRect();
-    const maxPull = Math.max(36, rect.width * 0.92);
+    const cellStep = rect.width + 5; // tile width + 5px grid gap
     node.classList.add('dragging');
     node.style.transform = 'translate3d(0px, 0px, 0) scale(1.16)';
 
     dragState = {
+      pointerId: ev.pointerId,
       r,
       c,
       startX: ev.clientX,
       startY: ev.clientY,
-      maxPull,
+      gridRect,
+      cellStep,
       moved: false,
       targetR: -1,
       targetC: -1,
@@ -3739,42 +3740,47 @@
     };
   }
 
-  window.addEventListener('pointermove', (ev) => {
+  function updateDragFromCoords(clientX, clientY) {
     if (!dragState) return;
     if (!inBattle || !isMyTurn || resolving) {
       cleanupDragState();
       return;
     }
 
-    const rawDx = ev.clientX - dragState.startX;
-    const rawDy = ev.clientY - dragState.startY;
+    const rawDx = clientX - dragState.startX;
+    const rawDy = clientY - dragState.startY;
     const dist = Math.hypot(rawDx, rawDy);
     if (dist > 6) dragState.moved = true;
 
-    // Follow finger smoothly along horizontal or vertical axis until user releases finger!
-    let visualDx = 0;
-    let visualDy = 0;
-    let tr = dragState.r;
-    let tc = dragState.c;
-    const limit = dragState.maxPull;
+    // Follow finger freely in 2D within the board bounds so user can change direction anytime before releasing!
+    const gr = dragState.gridRect;
+    const nr = dragState.node.getBoundingClientRect();
+    // Clamp visual translation so the dragged tile stays cleanly inside the board area
+    const minDx = gr.left - (dragState.startX - nr.width * 0.4);
+    const maxDx = gr.right - (dragState.startX + nr.width * 0.4);
+    const minDy = gr.top - (dragState.startY - nr.height * 0.4);
+    const maxDy = gr.bottom - (dragState.startY + nr.height * 0.4);
 
-    if (Math.abs(rawDx) >= Math.abs(rawDy)) {
-      const dir = rawDx >= 0 ? 1 : -1;
-      const canMove = (tc + dir >= 0 && tc + dir < COLS);
-      const damp = canMove ? 1.0 : 0.25;
-      visualDx = Math.max(-limit, Math.min(limit, rawDx * damp));
-      if (canMove && Math.abs(rawDx) >= 18) tc += dir;
-    } else {
-      const dir = rawDy >= 0 ? 1 : -1;
-      const canMove = (tr + dir >= 0 && tr + dir < ROWS);
-      const damp = canMove ? 1.0 : 0.25;
-      visualDy = Math.max(-limit, Math.min(limit, rawDy * damp));
-      if (canMove && Math.abs(rawDy) >= 18) tr += dir;
-    }
-
+    const visualDx = Math.max(minDx, Math.min(maxDx, rawDx));
+    const visualDy = Math.max(minDy, Math.min(maxDy, rawDy));
     dragState.node.style.transform = `translate3d(${visualDx.toFixed(1)}px, ${visualDy.toFixed(1)}px, 0) scale(1.16)`;
 
-    // Highlight hovered neighbor tile so user sees exact swap target before lifting finger
+    // Determine which adjacent tile (up/down/left/right) the finger is currently pointing toward
+    let tr = dragState.r;
+    let tc = dragState.c;
+    const DEADZONE = 16;
+
+    if (dist >= DEADZONE) {
+      if (Math.abs(rawDx) >= Math.abs(rawDy)) {
+        const dir = rawDx > 0 ? 1 : -1;
+        if (tc + dir >= 0 && tc + dir < COLS) tc += dir;
+      } else {
+        const dir = rawDy > 0 ? 1 : -1;
+        if (tr + dir >= 0 && tr + dir < ROWS) tr += dir;
+      }
+    }
+
+    // Update hover highlight on the currently aimed neighbor tile (or clear it if dragged back to origin!)
     const validTarget = (tr !== dragState.r || tc !== dragState.c);
     if (!validTarget || tr !== dragState.targetR || tc !== dragState.targetC) {
       if (dragState.hoverNode) {
@@ -3795,16 +3801,19 @@
         dragState.targetC = -1;
       }
     }
-  });
+  }
 
-  window.addEventListener('pointerup', () => {
+  function finishTileDrag(ev) {
     if (!dragState) return;
+    if (ev && ev.pointerId !== undefined && dragState.pointerId !== undefined && ev.pointerId !== dragState.pointerId) {
+      return;
+    }
     const { r, c, moved, targetR, targetC } = dragState;
     cleanupDragState();
 
     if (!inBattle || !isMyTurn || resolving) return;
 
-    // If released while hovering over an adjacent tile -> execute swap immediately
+    // ONLY execute swap when finger is physically lifted (`pointerup` / `touchend`)!
     if (targetR !== -1 && targetC !== -1) {
       sel = null;
       executeSwap(r, c, targetR, targetC);
@@ -3832,9 +3841,21 @@
         }
       }
     }
-  });
+  }
 
-  window.addEventListener('pointercancel', cleanupDragState);
+  document.addEventListener('pointermove', (ev) => {
+    if (!dragState) return;
+    if (ev.pointerId !== undefined && dragState.pointerId !== undefined && ev.pointerId !== dragState.pointerId) return;
+    ev.preventDefault();
+    updateDragFromCoords(ev.clientX, ev.clientY);
+  }, { passive: false });
+
+  document.addEventListener('pointerup', finishTileDrag);
+  document.addEventListener('pointercancel', (ev) => {
+    // On mobile Chrome, touchmove outside element can fire pointercancel if pointer isn't released;
+    // commit swap if a valid target was hovered, otherwise cleanly reset
+    finishTileDrag(ev);
+  });
 
   function cleanupDragState() {
     if (dragState) {
