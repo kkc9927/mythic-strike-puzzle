@@ -2890,7 +2890,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.76 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.77 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -3314,36 +3314,48 @@
     </div>
   </div>
 
-  <!-- MULTIPLAYER 1:1 ARENA MODAL -->
+  <!-- MULTIPLAYER 1:1 ARENA MODAL (LIVE ROOM BROWSER + QUICK JOIN + ROOM CODE) -->
   <div id="multiModal" class="modal-overlay hidden">
-    <div class="modal-box" style="max-height:92dvh; overflow-y:auto;">
+    <div class="modal-box" style="max-height:92dvh; overflow-y:auto; padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <strong style="font-size:1.06rem; color:#38bdf8;"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 차원 1:1 아레나</strong>
         <button class="c-btn" style="flex:none; padding:5px 10px; background:linear-gradient(135deg,#eab308,#b45309); border-color:#fef08a;" onclick="openLeaderboardModal()"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 전체 랭킹</button>
       </div>
-      <div style="font-size:0.69rem; color:#94a3b8; margin-bottom:8px; text-align:left;">중앙 서버(Firebase) 실시간 방 동기화 · 1P/2P 모두 READY 시 카운트다운 후 즉시 시작!</div>
 
-      <div class="arena-tier-card" id="arenaTierSummary"></div>
+      <div class="arena-tier-card" id="arenaTierSummary" style="margin-bottom:8px;"></div>
 
-      <button class="s-btn x5" id="btnQuickRankMatch" style="width:100%; margin-bottom:10px; padding:13px 10px;">
-        <img src="images/ico_sword.png" class="rpg-ico" alt="" /> 비슷한 랭크 자동 매칭 시작!
-        <span style="display:block; font-size:0.64rem; color:#fef9c3; font-weight:700; margin-top:2px;">서버 대기방 자동 매칭 → 대기 유저 없으면 동급 라이벌과 대전</span>
+      <!-- QUICK JOIN BUTTON (Finds open room closest to my RP, or offers rival battle if none) -->
+      <button class="s-btn x5" id="btnQuickJoinRoom" style="width:100%; margin-bottom:9px; padding:12px 10px;">
+        <img src="images/ico_sword.png" class="rpg-ico" alt="" /> 빠른 입장 (비슷한 랭크 대기방 즉시 참여)
+        <span style="display:block; font-size:0.63rem; color:#fef9c3; font-weight:700; margin-top:2px;">현재 열린 대기방 중 나와 랭크가 가장 비슷한 방에 바로 입장합니다</span>
       </button>
 
-      <div style="background:#0b0e17; border:1.5px solid #38bdf8; border-radius:12px; padding:10px; margin-bottom:10px;">
+      <!-- LIVE OPEN WAITING ROOMS LIST -->
+      <div style="background:#0b0e17; border:1.5px solid #eab308; border-radius:12px; padding:9px; margin-bottom:9px; text-align:left;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:0.74rem; font-weight:900; color:#7dd3fc;">실시간 친선 대기방 (방 코드 공유)</span>
-          <button class="c-btn" style="flex:none; padding:2px 8px; font-size:0.62rem;" onclick="randomizeRoomCode()">새 코드 생성</button>
+          <span style="font-size:0.76rem; font-weight:900; color:#fde047;">현재 개설된 대기방 목록 (터치하여 입장)</span>
+          <button class="c-btn" type="button" style="flex:none; padding:3px 9px; font-size:0.64rem;" onclick="refreshOpenRoomsList()">새로고침</button>
         </div>
-        <input id="inpMultiCode" value="MYTH77" maxlength="12" style="width:100%; padding:8px; border-radius:8px; background:#141824; border:1px solid #38bdf8; color:#fff; font-weight:900; font-size:0.92rem; letter-spacing:1.5px; text-align:center; margin-bottom:8px;" placeholder="방 코드 입력 (예: MYTH77)" />
-        <div style="display:flex; gap:6px;">
-          <button class="s-btn" id="btnHostMulti" style="padding:10px 6px; font-size:0.78rem;">방 만들기 (대기방 입장)</button>
-          <button class="s-btn" id="btnJoinMulti" style="padding:10px 6px; font-size:0.78rem; background:linear-gradient(135deg,#059669,#065f46); border-color:#6ee7b7;">방 입장하기</button>
+        <div id="liveRoomBrowserList" style="max-height:155px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
+          <div style="padding:14px; text-align:center; color:#94a3b8; font-size:0.72rem;">열린 대기방을 불러오는 중...</div>
         </div>
       </div>
 
-      <div id="multiStatusTxt" style="font-size:0.75rem; color:#fde047; font-weight:800; margin-bottom:10px;">방 만들기 또는 방 입장하기를 선택하세요</div>
-      <button class="back-btn" style="width:100%; padding:9px;" onclick="cancelMultiAndClose()">닫기</button>
+      <!-- CREATE ROOM OR JOIN BY CODE -->
+      <div style="background:#0b0e17; border:1.5px solid #38bdf8; border-radius:12px; padding:9px; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.73rem; font-weight:900; color:#7dd3fc;">새 대기방 만들기 / 방 코드 직접 입장</span>
+          <button class="c-btn" type="button" style="flex:none; padding:2px 8px; font-size:0.62rem;" onclick="randomizeRoomCode()">새 코드</button>
+        </div>
+        <input id="inpMultiCode" value="MYTH77" maxlength="12" style="width:100%; padding:7px; border-radius:8px; background:#141824; border:1px solid #38bdf8; color:#fff; font-weight:900; font-size:0.90rem; letter-spacing:1.5px; text-align:center; margin-bottom:7px;" placeholder="방 코드 입력 (예: MYTH77)" />
+        <div style="display:flex; gap:6px;">
+          <button class="s-btn" type="button" id="btnHostMulti" style="padding:9px 6px; font-size:0.78rem;">방 만들기 (목록 공개)</button>
+          <button class="s-btn" type="button" id="btnJoinMulti" style="padding:9px 6px; font-size:0.78rem; background:linear-gradient(135deg,#059669,#065f46); border-color:#6ee7b7;">코드로 입장</button>
+        </div>
+      </div>
+
+      <div id="multiStatusTxt" style="font-size:0.72rem; color:#fde047; font-weight:800; margin-bottom:8px;">목록에서 방을 선택하거나 새 방을 만들어 보세요</div>
+      <button class="back-btn" type="button" style="width:100%; padding:9px;" onclick="cancelMultiAndClose()">닫기</button>
     </div>
   </div>
 
@@ -6268,7 +6280,7 @@
     renderHomeLobby();
     openHeroDetail(id);
     SFX.upgrade();
-    toast(`별 각성 성공! ${formatStarBar(st.awakenLv, h.maxStars)} (${st.awakenLv}/${h.maxStars}성)`);
+    toast(`★ 별 각성 성공! (${st.awakenLv}/${h.maxStars}성 달성)`);
   };
 
   window.doTranscend = function(id) {
@@ -6875,6 +6887,109 @@
     }).catch(() => {});
   }
 
+  let openRoomsRef = null;
+  let cachedOpenRooms = [];
+
+  function stopOpenRoomsBrowserListener() {
+    if (openRoomsRef) {
+      try { openRoomsRef.off(); } catch (_) {}
+      openRoomsRef = null;
+    }
+  }
+
+  function renderOpenRoomsList(rooms) {
+    const listEl = document.getElementById('liveRoomBrowserList');
+    if (!listEl) return;
+
+    if (!rooms || rooms.length === 0) {
+      listEl.innerHTML = `
+        <div style="padding:14px 8px; text-align:center; color:#94a3b8; font-size:0.72rem; line-height:1.5;">
+          현재 대기 중인 방이 없습니다.<br/>
+          아래 <b style="color:#7dd3fc;">[방 만들기]</b>를 누르면 다른 유저 목록에 바로 표시됩니다!
+        </div>
+      `;
+      return;
+    }
+
+    listEl.innerHTML = rooms.map(r => {
+      const h = HEROES.find(x => x.id === r.host.heroId) || HEROES[0];
+      const rpDiff = Math.abs((r.host.rp || 1000) - save.arenaRp);
+      const matchBadge = rpDiff <= 150
+        ? `<span style="background:#065f46; border:1px solid #34d399; color:#6ee7b7; font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:4px;">비슷한 랭크</span>`
+        : `<span style="background:#1e293b; border:1px solid #64748b; color:#cbd5e1; font-size:0.56rem; font-weight:800; padding:1px 5px; border-radius:4px;">RP차 ${rpDiff}</span>`;
+
+      return `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#141824; border:1.5px solid #334155; border-radius:10px; padding:6px 8px;">
+          <div style="display:flex; align-items:center; gap:7px; flex:1; overflow:hidden;">
+            <div style="width:36px; height:36px; border-radius:8px; overflow:hidden; flex-shrink:0; border:1.5px solid #eab308;">
+              ${renderMSBoxPortraitSVG(h)}
+            </div>
+            <div style="overflow:hidden; flex:1;">
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span style="font-size:0.76rem; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${sanitizeDisplayNickname(r.host.nickname)}</span>
+                ${matchBadge}
+              </div>
+              <div style="font-size:0.62rem; color:#7dd3fc; font-weight:800; margin-top:1px;">
+                [${r.roomId}] · ${sanitizeDisplayNickname(r.host.tierName || '브론즈')} (${r.host.rp || 1000} RP)
+              </div>
+            </div>
+          </div>
+          <button type="button" class="c-btn deck" style="flex:none; padding:6px 11px; font-size:0.72rem;" onclick="joinSpecificRoomByCode('${r.roomId}')">입장 ▶</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function extractValidOpenRooms(snapVal) {
+    const now = Date.now();
+    const list = [];
+    if (!snapVal || typeof snapVal !== 'object') return list;
+
+    Object.entries(snapVal).forEach(([key, r]) => {
+      if (!r || r.status !== 'waiting' || !r.host || r.guest) return;
+      if (r.host.sid === sessionPlayerId) return;
+      const age = now - (r.host.lastSeen || r.createdAt || 0);
+      if (age > 35000) return; // Ignore stale abandoned rooms
+      list.push({
+        roomId: r.roomId || key,
+        host: r.host,
+        createdAt: r.createdAt || 0
+      });
+    });
+
+    // Sort by closest RP to my current arenaRp first!
+    list.sort((a, b) => {
+      const diffA = Math.abs((a.host.rp || 1000) - save.arenaRp);
+      const diffB = Math.abs((b.host.rp || 1000) - save.arenaRp);
+      if (diffA !== diffB) return diffA - diffB;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    return list;
+  }
+
+  window.refreshOpenRoomsList = async function() {
+    if (!fbDb) return;
+    SFX.click();
+    try {
+      const snap = await fbDb.ref('pvp_rooms').once('value');
+      cachedOpenRooms = extractValidOpenRooms(snap.val());
+      renderOpenRoomsList(cachedOpenRooms);
+    } catch (_) {}
+  };
+
+  function startOpenRoomsBrowserListener() {
+    stopOpenRoomsBrowserListener();
+    if (!fbDb) {
+      renderOpenRoomsList([]);
+      return;
+    }
+    openRoomsRef = fbDb.ref('pvp_rooms');
+    openRoomsRef.on('value', snap => {
+      cachedOpenRooms = extractValidOpenRooms(snap.val());
+      renderOpenRoomsList(cachedOpenRooms);
+    });
+  }
+
   window.openMultiArenaModal = function() {
     checkDailyReset();
     const tier = getTierByRp(save.arenaRp);
@@ -6902,8 +7017,9 @@
               : `<span style="color:#fde047; font-weight:900;">보상: ${ICO.gem} 30개</span>`)}
       </div>
     `;
-    document.getElementById('multiStatusTxt').textContent = '방 만들기 또는 방 입장하기를 선택하세요';
+    document.getElementById('multiStatusTxt').textContent = '목록에서 방을 선택하거나 새 방을 만들어 보세요';
     document.getElementById('multiModal').classList.remove('hidden');
+    startOpenRoomsBrowserListener();
   };
 
   window.claimDailyPvpReward = function() {
@@ -6918,6 +7034,7 @@
   document.getElementById('btnOpenMulti').addEventListener('click', openMultiArenaModal);
 
   window.cancelMultiAndClose = function() {
+    stopOpenRoomsBrowserListener();
     if (!inBattle) cleanupMultiplayerRoom(true);
     closeModals();
   };
@@ -6925,7 +7042,7 @@
   window.leaveWaitingRoom = function(notifyUser = true) {
     cleanupMultiplayerRoom(true);
     document.getElementById('waitingRoomModal').classList.add('hidden');
-    document.getElementById('multiModal').classList.remove('hidden');
+    openMultiArenaModal();
     if (notifyUser) toast('대기방에서 퇴장했습니다.');
   };
 
@@ -7001,7 +7118,7 @@
       cdBox.classList.add('hidden');
       clearInterval(mpCountdownTimer);
       mpCountdownTimer = null;
-      hintEl.textContent = `상대방에게 방 코드 [${mpRoomId}]를 알려주세요. 입장 즉시 화면에 표시됩니다!`;
+      hintEl.textContent = `대기방 목록에 [${mpRoomId}] 방이 공개되었습니다! 상대방 입장을 기다리는 중...`;
       return;
     }
 
@@ -7020,7 +7137,6 @@
       return;
     }
 
-    // Both players are READY! Host sets authoritative countdown & dice roll once on server
     if (iAmHost && !roomData.countdownStart) {
       const hostDice = Math.floor(Math.random() * 6) + 1;
       let guestDice = Math.floor(Math.random() * 6) + 1;
@@ -7076,6 +7192,7 @@
     const enD = iAmHost ? d.guestDice : d.hostDice;
     const iGoFirst = iAmHost ? d.hostFirst : !d.hostFirst;
 
+    stopOpenRoomsBrowserListener();
     document.getElementById('waitingRoomModal').classList.add('hidden');
     document.getElementById('multiModal').classList.add('hidden');
 
@@ -7087,6 +7204,7 @@
   }
 
   function attachWaitingRoomListeners(roomRef, roomId, role, modeTitle) {
+    stopOpenRoomsBrowserListener();
     mpRoomRef = roomRef;
     mpRoomId = roomId;
     mpRoomRole = role;
@@ -7100,7 +7218,6 @@
     document.getElementById('wrCountdownBanner').classList.add('hidden');
     document.getElementById('waitingRoomModal').classList.remove('hidden');
 
-    // Auto-cleanup disconnect hook on Firebase server so ghost rooms never split players
     if (role === 'host') {
       roomRef.onDisconnect().remove();
     } else {
@@ -7127,7 +7244,6 @@
         return;
       }
 
-      // If host vanished while in battle or waiting room
       if (!val.host && role === 'guest') {
         if (inBattle && isMulti) {
           toast('방장 연결이 종료되어 부전승 처리됩니다!');
@@ -7139,7 +7255,6 @@
         return;
       }
 
-      // If guest left during active battle
       if (!val.guest && role === 'host' && inBattle && isMulti) {
         toast('상대 플레이어가 퇴장하여 부전승 처리됩니다!');
         finishBattle(true);
@@ -7152,14 +7267,13 @@
       }
     });
 
-    // Listen to real-time turn attacks & surrender actions via Firebase server
     roomRef.child('actions').on('child_added', snap => {
       const act = snap.val();
       const key = snap.key;
       if (!act || !key || mpProcessedTurns.has(key)) return;
       mpProcessedTurns.add(key);
 
-      if (act.senderSid === sessionPlayerId) return; // Ignore my own action
+      if (act.senderSid === sessionPlayerId) return;
 
       if (act.type === 'board_sync' && inBattle && isMulti && !isMyTurn) {
         renderEnemySpectatorBoard(act.boardStr, act.popKeys || [], act.combo || 1, act.scoreDmg || 0);
@@ -7183,7 +7297,57 @@
     });
   };
 
-  // [1] HOST ROOM -> Immediately opens Waiting Room Popup and registers room on Firebase server
+  window.joinSpecificRoomByCode = async function(targetCode) {
+    if (!fbDb) {
+      toast('서버 연결을 확인할 수 없습니다.');
+      return;
+    }
+    cleanupMultiplayerRoom(true);
+    const code = (targetCode || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    if (!code) return;
+
+    const statusEl = document.getElementById('multiStatusTxt');
+    if (statusEl) statusEl.textContent = `대기방 [${code}] 입장 중...`;
+
+    const roomRef = fbDb.ref(`pvp_rooms/${code}`);
+    try {
+      const snap = await roomRef.once('value');
+      const room = snap.val();
+      const isStale = room && room.host && (Date.now() - (room.host.lastSeen || room.createdAt || 0) > 35000);
+
+      if (!room || !room.host || isStale) {
+        if (statusEl) statusEl.textContent = `대기방 [${code}]이 이미 종료되었거나 존재하지 않습니다.`;
+        toast(`입장할 수 없는 방 [${code}]입니다.`);
+        refreshOpenRoomsList();
+        return;
+      }
+      if (room.guest && room.guest.sid !== sessionPlayerId) {
+        if (statusEl) statusEl.textContent = `방 [${code}]은 이미 정원(2/2명)이 가득 찼습니다!`;
+        toast('이미 다른 유저가 먼저 입장했습니다!');
+        refreshOpenRoomsList();
+        return;
+      }
+      if (room.status === 'playing') {
+        if (statusEl) statusEl.textContent = `방 [${code}]은 이미 전투가 진행 중입니다!`;
+        refreshOpenRoomsList();
+        return;
+      }
+
+      const myProf = buildMyRoomProfile();
+      await roomRef.update({
+        guest: myProf,
+        status: 'waiting',
+        countdownStart: null
+      });
+
+      SFX.upgrade();
+      attachWaitingRoomListeners(roomRef, code, 'guest', `1:1 대전 대기방 (2P 도전자)`);
+    } catch (err) {
+      if (statusEl) statusEl.textContent = `방 입장 오류: ${err.message}`;
+    }
+  };
+
+  // [1] HOST ROOM -> Creates public waiting room visible in everyone's live room browser!
   document.getElementById('btnHostMulti').addEventListener('click', async () => {
     if (!fbDb) {
       toast('서버 연결을 확인할 수 없습니다.');
@@ -7201,18 +7365,18 @@
     try {
       const snap = await roomRef.once('value');
       const existing = snap.val();
-      const isStale = existing && existing.host && (Date.now() - (existing.host.lastSeen || existing.createdAt || 0) > 25000);
+      const isStale = existing && existing.host && (Date.now() - (existing.host.lastSeen || existing.createdAt || 0) > 35000);
 
       if (existing && existing.host && !isStale) {
-        statusEl.textContent = `이미 활성화된 방 코드 [${code}]입니다! [방 입장하기]를 누르거나 새 코드를 생성하세요.`;
-        toast(`방 [${code}]이 이미 존재합니다. 입장하기를 눌러보세요!`);
+        statusEl.textContent = `이미 활성화된 방 코드 [${code}]입니다! 목록에서 입장하거나 새 코드를 생성하세요.`;
+        toast(`방 [${code}]이 이미 존재합니다!`);
         return;
       }
 
       const myProf = buildMyRoomProfile();
       await roomRef.set({
         roomId: code,
-        isPublic: false,
+        isPublic: true,
         status: 'waiting',
         createdAt: Date.now(),
         host: myProf,
@@ -7223,129 +7387,48 @@
       });
 
       SFX.upgrade();
-      attachWaitingRoomListeners(roomRef, code, 'host', '친선 대전 대기방 (1P 방장)');
+      attachWaitingRoomListeners(roomRef, code, 'host', '1:1 대전 대기방 (1P 방장)');
     } catch (err) {
       statusEl.textContent = `방 생성 오류: ${err.message}`;
     }
   });
 
-  // [2] JOIN ROOM -> Joins exact same Firebase room node so rooms NEVER split!
-  document.getElementById('btnJoinMulti').addEventListener('click', async () => {
-    if (!fbDb) {
-      toast('서버 연결을 확인할 수 없습니다.');
-      return;
-    }
-    cleanupMultiplayerRoom(true);
+  // [2] JOIN BY CODE -> Joins specific room code
+  document.getElementById('btnJoinMulti').addEventListener('click', () => {
     const rawCode = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
     const code = rawCode || 'MYTH77';
     document.getElementById('inpMultiCode').value = code;
-
-    const statusEl = document.getElementById('multiStatusTxt');
-    statusEl.textContent = `서버에서 대기방 [${code}] 탐색 중...`;
-
-    const roomRef = fbDb.ref(`pvp_rooms/${code}`);
-    try {
-      const snap = await roomRef.once('value');
-      const room = snap.val();
-      const isStale = room && room.host && (Date.now() - (room.host.lastSeen || room.createdAt || 0) > 25000);
-
-      if (!room || !room.host || isStale) {
-        statusEl.textContent = `대기방 [${code}]이 없습니다. 먼저 [방 만들기]로 방을 개설해 주세요!`;
-        toast(`존재하지 않는 방 코드 [${code}]입니다.`);
-        return;
-      }
-      if (room.guest && room.guest.sid !== sessionPlayerId) {
-        statusEl.textContent = `방 [${code}]은 이미 정원(2/2명)이 가득 찼습니다!`;
-        return;
-      }
-      if (room.status === 'playing') {
-        statusEl.textContent = `방 [${code}]은 이미 전투가 진행 중입니다!`;
-        return;
-      }
-
-      const myProf = buildMyRoomProfile();
-      await roomRef.update({
-        guest: myProf,
-        status: 'waiting',
-        countdownStart: null
-      });
-
-      SFX.upgrade();
-      attachWaitingRoomListeners(roomRef, code, 'guest', '친선 대전 대기방 (2P 도전자)');
-    } catch (err) {
-      statusEl.textContent = `방 입장 오류: ${err.message}`;
-    }
+    joinSpecificRoomByCode(code);
   });
 
-  // [3] QUICK RANK MATCH -> Checks public waiting rooms on Firebase first, joins or hosts waiting room!
-  document.getElementById('btnQuickRankMatch').addEventListener('click', async () => {
+  // [3] QUICK JOIN -> Scans all open rooms, picks the one closest to my RP, and joins immediately!
+  document.getElementById('btnQuickJoinRoom').addEventListener('click', async () => {
     if (!fbDb) {
       startAsyncRankRivalBattle();
       return;
     }
-    cleanupMultiplayerRoom(true);
-    const tier = getTierByRp(save.arenaRp);
     const statusEl = document.getElementById('multiStatusTxt');
-    statusEl.textContent = `[${tier.icon} ${tier.name} 티어] 서버 공개 대기방 탐색 중...`;
+    statusEl.textContent = '비슷한 랭크의 빈 대기방을 찾는 중...';
 
     try {
-      const roomsSnap = await fbDb.ref('pvp_rooms').orderByChild('isPublic').equalTo(true).once('value');
-      let targetRoomCode = null;
-      const now = Date.now();
+      const snap = await fbDb.ref('pvp_rooms').once('value');
+      const openList = extractValidOpenRooms(snap.val());
 
-      roomsSnap.forEach(child => {
-        if (targetRoomCode) return;
-        const r = child.val();
-        if (r && r.status === 'waiting' && r.host && !r.guest && r.host.sid !== sessionPlayerId) {
-          if (now - (r.host.lastSeen || r.createdAt || 0) < 20000) {
-            targetRoomCode = child.key;
-          }
-        }
-      });
-
-      if (targetRoomCode) {
-        const roomRef = fbDb.ref(`pvp_rooms/${targetRoomCode}`);
-        const myProf = buildMyRoomProfile();
-        await roomRef.update({
-          guest: myProf,
-          status: 'waiting',
-          countdownStart: null
-        });
-        SFX.upgrade();
-        attachWaitingRoomListeners(roomRef, targetRoomCode, 'guest', `랭크 자동 매칭 (${tier.name} 티어)`);
+      if (openList.length > 0) {
+        const bestRoom = openList[0]; // Already sorted by closest RP!
+        toast(`[${bestRoom.host.nickname}] (${bestRoom.host.rp} RP) 방에 빠른 입장!`);
+        await joinSpecificRoomByCode(bestRoom.roomId);
         return;
       }
 
-      // No waiting opponent found -> Create a public waiting room and wait 5s before offering instant rival match
-      const pubCode = 'RANK_' + Math.random().toString(36).substring(2, 6).toUpperCase();
-      const pubRef = fbDb.ref(`pvp_rooms/${pubCode}`);
-      await pubRef.set({
-        roomId: pubCode,
-        isPublic: true,
-        status: 'waiting',
-        createdAt: Date.now(),
-        host: buildMyRoomProfile(),
-        guest: null,
-        dice: null,
-        countdownStart: null,
-        actions: null
-      });
-
-      attachWaitingRoomListeners(pubRef, pubCode, 'host', `랭크 자동 매칭 (${tier.name} 티어)`);
-      document.getElementById('wrStatusHint').innerHTML = `실시간 상대를 찾는 중... (5초 내 미매칭 시 동급 랭커와 즉시 대전 가능)`;
-
-      mpQuickMatchTimeout = setTimeout(() => {
-        if (!inBattle && mpRoomState && !mpRoomState.guest) {
-          const hintEl = document.getElementById('wrStatusHint');
-          if (hintEl) {
-            hintEl.innerHTML = `현재 대기 중인 실시간 유저가 없습니다.<br/><button class="c-btn deck" style="margin-top:6px; padding:6px 14px;" onclick="window.triggerAsyncRivalNow()">동급 랭커 라이벌과 즉시 대전 ▶</button>`;
-          }
-        }
-      }, 5000);
+      // If no open rooms exist right now, offer immediate Rival Battle or create room
+      statusEl.innerHTML = `현재 열린 대기방이 없습니다. <button type="button" class="c-btn deck" style="padding:3px 9px; margin-left:4px;" onclick="window.triggerAsyncRivalNow()">동급 라이벌 즉시 대전 ▶</button>`;
+      toast('현재 열린 대기방이 없습니다. 방을 만들거나 라이벌과 즉시 대전하세요!');
     } catch (_) {
       startAsyncRankRivalBattle();
     }
   });
+
 
   window.triggerAsyncRivalNow = startAsyncRankRivalBattle;
   async function startAsyncRankRivalBattle() {
