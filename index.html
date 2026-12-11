@@ -1650,7 +1650,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.56 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.58 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1694,6 +1694,7 @@
     <div class="ms-curr-row">
       <div class="ms-orb-pill"><img src="images/ico_gold.png" class="rpg-ico" alt="" /> <span id="txtGold">1,600</span></div>
       <div class="ms-orb-pill"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> <span id="txtGems">800</span></div>
+      <div class="ms-orb-pill" id="btnToggleVoice" onclick="toggleGameVoice()" style="cursor:pointer; border-color:#c084fc; padding:3px 6px;" title="필살기/전투 음성(TTS) 켜기·끄기 · 길게 누르면 테스트"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" fill="rgba(192,132,252,0.25)"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></div>
       <div class="ms-orb-pill" id="btnToggleSound" onclick="toggleGameSound()" style="cursor:pointer; border-color:#38bdf8; padding:3px 6px;" title="배경음/효과음 켜기·끄기"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#38bdf8"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
       <div class="ms-orb-pill" onclick="toggleImmersiveFullscreen()" style="cursor:pointer; border-color:#fde047; padding:3px 6px;" title="전체화면 전환 (하단바 숨김)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
     </div>
@@ -2156,8 +2157,8 @@
       okBtn.onclick = null;
       cancelBtn.onclick = null;
     };
-    cancelBtn.onclick = () => { SFX.click(); cleanup(); };
-    okBtn.onclick = () => { SFX.click(); cleanup(); onConfirm(); };
+    cancelBtn.onclick = () => { cleanup(); };
+    okBtn.onclick = () => { cleanup(); onConfirm(); };
   }
 
   function showBoardComboPopup(combo) {
@@ -2174,6 +2175,98 @@
     setTimeout(() => banner.remove(), 1180);
   }
 
+
+  // =========================================================================
+  // 0-E. CHARACTER VOICE / TTS ENGINE (VER 1.57)
+  // =========================================================================
+  const GameVoice = (() => {
+    let enabled = false;
+    try { enabled = localStorage.getItem('mythic_voice_enabled') === '1'; } catch (e) {}
+
+    function updateVoiceBtn() {
+      const btn = document.getElementById('btnToggleVoice');
+      if (!btn) return;
+      btn.style.borderColor = enabled ? '#e879f9' : '#64748b';
+      btn.style.background = enabled
+        ? 'linear-gradient(180deg, rgba(147,51,234,0.45), rgba(15,23,42,0.95))'
+        : 'linear-gradient(180deg, #1f2433, #0b0d14)';
+      btn.innerHTML = enabled
+        ? `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#f5d0fe" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" fill="#c084fc"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`
+        : `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><line x1="3" y1="3" x2="21" y2="21" stroke="#f87171" stroke-width="2"/></svg>`;
+    }
+
+    function pickKoreanVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => /ko/i.test(v.lang)) || null;
+    }
+
+    function speak(text, rate = 1.06, pitch = 1.05) {
+      if (!enabled || document.hidden) return false;
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        return false;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const koVoice = pickKoreanVoice();
+        if (koVoice) utter.voice = koVoice;
+        utter.lang = 'ko-KR';
+        utter.rate = rate;
+        utter.pitch = pitch;
+        utter.volume = 0.95;
+        window.speechSynthesis.speak(utter);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = () => { updateVoiceBtn(); };
+    }
+
+    return {
+      init() { updateVoiceBtn(); },
+      isEnabled() { return enabled; },
+      toggle() {
+        enabled = !enabled;
+        try { localStorage.setItem('mythic_voice_enabled', enabled ? '1' : '0'); } catch (e) {}
+        updateVoiceBtn();
+        if (enabled) {
+          const ok = speak('음성 보이스가 활성화되었습니다!', 1.08, 1.08);
+          toast(ok ? '캐릭터 음성(TTS) ON' : '음성 ON (기기 TTS 미지원 시 무음 처리)');
+        } else {
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+          }
+          toast('캐릭터 음성 OFF');
+        }
+      },
+      sayUlt(heroName) {
+        if (!enabled) return;
+        const shortName = (heroName || '').split(' ').pop() || '영웅';
+        const lines = [
+          `${shortName}, 지금이다!`,
+          `받아라, ${shortName}의 일격!`,
+          `${shortName}, 한계를 돌파한다!`,
+          `끝을 내주마!`
+        ];
+        const pick = lines[Math.floor(Math.random() * lines.length)];
+        speak(pick, 1.10, 1.08);
+      },
+      sayOutcome(isVictory) {
+        if (!enabled) return;
+        speak(isVictory ? '승리했습니다!' : '전투에서 패배했습니다.', 1.02, isVictory ? 1.1 : 0.92);
+      }
+    };
+  })();
+
+  window.toggleGameVoice = function() {
+    GameVoice.toggle();
+  };
+
+  // =========================================================================
   // 0-C. TITLE SPLASH & REALTIME RESOURCE PATCH DOWNLOADER
   // =========================================================================
   async function runTitleResourcePatcher() {
@@ -2207,7 +2300,7 @@
         startBtn.onclick = (e) => {
           if (e) e.stopPropagation();
           try { SFX.unlock(); } catch (_) {}
-          try { SFX.click(); } catch (_) {}
+          
           try { SFX.setBgm('lobby'); } catch (_) {}
           if (splashEl) {
             splashEl.classList.add('fade-out');
@@ -6004,6 +6097,7 @@
     updateTurnHUD();
 
     SFX.ult();
+    GameVoice.sayUlt(h.name);
     const cutin = document.getElementById('ultCutin');
     const stripBox = document.getElementById('cutinStripBox');
     const bannerContent = document.getElementById('cutinBannerContent');
@@ -6299,7 +6393,7 @@
     }
     const crestEl = document.getElementById('endCrestImg');
     if (crestEl) crestEl.classList.toggle('hidden', !victory);
-    if (victory) { save.dailyBattleWins = (save.dailyBattleWins || 0) + 1; persist(); SFX.victory(); } else { SFX.defeat(); }
+    if (victory) { save.dailyBattleWins = (save.dailyBattleWins || 0) + 1; persist(); SFX.victory(); GameVoice.sayOutcome(true); } else { SFX.defeat(); GameVoice.sayOutcome(false); }
     document.getElementById('endModal').classList.remove('hidden');
   }
 
@@ -6325,11 +6419,7 @@
       SFX.unlock();
     }, { passive: true });
   });
-  document.addEventListener('pointerdown', (e) => {
-    if (e.target && e.target.closest('button, .ms-quest-btn, .ms-nav-btn, .f-chip, .stage-card, .ms-icon-tile, .advent-badge-btn, .tier-badge-btn, .account-badge-btn, .ms-stam-box')) {
-      SFX.click();
-    }
-  });
+  // Removed noisy 'ppok-ppok' generic click sound on every tap per user feedback
 
   document.addEventListener('pointerdown', function lockMobileView() {
     const el = document.documentElement;
@@ -6354,6 +6444,7 @@
 
   try { syncStaminaRegen(); } catch (_) {}
   try { persist(false); } catch (_) {}
+  try { GameVoice.init(); } catch (_) {}
   try { renderHomeLobby(); } catch (_) {}
   runTitleResourcePatcher();
 })();
