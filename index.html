@@ -450,15 +450,188 @@
     background: linear-gradient(135deg, #ea580c, #be185d);
   }
 
+  .gacha-reveal-StageBar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 27, 75, 0.92));
+    border: 1.5px solid rgba(250, 204, 21, 0.55);
+    border-radius: 12px; padding: 8px 12px; margin-bottom: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  }
+  .gacha-reveal-StageBar.hidden { display: none !important; }
+  .btn-reveal-all {
+    background: linear-gradient(135deg, #f59e0b, #d97706 55%, #b45309);
+    color: #fff; font-weight: 900; font-size: 0.74rem;
+    border: 1.5px solid #fef08a; border-radius: 99px;
+    padding: 6px 14px; cursor: pointer;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+    transition: transform 0.14s ease, opacity 0.2s ease;
+  }
+  .btn-reveal-all:active { transform: scale(0.94); }
+  .btn-reveal-all:disabled {
+    opacity: 0.45; cursor: default; box-shadow: none; border-color: #64748b;
+    background: linear-gradient(135deg, #334155, #1e293b);
+  }
+
   .gacha-card-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    perspective: 1100px;
+  }
+
+  .gacha-flip-slot {
+    position: relative;
+    min-height: 212px;
+    perspective: 1100px;
+    cursor: pointer;
+    user-select: none;
+    animation: slotDropIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  @keyframes slotDropIn {
+    0% { opacity: 0; transform: translateY(18px) scale(0.86); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .gacha-flip-inner {
+    position: relative; width: 100%; height: 100%; min-height: 212px;
+    transform-style: preserve-3d;
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gacha-flip-slot.is-flipped .gacha-flip-inner {
+    transform: rotateY(180deg);
+  }
+  .gacha-flip-slot.seal-shaking {
+    animation: sealQuake 0.34s linear;
+  }
+  @keyframes sealQuake {
+    0%, 100% { transform: translate(0, 0) scale(1.04); }
+    20% { transform: translate(-4px, 2px) rotate(-2deg) scale(1.06); }
+    40% { transform: translate(4px, -2px) rotate(2deg) scale(1.07); }
+    60% { transform: translate(-3px, -2px) rotate(-1.5deg) scale(1.08); }
+    80% { transform: translate(3px, 2px) rotate(1.5deg) scale(1.06); }
+  }
+
+  .gacha-face-back, .gacha-face-front {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 14px; overflow: hidden;
+  }
+  .gacha-face-front {
+    transform: rotateY(180deg);
+  }
+
+  /* Sealed Card Back Tiers */
+  .gacha-face-back {
+    background: #12152b url('images/card_back.png') center/cover no-repeat;
+    border: 2px solid #64748b;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding: 10px 6px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.85);
+  }
+  .gacha-face-back::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 45%, transparent 25%, rgba(7, 10, 24, 0.52) 100%);
+    pointer-events: none;
+  }
+  .gacha-face-back.back-R {
+    border: 2px solid #38bdf8;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.25);
+  }
+  .gacha-face-back.back-SR {
+    border: 2.5px solid #facc15;
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.78), inset 0 0 22px rgba(250, 204, 21, 0.35);
+    animation: srSealPulse 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes srSealPulse {
+    0% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(250, 204, 21, 0.25); transform: translateY(0); }
+    100% { box-shadow: 0 0 28px rgba(250, 204, 21, 0.95), 0 0 42px rgba(245, 158, 11, 0.55), inset 0 0 24px rgba(254, 240, 138, 0.48); transform: translateY(-2px); }
+  }
+  .gacha-face-back.back-SSR {
+    border: 3px solid #fff;
+    box-shadow: 0 0 28px rgba(244, 114, 182, 0.95), 0 0 48px rgba(56, 189, 248, 0.75), inset 0 0 28px rgba(250, 204, 21, 0.55);
+    animation: ssrSealPrism 1.25s ease-in-out infinite alternate;
+  }
+  .gacha-face-back.back-SSR::after {
+    content: ''; position: absolute; inset: -40%;
+    background: conic-gradient(from 0deg, rgba(244,114,182,0.0), rgba(250,204,21,0.42), rgba(56,189,248,0.42), rgba(192,132,252,0.45), rgba(244,114,182,0.0));
+    animation: prismSweepSpin 2.6s linear infinite;
+    pointer-events: none; mix-blend-mode: screen;
+  }
+  @keyframes prismSweepSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes ssrSealPrism {
+    0% { box-shadow: 0 0 22px rgba(244, 114, 182, 0.85), 0 0 36px rgba(250, 204, 21, 0.65); transform: translateY(0) scale(1); }
+    100% { box-shadow: 0 0 34px rgba(56, 189, 248, 0.98), 0 0 56px rgba(244, 114, 182, 0.92), 0 0 72px rgba(250, 204, 21, 0.75); transform: translateY(-3px) scale(1.02); }
+  }
+
+  .seal-crest-ring {
+    position: absolute; top: 50%; left: 50%;
+    width: 82px; height: 82px; margin-left: -41px; margin-top: -50px;
+    border-radius: 50%;
+    border: 2px dashed rgba(254, 240, 138, 0.75);
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+    animation: prismSweepSpin 7s linear infinite;
+    pointer-events: none; z-index: 2;
+  }
+  .back-SSR .seal-crest-ring {
+    width: 94px; height: 94px; margin-left: -47px; margin-top: -56px;
+    border: 2.5px dashed #fff;
+    box-shadow: 0 0 24px #f472b6, inset 0 0 16px #38bdf8;
+    animation-duration: 3.5s;
+  }
+  .seal-tap-badge {
+    position: relative; z-index: 3;
+    font-size: 0.63rem; font-weight: 900; letter-spacing: 0.5px;
+    padding: 3px 10px; border-radius: 99px;
+    background: rgba(9, 13, 28, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    color: #e2e8f0;
+    text-shadow: 0 1px 3px #000;
+  }
+  .back-SR .seal-tap-badge {
+    border-color: #facc15; color: #fef08a;
+    background: linear-gradient(90deg, rgba(66,32,6,0.92), rgba(113,63,18,0.92));
+  }
+  .back-SSR .seal-tap-badge {
+    border-color: #fff; color: #fff;
+    background: linear-gradient(90deg, #be185d, #7e22ce, #0284c7);
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.9);
+  }
+
+  .seal-break-flash {
+    position: absolute; inset: -8px; border-radius: 18px;
+    pointer-events: none; z-index: 15;
+    background: radial-gradient(circle, #ffffff 0%, rgba(254,240,138,0.85) 38%, rgba(244,114,182,0) 74%);
+    animation: sealFlashOut 0.52s ease-out forwards;
+  }
+  @keyframes sealFlashOut {
+    0% { opacity: 1; transform: scale(0.75); }
+    50% { opacity: 0.95; transform: scale(1.16); }
+    100% { opacity: 0; transform: scale(1.32); }
+  }
+  .seal-spark-dot {
+    position: absolute; top: 50%; left: 50%;
+    width: 7px; height: 7px; border-radius: 50%;
+    pointer-events: none; z-index: 16;
+    animation: sealSparkFly 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes sealSparkFly {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2); }
+  }
+  .gacha-new-ribbon {
+    position: absolute; top: 7px; left: 7px; z-index: 5;
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    color: #fff; font-size: 0.56rem; font-weight: 900;
+    padding: 2px 6px; border-radius: 6px; border: 1px solid #bbf7d0;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
   }
   .gacha-full-card {
     background: linear-gradient(170deg, #1e2538, #0e111a);
     border: 2px solid #475569; border-radius: 14px;
-    padding: 8px; text-align: center; cursor: pointer;
+    padding: 8px 6px; text-align: center; cursor: pointer;
+    width: 100%; height: 100%; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: space-between;
     box-shadow: 0 6px 16px rgba(0,0,0,0.8);
-    animation: cardFlipIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .gacha-full-card.card-SR {
     border: 2.5px solid #facc15;
@@ -661,8 +834,8 @@
     50% { transform: translateY(-6px) scaleY(1.03) scaleX(0.985); }
   }
 
-  .sd-unit.atk-r { animation: charAttackRight 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
-  .sd-unit.atk-l { animation: charAttackLeft 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sd-unit.atk-r { animation: charAttackRight 1.18s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sd-unit.atk-l { animation: charAttackLeft 1.18s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes charAttackRight {
     0%   { transform: translateX(0) scale(1) rotate(0deg); }
     22%  { transform: translateX(-16px) scale(0.94) rotate(-6deg); }
@@ -687,7 +860,7 @@
     100% { transform: translateX(0) translateY(0) scale(1); filter: brightness(1); }
   }
 
-  .sd-unit.hit-fx { animation: charHurtRecoil 0.42s ease-out; }
+  .sd-unit.hit-fx { animation: charHurtRecoil 0.72s ease-out; }
   @keyframes charHurtRecoil {
     0%   { transform: translateX(0) rotate(0deg); filter: brightness(1); }
     18%  { transform: translateX(-16px) rotate(-9deg) scale(0.94); filter: brightness(2.8) sepia(1) hue-rotate(-50deg); }
@@ -781,7 +954,7 @@
     box-shadow: inset 0 0 0 2.5px #d97706;
   }
   .tile.snap-back {
-    animation: tileSnapBack 0.24s ease-out;
+    animation: tileSnapBack 0.48s ease-out;
   }
   @keyframes tileSnapBack {
     0%   { transform: scale(1.12); background: #fee2e2; box-shadow: 0 0 0 3px #ef4444; }
@@ -789,7 +962,7 @@
     75%  { transform: translateX(4px) scale(1.02); }
     100% { transform: translateX(0) scale(1); }
   }
-  .tile.drop-in { animation: tileDrop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+  .tile.drop-in { animation: tileDrop 0.44s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes tileDrop { 0% { transform: translateY(-28px) scale(0.85); opacity: 0.4; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
   .tile.sel {
     transform: scale(1.12);
@@ -797,7 +970,7 @@
     box-shadow: 0 0 0 3px #f59e0b, 0 4px 12px rgba(245, 158, 11, 0.65);
     z-index: 5;
   }
-  .tile.pop { animation: popOut 0.18s ease-out forwards; }
+  .tile.pop { animation: popOut 0.38s ease-out forwards; }
   @keyframes popOut { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.15); opacity: 0; } }
   .tile.frozen::after {
     content: ''; position: absolute; inset: -1px;
@@ -825,7 +998,7 @@
   .dmg-float {
     position: absolute; top: 34%; font-size: 1.3rem; font-weight: 900; color: #fde047;
     text-shadow: 0 2px 8px #000, 0 0 10px #ef4444;
-    pointer-events: none; z-index: 15; animation: floatUp 0.85s ease-out forwards;
+    pointer-events: none; z-index: 15; animation: floatUp 1.45s ease-out forwards;
   }
   @keyframes floatUp { 0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); } 40% { opacity: 1; transform: translate(-50%, -22px) scale(1.18); } 100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); } }
 
@@ -1184,7 +1357,7 @@
     z-index: 30; pointer-events: none; text-align: center;
     font-family: 'Cinzel', 'Pretendard', sans-serif;
     font-weight: 900; white-space: nowrap;
-    animation: comboPopBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: comboPopBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   .combo-popup-num {
     font-size: 2.05rem; line-height: 1;
@@ -1236,6 +1409,232 @@
     filter: drop-shadow(0 4px 14px rgba(250, 204, 21, 0.7));
   }
 
+
+  /* ================= ELEMENTAL FULL-SCREEN STRIKE SHOT VFX (VER 1.51) ================= */
+  .cutin-strip-box.cutin-elem-fire {
+    background: linear-gradient(90deg, #2a0808, #b91c1c 35%, #ea580c 70%, #2a0808);
+    border-top-color: #fde047; border-bottom-color: #fde047;
+    box-shadow: 0 0 48px rgba(239, 68, 68, 0.95), 0 0 85px rgba(245, 158, 11, 0.75);
+  }
+  .cutin-strip-box.cutin-elem-ice {
+    background: linear-gradient(90deg, #061830, #0369a1 35%, #06b6d4 70%, #061830);
+    border-top-color: #bae6fd; border-bottom-color: #bae6fd;
+    box-shadow: 0 0 48px rgba(56, 189, 248, 0.95), 0 0 85px rgba(14, 165, 233, 0.75);
+  }
+  .cutin-strip-box.cutin-elem-bolt {
+    background: linear-gradient(90deg, #171238, #ca8a04 35%, #facc15 65%, #171238);
+    border-top-color: #fef9c3; border-bottom-color: #fef9c3;
+    box-shadow: 0 0 52px rgba(250, 204, 21, 0.98), 0 0 90px rgba(56, 189, 248, 0.7);
+  }
+  .cutin-strip-box.cutin-elem-leaf {
+    background: linear-gradient(90deg, #052617, #15803d 35%, #10b981 70%, #052617);
+    border-top-color: #bbf7d0; border-bottom-color: #bbf7d0;
+    box-shadow: 0 0 48px rgba(34, 197, 94, 0.95), 0 0 85px rgba(250, 204, 21, 0.6);
+  }
+  .cutin-strip-box.cutin-elem-dark {
+    background: linear-gradient(90deg, #0d041c, #581c87 35%, #9333ea 70%, #0d041c);
+    border-top-color: #f5d0fe; border-bottom-color: #f5d0fe;
+    box-shadow: 0 0 52px rgba(192, 132, 252, 0.95), 0 0 90px rgba(236, 72, 153, 0.75);
+  }
+
+  #elemUltStage {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 33; overflow: hidden;
+  }
+  .arena-top.ult-heavy-shake {
+    animation: ultHeavyShake 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes ultHeavyShake {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    10% { transform: translate(-11px, 7px) scale(1.03); }
+    22% { transform: translate(11px, -8px) scale(1.04); }
+    35% { transform: translate(-9px, -5px) scale(1.02); }
+    50% { transform: translate(8px, 6px) scale(1.03); }
+    68% { transform: translate(-6px, 4px) scale(1.01); }
+    84% { transform: translate(5px, -3px) scale(1.005); }
+  }
+
+  .ult-atmo-tint {
+    position: absolute; inset: 0; opacity: 0;
+    animation: ultAtmoFade 1.05s ease-out forwards;
+  }
+  @keyframes ultAtmoFade {
+    0%   { opacity: 0; }
+    16%  { opacity: 1; }
+    72%  { opacity: 0.85; }
+    100% { opacity: 0; }
+  }
+  .ult-impact-flash {
+    position: absolute; inset: 0; background: #fff; opacity: 0;
+    animation: ultFlashPop 0.42s ease-out forwards;
+  }
+  @keyframes ultFlashPop {
+    0%   { opacity: 0.92; }
+    35%  { opacity: 0.45; }
+    100% { opacity: 0; }
+  }
+
+  /* 1) FIRE: Towering Solar Inferno Pillar & Rising Embers */
+  .ult-fire-pillar {
+    position: absolute; top: -4%; width: 175px; height: 52%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 28px #ef4444) drop-shadow(0 0 52px #f59e0b);
+    animation: firePillarErupt 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform-origin: bottom center;
+  }
+  @keyframes firePillarErupt {
+    0%   { transform: translateX(-50%) scaleX(0.2) scaleY(0.05); opacity: 0; }
+    18%  { transform: translateX(-50%) scaleX(1.25) scaleY(1.05); opacity: 1; }
+    55%  { transform: translateX(-50%) scaleX(1.06) scaleY(1.08); opacity: 1; }
+    100% { transform: translateX(-50%) scaleX(0.55) scaleY(1.18); opacity: 0; }
+  }
+  .ult-fire-seal {
+    position: absolute; top: 31%; width: 175px; height: 70px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 3px solid #fde047;
+    background: radial-gradient(ellipse, rgba(251,146,60,0.68) 0%, rgba(220,38,38,0.34) 55%, transparent 75%);
+    box-shadow: 0 0 32px #ef4444, inset 0 0 22px #fef08a;
+    animation: fireSealExpand 0.92s ease-out forwards;
+  }
+  @keyframes fireSealExpand {
+    0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+    22%  { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+  }
+  .ult-ember-dot {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #fde047 45%, #ef4444 100%);
+    box-shadow: 0 0 12px #f97316;
+    animation: emberRise 0.88s ease-out forwards;
+  }
+  @keyframes emberRise {
+    0%   { transform: translate(0, 0) scale(1.2); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+  }
+
+  /* 2) ICE: Sweeping Tsunami Surge & Shattering Glacier Spires */
+  .ult-ice-wave {
+    position: absolute; top: 3%; left: -30%; width: 160%; height: 42%;
+    filter: drop-shadow(0 0 24px #38bdf8) drop-shadow(0 0 44px #0284c7);
+    animation: tsunamiSweepRight 0.94s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .ult-ice-wave.rev {
+    animation: tsunamiSweepLeft 0.94s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes tsunamiSweepRight {
+    0%   { transform: translateX(-45%) scaleY(0.55); opacity: 0; }
+    24%  { transform: translateX(0%) scaleY(1.08); opacity: 0.96; }
+    70%  { transform: translateX(18%) scaleY(1.0); opacity: 0.88; }
+    100% { transform: translateX(38%) scaleY(0.75); opacity: 0; }
+  }
+  @keyframes tsunamiSweepLeft {
+    0%   { transform: translateX(45%) scaleX(-1) scaleY(0.55); opacity: 0; }
+    24%  { transform: translateX(0%) scaleX(-1) scaleY(1.08); opacity: 0.96; }
+    70%  { transform: translateX(-18%) scaleX(-1) scaleY(1.0); opacity: 0.88; }
+    100% { transform: translateX(-38%) scaleX(-1) scaleY(0.75); opacity: 0; }
+  }
+  .ult-ice-spire {
+    position: absolute; top: 9%; width: 170px; height: 28%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 20px #bae6fd) drop-shadow(0 0 36px #0284c7);
+    transform-origin: bottom center;
+    animation: iceSpireBurst 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes iceSpireBurst {
+    0%   { transform: translateX(-50%) scaleY(0.05) scaleX(0.5); opacity: 0; }
+    25%  { transform: translateX(-50%) scaleY(1.14) scaleX(1.06); opacity: 1; }
+    68%  { transform: translateX(-50%) scaleY(1.05) scaleX(1.0); opacity: 0.95; }
+    100% { transform: translateX(-50%) scaleY(1.22) scaleX(1.18); opacity: 0; }
+  }
+
+  /* 3) BOLT: Storm Blackout & Triple Sky-to-Ground Keraunos Lightning */
+  .ult-bolt-strike {
+    position: absolute; top: -2%; width: 165px; height: 44%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 18px #fff) drop-shadow(0 0 36px #facc15) drop-shadow(0 0 60px #38bdf8);
+    animation: lightningFlicker 0.54s ease-out forwards;
+  }
+  @keyframes lightningFlicker {
+    0%   { opacity: 0; transform: translateX(-50%) scaleY(0.3); }
+    12%  { opacity: 1; transform: translateX(-50%) scaleY(1.05) scaleX(1.15); }
+    28%  { opacity: 0.25; }
+    44%  { opacity: 1; transform: translateX(-50%) scaleY(1.0) scaleX(0.95); }
+    70%  { opacity: 0.85; }
+    100% { opacity: 0; transform: translateX(-50%) scaleY(1.05) scaleX(0.6); }
+  }
+  .ult-bolt-dome {
+    position: absolute; top: 24%; width: 175px; height: 175px;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    border: 4px solid #fef08a;
+    background: radial-gradient(circle, rgba(255,255,255,0.88) 0%, rgba(250,204,21,0.48) 45%, rgba(56,189,248,0.22) 70%, transparent 80%);
+    box-shadow: 0 0 46px #facc15, 0 0 84px #38bdf8;
+    animation: boltDomeShock 0.74s ease-out forwards;
+  }
+  @keyframes boltDomeShock {
+    0%   { transform: translate(-50%, -50%) scale(0.15); opacity: 1; }
+    50%  { transform: translate(-50%, -50%) scale(1.2); opacity: 0.9; }
+    100% { transform: translate(-50%, -50%) scale(1.68); opacity: 0; }
+  }
+
+  /* 4) LEAF: Sylvan Tempest Vortex & Starlight Meteor Arrow Volley */
+  .ult-leaf-arrow {
+    position: absolute; width: 130px; height: 6px;
+    background: linear-gradient(90deg, transparent, #fde047, #4ade80, #ffffff);
+    border-radius: 99px;
+    box-shadow: 0 0 16px #4ade80, 0 0 28px #fde047;
+    animation: meteorArrowFall 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes meteorArrowFall {
+    0%   { transform: translate(-160px, -180px) rotate(48deg) scaleX(0.5); opacity: 0; }
+    20%  { opacity: 1; }
+    80%  { transform: translate(0px, 0px) rotate(48deg) scaleX(1.25); opacity: 1; }
+    100% { transform: translate(24px, 24px) rotate(48deg) scaleX(0.4); opacity: 0; }
+  }
+  .ult-leaf-vortex {
+    position: absolute; top: 23%; width: 180px; height: 180px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 3px dashed #86efac;
+    box-shadow: 0 0 38px #22c55e, inset 0 0 28px #fde047;
+    animation: leafVortexSpin 0.9s ease-out forwards;
+  }
+  @keyframes leafVortexSpin {
+    0%   { transform: translate(-50%, -50%) scale(0.25) rotate(0deg); opacity: 0; }
+    25%  { transform: translate(-50%, -50%) scale(1.1) rotate(120deg); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.52) rotate(380deg); opacity: 0; }
+  }
+
+  /* 5) DARK: Tartarus Eclipse & Gravitational Black Hole Singularity */
+  .ult-dark-blackhole {
+    position: absolute; top: 23%; width: 190px; height: 190px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #020005 0%, #090114 36%, #7e22ce 54%, #ec4899 64%, transparent 76%);
+    box-shadow: 0 0 54px #9333ea, 0 0 98px #be185d, inset 0 0 32px #000;
+    animation: darkSingularityImplode 0.98s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes darkSingularityImplode {
+    0%   { transform: translate(-50%, -50%) scale(0.15) rotate(0deg); opacity: 0; }
+    30%  { transform: translate(-50%, -50%) scale(1.2) rotate(90deg); opacity: 1; }
+    62%  { transform: translate(-50%, -50%) scale(0.72) rotate(220deg); opacity: 1; }
+    82%  { transform: translate(-50%, -50%) scale(1.58) rotate(300deg); opacity: 0.92; filter: brightness(2.0); }
+    100% { transform: translate(-50%, -50%) scale(1.92) rotate(360deg); opacity: 0; }
+  }
+  .ult-dark-ring {
+    position: absolute; top: 23%; width: 215px; height: 215px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2.5px dashed #e879f9;
+    animation: leafVortexSpin 0.98s linear forwards;
+  }
+
+  .heal-float {
+    position: absolute; top: 32%; font-size: 1.24rem; font-weight: 900; color: #4ade80;
+    text-shadow: 0 2px 8px #000, 0 0 12px #10b981;
+    pointer-events: none; z-index: 18; animation: floatUp 0.95s ease-out forwards;
+  }
+
 </style>
 </head>
 <body>
@@ -1251,7 +1650,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.50 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.53 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1385,22 +1784,18 @@
     </div>
   </div>
 
-  <!-- ================= 3. LIMITED-TIME ADVENT DUNGEON ================= -->
+  <!-- ================= 3. LIMITED-TIME ADVENT DUNGEON (FULL ART SHOWCASE) ================= -->
   <div id="adventScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#f472b6;"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 기간 한정 강림 (행동력 8)</strong>
-      <span style="font-size:0.68rem; color:#fde047;">조각 전용 던전</span>
+      <strong style="font-size:0.88rem; color:#f472b6;"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 강림 조각 던전</strong>
+      <span style="font-size:0.68rem; color:#fde047;">첫클 +10</span>
     </div>
-    <div class="scroll-area">
-      <div style="background:rgba(131,24,67,0.35); border:1.5px solid #f472b6; border-radius:12px; padding:10px; font-size:0.73rem; color:#fce7f3; margin-bottom:10px; line-height:1.45;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-          <b><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 강림 특수 던전 (초월석 &amp; 조각 파밍)</b>
-          <span style="background:#0f172a; border:1px solid #38bdf8; color:#7dd3fc; padding:2px 8px; border-radius:99px; font-weight:900;" id="txtAdventStoneCount"><img src="images/ico_stone.png" class="rpg-ico" alt="" /> 보유 초월석: 0개</span>
-        </div>
-        최대 각성을 달성한 <b>SSR 영웅</b>은 이곳에서 얻는 <b><img src="images/ico_stone.png" class="rpg-ico" alt="" /> 초월석(8개)</b>을 사용해 <b>USR 등급으로 초월</b>(일러스트 진화 + 특수능력 개방)할 수 있습니다!
-      </div>
-      <div id="adventList"></div>
+    <div id="adventShowcaseBody" style="flex:1; position:relative; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; padding:10px;">
+      <div class="temple-stage-bg" style="opacity:0.68;"></div>
+      <div id="adventBossTabs" style="position:relative; z-index:8; display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;"></div>
+      <div id="adventBossStage" style="position:relative; z-index:6; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:0;"></div>
+      <div id="adventActionDock" style="position:relative; z-index:9; background:rgba(10, 13, 24, 0.90); border:1.5px solid rgba(250, 204, 21, 0.55); border-radius:16px; padding:10px 12px; box-shadow:0 10px 28px rgba(0,0,0,0.9);"></div>
     </div>
   </div>
 
@@ -1442,9 +1837,16 @@
           <img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 보유 소환권: 20장
         </div>
         <div class="summon-btns" style="margin-top:0;">
-          <button class="s-btn" id="btnGacha1"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> 1회 소환<br/><span style="font-size:0.68rem; color:#bae6fd;" id="lblGacha1Cost">소환권 1장 또는 신화석 100개</span></button>
-          <button class="s-btn x5" id="btnGacha10"><img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 10연속 (10% 할인)<br/><span style="font-size:0.68rem; color:#fef08a;" id="lblGacha10Cost">소환권 10장 또는 신화석 900개</span></button>
+          <button class="s-btn" id="btnGacha1"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> 1회 소환<br/><span style="font-size:0.68rem; color:#bae6fd;" id="lblGacha1Cost">소환권 1장 또는 신화석 30개</span></button>
+          <button class="s-btn x5" id="btnGacha10"><img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 10연속 (10% 할인)<br/><span style="font-size:0.68rem; color:#fef08a;" id="lblGacha10Cost">소환권 10장 또는 신화석 270개</span></button>
         </div>
+      </div>
+      <div class="gacha-reveal-StageBar hidden" id="gachaRevealToolbar">
+        <div style="text-align:left;">
+          <div id="txtGachaRevealStatus" style="font-size:0.78rem; font-weight:900; color:#fef08a;">봉인된 신화 카드를 터치해 개봉하세요!</div>
+          <div id="txtGachaRevealHint" style="font-size:0.65rem; color:#bae6fd; margin-top:2px;">황금·무지개 봉인은 SR / SSR 고등급 영웅입니다</div>
+        </div>
+        <button class="btn-reveal-all" id="btnRevealAllCards" onclick="revealAllGachaCards()">일괄 오픈 ▶▶</button>
       </div>
       <div class="gacha-card-grid" id="gachaResultGrid"></div>
     </div>
@@ -1504,6 +1906,9 @@
       <div class="puzzle-grid" id="puzzleGrid"></div>
       <div class="board-lock-mask hidden" id="boardLockMask">상대방의 퍼즐 턴 진행 중...</div>
     </div>
+
+    <!-- ELEMENTAL FULL-SCREEN STRIKE SHOT VFX STAGE -->
+    <div id="elemUltStage" class="hidden"></div>
 
     <!-- HORIZONTAL SKILL CUT-IN -->
     <div id="ultCutin" class="hidden">
@@ -1766,7 +2171,7 @@
     const subLabel = combo >= 7 ? 'MYTHIC CHAIN!!' : (combo >= 5 ? 'EXCELLENT!' : (combo >= 3 ? 'GREAT CHAIN!' : 'COMBO!'));
     banner.innerHTML = `<div class="combo-popup-num">${combo} COMBO</div><div class="combo-popup-sub">${subLabel}</div>`;
     gridEl.appendChild(banner);
-    setTimeout(() => banner.remove(), 750);
+    setTimeout(() => banner.remove(), 1180);
   }
 
   // 0-C. TITLE SPLASH & REALTIME RESOURCE PATCH DOWNLOADER
@@ -1794,14 +2199,17 @@
     // Build full manifest of required game assets (images + audio files)
     const assetUrls = [
       './', './index.html', './manifest.json', './images/title_bg.png', './images/gacha_altar.png',
-      './images/arena_bg.png', './images/rune_dice.png', './images/victory_crest.png',
+      './images/arena_bg.png', './images/card_back.png', './images/rune_dice.png', './images/victory_crest.png',
       './images/ico_gold.png', './images/ico_gem.png', './images/ico_stam.png',
       './images/ico_sword.png', './images/ico_flame.png', './images/ico_target.png',
       './images/ico_ticket.png', './images/ico_stone.png', './images/ico_crown.png',
       './images/map_ch1.png', './images/map_ch2.png', './images/map_ch3.png', './images/map_ch4.png', './images/map_ch5.png',
       './Audio/bgm_title.mp3', './Audio/bgm_lobby.mp3', './Audio/bgm_battle.mp3',
-      './Audio/sfx_match.wav', './Audio/sfx_hit.wav',
-      './Audio/sfx_ult.wav', './Audio/sfx_gacha.wav', './Audio/sfx_victory.wav'
+      './Audio/sfx_click.wav', './Audio/sfx_swap.wav',
+      './Audio/sfx_match.wav', './Audio/sfx_bomb.wav', './Audio/sfx_ice_break.wav',
+      './Audio/sfx_hit.wav', './Audio/sfx_crit.wav', './Audio/sfx_ult.wav',
+      './Audio/sfx_gacha.wav', './Audio/sfx_upgrade.wav',
+      './Audio/sfx_victory.wav', './Audio/sfx_defeat.wav'
     ];
     HEROES.forEach(h => {
       assetUrls.push(`images/${h.id}_sprite.png`);
@@ -1818,7 +2226,7 @@
 
     if ('caches' in window) {
       try {
-        const cache = await caches.open('mythic-offline-pack-v50');
+        const cache = await caches.open('mythic-offline-pack-v53');
         // Always refresh index.html when online so latest balance patches apply immediately
         try {
           const freshHtml = await fetch('./index.html', { cache: 'no-cache' });
@@ -2036,27 +2444,69 @@
         });
     });
 
-    const sfxPaths = {
-      match: 'Audio/sfx_match.wav',
-      hit: 'Audio/sfx_hit.wav',
-      ult: 'Audio/sfx_ult.wav',
-      gacha: 'Audio/sfx_gacha.wav',
-      victory: 'Audio/sfx_victory.wav'
+        const sfxPaths = {
+      click:     'Audio/sfx_click.wav',
+      swap:      'Audio/sfx_swap.wav',
+      match:     'Audio/sfx_match.wav',
+      bomb:      'Audio/sfx_bomb.wav',
+      ice_break: 'Audio/sfx_ice_break.wav',
+      hit:       'Audio/sfx_hit.wav',
+      crit:      'Audio/sfx_crit.wav',
+      ult:       'Audio/sfx_ult.wav',
+      gacha:     'Audio/sfx_gacha.wav',
+      upgrade:   'Audio/sfx_upgrade.wav',
+      victory:   'Audio/sfx_victory.wav',
+      defeat:    'Audio/sfx_defeat.wav'
     };
-    const sfxReady = {};
+    const sfxBuffers = {};
+    const pendingDecodes = [];
+
+    function decodeBufferFromArrayBuf(key, arrBuf) {
+      const c = ensureCtx();
+      if (!c || !arrBuf) return;
+      c.decodeAudioData(arrBuf.slice(0), (decoded) => {
+        sfxBuffers[key] = decoded;
+      }, () => {});
+    }
+
     Object.entries(sfxPaths).forEach(([key, src]) => {
-      const probe = new Audio(src);
-      probe.preload = 'auto';
-      probe.addEventListener('canplaythrough', () => { sfxReady[key] = true; }, { once: true });
+      fetch(src)
+        .then(r => r.ok ? r.arrayBuffer() : null)
+        .then(ab => {
+          if (!ab) return;
+          if (ctx) {
+            decodeBufferFromArrayBuf(key, ab);
+          } else {
+            pendingDecodes.push([key, ab]);
+          }
+        })
+        .catch(() => {});
     });
 
-    function playClip(key, vol = 0.78, rate = 1.0) {
-      if (muted || document.hidden || !sfxReady[key]) return false;
+    function flushPendingDecodes() {
+      if (!ctx || pendingDecodes.length === 0) return;
+      while (pendingDecodes.length > 0) {
+        const [k, ab] = pendingDecodes.shift();
+        decodeBufferFromArrayBuf(k, ab);
+      }
+    }
+
+    function playClip(key, vol = 0.82, rate = 1.0) {
+      if (muted || document.hidden) return false;
+      const c = ensureCtx();
+      if (!c) return false;
+      flushPendingDecodes();
+      const buf = sfxBuffers[key];
+      if (!buf) return false;
       try {
-        const a = new Audio(sfxPaths[key]);
-        a.volume = Math.min(1, Math.max(0, vol));
-        a.playbackRate = rate;
-        a.play().catch(() => {});
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = Math.min(1.65, Math.max(0.65, rate));
+        const gain = c.createGain();
+        gain.gain.value = Math.min(1.0, Math.max(0.0, vol));
+        src.connect(gain);
+        gain.connect(c.destination);
+        src.start(0);
         return true;
       } catch (e) {
         return false;
@@ -2224,6 +2674,175 @@
         }
       },
       click() {
+        if (!playClip('click', 0.65, 1.0)) {
+          playTone(760, 'sine', 0.06, 0.07, 0, 980);
+        }
+      },
+      select() {
+        if (!playClip('click', 0.72, 1.12)) {
+          playTone(620, 'sine', 0.07, 0.07, 0, 840);
+        }
+      },
+      swap() {
+        if (!playClip('swap', 0.68, 1.0)) {
+          playTone(320, 'sine', 0.11, 0.07, 0, 520);
+        }
+      },
+      invalid() {
+        playTone(220, 'sine', 0.14, 0.08, 0, 165);
+      },
+      iceBreak() {
+        if (!playClip('ice_break', 0.85, 1.0)) {
+          playTone(1480, 'sine', 0.14, 0.09, 0, 2100);
+        }
+      },
+      match(combo = 1) {
+        const pitchRate = Math.min(1.52, 1.0 + (combo - 1) * 0.075);
+        if (!playClip('match', 0.82, pitchRate)) {
+          const base = 523.25 * Math.pow(1.08, Math.min(8, combo - 1));
+          playTone(base, 'sine', 0.22, 0.11, 0, base * 1.15);
+          playTone(base * 1.5, 'triangle', 0.24, 0.08, 0.04);
+        }
+      },
+      specialBomb() {
+        if (!playClip('bomb', 0.92, 1.0)) {
+          playTone(130, 'sine', 0.35, 0.15, 0, 46);
+        }
+      },
+      hit(isCrit = false) {
+        if (isCrit) {
+          if (!playClip('crit', 0.94, 1.0)) {
+            playTone(110, 'sine', 0.28, 0.16, 0, 42);
+          }
+        } else {
+          if (!playClip('hit', 0.84, 1.0)) {
+            playTone(150, 'sine', 0.20, 0.13, 0, 58);
+          }
+        }
+      },
+      ult() {
+        if (!playClip('ult', 0.92, 1.0)) {
+          [261.63, 392.00, 523.25, 659.25].forEach((f, idx) => {
+            playTone(f, 'triangle', 0.32, 0.10, idx * 0.07);
+          });
+        }
+      },
+      ultElement(elem) {
+        if (elem === 'fire') {
+          playClip('bomb', 0.92, 0.88);
+          [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 'triangle', 0.34, 0.10, 0.06 * i));
+        } else if (elem === 'ice') {
+          playClip('ice_break', 0.85, 0.85);
+          [880, 1174.66, 1567.98].forEach((f, i) => playTone(f, 'sine', 0.28, 0.10, 0.08 + i * 0.06));
+        } else if (elem === 'bolt') {
+          playClip('crit', 0.95, 1.18);
+          playClip('ult', 0.72, 1.12);
+        } else if (elem === 'leaf') {
+          playClip('match', 0.86, 1.15);
+          [587.33, 880, 1174.66].forEach((f, i) => playTone(f, 'triangle', 0.24, 0.10, i * 0.06));
+        } else {
+          playClip('bomb', 0.92, 0.75);
+          playTone(164.81, 'sine', 0.45, 0.12, 0.05, 55);
+        }
+      },
+      dice() {
+        for (let i = 0; i < 6; i++) {
+          playClip('click', 0.55, 0.92 + (i % 3) * 0.12);
+        }
+      },
+      gachaCharge() {
+        playTone(220, 'sine', 0.75, 0.10, 0, 660);
+        playTone(330, 'triangle', 0.75, 0.07, 0.05, 880);
+      },
+      cardFlip(rarity) {
+        if (rarity === 'SSR') {
+          playClip('gacha', 0.95, 1.05);
+        } else if (rarity === 'SR') {
+          playClip('gacha', 0.82, 0.96);
+        } else {
+          playClip('swap', 0.72, 1.25);
+        }
+      },
+      gachaReveal(rarity) {
+        if (!playClip('gacha', rarity === 'SSR' ? 0.95 : 0.82, rarity === 'SSR' ? 1.0 : 0.95)) {
+          [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+            playTone(f, 'triangle', 0.34, 0.11, i * 0.07);
+          });
+        }
+      },
+      upgrade() {
+        if (!playClip('upgrade', 0.86, 1.0)) {
+          playTone(440, 'triangle', 0.15, 0.11, 0);
+          playTone(659.25, 'triangle', 0.24, 0.12, 0.10);
+        }
+      },
+      transcend() {
+        if (!playClip('upgrade', 0.95, 0.90)) {}
+        playClip('gacha', 0.92, 1.08);
+      },
+      victory() {
+        if (!playClip('victory', 0.92, 1.0)) {
+          [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+            playTone(f, 'triangle', 0.34, 0.12, i * 0.11);
+          });
+        }
+      },
+      defeat() {
+        if (!playClip('defeat', 0.85, 1.0)) {
+          [349.23, 329.63, 261.63].forEach((f, i) => {
+            playTone(f, 'sine', 0.36, 0.10, i * 0.20);
+          });
+        }
+      }
+    return {
+      unlock() {
+        ensureCtx();
+        updateMuteIcon();
+        if (bgmUnlockedOnce && activeBgmEl && !activeBgmEl.paused) return;
+        const splashEl = document.getElementById('titleSplashScreen');
+        const isSplashVisible = splashEl && !splashEl.classList.contains('hidden');
+        if (currentBgmMode === 'none') {
+          setBgm(isSplashVisible ? 'title' : 'lobby');
+        } else if (activeBgmEl && activeBgmEl.paused && !muted && !document.hidden) {
+          tryPlayActiveBgm();
+        }
+      },
+      toggleMute() {
+        muted = !muted;
+        try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
+        updateMuteIcon();
+        if (muted) {
+          if (activeBgmEl) activeBgmEl.pause();
+          toast('사운드 OFF');
+        } else {
+          ensureCtx();
+          tryPlayActiveBgm();
+          this.click();
+          if (currentBgmMode !== 'none' && bgmLoadState[currentBgmMode] === 'missing') {
+            toast(`Audio/bgm_${currentBgmMode}.mp3 없음 (${bgmErrorReason[currentBgmMode]})`);
+          } else {
+            toast('사운드 ON');
+          }
+        }
+      },
+      setBgm,
+      suspendForBackground() {
+        if (activeBgmEl && !activeBgmEl.paused) {
+          activeBgmEl.pause();
+        }
+        if (ctx && ctx.state === 'running') {
+          ctx.suspend().catch(() => {});
+        }
+      },
+      resumeFromBackground() {
+        if (!muted && !document.hidden && currentBgmMode !== 'none') {
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          tryPlayActiveBgm();
+        }
+      },
+      click() {
         playTone(680, 'sine', 0.06, 0.08, 0, 920);
       },
       select() {
@@ -2266,6 +2885,28 @@
           playTone(120, 'square', 0.35, 0.16, 0.34, 42);
         }
       },
+      ultElement(elem) {
+        if (elem === 'fire') {
+          playNoise(0.65, 0.26, 0, 520);
+          playTone(150, 'sawtooth', 0.55, 0.18, 0, 55);
+          [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 'triangle', 0.32, 0.11, 0.06 * i));
+        } else if (elem === 'ice') {
+          playNoise(0.55, 0.22, 0, 1600);
+          [880, 1174.66, 1567.98, 2093.0].forEach((f, i) => playTone(f, 'sine', 0.24, 0.11, 0.08 + i * 0.055));
+        } else if (elem === 'bolt') {
+          [0, 0.13, 0.26].forEach((d) => {
+            playNoise(0.24, 0.26, d, 2600);
+            playTone(920, 'sawtooth', 0.16, 0.15, d, 95);
+          });
+        } else if (elem === 'leaf') {
+          playNoise(0.45, 0.18, 0, 1900);
+          [587.33, 739.99, 880, 1174.66, 1479.98].forEach((f, i) => playTone(f, 'triangle', 0.18, 0.12, i * 0.055));
+        } else {
+          playTone(190, 'sawtooth', 0.55, 0.19, 0, 34);
+          playTone(142, 'square', 0.55, 0.15, 0.05, 28);
+          playNoise(0.50, 0.24, 0.24, 380);
+        }
+      },
       dice() {
         for (let i = 0; i < 6; i++) {
           playTone(320 + (i % 3) * 140, 'triangle', 0.06, 0.08, i * 0.12);
@@ -2274,6 +2915,25 @@
       gachaCharge() {
         playTone(220, 'sine', 0.75, 0.11, 0, 660);
         playTone(330, 'triangle', 0.75, 0.08, 0.05, 880);
+      },
+      cardFlip(rarity) {
+        if (rarity === 'SSR') {
+          playTone(330, 'sawtooth', 0.24, 0.12, 0, 880);
+          [587.33, 783.99, 1046.50, 1318.51, 1567.98].forEach((f, i) => {
+            playTone(f, 'triangle', 0.36, 0.14, 0.18 + i * 0.055);
+            playTone(f * 0.5, 'sine', 0.38, 0.10, 0.18 + i * 0.055);
+          });
+          playNoise(0.32, 0.16, 0.16, 2600);
+        } else if (rarity === 'SR') {
+          playTone(293.66, 'triangle', 0.18, 0.11, 0, 659.25);
+          [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+            playTone(f, 'triangle', 0.26, 0.13, 0.10 + i * 0.05);
+          });
+          playNoise(0.20, 0.11, 0.10, 2100);
+        } else {
+          playTone(360, 'sine', 0.11, 0.10, 0, 620);
+          playNoise(0.08, 0.07, 0, 1800);
+        }
       },
       gachaReveal(rarity) {
         if (!playClip('gacha', rarity === 'SSR' ? 0.90 : 0.75, rarity === 'SSR' ? 1.0 : 0.94)) {
@@ -2390,19 +3050,19 @@
       sub: '#d97706', trim: '#ef4444', hasUlt: true, cutinFrames: 2,
       ult: '태양의 심판검', ultDesc: '공격력 320% 신성 화염 + 보드 전체 빙결 해제', transcendDesc: '태양의 대천사 각성: 화염 블록 데미지 +35% & 턴 시작 시 HP 4% 회복', transcendMod: {"elemBonus": {"fire": 0.35}, "regenPct": 0.04},
       subDesc: '화염 블록 데미지 +18% & 초기 필살 게이지 +10%', subMod: { elemBonus: { fire: 0.18 }, initUlt: 10 } },
-    { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '', elem: 'bolt', baseHp: 1380, baseAtk: 145,
+    { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'bolt', baseHp: 1380, baseAtk: 145,
       sub: '#0284c7', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
       ult: '케라우노스 천벌', ultDesc: '공격력 310% 뇌격 + 보드 십자 폭파', transcendDesc: '천공의 패왕 각성: 번개 블록 데미지 +35% & 전투 시작 게이지 +20%', transcendMod: {"elemBonus": {"bolt": 0.35}, "initUlt": 20},
       subDesc: '전투 시작 시 필살기 게이지 +10% 충전', subMod: { initUlt: 18 } },
-    { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '', elem: 'ice', baseHp: 1520, baseAtk: 130,
+    { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1520, baseAtk: 130,
       sub: '#ca8a04', trim: '#eab308', hasUlt: true, cutinFrames: 2,
       ult: '이지스의 성광', ultDesc: '공격력 275% 신성 일격 + HP 28% 회복', transcendDesc: '전쟁의 여신 각성: 팀 최대 HP +22% & 받는 피해 12% 감소', transcendMod: {"hpMult": 0.22, "dmgReduce": 0.12},
       subDesc: '매 내 턴 종료 시 최대 HP 5% 자동 회복', subMod: { regenPct: 0.05 } },
-    { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 파워형', rarity: 'SSR', theme: '그리스', starsDisp: '', elem: 'dark', baseHp: 1440, baseAtk: 142,
+    { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 파워형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'dark', baseHp: 1440, baseAtk: 142,
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
       ult: '타르타로스 심연', ultDesc: '공격력 295% 암흑 피해 + 상대 보드 3칸 빙결', transcendDesc: '명계의 지배자 각성: 암흑 블록 데미지 +30% & 3콤보 시 빙결 +2칸', transcendMod: {"elemBonus": {"dark": 0.3}, "extraFreeze": 2},
       subDesc: '3콤보 이상 달성 시 상대 블록 1칸 추가 빙결', subMod: { extraFreeze: 1 } },
-    { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 포격형', rarity: 'SSR', theme: '그리스', starsDisp: '', elem: 'ice', baseHp: 1560, baseAtk: 135,
+    { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 포격형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
       ult: '트라이던트 대격류', ultDesc: '공격력 285% 해일 강타 + 내 빙결 전부 해제', transcendDesc: '대해의 지배자 각성: 수속 블록 데미지 +35% & 팀 최대 HP +15%', transcendMod: {"elemBonus": {"ice": 0.35}, "hpMult": 0.15},
       subDesc: '수속 블록 데미지 +18% & 받는 피해 8% 감소', subMod: { elemBonus: { ice: 0.18 }, dmgReduce: 0.08 } },
@@ -2411,23 +3071,23 @@
       sub: '#dc2626', trim: '#facc15', hasUlt: true, cutinFrames: 1,
       ult: '헬리오스 플레어', ultDesc: '공격력 255% 태양광선 + HP 16% 회복', transcendDesc: '태양신 각성: 화염 블록 데미지 +28% & 턴 종료 HP 4% 회복', transcendMod: {"elemBonus": {"fire": 0.28}, "regenPct": 0.04},
       subDesc: '매 내 턴 종료 시 최대 HP 3% 자동 회복', subMod: { regenPct: 0.03 } },
-    { id: 'artemis', no: 'No.006', name: '달빛 사냥꾼 아르테미스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'leaf', baseHp: 1140, baseAtk: 120,
+    { id: 'artemis', no: 'No.006', name: '달빛 사냥꾼 아르테미스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'leaf', baseHp: 1140, baseAtk: 120,
       sub: '#059669', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '은빛 유성우', ultDesc: '공격력 245% 관통 사격 + 무작위 5칸 폭파', transcendDesc: '달빛 사냥꾼 각성: 목속 블록 데미지 +28% & 콤보 배율 +25%', transcendMod: {"elemBonus": {"leaf": 0.28}, "comboBonus": 0.25},
       subDesc: '연쇄(콤보) 공격 배율 +15% 증가', subMod: { comboBonus: 0.15 } },
-    { id: 'hermes', no: 'No.007', name: '신속의 전령신 헤르메스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'bolt', baseHp: 1100, baseAtk: 122,
+    { id: 'hermes', no: 'No.007', name: '신속의 전령신 헤르메스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'bolt', baseHp: 1100, baseAtk: 122,
       sub: '#b45309', trim: '#fef08a', hasUlt: true, cutinFrames: 1,
       ult: '케리케이온 질주', ultDesc: '공격력 240% 연속 타격 + 게이지 20% 반환', transcendDesc: '신속의 전령 각성: 번개 블록 데미지 +25% & 턴 제한시간 +1.2초', transcendMod: {"elemBonus": {"bolt": 0.25}, "extraTime": 1.2},
       subDesc: '내 퍼즐 제한 시간 +1.0초 연장', subMod: { extraTime: 1.0 } },
-    { id: 'hephaestus', no: 'No.008', name: '불꽃 대장장이 헤파이스토스', cat: '신 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'fire', baseHp: 1220, baseAtk: 118,
+    { id: 'hephaestus', no: 'No.008', name: '불꽃 대장장이 헤파이스토스', cat: '신 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1220, baseAtk: 118,
       sub: '#7c2d12', trim: '#f97316', hasUlt: true, cutinFrames: 1,
       ult: '신화 대장간 폭발', ultDesc: '공격력 250% 용광로 망치 + 가로 1줄 폭파', transcendDesc: '대장장이 신 각성: 화염 블록 데미지 +30% & 팀 공격력 +12%', transcendMod: {"elemBonus": {"fire": 0.3}, "atkMult": 0.12},
       subDesc: '화염 블록 데미지 +14% 증가', subMod: { elemBonus: { fire: 0.14 } } },
-    { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'fire', baseHp: 1280, baseAtk: 126,
+    { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1280, baseAtk: 126,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '네메아 사자 파쇄격', ultDesc: '공격력 270% 초강력 일격', transcendDesc: '불굴의 영웅 각성: 팀 최종 공격력 +22% & 최대 HP +12%', transcendMod: {"atkMult": 0.22, "hpMult": 0.12},
       subDesc: '팀 최종 공격력 +10% 추가 증폭', subMod: { atkMult: 0.10 } },
-    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 포격형', rarity: 'SR', theme: '그리스', starsDisp: '', elem: 'dark', baseHp: 1120, baseAtk: 120,
+    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 포격형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'dark', baseHp: 1120, baseAtk: 120,
       sub: '#15803d', trim: '#a855f7', hasUlt: true, cutinFrames: 1,
       ult: '석화의 마안', ultDesc: '공격력 235% 암흑 광선 + 상대 보드 3칸 빙결', transcendDesc: '석화의 여왕 각성: 암흑 블록 데미지 +28% & 3콤보 시 빙결 +1칸', transcendMod: {"elemBonus": {"dark": 0.28}, "extraFreeze": 1},
       subDesc: '암흑 블록 데미지 +14% 증가', subMod: { elemBonus: { dark: 0.14 } } },
@@ -2436,19 +3096,19 @@
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '질풍 연사', ultDesc: '공격력 210% 정밀 화살', transcendDesc: '질풍의 기수 각성: 목속 블록 데미지 +24% & 콤보 배율 +15%', transcendMod: {"elemBonus": {"leaf": 0.24}, "comboBonus": 0.15},
       subDesc: '목속 블록 데미지 +12% 증가', subMod: { elemBonus: { leaf: 0.12 } } },
-    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 파워형', rarity: 'R', theme: '그리스', starsDisp: '', elem: 'fire', baseHp: 1050, baseAtk: 98,
+    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 파워형', rarity: 'R', theme: '그리스', starsDisp: '2성', elem: 'fire', baseHp: 1050, baseAtk: 98,
       sub: '#451a03', trim: '#f59e0b', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '미궁의 패자 각성: 팀 최대 HP +20% & 팀 공격력 +10%', transcendMod: {"hpMult": 0.2, "atkMult": 0.1},
       subDesc: '팀 최종 공격력 +7% 추가 증폭', subMod: { atkMult: 0.07 } },
-    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 스피드형', rarity: 'R', theme: '마계', starsDisp: '', elem: 'dark', baseHp: 1020, baseAtk: 104,
+    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 스피드형', rarity: 'R', theme: '마계', starsDisp: '2성', elem: 'dark', baseHp: 1020, baseAtk: 104,
       sub: '#0f172a', trim: '#ef4444', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '지옥의 파수견 각성: 암흑 블록 데미지 +24% & 초기 게이지 +15%', transcendMod: {"elemBonus": {"dark": 0.24}, "initUlt": 15},
       subDesc: '전투 시작 시 필살기 게이지 +10% 충전', subMod: { initUlt: 10 } },
-    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '', elem: 'leaf', baseHp: 1090, baseAtk: 96,
+    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 1090, baseAtk: 96,
       sub: '#14532d', trim: '#a3e635', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '불사의 히드라 각성: 목속 블록 데미지 +22% & 매 턴 HP 4% 재생', transcendMod: {"elemBonus": {"leaf": 0.22}, "regenPct": 0.04},
       subDesc: '매 내 턴 종료 시 최대 HP 2.5% 재생', subMod: { regenPct: 0.025 } },
-    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 스피드형', rarity: 'R', theme: '환수', starsDisp: '', elem: 'bolt', baseHp: 1000, baseAtk: 102,
+    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 스피드형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'bolt', baseHp: 1000, baseAtk: 102,
       sub: '#d97706', trim: '#fde047', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '폭풍의 환수 각성: 번개 블록 데미지 +22% & 턴 시간 +0.9초', transcendMod: {"elemBonus": {"bolt": 0.22}, "extraTime": 0.9},
       subDesc: '내 퍼즐 제한 시간 +0.6초 연장', subMod: { extraTime: 0.6 } },
@@ -2457,19 +3117,19 @@
       sub: '#0284c7', trim: '#bae6fd', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '킹 슬라임 각성: 받는 피해 14% 감소 & 팀 최대 HP +14%', transcendMod: {"dmgReduce": 0.14, "hpMult": 0.14},
       subDesc: '적에게 받는 피해 7% 감소', subMod: { dmgReduce: 0.07 } },
-    { id: 'goblin', no: 'No.017', name: '숲속 약탈자 고블린', cat: '아인 / 스피드형', rarity: 'N', theme: '몬스터', starsDisp: '', elem: 'leaf', baseHp: 830, baseAtk: 84,
+    { id: 'goblin', no: 'No.017', name: '숲속 약탈자 고블린', cat: '아인 / 스피드형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'leaf', baseHp: 830, baseAtk: 84,
       sub: '#15803d', trim: '#fde047', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고블린 로드 각성: 골드 획득 +35% & 팀 공격력 +12%', transcendMod: {"goldBonus": 0.35, "atkMult": 0.12},
       subDesc: '전투 승리 시 골드 획득량 +20% 증가', subMod: { goldBonus: 0.20 } },
-    { id: 'skeleton', no: 'No.018', name: '고대 묘지 스켈레톤', cat: '언데드 / 밸런스형', rarity: 'N', theme: '언데드', starsDisp: '', elem: 'dark', baseHp: 850, baseAtk: 82,
+    { id: 'skeleton', no: 'No.018', name: '고대 묘지 스켈레톤', cat: '언데드 / 밸런스형', rarity: 'N', theme: '언데드', starsDisp: '1성', elem: 'dark', baseHp: 850, baseAtk: 82,
       sub: '#64748b', trim: '#cbd5e1', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '데스 나이트 각성: 암흑 블록 데미지 +20% & 초기 게이지 +12%', transcendMod: {"elemBonus": {"dark": 0.2}, "initUlt": 12},
       subDesc: '전투 시작 시 필살기 게이지 +6% 충전', subMod: { initUlt: 6 } },
-    { id: 'harpy', no: 'No.019', name: '절벽 새인간 하피', cat: '조인 / 스피드형', rarity: 'N', theme: '환수', starsDisp: '', elem: 'bolt', baseHp: 820, baseAtk: 85,
+    { id: 'harpy', no: 'No.019', name: '절벽 새인간 하피', cat: '조인 / 스피드형', rarity: 'N', theme: '환수', starsDisp: '1성', elem: 'bolt', baseHp: 820, baseAtk: 85,
       sub: '#be185d', trim: '#fbcfe8', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '폭풍의 하피 각성: 번개 블록 데미지 +20% & 턴 시간 +0.8초', transcendMod: {"elemBonus": {"bolt": 0.2}, "extraTime": 0.8},
       subDesc: '내 퍼즐 제한 시간 +0.4초 연장', subMod: { extraTime: 0.4 } },
-    { id: 'golem', no: 'No.020', name: '이끼 낀 돌 골렘', cat: '광물 / 파워형', rarity: 'N', theme: '몬스터', starsDisp: '', elem: 'fire', baseHp: 940, baseAtk: 76,
+    { id: 'golem', no: 'No.020', name: '이끼 낀 돌 골렘', cat: '광물 / 파워형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'fire', baseHp: 940, baseAtk: 76,
       sub: '#475569', trim: '#38bdf8', hasUlt: false, cutinFrames: 0,
       ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고대 수호 골렘 각성: 팀 최대 HP +22% & 받는 피해 10% 감소', transcendMod: {"hpMult": 0.22, "dmgReduce": 0.1},
       subDesc: '팀 최대 HP +8% 추가 증가', subMod: { hpMult: 0.08 } }
@@ -2611,10 +3271,10 @@
     const isBoss = i % 5 === 0;
     const bossId = ch.pool[(i - 1) % ch.pool.length];
     const heroRef = HEROES.find(h => h.id === bossId) || HEROES[0];
-    const hp = Math.round((1650 + i * 210 + Math.pow(i, 1.55) * 32) * (isBoss ? 1.32 : 1.0));
-    const atk = Math.round((135 + i * 9.5) * (isBoss ? 1.20 : 1.0));
-    const gems = isBoss ? (70 + chIdx * 20) : (25 + chIdx * 6);
-    const gold = isBoss ? (350 + i * 28) : (140 + i * 16);
+    const hp = Math.round((1650 + i * 210 + Math.pow(i, 1.55) * 32) * 2.15 * (isBoss ? 1.35 : 1.0));
+    const atk = Math.round((135 + i * 9.5) * 1.72 * (isBoss ? 1.22 : 1.0));
+    const gems = 5;
+    const gold = isBoss ? (320 + i * 24) : (130 + i * 14);
     const exp = isBoss ? (65 + i * 6) : (30 + i * 4);
     ALL_STAGES.push({
       stageNo: i, chIdx, isBoss, bossId,
@@ -2623,21 +3283,30 @@
     });
   }
 
+  const ADVENT_DIFFS = {
+    easy:   { key: 'easy',   label: 'EASY',   hpMult: 0.68, atkMult: 0.65, shardChance: 0.12, freezeBonus: 0, firstClearGems: 10, goldMult: 0.7 },
+    normal: { key: 'normal', label: 'NORMAL', hpMult: 1.00, atkMult: 1.00, shardChance: 0.22, freezeBonus: 0, firstClearGems: 10, goldMult: 1.0 },
+    hard:   { key: 'hard',   label: 'HARD',   hpMult: 1.48, atkMult: 1.32, shardChance: 0.40, freezeBonus: 1, firstClearGems: 10, goldMult: 1.5 }
+  };
+
   const ADVENT_RAIDS = [
     {
-      id: 'adv_medusa', heroId: 'medusa', title: '[강림] 석화의 여왕 메두사 토벌',
-      diffLabel: '상급+ · 초월석 1개 · 조각 10%', hp: 5800, atk: 305, shardChance: 0.10, stoneDrop: 1, needShards: 3, gold: 560, exp: 110, stamCost: 8,
-      gimmick: '매 턴 종료 시 보드 2칸 추가 빙결'
+      id: 'adv_medusa', heroId: 'medusa', title: '석화의 여왕 메두사',
+      epithet: '저주받은 고르곤 · 조각 전용 강림',
+      baseHp: 18200, baseAtk: 660, shardChance: 0.22, needShards: 3, gold: 520, exp: 110, stamCost: 8,
+      gimmick: '매 턴 종료 시 보드 2칸 석화 빙결 (HARD +1칸)'
     },
     {
-      id: 'adv_heracles', heroId: 'heracles', title: '[강림] 불굴의 반신 헤라클레스',
-      diffLabel: '초상급+ · 초월석 2개 · 조각 10%', hp: 7900, atk: 385, shardChance: 0.10, stoneDrop: 2, needShards: 3, gold: 820, exp: 150, stamCost: 8,
-      gimmick: '강력한 단일 분쇄 강타 + 보드 1칸 빙결'
+      id: 'adv_heracles', heroId: 'heracles', title: '불굴의 반신 헤라클레스',
+      epithet: '네메아의 파괴자 · 조각 전용 강림',
+      baseHp: 25500, baseAtk: 860, shardChance: 0.22, needShards: 3, gold: 780, exp: 150, stamCost: 8,
+      gimmick: '중후한 일격 & 보드 1~2칸 빙결'
     },
     {
-      id: 'adv_hades', heroId: 'hades', title: '[초절강림] 명계왕 하데스 강림',
-      diffLabel: '초절급+ · 초월석 3개 · 조각 10%', hp: 11200, atk: 480, shardChance: 0.10, stoneDrop: 3, needShards: 4, gold: 1450, exp: 210, stamCost: 8,
-      gimmick: '매 턴 1칸 & 필살기 피격 시 빙결 3칸 투하'
+      id: 'adv_hades', heroId: 'hades', title: '명계왕 하데스',
+      epithet: '타르타로스의 지배자 · 조각 전용 강림',
+      baseHp: 36500, baseAtk: 1080, shardChance: 0.22, needShards: 4, gold: 1350, exp: 210, stamCost: 8,
+      gimmick: '매 턴 빙결 & 필살기 피격 시 다중 빙결 투하'
     }
   ];
 
@@ -2841,7 +3510,7 @@
       return;
     }
     try {
-      msgEl.textContent = '⏳ 신규 계정 생성 중...';
+      msgEl.textContent = '신규 계정 생성 중...';
       await fbAuth.createUserWithEmailAndPassword(email, pass);
       msgEl.textContent = '가입 완료! 클라우드 연동되었습니다.';
       setTimeout(closeModals, 800);
@@ -2859,7 +3528,7 @@
       return;
     }
     try {
-      msgEl.textContent = '⏳ 로그인 중...';
+      msgEl.textContent = '로그인 중...';
       await fbAuth.signInWithEmailAndPassword(email, pass);
       msgEl.textContent = '로그인 성공!';
       setTimeout(closeModals, 800);
@@ -3325,8 +3994,8 @@
     const lbl10 = document.getElementById('lblGacha10Cost');
     const tk = save.summonTickets || 0;
     if (tBar) tBar.innerHTML = `${ICO.ticket} 보유 무료 소환권: ${tk}장`;
-    if (lbl1) lbl1.textContent = tk >= 1 ? `소환권 1장 사용` : `신화석 100개`;
-    if (lbl10) lbl10.textContent = tk >= 10 ? `소환권 10장 사용` : `900개 (10% 할인)`;
+    if (lbl1) lbl1.textContent = tk >= 1 ? `소환권 1장 사용` : `신화석 30개`;
+    if (lbl10) lbl10.textContent = tk >= 10 ? `소환권 10장 사용` : `270개 (10% 할인)`;
 
     const stEl = document.getElementById('txtAdventStoneCount');
     if (stEl) stEl.innerHTML = `${ICO.stone} 보유 초월석: ${save.transcendStones || 0}개`;
@@ -3509,38 +4178,117 @@
     grid.innerHTML = `${mapBgSvg}<div class="map-path-list">${nodesHtml}</div>`;
   }
 
-  function renderAdventList() {
-    const box = document.getElementById('adventList');
-    box.innerHTML = ADVENT_RAIDS.map(adv => {
-      const h = HEROES.find(x => x.id === adv.heroId);
-      const isOwned = !!save.owned[adv.heroId];
-      const reqUnlock = RARITY_BASE_STARS[h.rarity] || adv.needShards;
-      const curShards = isOwned ? save.owned[adv.heroId].shards : (save.unownedShards[adv.heroId] || 0);
-      const pct = Math.min(100, (curShards / reqUnlock) * 100);
+  let selectedAdventIdx = 0;
+  let selectedAdventDiff = 'normal';
 
-      return `<div class="advent-card">
-        <div>${renderCharacterArtSVG(h, 76, true)}</div>
-        <div class="advent-info">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.66rem; color:#fde047; font-weight:900;">${h.starsDisp} (${reqUnlock}성)</span>
-            <span style="font-size:0.64rem; color:#f472b6; font-weight:800;">${adv.diffLabel}</span>
-          </div>
-          <div style="font-size:0.84rem; font-weight:900; color:#fde047; margin-top:3px;">${adv.title}</div>
-          <div style="font-size:0.66rem; color:#cbd5e1; margin-top:2px;">기믹: ${adv.gimmick}</div>
-          <div style="font-size:0.65rem; color:#7dd3fc; margin-top:4px;">
-            ${isOwned ? `보유 각성 조각: <b>${curShards}개</b> (조각 1개당 별 +1 각성)` : `미보유 해금 조각: <b>${curShards} / ${reqUnlock}개</b> (${reqUnlock}성 성급만큼 모으면 해금!)`}
-          </div>
-          <div class="shard-bar"><div class="shard-fill" style="width:${pct}%"></div></div>
-          <div style="display:flex; gap:6px; margin-top:6px;">
-            <button class="c-btn" onclick="startAdventRaid('${adv.id}')">${ICO.sword} 토벌 (행동력 ${adv.stamCost} · 초월석+${adv.stoneDrop} · 조각 10%)</button>
-            ${!isOwned && curShards >= reqUnlock
-              ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${adv.heroId}', ${reqUnlock})">조각 해금!</button>`
-              : ''}
-          </div>
-        </div>
-      </div>`;
-    }).join('');
+  function getAdventClearKey(adventId, diffKey) {
+    return `${adventId}__${diffKey}`;
   }
+
+  function renderAdventList() {
+    if (!Array.isArray(save.adventCleared)) save.adventCleared = [];
+    const adv = ADVENT_RAIDS[selectedAdventIdx] || ADVENT_RAIDS[0];
+    const diff = ADVENT_DIFFS[selectedAdventDiff] || ADVENT_DIFFS.normal;
+    const h = HEROES.find(x => x.id === adv.heroId) || HEROES[0];
+    const isOwned = !!save.owned[adv.heroId];
+    const reqUnlock = RARITY_BASE_STARS[h.rarity] || adv.needShards;
+    const curShards = isOwned ? (save.owned[adv.heroId].shards || 0) : (save.unownedShards[adv.heroId] || 0);
+    const pct = Math.min(100, (curShards / reqUnlock) * 100);
+    const estHp = Math.round(adv.baseHp * diff.hpMult);
+    const estAtk = Math.round(adv.baseAtk * diff.atkMult);
+    const dropPct = Math.round(diff.shardChance * 100);
+    const isFirstCleared = save.adventCleared.includes(getAdventClearKey(adv.id, diff.key));
+
+    const tabsEl = document.getElementById('adventBossTabs');
+    tabsEl.innerHTML = ADVENT_RAIDS.map((item, idx) => {
+      const bh = HEROES.find(x => x.id === item.heroId) || HEROES[0];
+      const itemOwned = !!save.owned[item.heroId];
+      const itemSh = itemOwned ? (save.owned[item.heroId].shards || 0) : (save.unownedShards[item.heroId] || 0);
+      const active = idx === selectedAdventIdx;
+      return `
+        <button onclick="selectAdventBoss(${idx})" style="
+          display:flex; align-items:center; gap:6px; padding:6px 8px; border-radius:12px; cursor:pointer;
+          background:${active ? 'linear-gradient(135deg, rgba(190,24,93,0.92), rgba(76,29,149,0.92))' : 'rgba(15,23,42,0.82)'};
+          border:${active ? '2px solid #fde047' : '1.5px solid #475569'};
+          box-shadow:${active ? '0 0 14px rgba(250,204,21,0.5)' : 'none'};
+          color:#fff; text-align:left;
+        ">
+          <div style="width:30px; height:30px; border-radius:8px; overflow:hidden; flex-shrink:0; border:1px solid rgba(255,255,255,0.35);">
+            ${renderMSBoxPortraitSVG(bh)}
+          </div>
+          <div style="overflow:hidden;">
+            <div style="font-size:0.68rem; font-weight:900; color:${active ? '#fde047' : '#e2e8f0'}; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${bh.name.split(' ').pop()}</div>
+            <div style="font-size:0.56rem; color:#fbcfe8; font-weight:800;">조각 ${itemSh}개</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    const stageEl = document.getElementById('adventBossStage');
+    stageEl.innerHTML = `
+      <div style="text-align:center; margin-bottom:2px; background:rgba(9,13,24,0.72); border:1px solid rgba(250,204,21,0.45); border-radius:99px; padding:3px 14px;">
+        <span style="font-size:0.64rem; color:#f472b6; font-weight:900;">${adv.epithet}</span>
+      </div>
+      <div style="font-size:1.05rem; font-weight:900; color:#fff; text-shadow:0 2px 8px #000, 0 0 16px rgba(244,114,182,0.65); margin-bottom:2px;">
+        ${adv.title} <span style="font-size:0.74rem; color:#fde047;">(${h.starsDisp})</span>
+      </div>
+      <div class="hero-float-box" style="margin-bottom:0;">
+        ${renderCharacterArtSVG(h, 225, true)}
+      </div>
+      <div style="font-size:0.64rem; color:#fde68a; background:rgba(15,23,42,0.78); padding:3px 10px; border-radius:8px; margin-top:2px;">
+        ${adv.gimmick} · HP ${estHp.toLocaleString()} · ATK ${estAtk.toLocaleString()}
+      </div>
+    `;
+
+    const dockEl = document.getElementById('adventActionDock');
+    dockEl.innerHTML = `
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:8px;">
+        ${['easy', 'normal', 'hard'].map(dk => {
+          const dObj = ADVENT_DIFFS[dk];
+          const isSel = selectedAdventDiff === dk;
+          const dCleared = save.adventCleared.includes(getAdventClearKey(adv.id, dk));
+          const colMap = { easy: '#4ade80', normal: '#38bdf8', hard: '#fb7185' };
+          return `
+            <button onclick="selectAdventDiff('${dk}')" style="
+              padding:6px 4px; border-radius:10px; cursor:pointer; text-align:center;
+              background:${isSel ? 'linear-gradient(180deg, rgba(30,41,59,0.98), rgba(15,23,42,0.98))' : 'rgba(15,23,42,0.65)'};
+              border:${isSel ? `2px solid ${colMap[dk]}` : '1px solid #334155'};
+              color:${isSel ? colMap[dk] : '#94a3b8'}; font-weight:900; font-size:0.72rem;
+            ">
+              <div>${dObj.label} ${dCleared ? ICO.check : ''}</div>
+              <div style="font-size:0.58rem; color:#cbd5e1; margin-top:1px;">조각 ${Math.round(dObj.shardChance * 100)}%</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.68rem; color:#e2e8f0; margin-bottom:4px;">
+        <span>${isOwned ? `보유 각성 조각: <b style="color:#fde047;">${curShards}개</b>` : `해금 조각: <b style="color:#fde047;">${curShards} / ${reqUnlock}개</b>`}</span>
+        <span style="color:${isFirstCleared ? '#94a3b8' : '#fde047'}; font-weight:900;">
+          ${isFirstCleared ? '첫 클리어 보상 수령완료' : `첫 클리어 ${ICO.gem}+10`}
+        </span>
+      </div>
+      <div class="shard-bar" style="margin:0 0 8px 0;"><div class="shard-fill" style="width:${pct}%"></div></div>
+
+      <div style="display:flex; gap:6px;">
+        <button class="s-btn x5" style="flex:2; padding:10px 8px; font-size:0.82rem;" onclick="startAdventRaid('${adv.id}', '${diff.key}')">
+          ${ICO.sword} ${diff.label} 도전 (행동력 ${adv.stamCost} · 조각 ${dropPct}%)
+        </button>
+        ${!isOwned && curShards >= reqUnlock
+          ? `<button class="c-btn deck" style="flex:1;" onclick="unlockHeroWithShards('${adv.heroId}', ${reqUnlock})">조각 해금</button>`
+          : ''}
+      </div>
+    `;
+  }
+
+  window.selectAdventBoss = function(idx) {
+    selectedAdventIdx = idx;
+    renderAdventList();
+  };
+  window.selectAdventDiff = function(dk) {
+    selectedAdventDiff = dk;
+    renderAdventList();
+  };
 
   let currentFilter = 'ALL';
   document.querySelectorAll('#rosterFilters .f-chip').forEach(btn => {
@@ -3720,7 +4468,7 @@
         </div>
 
         <div style="display:flex; gap:5px; margin-top:2px;">
-          <button class="c-btn" onclick="doLevelUp('${id}')" ${!owned || save.gold < lvCost ? 'disabled' : ''}>⬆️ 강화 (${lvCost}G)</button>
+          <button class="c-btn" onclick="doLevelUp('${id}')" ${!owned || save.gold < lvCost ? 'disabled' : ''}>강화 (${lvCost}G)</button>
           ${!owned
             ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${id}', ${unlockNeed}); openHeroDetail('${id}');" ${unownedSh < unlockNeed ? 'disabled' : ''}>조각 해금 (${unownedSh}/${unlockNeed}개)</button>`
             : (!isMaxStar
@@ -3759,7 +4507,7 @@
     renderHomeLobby();
     openHeroDetail(id);
     SFX.upgrade();
-    toast(`⬆️ 강화 성공! LV ${st.lv}`);
+    toast(`강화 성공! LV ${st.lv}`);
   };
 
   window.doAwaken = function(id) {
@@ -3787,7 +4535,7 @@
     if (!st) return;
     const h = getHeroStats(id);
     if (h.baseRarity !== 'SSR') { toast('초월은 SSR 등급 영웅만 가능합니다!'); return; }
-    if (h.stars < h.maxStars) { toast('먼저 4성()까지 모든 별 각성을 완료해 주세요!'); return; }
+    if (h.stars < h.maxStars) { toast('먼저 4성까지 모든 별 각성을 완료해 주세요!'); return; }
     const nextRar = getNextRarity(h.rarity);
     if (!nextRar) { toast('이미 최고 등급(USR)입니다!'); return; }
     const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
@@ -3804,7 +4552,7 @@
     renderHomeLobby();
     openHeroDetail(id);
     SFX.transcend();
-    toast(`[${h.name}] ${nextRar} 등급 초월 성공! () 일러스트 진화 & 특수능력 개방!`);
+    toast(`[${h.name}] ${nextRar} 등급 초월 성공! (5성) 일러스트 진화 & 특수능력 개방!`);
   };
 
   window.assignSquadSlot = function(id, targetSlot) {
@@ -3959,27 +4707,187 @@
     }
     animOv.classList.remove('stage-zoom');
     animOv.classList.add('hidden');
-    SFX.gachaReveal(bestTier);
+    SFX.gachaReveal(bestTier === 'SSR' ? 'SR' : 'N');
+
+    renderInteractiveGachaDeck(pulled);
+  }
+
+  let currentGachaDeck = [];
+  let gachaRevealBusyAll = false;
+
+  function updateGachaRevealToolbar() {
+    const bar = document.getElementById('gachaRevealToolbar');
+    const statusEl = document.getElementById('txtGachaRevealStatus');
+    const hintEl = document.getElementById('txtGachaRevealHint');
+    const btnAll = document.getElementById('btnRevealAllCards');
+    if (!bar) return;
+
+    const total = currentGachaDeck.length;
+    if (total === 0) {
+      bar.classList.add('hidden');
+      return;
+    }
+    bar.classList.remove('hidden');
+    const revealedCnt = currentGachaDeck.filter(c => c.revealed).length;
+    const remain = total - revealedCnt;
+
+    if (remain > 0) {
+      const highRemain = currentGachaDeck.filter(c => !c.revealed && (c.h.rarity === 'SSR' || c.h.rarity === 'SR')).length;
+      statusEl.textContent = `봉인 카드 개봉 중 (${revealedCnt} / ${total})`;
+      hintEl.textContent = highRemain > 0
+        ? `미개봉 고등급(SR/SSR) 봉인 ${highRemain}장 감지! 카드를 터치해 뒤집으세요`
+        : `카드를 직접 터치하거나 우측 [일괄 오픈]으로 모두 뒤집을 수 있습니다`;
+      btnAll.disabled = false;
+      btnAll.textContent = remain === 1 ? '즉시 오픈 ▶' : `일괄 오픈 (${remain}) ▶▶`;
+    } else {
+      statusEl.textContent = `소환 카드 ${total}장 개봉 완료!`;
+      hintEl.textContent = `공개된 영웅 카드를 터치하면 상세 능력치를 확인할 수 있습니다`;
+      btnAll.disabled = true;
+      btnAll.textContent = '오픈 완료';
+    }
+  }
+
+  function spawnCardSealBurst(slotEl, rarity) {
+    const flash = document.createElement('div');
+    flash.className = 'seal-break-flash';
+    slotEl.appendChild(flash);
+    setTimeout(() => flash.remove(), 560);
+
+    const sparkCnt = rarity === 'SSR' ? 18 : (rarity === 'SR' ? 12 : 6);
+    const palette = rarity === 'SSR'
+      ? ['#f472b6', '#fde047', '#38bdf8', '#c084fc', '#ffffff']
+      : (rarity === 'SR' ? ['#fde047', '#f59e0b', '#ffffff'] : ['#7dd3fc', '#e2e8f0']);
+
+    for (let i = 0; i < sparkCnt; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'seal-spark-dot';
+      const ang = (Math.PI * 2 * i) / sparkCnt + (Math.random() * 0.35);
+      const dist = (rarity === 'SSR' ? 78 : 58) + Math.random() * 34;
+      sp.style.setProperty('--tx', `${Math.cos(ang) * dist}px`);
+      sp.style.setProperty('--ty', `${Math.sin(ang) * dist}px`);
+      sp.style.background = palette[i % palette.length];
+      sp.style.boxShadow = `0 0 8px ${palette[i % palette.length]}`;
+      slotEl.appendChild(sp);
+      setTimeout(() => sp.remove(), 680);
+    }
+  }
+
+  function renderInteractiveGachaDeck(pulled) {
+    gachaRevealBusyAll = false;
+    currentGachaDeck = pulled.map((item, idx) => ({
+      ...item,
+      idx,
+      revealed: false,
+      flipping: false
+    }));
 
     const box = document.getElementById('gachaResultGrid');
-    box.innerHTML = pulled.map(({ h, statusText, isNew }) => {
+    box.innerHTML = currentGachaDeck.map((card, idx) => {
+      const { h, statusText, isNew } = card;
       const em = ELEM_META[h.elem] || ELEM_META.fire;
       const tierCls = h.rarity === 'SSR' ? 'card-SSR' : (h.rarity === 'SR' ? 'card-SR' : '');
+      const backCls = h.rarity === 'SSR' ? 'back-SSR' : (h.rarity === 'SR' ? 'back-SR' : (h.rarity === 'R' ? 'back-R' : 'back-N'));
+      const sealLabel = h.rarity === 'SSR'
+        ? 'PRISM SEAL'
+        : (h.rarity === 'SR' ? 'GOLDEN SEAL' : '터치하여 개봉');
+      const showRing = (h.rarity === 'SSR' || h.rarity === 'SR') ? '<div class="seal-crest-ring"></div>' : '';
+      const newBadge = isNew ? '<div class="gacha-new-ribbon">NEW</div>' : '';
+
       return `
-        <div class="gacha-full-card ${tierCls}" onclick="openHeroDetail('${h.id}')">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-            <span style="background:${em.bg}; border-radius:50%; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; font-size:0.65rem;">${em.icon}</span>
-            <span style="font-size:0.68rem; color:#fde047; font-weight:900;">${h.rarity}</span>
-          </div>
-          ${renderCharacterArtSVG(h, 122, false)}
-          <div style="font-size:0.78rem; font-weight:900; color:#fff; margin-top:4px;">${h.name}</div>
-          <div style="font-size:0.64rem; color:${isNew ? '#4ade80' : '#bae6fd'}; font-weight:800; margin-top:2px;">
-            ${statusText}
+        <div class="gacha-flip-slot" id="gachaSlot_${idx}" style="animation-delay:${idx * 0.045}s;" onclick="handleGachaCardTap(${idx})">
+          <div class="gacha-flip-inner">
+            <div class="gacha-face-back ${backCls}">
+              ${showRing}
+              <div class="seal-tap-badge">${sealLabel}</div>
+            </div>
+            <div class="gacha-face-front">
+              <div class="gacha-full-card ${tierCls}">
+                ${newBadge}
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                  <span style="background:${em.bg}; border-radius:50%; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; font-size:0.65rem;">${em.icon}</span>
+                  <span style="font-size:0.70rem; color:${h.rarity === 'SSR' ? '#f9a8d4' : '#fde047'}; font-weight:900;">${h.rarity}</span>
+                </div>
+                <div style="display:flex; justify-content:center; align-items:center; flex:1;">
+                  ${renderCharacterArtSVG(h, 114, false)}
+                </div>
+                <div>
+                  <div style="font-size:0.78rem; font-weight:900; color:#fff; margin-top:2px;">${h.name}</div>
+                  <div style="font-size:0.62rem; color:${isNew ? '#4ade80' : '#bae6fd'}; font-weight:800; margin-top:2px; line-height:1.25;">
+                    ${statusText}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       `;
     }).join('');
+
+    updateGachaRevealToolbar();
+    const scrollArea = box.closest('.scroll-area');
+    if (scrollArea) {
+      setTimeout(() => {
+        const bar = document.getElementById('gachaRevealToolbar');
+        if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 120);
+    }
   }
+
+  window.handleGachaCardTap = async function(idx, fromBatch = false) {
+    const card = currentGachaDeck[idx];
+    if (!card) return;
+    if (card.revealed) {
+      if (!fromBatch) openHeroDetail(card.h.id);
+      return;
+    }
+    if (card.flipping) return;
+    card.flipping = true;
+
+    const slotEl = document.getElementById(`gachaSlot_${idx}`);
+    if (!slotEl) return;
+
+    const rar = card.h.rarity;
+    if (SFX && SFX.cardFlip) SFX.cardFlip(rar);
+
+    if (rar === 'SSR' || rar === 'SR') {
+      slotEl.classList.add('seal-shaking');
+      await new Promise(r => setTimeout(r, rar === 'SSR' ? 280 : 170));
+      slotEl.classList.remove('seal-shaking');
+    }
+
+    spawnCardSealBurst(slotEl, rar);
+    slotEl.classList.add('is-flipped');
+    card.revealed = true;
+    card.flipping = false;
+    updateGachaRevealToolbar();
+
+    if (rar === 'SSR' && !fromBatch) {
+      toast(`SSR 신화 영웅 [${card.h.name}] 강림!!`);
+    }
+  };
+
+  window.revealAllGachaCards = async function() {
+    if (gachaRevealBusyAll) return;
+    gachaRevealBusyAll = true;
+    for (let i = 0; i < currentGachaDeck.length; i++) {
+      if (!currentGachaDeck[i].revealed) {
+        const rar = currentGachaDeck[i].h.rarity;
+        if (rar === 'SSR' || rar === 'SR') {
+          await window.handleGachaCardTap(i, true);
+          await new Promise(r => setTimeout(r, 110));
+        } else {
+          window.handleGachaCardTap(i, true);
+          await new Promise(r => setTimeout(r, 75));
+        }
+      }
+    }
+    const ssrPulled = currentGachaDeck.filter(c => c.h.rarity === 'SSR').map(c => c.h.name);
+    if (ssrPulled.length > 0) {
+      toast(`SSR 영웅 획득: ${ssrPulled.join(', ')}!`);
+    }
+    gachaRevealBusyAll = false;
+    updateGachaRevealToolbar();
+  };
 
   function triggerGachaFlash(parent) {
     const f = document.createElement('div');
@@ -4037,8 +4945,8 @@
     document.getElementById('gachaHistoryModal').classList.remove('hidden');
   };
 
-  document.getElementById('btnGacha1').addEventListener('click', () => summonHeroes(1, 100));
-  document.getElementById('btnGacha10').addEventListener('click', () => summonHeroes(10, 900));
+  document.getElementById('btnGacha1').addEventListener('click', () => summonHeroes(1, 30));
+  document.getElementById('btnGacha10').addEventListener('click', () => summonHeroes(10, 270));
 
   // =========================================================================
   // 7. HYBRID MULTIPLAYER: REALTIME + CLOUD ASYNC RIVAL + FRIEND ROOM
@@ -4271,7 +5179,7 @@
     const code = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase();
     peer = new Peer('myth-turn-' + code);
     isMultiHost = true;
-    document.getElementById('multiStatusTxt').textContent = `⏳ 친구 방 [${code}] 개설 완료 · 상대 입장 대기 중...`;
+    document.getElementById('multiStatusTxt').textContent = `친구 방 [${code}] 개설 완료 · 상대 입장 대기 중...`;
     peer.on('connection', c => bindP2p(c));
     peer.on('error', () => {
       document.getElementById('multiStatusTxt').textContent = `이미 사용 중인 방 코드입니다. 입장하기를 누르거나 다른 코드를 입력하세요.`;
@@ -4295,10 +5203,12 @@
     if (!spendStamina(st.stamCost)) return;
     beginMatch({ mode: 'stage', stageNo });
   };
-  window.startAdventRaid = function(adventId) {
+  window.startAdventRaid = function(adventId, diffKey) {
     const adv = ADVENT_RAIDS.find(a => a.id === adventId) || ADVENT_RAIDS[0];
+    const dk = diffKey || selectedAdventDiff || 'normal';
+    const dObj = ADVENT_DIFFS[dk] || ADVENT_DIFFS.normal;
     if (!spendStamina(adv.stamCost)) return;
-    beginMatch({ mode: 'advent', adventId });
+    beginMatch({ mode: 'advent', adventId, diffKey: dObj.key });
   };
 
   // =========================================================================
@@ -4774,7 +5684,7 @@
       if (res.matched.size >= 6) SFX.specialBomb();
       renderPuzzleBoard(res.matched);
       updateTurnHUD();
-      await sleep(155);
+      await sleep(350);
 
       for (const k of res.matched) {
         const [pr, pc] = k.split(',').map(Number);
@@ -4799,7 +5709,7 @@
         }
       }
       renderPuzzleBoard();
-      await sleep(145);
+      await sleep(340);
       res = detectMatches();
     }
 
@@ -4835,8 +5745,11 @@
       };
     } else if (ctx.mode === 'advent') {
       const adv = ADVENT_RAIDS.find(a => a.id === ctx.adventId) || ADVENT_RAIDS[0];
+      const dObj = ADVENT_DIFFS[ctx.diffKey] || ADVENT_DIFFS.normal;
       const eh = HEROES.find(x => x.id === adv.heroId) || HEROES[2];
-      enemy = { hero: eh, name: `[강림] ${eh.name.split(' ').pop()}`, hp: adv.hp, maxHp: adv.hp, atk: adv.atk, ult: 0 };
+      const aHp = Math.round(adv.baseHp * dObj.hpMult);
+      const aAtk = Math.round(adv.baseAtk * dObj.atkMult);
+      enemy = { hero: eh, name: `[${dObj.label}] ${eh.name.split(' ').pop()}`, hp: aHp, maxHp: aHp, atk: aAtk, ult: 0 };
     } else {
       const st = ALL_STAGES[ctx.stageNo - 1] || ALL_STAGES[0];
       const eh = HEROES.find(x => x.id === st.bossId) || HEROES[0];
@@ -4938,11 +5851,11 @@
     const finalDmg = Math.max(Math.round(ally.atk * 0.35), turnScoreDmg);
     document.getElementById('txtTurnOwner').textContent = `퍼즐 종료! 공격 준비 중... (${finalDmg.toLocaleString()} DMG)`;
     document.getElementById('txtTurnOwner').style.color = '#fde047';
-    document.getElementById('boardLockMask').textContent = `⏱️ 퍼즐 종료! 누적 공격력 ${finalDmg.toLocaleString()} 집중 중...`;
+    document.getElementById('boardLockMask').textContent = `퍼즐 종료! 누적 공격력 ${finalDmg.toLocaleString()} 집중 중...`;
     document.getElementById('boardLockMask').classList.remove('hidden');
 
     // Pause so player's eyes shift smoothly from puzzle board to top battle arena
-    await sleep(850);
+    await sleep(1850);
     if (!inBattle) return;
 
     document.getElementById('boardLockMask').textContent = `${ally.hero.name.split(' ').pop()}의 일격!`;
@@ -4966,7 +5879,7 @@
       return;
     }
 
-    await sleep(900);
+    await sleep(1650);
     startEnemyTurn();
   }
 
@@ -4975,7 +5888,7 @@
     isMyTurn = false;
     clearInterval(turnInterval);
     document.getElementById('boardLockMask').textContent = isMulti
-      ? '⏳ 실시간 상대 유저의 10초 퍼즐 턴 진행 중...'
+      ? '실시간 상대 유저의 10초 퍼즐 턴 진행 중...'
       : (activeBattleContext.isAsyncRival
           ? '랭커 라이벌이 퍼즐 연쇄를 계산 중...'
           : '상대가 퍼즐 에너지를 모으는 중...');
@@ -5001,9 +5914,11 @@
         const rawEnemyDmg = Math.round(enemy.atk * (isUlt ? 1.85 : (0.9 + Math.random() * 0.45)));
         const dmg = Math.max(10, Math.round(rawEnemyDmg * (1 - Math.min(0.4, ally.links.dmgReduce || 0))));
         let freeze = 0;
-        if (activeBattleContext.adventId === 'adv_medusa') freeze = 2;
-        else if (activeBattleContext.adventId === 'adv_heracles') freeze = 1;
-        else if (activeBattleContext.adventId === 'adv_hades') freeze = isUlt ? 3 : 1;
+        const advDiffBonus = (activeBattleContext.mode === 'advent' && ADVENT_DIFFS[activeBattleContext.diffKey])
+          ? ADVENT_DIFFS[activeBattleContext.diffKey].freezeBonus : 0;
+        if (activeBattleContext.adventId === 'adv_medusa') freeze = 2 + advDiffBonus;
+        else if (activeBattleContext.adventId === 'adv_heracles') freeze = 1 + advDiffBonus;
+        else if (activeBattleContext.adventId === 'adv_hades') freeze = (isUlt ? 3 : 2) + advDiffBonus;
         else freeze = isUlt ? 2 : (activeBattleContext.isAsyncRival && Math.random() < 0.45 ? 1 : 0);
         onEnemyTurnComplete(dmg, freeze, isUlt, enemy.hero.ult);
       }
@@ -5014,11 +5929,14 @@
     if (!inBattle) return;
     clearInterval(turnInterval);
 
-    document.getElementById('boardLockMask').textContent = `${enemy.name}의 공격 발동!`;
-    await sleep(450);
+    document.getElementById('boardLockMask').innerHTML = `${ICO.sword} ${enemy.name}의 공격 발동!`;
+    await sleep(1150);
     if (!inBattle) return;
 
-    await animateStrike(false, dmg, isUlt ? `${ultName} -${dmg}` : `-${dmg}`);
+    if (isUlt && enemy.hero) {
+      await playElementalUltVfx(enemy.hero.elem || 'dark', false);
+    }
+    await animateStrike(false, dmg, isUlt ? `${ultName} -${dmg}` : `-${dmg}`, isUlt);
     ally.hp = Math.max(0, ally.hp - dmg);
     updateBattleBars();
 
@@ -5038,13 +5956,282 @@
       return;
     }
 
-    await sleep(850);
+    await sleep(1650);
     startMyTurn();
   }
 
   // =========================================================================
-  // 9. TIER-DIFFERENTIATED SKILL CUT-IN PLAYBACK
+  // 9. TIER-DIFFERENTIATED SKILL CUT-IN & ELEMENTAL FULL-SCREEN STRIKE SHOT ENGINE
   // =========================================================================
+  const HERO_ULT_SPEC = {
+    uriel:      { mult: 3.20, unfreezeAll: true, freezeSend: 3 },
+    zeus:       { mult: 3.10, blastMode: 'cross', freezeSend: 3 },
+    athena:     { mult: 2.75, healPct: 0.28, unfreezeAll: true, freezeSend: 2 },
+    hades:      { mult: 2.95, freezeSend: 3 },
+    poseidon:   { mult: 2.85, unfreezeAll: true, freezeSend: 3 },
+    apollo:     { mult: 2.55, healPct: 0.16, freezeSend: 2 },
+    artemis:    { mult: 2.45, blastMode: 'random5', freezeSend: 2 },
+    hermes:     { mult: 2.40, refundUlt: 20, freezeSend: 2 },
+    hephaestus: { mult: 2.50, blastMode: 'row', freezeSend: 2 },
+    heracles:   { mult: 2.70, heavyImpact: true, freezeSend: 2 },
+    medusa:     { mult: 2.35, freezeSend: 3 },
+    centaur:    { mult: 2.10, refundUlt: 15, freezeSend: 1 }
+  };
+
+  async function playElementalUltVfx(elem, isAllyAttacking) {
+    const stage = document.getElementById('elemUltStage');
+    const arena = document.getElementById('arenaTop');
+    if (!stage || !arena) return;
+
+    stage.innerHTML = '';
+    stage.classList.remove('hidden');
+    const tx = isAllyAttacking ? '75%' : '25%';
+    const txNum = isAllyAttacking ? 75 : 25;
+
+    SFX.ultElement(elem);
+    arena.classList.remove('screen-shake', 'ult-heavy-shake');
+    void arena.offsetWidth;
+    arena.classList.add('ult-heavy-shake');
+
+    const atmo = document.createElement('div');
+    atmo.className = 'ult-atmo-tint';
+    if (elem === 'fire') {
+      atmo.style.background = `radial-gradient(circle at ${tx} 24%, rgba(254,240,138,0.58) 0%, rgba(239,68,68,0.54) 38%, rgba(124,45,18,0.46) 75%, rgba(15,5,5,0.62) 100%)`;
+    } else if (elem === 'ice') {
+      atmo.style.background = `radial-gradient(circle at ${tx} 24%, rgba(224,242,254,0.58) 0%, rgba(14,165,233,0.50) 42%, rgba(12,74,110,0.58) 85%)`;
+    } else if (elem === 'bolt') {
+      atmo.style.background = `radial-gradient(circle at ${tx} 22%, rgba(254,249,195,0.68) 0%, rgba(234,179,8,0.40) 34%, rgba(15,23,42,0.84) 78%)`;
+    } else if (elem === 'leaf') {
+      atmo.style.background = `radial-gradient(circle at ${tx} 24%, rgba(254,249,195,0.50) 0%, rgba(34,197,94,0.48) 42%, rgba(6,78,59,0.54) 85%)`;
+    } else {
+      atmo.style.background = `radial-gradient(circle at ${tx} 24%, rgba(192,132,252,0.48) 0%, rgba(88,28,135,0.70) 38%, rgba(3,1,10,0.90) 82%)`;
+    }
+    stage.appendChild(atmo);
+
+    const flash = document.createElement('div');
+    flash.className = 'ult-impact-flash';
+    stage.appendChild(flash);
+
+    if (elem === 'fire') {
+      const seal = document.createElement('div');
+      seal.className = 'ult-fire-seal';
+      seal.style.left = tx;
+      stage.appendChild(seal);
+
+      const pillar = document.createElement('div');
+      pillar.className = 'ult-fire-pillar';
+      pillar.style.left = tx;
+      pillar.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 160 420" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="fpOuter" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#dc2626"/>
+            <stop offset="45%" stop-color="#f97316"/>
+            <stop offset="85%" stop-color="#fde047"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="fpCore" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="65%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 420 Q5 280 28 170 Q12 85 52 10 Q80 -10 108 15 Q148 95 132 180 Q155 285 138 420 Z" fill="url(#fpOuter)" opacity="0.92"/>
+        <path d="M48 420 Q38 290 54 180 Q45 95 80 25 Q115 95 106 180 Q122 290 112 420 Z" fill="url(#fpCore)" opacity="0.95"/>
+      </svg>`;
+      stage.appendChild(pillar);
+
+      for (let i = 0; i < 22; i++) {
+        const em = document.createElement('div');
+        em.className = 'ult-ember-dot';
+        em.style.left = `calc(${tx} + ${(Math.random() - 0.5) * 95}px)`;
+        em.style.top = `${26 + (Math.random() - 0.5) * 10}%`;
+        em.style.setProperty('--dx', `${(Math.random() - 0.5) * 150}px`);
+        em.style.setProperty('--dy', `${-95 - Math.random() * 175}px`);
+        stage.appendChild(em);
+      }
+      await sleep(560);
+
+    } else if (elem === 'ice') {
+      const wave = document.createElement('div');
+      wave.className = `ult-ice-wave ${isAllyAttacking ? '' : 'rev'}`;
+      wave.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 600 240" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="tsGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="32%" stop-color="#38bdf8"/>
+            <stop offset="75%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.15"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 190 Q120 120 220 140 Q330 40 430 55 Q395 95 435 125 Q520 95 600 175 L600 240 L0 240 Z" fill="url(#tsGrad)" opacity="0.88"/>
+        <path d="M90 165 Q230 80 390 65 Q365 98 405 122" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+      </svg>`;
+      stage.appendChild(wave);
+
+      await sleep(210);
+      const spire = document.createElement('div');
+      spire.className = 'ult-ice-spire';
+      spire.style.left = tx;
+      spire.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 180 200">
+        <polygon points="90,5 122,195 58,195" fill="rgba(186,230,253,0.92)" stroke="#ffffff" stroke-width="3"/>
+        <polygon points="42,38 82,195 16,195" fill="rgba(56,189,248,0.85)" stroke="#e0f2fe" stroke-width="2.5"/>
+        <polygon points="138,32 164,195 98,195" fill="rgba(56,189,248,0.85)" stroke="#e0f2fe" stroke-width="2.5"/>
+      </svg>`;
+      stage.appendChild(spire);
+
+      for (let i = 0; i < 16; i++) {
+        const sh = document.createElement('div');
+        sh.className = 'ult-ember-dot';
+        sh.style.background = 'radial-gradient(circle, #fff 0%, #bae6fd 55%, #0284c7 100%)';
+        sh.style.boxShadow = '0 0 12px #38bdf8';
+        sh.style.borderRadius = '2px';
+        sh.style.left = tx;
+        sh.style.top = '23%';
+        sh.style.setProperty('--dx', `${(Math.random() - 0.5) * 175}px`);
+        sh.style.setProperty('--dy', `${(Math.random() - 0.65) * 155}px`);
+        stage.appendChild(sh);
+      }
+      await sleep(420);
+
+    } else if (elem === 'bolt') {
+      const dome = document.createElement('div');
+      dome.className = 'ult-bolt-dome';
+      dome.style.left = tx;
+      stage.appendChild(dome);
+
+      const offsets = [-24, 20, 0];
+      for (let b = 0; b < 3; b++) {
+        const bolt = document.createElement('div');
+        bolt.className = 'ult-bolt-strike';
+        bolt.style.left = `calc(${tx} + ${offsets[b]}px)`;
+        bolt.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 140 340" preserveAspectRatio="none">
+          <polyline points="75,0 42,95 86,115 36,220 78,232 52,338" fill="none" stroke="#facc15" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" opacity="0.78"/>
+          <polyline points="75,0 42,95 86,115 36,220 78,232 52,338" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="42,95 12,155 26,185" fill="none" stroke="#bae6fd" stroke-width="3.5"/>
+          <polyline points="86,115 122,175 108,210" fill="none" stroke="#fef08a" stroke-width="3.5"/>
+        </svg>`;
+        stage.appendChild(bolt);
+        if (b === 1) {
+          const fl2 = document.createElement('div');
+          fl2.className = 'ult-impact-flash';
+          stage.appendChild(fl2);
+        }
+        await sleep(135);
+      }
+      await sleep(220);
+
+    } else if (elem === 'leaf') {
+      const vortex = document.createElement('div');
+      vortex.className = 'ult-leaf-vortex';
+      vortex.style.left = tx;
+      stage.appendChild(vortex);
+
+      for (let a = 0; a < 12; a++) {
+        const arr = document.createElement('div');
+        arr.className = 'ult-leaf-arrow';
+        arr.style.left = `calc(${tx} + ${(Math.random() - 0.5) * 96 - 48}px)`;
+        arr.style.top = `${15 + Math.random() * 17}%`;
+        stage.appendChild(arr);
+        if (a % 2 === 0) await sleep(48);
+      }
+      for (let i = 0; i < 18; i++) {
+        const pt = document.createElement('div');
+        pt.className = 'ult-ember-dot';
+        pt.style.background = 'radial-gradient(circle, #fff 0%, #fde047 45%, #22c55e 100%)';
+        pt.style.boxShadow = '0 0 12px #4ade80';
+        pt.style.left = tx;
+        pt.style.top = '23%';
+        pt.style.setProperty('--dx', `${(Math.random() - 0.5) * 180}px`);
+        pt.style.setProperty('--dy', `${(Math.random() - 0.5) * 160}px`);
+        stage.appendChild(pt);
+      }
+      await sleep(340);
+
+    } else {
+      const bh = document.createElement('div');
+      bh.className = 'ult-dark-blackhole';
+      bh.style.left = tx;
+      stage.appendChild(bh);
+
+      const dr = document.createElement('div');
+      dr.className = 'ult-dark-ring';
+      dr.style.left = tx;
+      stage.appendChild(dr);
+
+      for (let i = 0; i < 20; i++) {
+        const vd = document.createElement('div');
+        vd.className = 'ult-ember-dot';
+        vd.style.background = 'radial-gradient(circle, #fdf4ff 0%, #e879f9 45%, #581c87 100%)';
+        vd.style.boxShadow = '0 0 14px #c084fc';
+        const ang = (Math.PI * 2 * i) / 20;
+        const rad = 115;
+        vd.style.left = `${txNum}%`;
+        vd.style.top = '23%';
+        vd.style.setProperty('--dx', `${Math.cos(ang) * rad}px`);
+        vd.style.setProperty('--dy', `${Math.sin(ang) * rad}px`);
+        stage.appendChild(vd);
+      }
+      await sleep(580);
+    }
+
+    setTimeout(() => {
+      stage.classList.add('hidden');
+      stage.innerHTML = '';
+    }, 450);
+  }
+
+  async function triggerUltBoardBlast(mode) {
+    const blasted = new Set();
+    if (mode === 'cross') {
+      const cr = 2, cc = 3;
+      for (let i = 0; i < COLS; i++) if (grid[cr][i]) blasted.add(`${cr},${i}`);
+      for (let r = 0; r < ROWS; r++) if (grid[r][cc]) blasted.add(`${r},${cc}`);
+    } else if (mode === 'row') {
+      const cr = Math.floor(ROWS / 2);
+      for (let i = 0; i < COLS; i++) if (grid[cr][i]) blasted.add(`${cr},${i}`);
+    } else if (mode === 'random5') {
+      const coords = [];
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c]) coords.push(`${r},${c}`);
+      for (let i = coords.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [coords[i], coords[j]] = [coords[j], coords[i]];
+      }
+      coords.slice(0, 5).forEach(k => blasted.add(k));
+    }
+    if (blasted.size === 0) return 0;
+
+    SFX.specialBomb();
+    renderPuzzleBoard(blasted);
+    await sleep(180);
+
+    for (const k of blasted) {
+      const [pr, pc] = k.split(',').map(Number);
+      grid[pr][pc] = null;
+    }
+    for (let c = 0; c < COLS; c++) {
+      const survivors = [];
+      for (let r = ROWS - 1; r >= 0; r--) if (grid[r][c]) survivors.push(grid[r][c]);
+      while (survivors.length < ROWS) survivors.push(createNewFallingTile());
+      for (let r = ROWS - 1, idx = 0; r >= 0; r--, idx++) {
+        grid[r][c] = survivors[idx];
+      }
+    }
+    renderPuzzleBoard();
+    await ensurePlayableBoard(true);
+    return blasted.size;
+  }
+
+  function spawnHealFloat(amount) {
+    const arena = document.getElementById('arenaTop');
+    if (!arena || amount <= 0) return;
+    const hf = document.createElement('div');
+    hf.className = 'heal-float';
+    hf.style.left = '25%';
+    hf.textContent = `+${amount.toLocaleString()} HP`;
+    arena.appendChild(hf);
+    setTimeout(() => hf.remove(), 980);
+  }
+
   document.getElementById('btnCastUlt').addEventListener('click', async () => {
     const h = ally.hero;
     if (!inBattle || !isMyTurn || resolving || !h.hasUlt || ally.ult < 100) return;
@@ -5057,12 +6244,16 @@
     const stripBox = document.getElementById('cutinStripBox');
     const bannerContent = document.getElementById('cutinBannerContent');
 
+    // Apply elemental theme class to the horizontal skill cut-in strip
+    stripBox.classList.remove('cutin-elem-fire', 'cutin-elem-ice', 'cutin-elem-bolt', 'cutin-elem-leaf', 'cutin-elem-dark');
+    stripBox.classList.add(`cutin-elem-${h.elem || 'fire'}`);
+
     document.getElementById('cutinTitle').textContent = `${h.ult}!`;
     document.getElementById('cutinDesc').textContent = h.ultDesc;
 
     if (h.cutinFrames === 2) {
       stripBox.classList.add('ssr-tier');
-      document.getElementById('cutinTierTag').textContent = 'SSR MYTHIC STRIKE!!';
+      document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR MYTHIC STRIKE!!';
       bannerContent.innerHTML = `<img src="images/${h.id}_cutin_1.png" class="cutin-strip-img" alt="" />`;
       cutin.classList.remove('hidden');
 
@@ -5084,21 +6275,55 @@
 
     cutin.classList.add('hidden');
 
-    const ultMult = h.rarity === 'SSR' ? 2.85 : 2.35;
-    const ultBonus = Math.round(ally.atk * ultMult);
-    await animateStrike(true, ultBonus, `${h.ult} -${ultBonus}`, true);
+    // Play full-screen elemental Strike Shot VFX matched to the character's attribute!
+    const spec = HERO_ULT_SPEC[h.id] || { mult: (h.rarity === 'SSR' || h.rarity === 'USR' ? 2.85 : 2.35), freezeSend: 2 };
+    await playElementalUltVfx(h.elem || 'fire', true);
 
+    // Execute character-specific puzzle board blast if applicable (Zeus cross, Hephaestus row, Artemis meteor 5)
+    let blastCount = 0;
+    if (spec.blastMode) {
+      blastCount = await triggerUltBoardBlast(spec.blastMode);
+    }
+
+    // Calculate total Strike Shot damage (+ bonus from blasted tiles & USR transcendence)
+    const trBonus = h.transcended ? 1.12 : 1.0;
+    const blastBonusDmg = blastCount > 0 ? Math.round(ally.atk * 0.08 * blastCount) : 0;
+    const ultBonus = Math.round(ally.atk * spec.mult * trBonus) + blastBonusDmg;
+
+    await animateStrike(true, ultBonus, `${h.ult} -${ultBonus.toLocaleString()}`, true, h.elem);
+
+    // Purify frozen tiles on board
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       if (grid[r][c]) grid[r][c].frozen = false;
     }
     renderPuzzleBoard();
 
     enemy.hp = Math.max(0, enemy.hp - ultBonus);
-    turnFreezeSend = h.rarity === 'SSR' ? 3 : 2;
-    ally.hp = Math.min(ally.maxHp, ally.hp + Math.round(ally.maxHp * 0.2));
+    turnFreezeSend = Math.max(turnFreezeSend, spec.freezeSend || 2);
+
+    // Character-specific heal (Athena 28%, Apollo 16%, default 15% sustain)
+    const healRatio = spec.healPct || 0.15;
+    const healAmt = Math.round(ally.maxHp * healRatio);
+    ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
+    spawnHealFloat(healAmt);
+
+    // Character-specific gauge refund (Hermes +20%, Centaur +15%)
+    if (spec.refundUlt) {
+      ally.ult = Math.min(100, ally.ult + spec.refundUlt);
+    }
+
+    if (isMulti && conn && conn.open) {
+      conn.send({ type: 'turn_attack', dmg: ultBonus, freeze: spec.freezeSend || 2, isUlt: true, ultName: h.ult });
+    }
+
     updateBattleBars();
     updateTurnHUD();
-    toast(`STRIKE SHOT! 즉발 피해 ${ultBonus} & 빙결 모두 해제!`);
+
+    const extraNotes = [];
+    if (blastCount > 0) extraNotes.push(`블록 ${blastCount}칸 폭파`);
+    if (spec.refundUlt) extraNotes.push(`게이지 ${spec.refundUlt}% 반환`);
+    extraNotes.push(`HP +${healAmt}`);
+    toast(`${h.ult}! 피해 ${ultBonus.toLocaleString()} (${extraNotes.join(' · ')})`);
     resolving = false;
 
     if (enemy.hp <= 0) {
@@ -5106,16 +6331,18 @@
     }
   });
 
-  async function animateStrike(isAllyAttacking, dmg, label, isUltMotion = false) {
+  async function animateStrike(isAllyAttacking, dmg, label, isUltMotion = false, elemOverride = null) {
     const arena = document.getElementById('arenaTop');
     const attacker = document.getElementById(isAllyAttacking ? 'allySdUnit' : 'enemySdUnit');
     const defender = document.getElementById(isAllyAttacking ? 'enemySdUnit' : 'allySdUnit');
+    const elem = elemOverride || (isAllyAttacking ? ally.hero?.elem : enemy.hero?.elem) || 'fire';
+
     attacker.classList.remove('sd-idle', 'atk-r', 'atk-l', 'ult-motion');
     void attacker.offsetWidth;
 
     if (isUltMotion && isAllyAttacking) {
       attacker.classList.add('ult-motion');
-      await sleep(480);
+      await sleep(340);
     } else {
       attacker.classList.add(isAllyAttacking ? 'atk-r' : 'atk-l');
       await sleep(330);
@@ -5130,29 +6357,49 @@
     void defender.offsetWidth;
     defender.classList.add('hit-fx');
 
+    const elemSlashColors = {
+      fire: 'linear-gradient(90deg, transparent, #ffffff, #fde047, #ef4444, transparent)',
+      ice:  'linear-gradient(90deg, transparent, #ffffff, #bae6fd, #0284c7, transparent)',
+      bolt: 'linear-gradient(90deg, transparent, #ffffff, #fef08a, #38bdf8, transparent)',
+      leaf: 'linear-gradient(90deg, transparent, #ffffff, #bbf7d0, #16a34a, transparent)',
+      dark: 'linear-gradient(90deg, transparent, #ffffff, #f5d0fe, #9333ea, transparent)'
+    };
+    const elemRingBorder = {
+      fire: '#ef4444', ice: '#38bdf8', bolt: '#facc15', leaf: '#22c55e', dark: '#c084fc'
+    };
+
     const targetX = isAllyAttacking ? '75%' : '25%';
     const slashVfx = document.createElement('div');
     slashVfx.className = 'slash-impact-vfx';
     slashVfx.style.left = targetX;
+    slashVfx.style.borderColor = elemRingBorder[elem] || '#fde047';
     arena.appendChild(slashVfx);
+
     const sc1 = document.createElement('div');
     sc1.className = 'slash-cross-1';
     sc1.style.left = targetX;
+    sc1.style.background = elemSlashColors[elem] || elemSlashColors.fire;
     arena.appendChild(sc1);
+
     const sc2 = document.createElement('div');
     sc2.className = 'slash-cross-2';
     sc2.style.left = targetX;
+    sc2.style.background = elemSlashColors[elem] || elemSlashColors.fire;
     arena.appendChild(sc2);
+
     setTimeout(() => { slashVfx.remove(); sc1.remove(); sc2.remove(); }, 480);
 
     const pop = document.createElement('div');
     pop.className = 'dmg-float';
     pop.style.left = isAllyAttacking ? '75%' : '25%';
+    if (isUltMotion) {
+      pop.style.fontSize = '1.52rem';
+    }
     pop.textContent = label;
     arena.appendChild(pop);
-    setTimeout(() => pop.remove(), 1050);
+    setTimeout(() => pop.remove(), 1550);
 
-    await sleep(isUltMotion ? 620 : 450);
+    await sleep(isUltMotion ? 520 : 450);
     attacker.classList.remove('atk-r', 'atk-l', 'ult-motion');
     attacker.classList.add('sd-idle');
   }
@@ -5241,29 +6488,36 @@
       cleanupPeerSafe();
     } else if (victory) {
       if (activeBattleContext.mode === 'advent') {
+        if (!Array.isArray(save.adventCleared)) save.adventCleared = [];
         const adv = ADVENT_RAIDS.find(a => a.id === activeBattleContext.adventId) || ADVENT_RAIDS[0];
+        const dObj = ADVENT_DIFFS[activeBattleContext.diffKey] || ADVENT_DIFFS.normal;
         const h = HEROES.find(x => x.id === adv.heroId);
-        const rGold = Math.round(adv.gold * goldMult);
-        const stones = adv.stoneDrop || 1;
-        save.transcendStones = (save.transcendStones || 0) + stones;
-        const gotShard = Math.random() < (adv.shardChance || 0.10);
+        const cKey = getAdventClearKey(adv.id, dObj.key);
+        const firstAdvClear = !save.adventCleared.includes(cKey);
+        if (firstAdvClear) save.adventCleared.push(cKey);
+        const bonusGems = firstAdvClear ? dObj.firstClearGems : 0;
+        if (bonusGems > 0) save.gems += bonusGems;
+
+        const rGold = Math.round(adv.gold * dObj.goldMult * goldMult);
+        const dropRate = dObj.shardChance;
+        const gotShard = Math.random() < dropRate;
         if (gotShard) {
           addSpecialDungeonShards(adv.heroId, 1);
         }
         save.gold += rGold;
         const rankedUp = grantAccountExp(adv.exp);
-        title.textContent = '강림 퀘스트 클리어!';
-        desc.innerHTML = `[${h.name}] 토벌에 성공했습니다!<br/>
-          <b>보상: ${ICO.stone} 초월석 +${stones} · ${ICO.gold} +${rGold} · EXP +${adv.exp}</b><br/>
+        title.textContent = `${dObj.label} 강림 클리어!`;
+        desc.innerHTML = `[${h.name}] (${dObj.label}) 토벌 성공!<br/>
+          <b>보상: ${bonusGems > 0 ? `${ICO.gem} +${bonusGems} (첫클) · ` : ''}${ICO.gold} +${rGold} · EXP +${adv.exp}</b><br/>
           ${gotShard
-            ? `<span style="color:#f472b6; font-weight:900;">[10% 확률 당첨!] ${h.name} 조각 +1개 획득!</span>`
-            : `<span style="color:#94a3b8;">조각 드랍 실패 (드랍 확률 10%)</span>`}
+            ? `<span style="color:#f472b6; font-weight:900;">[${Math.round(dropRate * 100)}% 확률 당첨!] ${h.name} 조각 +1개 획득!</span>`
+            : `<span style="color:#94a3b8;">조각 미획득 (난이도 드랍률 ${Math.round(dropRate * 100)}%)</span>`}
           ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
       } else {
         const st = ALL_STAGES[activeBattleContext.stageNo - 1] || ALL_STAGES[0];
         const firstClear = st.stageNo > save.maxClearedStage;
         if (firstClear) save.maxClearedStage = st.stageNo;
-        const rGems = firstClear ? st.gems : Math.round(st.gems * 0.35);
+        const rGems = firstClear ? st.gems : 0;
         const rGold = Math.round(st.gold * goldMult);
         save.gems += rGems;
         save.gold += rGold;
