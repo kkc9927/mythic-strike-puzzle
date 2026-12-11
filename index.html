@@ -2623,83 +2623,6 @@
     transform: scale(0.93);
   }
 
-
-  /* ================= VER 1.74: OPTION POPUP, COMBO IMAGE IMPACT & FLOATING BACK FIX ================= */
-  .ms-floating-back-btn {
-    z-index: 95 !important;
-    pointer-events: auto !important;
-    touch-action: manipulation !important;
-  }
-  .opt-toggle-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #0b0e17;
-    border: 1.5px solid #334155;
-    border-radius: 12px;
-    padding: 11px 14px;
-    margin-bottom: 9px;
-  }
-  .opt-switch-btn {
-    min-width: 76px;
-    padding: 6px 14px;
-    border-radius: 99px;
-    font-size: 0.76rem;
-    font-weight: 900;
-    cursor: pointer;
-    border: 1.5px solid #64748b;
-    transition: all 0.15s ease;
-  }
-  .opt-switch-btn.on {
-    background: linear-gradient(135deg, #16a34a, #22c55e);
-    border-color: #bbf7d0;
-    color: #fff;
-    box-shadow: 0 0 12px rgba(34, 197, 94, 0.65);
-  }
-  .opt-switch-btn.off {
-    background: #1e293b;
-    border-color: #475569;
-    color: #94a3b8;
-  }
-  .combo-puyo-wrap {
-    z-index: 42 !important;
-    overflow: visible !important;
-    width: 92%;
-    max-width: 340px;
-  }
-  .combo-puyo-img {
-    display: block !important;
-    margin: 0 auto !important;
-    width: 265px !important;
-    max-width: 84% !important;
-    height: auto !important;
-    animation: comboImgPopImpact 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 22px rgba(250, 204, 21, 0.85)) !important;
-  }
-  @keyframes comboImgPopImpact {
-    0%   { transform: scale(0.22) rotate(-8deg); opacity: 0; }
-    24%  { transform: scale(1.26) rotate(4deg); opacity: 1; }
-    44%  { transform: scale(1.04) rotate(-2deg); opacity: 1; }
-    78%  { transform: scale(1.10) rotate(0deg); opacity: 1; }
-    100% { transform: scale(0.95) translateY(-16px); opacity: 0; }
-  }
-  .combo-impact-ring {
-    position: absolute;
-    top: 50%; left: 50%;
-    width: 110px; height: 110px;
-    margin-left: -55px; margin-top: -55px;
-    border-radius: 50%;
-    border: 4px solid #fde047;
-    box-shadow: 0 0 28px #f97316, inset 0 0 20px #fff;
-    pointer-events: none;
-    z-index: -1;
-    animation: comboRingShock 0.58s ease-out forwards;
-  }
-  @keyframes comboRingShock {
-    0%   { transform: scale(0.2); opacity: 1; }
-    100% { transform: scale(2.35); opacity: 0; }
-  }
-
 </style>
 </head>
 <body>
@@ -2709,7 +2632,7 @@
 </div>
 <div id="app">
   <div id="toast"></div>
-  <button id="btnFloatingInGameBack" type="button" class="ms-floating-back-btn hidden" title="게임 내 뒤로가기">◀ 뒤로가기</button>
+  <button id="btnFloatingInGameBack" class="ms-floating-back-btn hidden" onclick="handleInAppBackNavigation()" title="게임 내 뒤로가기">◀ 뒤로가기</button>
   <div id="screenFeverAuraFrame" class="screen-fever-aura-frame hidden"></div>
 
   <!-- ================= TITLE SPLASH & PATCH DOWNLOAD SCREEN ================= -->
@@ -2720,7 +2643,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.74 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.73 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -2778,7 +2701,7 @@
     <div class="ms-curr-row">
       <div class="ms-orb-pill"><img src="images/ico_gold.png" class="rpg-ico" alt="" /> <span id="txtGold">1,600</span></div>
       <div class="ms-orb-pill"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> <span id="txtGems">800</span></div>
-      <div class="ms-orb-pill" id="btnOpenOptionModal" onclick="openOptionModal()" style="cursor:pointer; border-color:#38bdf8; padding:3px 7px;" title="게임 옵션 설정 (효과음/배경음/진동)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> <span style="font-size:0.64rem; color:#bae6fd;">옵션</span></div>
+      <div class="ms-orb-pill" id="btnToggleSound" onclick="toggleGameSound()" style="cursor:pointer; border-color:#38bdf8; padding:3px 6px;" title="배경음/효과음/보이스 켜기·끄기"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#38bdf8"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
       <div class="ms-orb-pill" onclick="toggleImmersiveFullscreen()" style="cursor:pointer; border-color:#fde047; padding:3px 6px;" title="전체화면 전환 (하단바 숨김)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
     </div>
   </div>
@@ -3216,40 +3139,6 @@
     </div>
   </div>
 
-  <!-- GAME OPTIONS MODAL (SFX, MUSIC, VIBRATION) -->
-  <div id="optionModal" class="modal-overlay hidden" style="z-index:55;">
-    <div class="modal-box" style="max-width:360px; border-color:#38bdf8;">
-      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;">게임 환경 설정 (OPTION)</div>
-      <div style="font-size:0.68rem; color:#94a3b8; margin-bottom:14px;">효과음 · 배경음악 · 진동 피드백을 개별적으로 켜고 끌 수 있습니다</div>
-
-      <div class="opt-toggle-row">
-        <div style="text-align:left;">
-          <div style="font-size:0.84rem; font-weight:900; color:#fff;">효과음 &amp; 보이스 (SFX)</div>
-          <div style="font-size:0.64rem; color:#94a3b8;">퍼즐 연쇄, 타격음, 캐릭터 대사</div>
-        </div>
-        <button id="btnOptSfxToggle" type="button" class="opt-switch-btn on" onclick="toggleOptionSetting('sfx')">ON</button>
-      </div>
-
-      <div class="opt-toggle-row">
-        <div style="text-align:left;">
-          <div style="font-size:0.84rem; font-weight:900; color:#fff;">배경음악 (MUSIC)</div>
-          <div style="font-size:0.64rem; color:#94a3b8;">타이틀 · 로비 · 아레나 BGM</div>
-        </div>
-        <button id="btnOptBgmToggle" type="button" class="opt-switch-btn on" onclick="toggleOptionSetting('bgm')">ON</button>
-      </div>
-
-      <div class="opt-toggle-row">
-        <div style="text-align:left;">
-          <div style="font-size:0.84rem; font-weight:900; color:#fff;">진동 효과 (VIBRATION)</div>
-          <div style="font-size:0.64rem; color:#94a3b8;">콤보 연쇄 및 필살기 타격 진동</div>
-        </div>
-        <button id="btnOptVibToggle" type="button" class="opt-switch-btn on" onclick="toggleOptionSetting('vib')">ON</button>
-      </div>
-
-      <button class="s-btn x5" type="button" style="width:100%; margin-top:6px; padding:10px;" onclick="closeModals()">설정 완료 (닫기)</button>
-    </div>
-  </div>
-
   <!-- CUSTOM MYTHIC CONFIRM DIALOG -->
   <div id="mythicConfirmModal" class="modal-overlay hidden" style="z-index:60;">
     <div class="modal-box" style="max-width:340px;">
@@ -3380,46 +3269,45 @@
 
   function showBoardComboPopup(combo, mult = 1.0) {
     if (combo < 2) return;
-    const containerEl = document.getElementById('boardContainer') || document.getElementById('puzzleGrid');
-    if (!containerEl) return;
-    const old = containerEl.querySelector('.combo-puyo-wrap');
+    const gridEl = document.getElementById('puzzleGrid');
+    if (!gridEl) return;
+    const old = gridEl.querySelector('.combo-puyo-wrap');
     if (old) old.remove();
 
     if (combo >= 3) {
       speakCutePuyoCombo(combo);
     }
 
-    // Trigger tactile combo vibration + subtle board impact shake
-    triggerHaptic(combo >= 5 ? [45, 25, 75] : (combo >= 3 ? [35, 20, 45] : 28));
-    const gridEl = document.getElementById('puzzleGrid');
-    if (gridEl && combo >= 3) {
-      gridEl.classList.remove('screen-shake');
-      void gridEl.offsetWidth;
-      gridEl.classList.add('screen-shake');
-    }
-
     const tierCls = combo >= 5 ? 'combo-tier-5' : (combo === 4 ? 'combo-tier-4' : (combo === 3 ? 'combo-tier-3' : 'combo-tier-2'));
     const imgIndex = Math.min(7, combo);
-    const customImgPath = `images/combo_${imgIndex}.png?v=174`;
+    const customImgPath = `images/combo_${imgIndex}.png?v=171`;
     const subTag = combo >= 6 ? 'FEVER CHAIN!!' : (combo === 5 ? 'SUPER COMBO!' : (combo === 4 ? 'GREAT CHAIN!' : (combo === 3 ? 'CHAIN UP!' : 'COMBO')));
 
     const wrap = document.createElement('div');
     wrap.className = `combo-puyo-wrap ${tierCls}`;
     wrap.innerHTML = `
-      <div class="combo-impact-ring"></div>
-      <img src="${customImgPath}" class="combo-puyo-img" alt="${combo} COMBO" />
-      <div class="combo-puyo-art" style="display:none;">${combo} COMBO!</div>
+      <img src="${customImgPath}" class="combo-puyo-img"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" alt="" />
+      <div class="combo-puyo-art" style="display:${combo >= 3 ? 'block' : 'block'};">
+        ${combo} COMBO!
+      </div>
       <div class="combo-puyo-mult">${subTag} · 배율 x${mult.toFixed(2)}</div>
     `;
+    // If custom combo image loads successfully, hide text fallback so custom art shines!
     const imgEl = wrap.querySelector('img');
     const txtEl = wrap.querySelector('.combo-puyo-art');
+    txtEl.style.display = 'none';
+    imgEl.onload = () => {
+      imgEl.style.display = 'block';
+      txtEl.style.display = 'none';
+    };
     imgEl.onerror = () => {
       imgEl.style.display = 'none';
       txtEl.style.display = 'block';
     };
 
-    containerEl.appendChild(wrap);
-    setTimeout(() => wrap.remove(), 1180);
+    gridEl.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 1260);
   }
 
   // =========================================================================
@@ -3859,7 +3747,7 @@
     const splashEl = document.getElementById('titleSplashScreen');
     if (splashEl && !splashEl.classList.contains('hidden')) return;
 
-    const openModals = ['optionModal', 'waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
+    const openModals = ['waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
     for (const mid of openModals) {
       const mEl = document.getElementById(mid);
       if (mEl && !mEl.classList.contains('hidden')) {
@@ -3929,19 +3817,9 @@
   // =========================================================================
   const SFX = (() => {
     let ctx = null;
-    let sfxEnabled = true;
-    let bgmEnabled = true;
-    let vibEnabled = true;
+    let muted = false;
     let bgmDucked = false;
-    try {
-      const legacyMute = localStorage.getItem('mythic_sound_muted') === '1';
-      const sfxRaw = localStorage.getItem('mythic_opt_sfx');
-      const bgmRaw = localStorage.getItem('mythic_opt_bgm');
-      const vibRaw = localStorage.getItem('mythic_opt_vib');
-      sfxEnabled = sfxRaw !== null ? (sfxRaw === '1') : !legacyMute;
-      bgmEnabled = bgmRaw !== null ? (bgmRaw === '1') : !legacyMute;
-      vibEnabled = vibRaw !== null ? (vibRaw === '1') : true;
-    } catch (e) {}
+    try { muted = localStorage.getItem('mythic_sound_muted') === '1'; } catch (e) {}
 
     let currentBgmMode = 'none';
     let activeBgmEl = null;
@@ -3980,7 +3858,7 @@
           if (!blob || blob.size < 100) throw new Error('빈 파일');
           a.src = URL.createObjectURL(blob);
           bgmLoadState[mode] = 'ready';
-          if (currentBgmMode === mode && bgmEnabled && !document.hidden) {
+          if (currentBgmMode === mode && !muted && !document.hidden) {
             tryPlayActiveBgm();
           }
         })
@@ -4042,7 +3920,7 @@
     }
 
     function playClip(key, vol = 0.82, rate = 1.0) {
-      if (!sfxEnabled || document.hidden) return false;
+      if (muted || document.hidden) return false;
       const c = ensureCtx();
       if (!c) return false;
       flushPendingDecodes();
@@ -4084,7 +3962,7 @@
     }
 
     function playTone(freq, type, dur, vol = 0.12, delay = 0, slideTo = null) {
-      if (!sfxEnabled || document.hidden) return;
+      if (muted || document.hidden) return;
       const c = ensureCtx();
       if (!c) return;
       const now = c.currentTime + delay;
@@ -4105,7 +3983,7 @@
     }
 
     function playNoise(dur, vol = 0.14, delay = 0, filterFreq = 1200) {
-      if (!sfxEnabled || document.hidden) return;
+      if (muted || document.hidden) return;
       const c = ensureCtx();
       if (!c) return;
       const now = c.currentTime + delay;
@@ -4134,7 +4012,7 @@
     let bgmUnlockedOnce = false;
 
     function tryPlayActiveBgm() {
-      if (!bgmEnabled || document.hidden || currentBgmMode === 'none' || !activeBgmEl) return;
+      if (muted || document.hidden || currentBgmMode === 'none' || !activeBgmEl) return;
       if (!activeBgmEl.src) return;
       applyBgmVolume();
       if (!activeBgmEl.paused || bgmPlayLock) return;
@@ -4208,34 +4086,7 @@
     }
 
     return {
-      isMuted() { return !sfxEnabled; },
-      isSfxEnabled() { return sfxEnabled; },
-      isBgmEnabled() { return bgmEnabled; },
-      isVibEnabled() { return vibEnabled; },
-      setSfxEnabled(val) {
-        sfxEnabled = !!val;
-        try { localStorage.setItem('mythic_opt_sfx', sfxEnabled ? '1' : '0'); } catch (e) {}
-        if (!sfxEnabled && typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
-        else if (sfxEnabled) { ensureCtx(); this.click(); }
-      },
-      setBgmEnabled(val) {
-        bgmEnabled = !!val;
-        try { localStorage.setItem('mythic_opt_bgm', bgmEnabled ? '1' : '0'); } catch (e) {}
-        if (!bgmEnabled) {
-          if (activeBgmEl) activeBgmEl.pause();
-        } else {
-          ensureCtx();
-          if (currentBgmMode === 'none') setBgm('lobby');
-          else tryPlayActiveBgm();
-        }
-      },
-      setVibEnabled(val) {
-        vibEnabled = !!val;
-        try { localStorage.setItem('mythic_opt_vib', vibEnabled ? '1' : '0'); } catch (e) {}
-        if (vibEnabled) {
-          try { if (navigator.vibrate) navigator.vibrate(45); } catch (_) {}
-        }
-      },
+      isMuted() { return muted; },
       preloadAllAudioAssets,
       setBgmDuck(ducked) {
         bgmDucked = !!ducked;
@@ -4249,14 +4100,24 @@
         const isSplashVisible = splashEl && !splashEl.classList.contains('hidden');
         if (currentBgmMode === 'none') {
           setBgm(isSplashVisible ? 'title' : 'lobby');
-        } else if (activeBgmEl && activeBgmEl.paused && bgmEnabled && !document.hidden) {
+        } else if (activeBgmEl && activeBgmEl.paused && !muted && !document.hidden) {
           tryPlayActiveBgm();
         }
       },
       toggleMute() {
-        const next = !(sfxEnabled || bgmEnabled);
-        this.setSfxEnabled(next);
-        this.setBgmEnabled(next);
+        muted = !muted;
+        try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
+        updateMuteIcon();
+        if (muted) {
+          if (activeBgmEl) activeBgmEl.pause();
+          if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
+          toast('사운드 OFF');
+        } else {
+          ensureCtx();
+          tryPlayActiveBgm();
+          this.click();
+          toast('사운드 ON');
+        }
       },
       setBgm,
       suspendForBackground() {
@@ -4269,7 +4130,7 @@
         }
       },
       resumeFromBackground() {
-        if (bgmEnabled && !document.hidden && currentBgmMode !== 'none') {
+        if (!muted && !document.hidden && currentBgmMode !== 'none') {
           if (ctx && ctx.state === 'suspended') {
             ctx.resume().catch(() => {});
           }
@@ -4435,40 +4296,6 @@
 
   window.toggleGameSound = function() {
     SFX.toggleMute();
-  };
-
-  function syncOptionModalButtons() {
-    const sfxBtn = document.getElementById('btnOptSfxToggle');
-    const bgmBtn = document.getElementById('btnOptBgmToggle');
-    const vibBtn = document.getElementById('btnOptVibToggle');
-    if (sfxBtn) {
-      const on = SFX.isSfxEnabled();
-      sfxBtn.textContent = on ? 'ON' : 'OFF';
-      sfxBtn.className = `opt-switch-btn ${on ? 'on' : 'off'}`;
-    }
-    if (bgmBtn) {
-      const on = SFX.isBgmEnabled();
-      bgmBtn.textContent = on ? 'ON' : 'OFF';
-      bgmBtn.className = `opt-switch-btn ${on ? 'on' : 'off'}`;
-    }
-    if (vibBtn) {
-      const on = SFX.isVibEnabled();
-      vibBtn.textContent = on ? 'ON' : 'OFF';
-      vibBtn.className = `opt-switch-btn ${on ? 'on' : 'off'}`;
-    }
-  }
-
-  window.openOptionModal = function() {
-    SFX.click();
-    syncOptionModalButtons();
-    document.getElementById('optionModal').classList.remove('hidden');
-  };
-
-  window.toggleOptionSetting = function(kind) {
-    if (kind === 'sfx') SFX.setSfxEnabled(!SFX.isSfxEnabled());
-    else if (kind === 'bgm') SFX.setBgmEnabled(!SFX.isBgmEnabled());
-    else if (kind === 'vib') SFX.setVibEnabled(!SFX.isVibEnabled());
-    syncOptionModalButtons();
   };
 
   function handleAppVisibilityAudio() {
@@ -5508,7 +5335,7 @@
     const isSplash = splashEl && !splashEl.classList.contains('hidden');
     const homeEl = document.getElementById('homeScreen');
     const isHome = homeEl && !homeEl.classList.contains('hidden');
-    const modalIds = ['optionModal', 'waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal', 'endModal'];
+    const modalIds = ['waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal', 'endModal'];
     const anyModalOpen = modalIds.some(id => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden');
@@ -5521,23 +5348,6 @@
     if (floatBack) floatBack.classList.toggle('hidden', !showBack);
   }
   setInterval(syncInGameBackButtons, 250);
-
-  const floatBackBtnEl = document.getElementById('btnFloatingInGameBack');
-  if (floatBackBtnEl) {
-    let lastBackTapTs = 0;
-    const triggerBackOnce = (ev) => {
-      if (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-      }
-      const now = Date.now();
-      if (now - lastBackTapTs < 260) return;
-      lastBackTapTs = now;
-      handleInAppBackNavigation();
-    };
-    floatBackBtnEl.addEventListener('pointerup', triggerBackOnce);
-    floatBackBtnEl.addEventListener('click', triggerBackOnce);
-  }
 
   window.openSubScreen = function(id) {
     if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
@@ -5569,7 +5379,6 @@
     document.getElementById('leaderboardModal').classList.add('hidden');
     document.getElementById('gachaHistoryModal').classList.add('hidden');
     document.getElementById('missionModal').classList.add('hidden');
-    document.getElementById('optionModal').classList.add('hidden');
   };
 
   let selectedChapter = 0;
@@ -7945,7 +7754,7 @@
       return;
     }
 
-    while (res.matched.size > 0 && inBattle && (isMyTurn || turnTimeLeft <= 0)) {
+    while (res.matched.size > 0 && inBattle && isMyTurn) {
       swipeChainCount++;
       if (swipeChainCount > maxTurnChain) maxTurnChain = swipeChainCount;
       const count = res.matched.size;
@@ -8163,15 +7972,11 @@
     updateTurnHUD();
 
     clearInterval(turnInterval);
-    let lastTickMs = Date.now();
     turnInterval = setInterval(() => {
       if (!inBattle || !isMyTurn) return;
-      const nowMs = Date.now();
-      const dtSec = Math.min(0.35, (nowMs - lastTickMs) / 1000);
-      lastTickMs = nowMs;
-
-      // Always count down real elapsed turn time so rapid block matching never freezes the timer!
-      turnTimeLeft = Math.max(0, turnTimeLeft - dtSec);
+      // Pause countdown while matches/cascades are actively exploding so combos never get cut off mid-animation!
+      if (resolving) return;
+      turnTimeLeft = Math.max(0, turnTimeLeft - 0.1);
       document.getElementById('txtTurnClock').textContent = `${turnTimeLeft.toFixed(1)}s`;
       document.getElementById('barTurnTimer').style.width = `${(turnTimeLeft / totalSec) * 100}%`;
 
@@ -8707,7 +8512,6 @@
   });
 
   function triggerHaptic(pattern) {
-    if (typeof SFX !== 'undefined' && SFX.isVibEnabled && !SFX.isVibEnabled()) return;
     try {
       if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(pattern);
