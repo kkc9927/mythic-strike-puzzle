@@ -2449,6 +2449,93 @@
     100% { transform: scale(1.45) rotate(165deg); opacity: 0; }
   }
 
+
+  /* ================= VER 1.71: HIGH-VISIBILITY FEVER BAR, FAT STRIKE BUTTON & AAA ULT VFX ================= */
+  .turn-control-bar {
+    padding: 7px 10px !important;
+    gap: 6px !important;
+  }
+  .fever-gauge-wrap {
+    padding: 5px 11px !important;
+    border-width: 2px !important;
+    border-color: #f59e0b !important;
+    background: linear-gradient(90deg, #17122b, #2e1065, #17122b) !important;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.28);
+  }
+  .fever-lbl {
+    font-size: 0.72rem !important;
+    color: #fef08a !important;
+    text-shadow: 0 1px 3px #000;
+  }
+  .fever-track {
+    height: 12px !important;
+    border: 1.5px solid #94a3b8 !important;
+  }
+  .fever-mult-pill {
+    font-size: 0.70rem !important;
+    padding: 2px 8px !important;
+  }
+  .skill-action-row {
+    gap: 8px !important;
+    align-items: stretch !important;
+  }
+  .ult-trigger {
+    min-height: 46px !important;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+    border-width: 2px !important;
+    font-size: 0.84rem !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+  }
+  .ult-trigger.ready {
+    border-width: 2.5px !important;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.85), 0 0 32px rgba(219, 39, 119, 0.65) !important;
+  }
+  .turn-charge-pill {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 46px !important;
+    padding: 8px 12px !important;
+    font-size: 0.80rem !important;
+    border-width: 1.5px !important;
+  }
+
+  /* Fix #10: Readable, crisp damage & ultimate callout banner positioned cleanly without covering character names */
+  .dmg-float {
+    top: 46% !important;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 1.38rem !important;
+    font-weight: 900 !important;
+    color: #fef08a !important;
+    -webkit-text-stroke: 1.5px #1c1917;
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 4px 12px rgba(0, 0, 0, 0.95) !important;
+    z-index: 28 !important;
+  }
+  .dmg-float.ult-dmg-crit {
+    top: 48% !important;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 1.62rem !important;
+    font-weight: 900 !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    -webkit-text-stroke: 2px #450a0a;
+    paint-order: stroke fill;
+    text-shadow:
+      0 3px 0 #7f1d1d,
+      0 0 14px #f59e0b,
+      0 0 26px #ef4444,
+      0 6px 14px rgba(0, 0, 0, 0.98) !important;
+    background-color: rgba(15, 10, 28, 0.78) !important;
+    border: 2px solid #fde047;
+    border-radius: 99px;
+    padding: 4px 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 18px rgba(250, 204, 21, 0.75);
+  }
+
 </style>
 </head>
 <body>
@@ -2468,7 +2555,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.70 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.71 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -3063,7 +3150,7 @@
 
     const tierCls = combo >= 5 ? 'combo-tier-5' : (combo === 4 ? 'combo-tier-4' : (combo === 3 ? 'combo-tier-3' : 'combo-tier-2'));
     const imgIndex = Math.min(7, combo);
-    const customImgPath = `images/combo_${imgIndex}.png`;
+    const customImgPath = `images/combo_${imgIndex}.png?v=171`;
     const subTag = combo >= 6 ? 'FEVER CHAIN!!' : (combo === 5 ? 'SUPER COMBO!' : (combo === 4 ? 'GREAT CHAIN!' : (combo === 3 ? 'CHAIN UP!' : 'COMBO')));
 
     const wrap = document.createElement('div');
@@ -3338,12 +3425,15 @@
       }
     }
 
-    function preloadSingleImage(src) {
+    function preloadSingleImage(src, timeoutMs = 1500) {
       return new Promise((resolve) => {
+        let settled = false;
+        const done = (ok) => { if (!settled) { settled = true; resolve(ok); } };
         const img = new Image();
-        img.onload = () => resolve(true);
-        img.onerror = () => resolve(false);
+        img.onload = () => done(true);
+        img.onerror = () => done(false);
         img.src = src;
+        setTimeout(() => done(false), timeoutMs);
       });
     }
 
@@ -3351,7 +3441,7 @@
       if (loadingStarted) return;
       loadingStarted = true;
       const startTimeMs = Date.now();
-      const MIN_SHOWCASE_DURATION_MS = 9600; // ~9.6s generous showcase duration so user sees 5~6 full sprite + cut-in animations
+      const MIN_SHOWCASE_DURATION_MS = 2600; // Fast 2.6s verification so users enter immediately without hanging
 
       // 1) Unlock audio, play Title BGM, and start continuous Sprite + Cut-in animation loop
       try { SFX.unlock(); } catch (_) {}
@@ -3419,28 +3509,29 @@
         if (detailEl) detailEl.textContent = `${itemDetail} (${doneItems}/${totalItems})`;
       }
 
-      for (const src of uiImages) {
-        await preloadSingleImage(src);
-        recordAssetStep('1/3 · UI 및 월드맵 리소스 다운로드 중...', src.split('/').pop().split('?')[0]);
-      }
+      await Promise.all(uiImages.map(async (src) => {
+        await preloadSingleImage(src, 1200);
+        recordAssetStep('1/3 · UI 및 월드맵 리소스 확인 중...', src.split('/').pop().split('?')[0]);
+      }));
 
-      for (const item of heroImageTasks) {
-        await preloadSingleImage(item.src);
-        recordAssetStep('2/3 · 영웅 일러스트 & 필살기 컷인 검증 중...', item.label);
-      }
+      await Promise.all(heroImageTasks.map(async (item) => {
+        await preloadSingleImage(item.src, 1200);
+        recordAssetStep('2/3 · 영웅 일러스트 & 컷인 확인 중...', item.label);
+      }));
 
       if (SFX && SFX.preloadAllAudioAssets) {
         await SFX.preloadAllAudioAssets(async (audioLabel) => {
-          recordAssetStep('3/3 · 배경음 · 효과음 · 보이스 사전 다운로드 중...', audioLabel);
+          recordAssetStep('3/3 · 오디오 리소스 동기화 중...', audioLabel);
         });
       }
 
-      for (const vt of voiceTasks) {
+      // Voices load lazily in background so title entry is never blocked
+      voiceTasks.forEach(vt => {
         if (GameVoice && GameVoice.preloadVoiceFile) {
-          await GameVoice.preloadVoiceFile(vt.path);
+          GameVoice.preloadVoiceFile(vt.path).catch(() => {});
         }
-        recordAssetStep('3/3 · 배경음 · 효과음 · 보이스 사전 다운로드 중...', vt.label);
-      }
+        recordAssetStep('3/3 · 보이스 스트리밍 준비 완료', vt.label);
+      });
 
       const remainingWait = MIN_SHOWCASE_DURATION_MS - (Date.now() - startTimeMs);
       if (remainingWait > 0) {
@@ -3478,11 +3569,15 @@
 
     try { SFX.setBgm('title'); } catch (_) {}
 
-    // Step 1: Tapping ANYWHERE on the title screen starts BGM + animation + data verification.
-    // Step 2: Once loading is complete, tapping empty background does NOT enter the lobby;
-    //         user must tap the bottom [TOUCH TO START] button so they can enjoy the animation freely!
+    // Auto-start data verification shortly after boot so users never get stuck waiting,
+    // and tapping anywhere immediately unlocks audio + starts showcase!
+    setTimeout(() => {
+      if (!loadingStarted) beginRealDataVerification();
+    }, 350);
+
     if (splashEl) {
       splashEl.onclick = () => {
+        try { SFX.unlock(); SFX.setBgm('title'); } catch (_) {}
         if (!loadingStarted) {
           beginRealDataVerification();
         }
@@ -3501,25 +3596,26 @@
   }
 
   // =========================================================================
-  // 0-B. HARDWARE BACK BUTTON INTERCEPTOR
+  // 0-B. HARDWARE BACK BUTTON INTERCEPTOR (MULTI-BUFFER HISTORY TRAP)
   // =========================================================================
   let navGuardDepth = 0;
 
   function pushNavGuardState(force = false) {
     try {
-      if (force || navGuardDepth < 2) {
-        window.history.pushState({ mythicGuard: true, step: Date.now() }, '', '#mythic');
-        navGuardDepth++;
+      const targetDepth = 4;
+      if (force || navGuardDepth < targetDepth) {
+        while (navGuardDepth < targetDepth) {
+          window.history.pushState({ mythicGuard: true, step: Date.now() + navGuardDepth }, '', window.location.pathname + window.location.search + '#mythic');
+          navGuardDepth++;
+        }
       }
     } catch (e) {}
   }
 
   pushNavGuardState(true);
-  ['pointerdown', 'touchstart', 'click'].forEach(evtName => {
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evtName => {
     window.addEventListener(evtName, () => {
-      if (navGuardDepth < 2) {
-        pushNavGuardState(true);
-      }
+      pushNavGuardState(false);
     }, { passive: true });
   });
 
@@ -3566,9 +3662,9 @@
     toast('메인 로비입니다. 앱을 닫으려면 홈 버튼이나 최근 앱에서 종료해 주세요.');
   }
 
-  window.addEventListener('popstate', () => {
+  window.addEventListener('popstate', (e) => {
     navGuardDepth = Math.max(0, navGuardDepth - 1);
-    pushNavGuardState(true);
+    setTimeout(() => pushNavGuardState(true), 0);
     handleInAppBackNavigation();
   });
 
@@ -3835,22 +3931,24 @@
     }
 
     async function preloadAllAudioAssets(onAssetStep) {
-      // Wait up to 2.5s for BGM blobs to finish downloading
+      // Parallel fast check (max 600ms) so slow networks never stall title loading
       const bgmKeys = Object.keys(bgmUrls);
-      for (const bk of bgmKeys) {
+      await Promise.all(bgmKeys.map(async (bk) => {
         let waited = 0;
-        while (bgmLoadState[bk] === 'loading' && waited < 1800) {
-          await new Promise(r => setTimeout(r, 60));
-          waited += 60;
+        while (bgmLoadState[bk] === 'loading' && waited < 500) {
+          await new Promise(r => setTimeout(r, 50));
+          waited += 50;
         }
-        if (onAssetStep) await onAssetStep(`배경음 검증: bgm_${bk}.mp3`);
-      }
-      // Verify all SFX buffers are fetched
+        if (onAssetStep) await onAssetStep(`배경음 준비: bgm_${bk}.mp3`);
+      }));
       const sfxEntries = Object.entries(sfxPaths);
-      for (const [sk, sPath] of sfxEntries) {
+      await Promise.all(sfxEntries.map(async ([sk, sPath]) => {
         if (!sfxBuffers[sk]) {
           try {
-            const r = await fetch(sPath);
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), 700);
+            const r = await fetch(sPath, { signal: ctrl.signal });
+            clearTimeout(tid);
             if (r.ok) {
               const ab = await r.arrayBuffer();
               if (ctx) decodeBufferFromArrayBuf(sk, ab);
@@ -3858,8 +3956,8 @@
             }
           } catch (_) {}
         }
-        if (onAssetStep) await onAssetStep(`효과음 검증: sfx_${sk}.wav`);
-      }
+        if (onAssetStep) await onAssetStep(`효과음 준비: sfx_${sk}.wav`);
+      }));
     }
 
     return {
@@ -6005,7 +6103,8 @@
   // =========================================================================
   let peer = null, conn = null, isMulti = false, isMultiHost = false;
   let quickMatchTimer = null;
-  let activeBattleContext = { mode: 'stage', stageNo: 1, adventId: null, isAsyncRival: false };
+  let p2pHeartbeatTimer = null;
+  let activeBattleContext = { mode: 'stage', stageNo: 1, adventId: null, isAsyncRival: false, isGuestSlot: false };
 
   window.openMultiArenaModal = function() {
     checkDailyReset();
@@ -6060,50 +6159,108 @@
 
   function cleanupPeerSafe() {
     clearTimeout(quickMatchTimer);
+    clearInterval(p2pHeartbeatTimer);
+    if (conn) { try { conn.close(); } catch (e) {} conn = null; }
     if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
-    conn = null;
+  }
+
+  function sanitizeDisplayNickname(rawName) {
+    if (!rawName || typeof rawName !== 'string') return '신화도전자';
+    const cleaned = rawName.replace(/[\u0000-\u001F\uFFFD<>]/g, '').trim();
+    return cleaned.length > 0 ? cleaned.slice(0, 12) : '신화도전자';
   }
 
   function bindP2p(c) {
     conn = c;
-    conn.on('open', () => {
-      clearTimeout(quickMatchTimer);
-      document.getElementById('multiStatusTxt').textContent = '실시간 유저 매칭 성사! 주사위로 선공 결정!';
+    let helloSent = false;
+    let diceSent = false;
+
+    const sendHelloPacket = () => {
+      if (!conn || !conn.open) return;
       const build = getSquadBuild();
       const tier = getTierByRp(save.arenaRp);
+      const safeNick = sanitizeDisplayNickname(save.nickname);
       conn.send({
         type: 'hello_p2p',
         heroId: build.main.id,
         maxHp: build.totalHp,
         atk: build.totalAtk,
-        nickname: save.nickname || '신화도전자',
-        tierName: `${tier.icon} ${tier.name}`,
+        nicknameEncoded: encodeURIComponent(safeNick),
+        tierPlain: tier.name,
         rp: save.arenaRp
       });
-    });
+    };
+
+    const onConnOpen = () => {
+      clearTimeout(quickMatchTimer);
+      document.getElementById('multiStatusTxt').textContent = isMultiHost
+        ? '1P(방장) 연결 완료! 2P(게스트) 정보 동기화 중...'
+        : '2P(게스트) 입장 완료! 1P(방장)와 동기화 중...';
+      if (!helloSent) {
+        helloSent = true;
+        sendHelloPacket();
+        setTimeout(() => { if (!inBattle && conn && conn.open) sendHelloPacket(); }, 500);
+      }
+      clearInterval(p2pHeartbeatTimer);
+      p2pHeartbeatTimer = setInterval(() => {
+        if (conn && conn.open) {
+          try { conn.send({ type: 'ping', ts: Date.now() }); } catch (_) {}
+        }
+      }, 3000);
+    };
+
+    if (conn.open) onConnOpen();
+    else conn.on('open', onConnOpen);
+
     conn.on('data', d => {
-      if (!d) return;
+      if (!d || d.type === 'ping') return;
       if (d.type === 'hello_p2p') {
-        const oppLabel = `${d.tierName} ${d.nickname || '유저'}`;
+        let decodedNick = '유저';
+        try {
+          decodedNick = d.nicknameEncoded ? decodeURIComponent(d.nicknameEncoded) : sanitizeDisplayNickname(d.nickname);
+        } catch (_) {
+          decodedNick = sanitizeDisplayNickname(d.nickname);
+        }
+        const safeTier = sanitizeDisplayNickname(d.tierPlain || '브론즈');
+        const oppSlotTag = isMultiHost ? '[2P]' : '[1P 방장]';
+        const oppLabel = `${oppSlotTag} ${safeTier} · ${decodedNick}`;
+
         if (isMultiHost) {
+          if (diceSent) return;
+          diceSent = true;
           const myD = Math.floor(Math.random() * 6) + 1;
-          const enD = Math.floor(Math.random() * 6) + 1;
-          const hostFirst = myD >= enD;
+          let enD = Math.floor(Math.random() * 6) + 1;
+          if (myD === enD) enD = (myD % 6) + 1;
+          const hostFirst = myD > enD;
           conn.send({ type: 'dice_sync', hostDice: myD, guestDice: enD, hostFirst });
           beginMatch(
-            { mode: 'multi', isAsyncRival: false },
+            { mode: 'multi', isAsyncRival: false, isGuestSlot: false },
             { heroId: d.heroId, maxHp: d.maxHp, atk: d.atk, label: oppLabel },
             { myD, enD, iGoFirst: hostFirst }
           );
         } else {
           window._pendingEnemyInfo = { heroId: d.heroId, maxHp: d.maxHp, atk: d.atk, label: oppLabel };
+          if (window._pendingDiceSync && !inBattle) {
+            const ds = window._pendingDiceSync;
+            window._pendingDiceSync = null;
+            beginMatch(
+              { mode: 'multi', isAsyncRival: false, isGuestSlot: true },
+              window._pendingEnemyInfo,
+              { myD: ds.guestDice, enD: ds.hostDice, iGoFirst: !ds.hostFirst }
+            );
+          }
         }
       } else if (d.type === 'dice_sync') {
-        beginMatch(
-          { mode: 'multi', isAsyncRival: false },
-          window._pendingEnemyInfo,
-          { myD: d.guestDice, enD: d.hostDice, iGoFirst: !d.hostFirst }
-        );
+        if (inBattle) return;
+        if (window._pendingEnemyInfo) {
+          beginMatch(
+            { mode: 'multi', isAsyncRival: false, isGuestSlot: true },
+            window._pendingEnemyInfo,
+            { myD: d.guestDice, enD: d.hostDice, iGoFirst: !d.hostFirst }
+          );
+        } else {
+          window._pendingDiceSync = d;
+        }
       } else if (d.type === 'turn_attack') {
         onEnemyTurnComplete(d.dmg, d.freeze, d.isUlt, d.ultName);
       } else if (d.type === 'surrender') {
@@ -6112,9 +6269,15 @@
       }
     });
     conn.on('close', () => {
+      clearInterval(p2pHeartbeatTimer);
       if (inBattle && isMulti) {
         toast('상대방 연결이 끊어져 부전승 처리됩니다!');
         finishBattle(true);
+      }
+    });
+    conn.on('error', (err) => {
+      if (!inBattle) {
+        document.getElementById('multiStatusTxt').textContent = '연결 지연이 발생했습니다. 다시 시도해 주세요.';
       }
     });
   }
@@ -6126,7 +6289,7 @@
     const statusEl = document.getElementById('multiStatusTxt');
     statusEl.textContent = `[${tier.icon} ${tier.name} 티어] 비슷한 랭크 실시간 상대를 찾는 중...`;
 
-    peer = new Peer();
+    peer = new Peer({ config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
     peer.on('open', () => {
       const tryConn = peer.connect(tierQueueId, { reliable: true });
       let connected = false;
@@ -6142,7 +6305,7 @@
         try { tryConn.close(); } catch (e) {}
         try { peer.destroy(); } catch (e) {}
 
-        peer = new Peer(tierQueueId);
+        peer = new Peer(tierQueueId, { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
         isMultiHost = true;
         peer.on('connection', c => {
           connected = true;
@@ -6154,17 +6317,22 @@
 
         quickMatchTimer = setTimeout(() => {
           if (!connected && !inBattle) {
-            startAsyncRankRivalBattle();
+            cleanupPeerSafe();
+            statusEl.innerHTML = `현재 대기 중인 실시간 유저가 없습니다.<br/><button class="c-btn deck" style="margin-top:6px; padding:7px 14px;" onclick="window.triggerAsyncRivalNow()">랭커 라이벌 데이터와 대전하기 ▶</button>`;
           }
-        }, 2500);
+        }, 4000);
       }, 1500);
     });
 
     peer.on('error', () => {
-      if (!inBattle) startAsyncRankRivalBattle();
+      if (!inBattle) {
+        cleanupPeerSafe();
+        statusEl.innerHTML = `매칭 서버 응답 지연.<br/><button class="c-btn deck" style="margin-top:6px; padding:7px 14px;" onclick="window.triggerAsyncRivalNow()">랭커 라이벌 데이터와 대전하기 ▶</button>`;
+      }
     });
   });
 
+  window.triggerAsyncRivalNow = startAsyncRankRivalBattle;
   async function startAsyncRankRivalBattle() {
     cleanupPeerSafe();
     const build = getSquadBuild();
@@ -6227,7 +6395,7 @@
   document.getElementById('btnHostMulti').addEventListener('click', () => {
     cleanupPeerSafe();
     const code = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase();
-    peer = new Peer('myth-turn-' + code);
+    peer = new Peer('myth-turn-' + code, { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
     isMultiHost = true;
     document.getElementById('multiStatusTxt').textContent = `친구 방 [${code}] 개설 완료 · 상대 입장 대기 중...`;
     peer.on('connection', c => bindP2p(c));
@@ -6239,7 +6407,7 @@
   document.getElementById('btnJoinMulti').addEventListener('click', () => {
     cleanupPeerSafe();
     const code = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase();
-    peer = new Peer();
+    peer = new Peer({ config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
     isMultiHost = false;
     document.getElementById('multiStatusTxt').textContent = `친구 방 [${code}] 접속 중...`;
     peer.on('open', () => {
@@ -6636,10 +6804,11 @@
       if (auraFrame) auraFrame.classList.remove('hidden');
     } else {
       wrap.classList.remove('is-fever');
-      const capped = Math.min(7, feverChainCharge);
-      if (lbl) lbl.textContent = `FEVER CHARGE (${capped}/7)`;
-      if (fill) fill.style.width = `${Math.round((capped / 7) * 100)}%`;
-      if (multEl) multEl.textContent = capped >= 5 ? 'x2 임박!' : 'NORMAL';
+      const FEVER_MAX = 16;
+      const capped = Math.min(FEVER_MAX, feverChainCharge);
+      if (lbl) lbl.textContent = `FEVER (${capped}/${FEVER_MAX})`;
+      if (fill) fill.style.width = `${Math.round((capped / FEVER_MAX) * 100)}%`;
+      if (multEl) multEl.textContent = capped >= 12 ? '피버 임박!' : 'NORMAL';
       if (gridEl) gridEl.classList.remove('fever-board-active');
       if (auraFrame) auraFrame.classList.add('hidden');
     }
@@ -6672,9 +6841,23 @@
 
       const ov = document.createElement('div');
       ov.className = 'fever-banner-overlay';
-      ov.innerHTML = `<img src="images/fever_banner.png" alt="7 COMBO FEVER!" />`;
+      ov.innerHTML = `
+        <img src="images/fever_banner.png?v=171" alt="FEVER!" />
+        <div style="
+          margin-top: 2px;
+          display: inline-block;
+          background: linear-gradient(90deg, #b45309, #be185d);
+          border: 2px solid #fef08a;
+          color: #fff;
+          font-size: 0.78rem;
+          font-weight: 900;
+          padding: 3px 14px;
+          border-radius: 99px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.85);
+        ">ALL DAMAGE x3 · TIME +3.0s</div>
+      `;
       battleEl.appendChild(ov);
-      setTimeout(() => ov.remove(), 1480);
+      setTimeout(() => ov.remove(), 1550);
     }
     toast('FEVER GAUGE MAX! MYTHIC FEVER 발동 (데미지 x3 배율 & 시간 +3초)!');
   }
@@ -7097,9 +7280,10 @@
       const count = res.matched.size;
 
       // Single hit adds +1 to Fever Gauge; 2+ Chain within same swipe accelerates Fever Gauge (+2 per chain step)
+      const FEVER_TARGET = 16;
       const feverStepGain = swipeChainCount >= 2 ? 2 : 1;
-      feverChainCharge = Math.min(7, feverChainCharge + feverStepGain);
-      if (feverChainCharge >= 7 && !isFeverActive) {
+      feverChainCharge = Math.min(FEVER_TARGET, feverChainCharge + feverStepGain);
+      if (feverChainCharge >= FEVER_TARGET && !isFeverActive) {
         triggerMythicFeverMode();
       } else {
         updateFeverHUD();
@@ -7215,8 +7399,23 @@
     }
 
     openSubScreen('battleScreen');
-    document.getElementById('allySdSprite').innerHTML = renderCharacterArtSVG(ally.hero, 134, false);
-    document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 134, true);
+    const fightersRow = document.querySelector('.sd-fighters-row');
+    const hudsRow = document.querySelector('.battle-huds');
+    const allyHudCard = document.getElementById('bAllyName').closest('.b-hud-card');
+    const enemyHudCard = document.getElementById('bEnemyName').closest('.b-hud-card');
+    const allyUnitEl = document.getElementById('allySdUnit');
+    const enemyUnitEl = document.getElementById('enemySdUnit');
+
+    // Host = 1P (Left side), Guest = 2P (Right side)!
+    const isGuest2P = !!(ctx.mode === 'multi' && ctx.isGuestSlot);
+    if (fightersRow && allyUnitEl && enemyUnitEl) {
+      fightersRow.style.flexDirection = isGuest2P ? 'row-reverse' : 'row';
+    }
+    if (hudsRow && allyHudCard && enemyHudCard) {
+      hudsRow.style.flexDirection = isGuest2P ? 'row-reverse' : 'row';
+    }
+    document.getElementById('allySdSprite').innerHTML = renderCharacterArtSVG(ally.hero, 134, isGuest2P);
+    document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 134, !isGuest2P);
     fillEntireBoardClean();
     renderPuzzleBoard();
 
@@ -7295,6 +7494,8 @@
     clearInterval(turnInterval);
     turnInterval = setInterval(() => {
       if (!inBattle || !isMyTurn) return;
+      // Pause countdown while matches/cascades are actively exploding so combos never get cut off mid-animation!
+      if (resolving) return;
       turnTimeLeft = Math.max(0, turnTimeLeft - 0.1);
       document.getElementById('txtTurnClock').textContent = `${turnTimeLeft.toFixed(1)}s`;
       document.getElementById('barTurnTimer').style.width = `${(turnTimeLeft / totalSec) * 100}%`;
@@ -7311,6 +7512,39 @@
     sel = null;
     cleanupDragState();
     while (resolving) await sleep(50);
+
+    // Safety sweep: if any 3-match is still sitting on the board when timer expires, resolve it now so points are never lost!
+    let leftover = detectMatches();
+    while (leftover.matched.size > 0 && inBattle) {
+      swipeChainCount++;
+      if (swipeChainCount > maxTurnChain) maxTurnChain = swipeChainCount;
+      const count = leftover.matched.size;
+      const chainScale = 1 + (ally.links.comboBonus || 0);
+      const c = swipeChainCount - 1;
+      const baseChainMult = 1 + (c * 0.34 + c * c * 0.09) * chainScale;
+      const mult = +(baseChainMult * (isFeverActive ? 1.65 : 1.0)).toFixed(2);
+      const addDmg = Math.round(ally.atk * (0.16 + count * 0.065) * mult);
+      turnScoreDmg += addDmg;
+      SFX.match(swipeChainCount);
+      PuzzleVFX.burstMatch(leftover.matched, swipeChainCount, isFeverActive);
+      if (swipeChainCount >= 2) showBoardComboPopup(swipeChainCount, mult);
+      renderPuzzleBoard(leftover.matched);
+      updateTurnHUD();
+      await sleep(280);
+      for (const k of leftover.matched) {
+        const [pr, pc] = k.split(',').map(Number);
+        grid[pr][pc] = null;
+      }
+      for (let col = 0; col < COLS; col++) {
+        const survivors = [];
+        for (let r = ROWS - 1; r >= 0; r--) if (grid[r][col]) survivors.push(grid[r][col]);
+        while (survivors.length < ROWS) survivors.push(createNewFallingTile());
+        for (let r = ROWS - 1, idx = 0; r >= 0; r--, idx++) grid[r][col] = survivors[idx];
+      }
+      renderPuzzleBoard();
+      await sleep(260);
+      leftover = detectMatches();
+    }
 
     const finalDmg = Math.max(Math.round(ally.atk * 0.35), turnScoreDmg);
     document.getElementById('txtTurnOwner').textContent = `퍼즐 종료! 공격 준비 중... (${finalDmg.toLocaleString()} DMG)`;
@@ -7450,8 +7684,10 @@
 
     stage.innerHTML = '';
     stage.classList.remove('hidden');
-    const tx = isAllyAttacking ? '75%' : '25%';
-    const txNum = isAllyAttacking ? 75 : 25;
+    const isGuest2P_vfx = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
+    const vfxTargetRight = isGuest2P_vfx ? !isAllyAttacking : isAllyAttacking;
+    const tx = vfxTargetRight ? '75%' : '25%';
+    const txNum = vfxTargetRight ? 75 : 25;
 
     SFX.ultElement(elem);
     arena.classList.remove('screen-shake', 'ult-heavy-shake');
@@ -7830,11 +8066,13 @@
     attacker.classList.remove('sd-idle', 'atk-r', 'atk-l', 'ult-motion');
     void attacker.offsetWidth;
 
+    const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
+    const attackerOnLeft = isGuest2P ? !isAllyAttacking : isAllyAttacking;
     if (isUltMotion && isAllyAttacking) {
       attacker.classList.add('ult-motion');
       await sleep(340);
     } else {
-      attacker.classList.add(isAllyAttacking ? 'atk-r' : 'atk-l');
+      attacker.classList.add(attackerOnLeft ? 'atk-r' : 'atk-l');
       await sleep(330);
     }
 
@@ -7868,7 +8106,9 @@
       dark: { primary: '#7e22ce', secondary: '#f5d0fe', glow: 'rgba(192, 132, 252, 0.90)', shard: '#e879f9' }
     }[elem] || { primary: '#ef4444', secondary: '#fde047', glow: 'rgba(239, 68, 68, 0.85)', shard: '#fb923c' };
 
-    const targetX = isAllyAttacking ? '75%' : '25%';
+    const isGuest2P_tx = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
+    const targetOnRight = isGuest2P_tx ? !isAllyAttacking : isAllyAttacking;
+    const targetX = targetOnRight ? '75%' : '25%';
 
     if (isUltMotion) {
       // 1) Anime-style black & white inverted impact frame + cinema letterbox bars
@@ -7988,7 +8228,12 @@
   }
 
   function updateBattleBars() {
-    document.getElementById('bAllyName').textContent = ally.hero.name.split(' ').pop();
+    const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
+    const mySlotTag = activeBattleContext.mode === 'multi' ? (isGuest2P ? '[2P 나] ' : '[1P 방장] ') : '';
+    const myCleanNick = sanitizeDisplayNickname(save.nickname);
+    document.getElementById('bAllyName').textContent = activeBattleContext.mode === 'multi'
+      ? `${mySlotTag}${myCleanNick}`
+      : ally.hero.name.split(' ').pop();
     document.getElementById('bAllyHpTxt').textContent = `${ally.hp}/${ally.maxHp}`;
     document.getElementById('bAllyHpBar').style.width = `${(ally.hp / ally.maxHp) * 100}%`;
 
