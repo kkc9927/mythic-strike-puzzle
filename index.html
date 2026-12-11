@@ -2468,7 +2468,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.69 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.70 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -6283,7 +6283,8 @@
   let resolving = false;
 
   let turnScoreDmg = 0;
-  let turnComboCount = 0;
+  let swipeChainCount = 0;
+  let maxTurnChain = 0;
   let turnFreezeSend = 0;
   let feverChainCharge = 0;
   let isFeverActive = false;
@@ -6636,7 +6637,7 @@
     } else {
       wrap.classList.remove('is-fever');
       const capped = Math.min(7, feverChainCharge);
-      if (lbl) lbl.textContent = `FEVER GAUGE (${capped}/7)`;
+      if (lbl) lbl.textContent = `FEVER CHARGE (${capped}/7)`;
       if (fill) fill.style.width = `${Math.round((capped / 7) * 100)}%`;
       if (multEl) multEl.textContent = capped >= 5 ? 'x2 임박!' : 'NORMAL';
       if (gridEl) gridEl.classList.remove('fever-board-active');
@@ -6675,7 +6676,7 @@
       battleEl.appendChild(ov);
       setTimeout(() => ov.remove(), 1480);
     }
-    toast('7 COMBO 달성! MYTHIC FEVER 발동 (데미지 x3 배율 & 시간 +3초)!');
+    toast('FEVER GAUGE MAX! MYTHIC FEVER 발동 (데미지 x3 배율 & 시간 +3초)!');
   }
 
   let ally = { hero: null, hp: 2500, maxHp: 2500, atk: 120, ult: 0, links: null };
@@ -7052,6 +7053,7 @@
 
   async function executeSwap(r1, c1, r2, c2) {
     resolving = true;
+    swipeChainCount = 0;
     PuzzleVFX.resetChainAnchor();
     const tA = grid[r1][c1], tB = grid[r2][c2];
     grid[r1][c1] = tB;
@@ -7090,19 +7092,23 @@
     }
 
     while (res.matched.size > 0 && inBattle && isMyTurn) {
-      turnComboCount++;
+      swipeChainCount++;
+      if (swipeChainCount > maxTurnChain) maxTurnChain = swipeChainCount;
       const count = res.matched.size;
-      feverChainCharge = Math.min(7, feverChainCharge + 1);
+
+      // Single hit adds +1 to Fever Gauge; 2+ Chain within same swipe accelerates Fever Gauge (+2 per chain step)
+      const feverStepGain = swipeChainCount >= 2 ? 2 : 1;
+      feverChainCharge = Math.min(7, feverChainCharge + feverStepGain);
       if (feverChainCharge >= 7 && !isFeverActive) {
         triggerMythicFeverMode();
       } else {
         updateFeverHUD();
       }
 
-      // Progressive Puyo-style Chain Multiplier + x3 Fever Boost!
+      // Progressive Puyo-style Chain Multiplier (based on instant swipeChainCount) + x3 Fever Boost!
       const chainScale = 1 + (ally.links.comboBonus || 0);
-      const c = turnComboCount - 1;
-      const baseChainMult = 1 + (c * 0.28 + c * c * 0.075) * chainScale;
+      const c = swipeChainCount - 1;
+      const baseChainMult = 1 + (c * 0.34 + c * c * 0.09) * chainScale;
       const mult = +(baseChainMult * (isFeverActive ? 1.65 : 1.0)).toFixed(2);
 
       let elemMult = 1.0;
@@ -7114,18 +7120,21 @@
       const addDmg = Math.round(ally.atk * (0.16 + count * 0.065) * mult * elemMult);
       turnScoreDmg += addDmg;
       if (ally.hero.hasUlt) {
-        const gainUlt = 2 + count * 0.9 + Math.min(5, turnComboCount - 1) * 1.15;
+        const gainUlt = 2 + count * 0.9 + Math.min(6, swipeChainCount - 1) * 1.4;
         ally.ult = Math.min(100, ally.ult + gainUlt);
       }
-      if (turnComboCount >= 3) {
-        turnFreezeSend = Math.min(4, Math.floor(turnComboCount / 2) + (ally.links.extraFreeze || 0));
+      if (swipeChainCount >= 3) {
+        const freezeCalc = Math.min(4, Math.floor(swipeChainCount / 2) + (ally.links.extraFreeze || 0));
+        turnFreezeSend = Math.max(turnFreezeSend, freezeCalc);
       }
 
-      SFX.match(turnComboCount);
-      PuzzleVFX.burstMatch(res.matched, turnComboCount, isFeverActive);
-      showBoardComboPopup(turnComboCount, mult);
-      if (turnComboCount >= 3) {
-        triggerHaptic(Math.min(90, 22 + turnComboCount * 9));
+      SFX.match(swipeChainCount);
+      PuzzleVFX.burstMatch(res.matched, swipeChainCount, isFeverActive);
+      if (swipeChainCount >= 2) {
+        showBoardComboPopup(swipeChainCount, mult);
+      }
+      if (swipeChainCount >= 3) {
+        triggerHaptic(Math.min(90, 22 + swipeChainCount * 9));
       }
       if (res.matched.size >= 6) SFX.specialBomb();
       renderPuzzleBoard(res.matched);
@@ -7263,7 +7272,8 @@
     isMyTurn = true;
     sel = null;
     turnScoreDmg = 0;
-    turnComboCount = 0;
+    swipeChainCount = 0;
+    maxTurnChain = 0;
     turnFreezeSend = 0;
     if (isFeverActive) {
       isFeverActive = false;
@@ -7312,7 +7322,7 @@
     if (!inBattle) return;
 
     document.getElementById('boardLockMask').textContent = `${ally.hero.name.split(' ').pop()}의 일격!`;
-    await animateStrike(true, finalDmg, turnComboCount >= 3 ? `${turnComboCount}연쇄 -${finalDmg}` : `-${finalDmg}`);
+    await animateStrike(true, finalDmg, maxTurnChain >= 3 ? `최고 ${maxTurnChain}연쇄 -${finalDmg}` : `-${finalDmg}`);
     enemy.hp = Math.max(0, enemy.hp - finalDmg);
 
     if (ally.links.regenPct > 0 && ally.hp < ally.maxHp) {
