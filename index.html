@@ -2056,6 +2056,289 @@
     100% { transform: translateX(0%) skewX(0deg) scale(1.0); opacity: 1; }
   }
 
+
+  /* ================= VER 1.66: STAGE FIRST-CLEAR RIBBON & PUYO-STYLE PROGRESSIVE COMBO ================= */
+  .map-first-gem-tag {
+    position: absolute;
+    top: -15px;
+    right: -12px;
+    z-index: 8;
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #dc2626 100%);
+    border: 2px solid #fef08a;
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), 0 0 12px rgba(250, 204, 21, 0.9);
+    animation: gemTagBounce 1.3s ease-in-out infinite;
+    white-space: nowrap;
+  }
+  @keyframes gemTagBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-3px) scale(1.07); }
+  }
+  .map-cleared-stamp {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 78, 59, 0.52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    font-family: 'Cinzel', 'Pretendard', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 900;
+    color: #6ee7b7;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 4px #000;
+    border-radius: 50%;
+  }
+
+  /* Puyo-style Progressive Combo Popup */
+  .combo-puyo-wrap {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 34;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .combo-puyo-img {
+    max-width: 260px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.9));
+  }
+  .combo-puyo-art {
+    font-family: 'Cinzel', 'Pretendard', sans-serif;
+    font-weight: 900;
+    line-height: 0.95;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+  }
+  .combo-tier-2 .combo-puyo-art {
+    font-size: 1.85rem;
+    background: linear-gradient(180deg, #ffffff 0%, #bae6fd 50%, #0284c7 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #0c4a6e) drop-shadow(0 0 10px rgba(56,189,248,0.85));
+    animation: comboPopTier2 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .combo-tier-3 .combo-puyo-art {
+    font-size: 2.25rem;
+    background: linear-gradient(180deg, #ffffff 0%, #fef08a 45%, #f59e0b 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 0 #78350f) drop-shadow(0 0 16px rgba(250,204,21,0.95));
+    animation: comboPopTier3 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .combo-tier-4 .combo-puyo-art {
+    font-size: 2.65rem;
+    background: linear-gradient(180deg, #ffffff 0%, #fed7aa 38%, #f97316 75%, #dc2626 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 0 #450a0a) drop-shadow(0 0 22px rgba(249,115,22,1));
+    animation: comboPopTier4 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .combo-tier-5 .combo-puyo-art {
+    font-size: 3.10rem;
+    background: linear-gradient(90deg, #fde047, #f472b6, #38bdf8, #4ade80, #fde047);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 5px 0 #1e1b4b) drop-shadow(0 0 28px rgba(244,114,182,1)) drop-shadow(0 0 42px rgba(250,204,21,0.95));
+    animation: comboPopTier5 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards, rainbowShift 0.6s linear infinite;
+  }
+  @keyframes rainbowShift {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes comboPopTier2 {
+    0%   { transform: scale(0.4) translateY(12px); opacity: 0; }
+    25%  { transform: scale(1.12) translateY(0); opacity: 1; }
+    80%  { transform: scale(1.0) translateY(-10px); opacity: 1; }
+    100% { transform: scale(0.9) translateY(-24px); opacity: 0; }
+  }
+  @keyframes comboPopTier3 {
+    0%   { transform: scale(0.3) rotate(-6deg); opacity: 0; }
+    22%  { transform: scale(1.24) rotate(4deg); opacity: 1; }
+    38%  { transform: scale(1.08) rotate(-3deg); }
+    55%  { transform: scale(1.14) rotate(2deg); }
+    82%  { transform: scale(1.05) translateY(-12px); opacity: 1; }
+    100% { transform: scale(0.92) translateY(-28px); opacity: 0; }
+  }
+  @keyframes comboPopTier4 {
+    0%   { transform: scale(0.25) rotate(8deg); opacity: 0; }
+    18%  { transform: scale(1.36) rotate(-6deg); opacity: 1; }
+    30%  { transform: scale(1.15) rotate(5deg); }
+    42%  { transform: scale(1.28) rotate(-4deg); }
+    56%  { transform: scale(1.18) rotate(3deg); }
+    82%  { transform: scale(1.10) translateY(-14px); opacity: 1; }
+    100% { transform: scale(0.95) translateY(-32px); opacity: 0; }
+  }
+  @keyframes comboPopTier5 {
+    0%   { transform: scale(0.2) rotate(-10deg); opacity: 0; }
+    16%  { transform: scale(1.48) rotate(7deg); opacity: 1; }
+    26%  { transform: scale(1.22) rotate(-7deg); }
+    36%  { transform: scale(1.42) rotate(6deg); }
+    46%  { transform: scale(1.24) rotate(-5deg); }
+    58%  { transform: scale(1.34) rotate(4deg); }
+    84%  { transform: scale(1.18) translateY(-16px); opacity: 1; }
+    100% { transform: scale(1.0) translateY(-36px); opacity: 0; }
+  }
+  .combo-puyo-mult {
+    margin-top: 2px;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: rgba(9, 13, 24, 0.88);
+    border: 1.5px solid #fde047;
+    color: #fef08a;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.85);
+  }
+
+
+  /* ================= VER 1.67: 7-COMBO MYTHIC FEVER TIME & PUYO POP GRAPHICS ================= */
+  .fever-gauge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(90deg, #131726, #1e1b4b, #131726);
+    border: 1.5px solid #475569;
+    border-radius: 99px;
+    padding: 3px 9px;
+    transition: all 0.25s ease;
+  }
+  .fever-gauge-wrap.is-fever {
+    border-color: #fde047;
+    background: linear-gradient(90deg, #701a75, #b45309, #0369a1);
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.85), 0 0 32px rgba(244, 114, 182, 0.65);
+    animation: feverBarPulse 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes feverBarPulse {
+    0%   { transform: scale(1); }
+    100% { transform: scale(1.02); }
+  }
+  .fever-lbl {
+    font-family: 'Cinzel', 'Pretendard', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 900;
+    color: #fde047;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .fever-track {
+    flex: 1;
+    height: 9px;
+    background: #070910;
+    border: 1px solid #64748b;
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+  }
+  .fever-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #4ade80, #facc15, #f97316, #ec4899);
+    background-size: 200% auto;
+    transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fever-gauge-wrap.is-fever .fever-fill {
+    width: 100% !important;
+    animation: rainbowShift 0.5s linear infinite;
+  }
+  .fever-mult-pill {
+    font-size: 0.64rem;
+    font-weight: 900;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: #0f172a;
+    border: 1px solid #64748b;
+    color: #94a3b8;
+    white-space: nowrap;
+  }
+  .fever-gauge-wrap.is-fever .fever-mult-pill {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 0 0 10px #fde047;
+  }
+
+  /* Board Fever Glow & Tile Awakening */
+  .puzzle-grid.fever-board-active {
+    border-color: #fde047 !important;
+    box-shadow: inset 0 0 28px rgba(250, 204, 21, 0.38), 0 0 28px rgba(250, 204, 21, 0.75), 0 0 48px rgba(244, 114, 182, 0.55) !important;
+  }
+  .puzzle-grid.fever-board-active .tile {
+    border-color: rgba(253, 224, 71, 0.65);
+    box-shadow: inset 0 0 8px rgba(253, 224, 71, 0.35), 0 0 6px rgba(250, 204, 21, 0.4);
+  }
+  .fever-x3-badge {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    background: linear-gradient(135deg, #fde047, #f97316);
+    border: 1.5px solid #fff;
+    color: #1c1917;
+    font-size: 0.52rem;
+    font-weight: 900;
+    padding: 0 4px;
+    border-radius: 6px;
+    z-index: 6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.85);
+  }
+  .fever-banner-overlay {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 38;
+    pointer-events: none;
+    text-align: center;
+    animation: feverMegaPop 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .fever-banner-overlay img {
+    width: 295px;
+    max-width: 86vw;
+    height: auto;
+    filter: drop-shadow(0 6px 22px rgba(0,0,0,0.95)) drop-shadow(0 0 24px rgba(250,204,21,0.9));
+  }
+  @keyframes feverMegaPop {
+    0%   { transform: translate(-50%, -50%) scale(0.2) rotate(-8deg); opacity: 0; }
+    18%  { transform: translate(-50%, -50%) scale(1.22) rotate(4deg); opacity: 1; }
+    32%  { transform: translate(-50%, -50%) scale(1.04) rotate(-3deg); }
+    46%  { transform: translate(-50%, -50%) scale(1.12) rotate(2deg); }
+    82%  { transform: translate(-50%, -54%) scale(1.06) rotate(0deg); opacity: 1; }
+    100% { transform: translate(-50%, -68%) scale(0.95); opacity: 0; }
+  }
+
+
+  /* ================= VER 1.68: 3D GLASS ELEMENTAL ORBS & NANO BANANA POP BANNERS ================= */
+  .orb-tile-img {
+    width: 96%;
+    height: 96%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.78));
+    transition: transform 0.14s ease;
+  }
+  .puzzle-grid.fever-board-active .orb-tile-img {
+    filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.85)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+  }
+  .combo-puyo-img {
+    width: 275px !important;
+    max-width: 82vw !important;
+    height: auto !important;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 16px rgba(250, 204, 21, 0.55));
+  }
+
 </style>
 </head>
 <body>
@@ -2074,7 +2357,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.65 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.68 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -2323,6 +2606,11 @@
         <span id="txtTurnClock" style="color:#38bdf8;">10.0s</span>
       </div>
       <div class="timer-track"><div class="timer-fill" id="barTurnTimer"></div></div>
+      <div class="fever-gauge-wrap" id="feverGaugeWrap">
+        <span class="fever-lbl" id="txtFeverLabel">FEVER GAUGE (0/7)</span>
+        <div class="fever-track"><div class="fever-fill" id="barFeverFill"></div></div>
+        <span class="fever-mult-pill" id="txtFeverMult">x1.0</span>
+      </div>
       <div class="skill-action-row">
         <button class="ult-trigger" id="btnCastUlt">
           <span id="txtUltTitle">STRIKE SHOT 충전 중</span>
@@ -2589,18 +2877,108 @@
     okBtn.onclick = () => { cleanup(); onConfirm(); };
   }
 
-  function showBoardComboPopup(combo) {
+  // Cute Puyo-style Combo Voice Announcer (3+ combos, escalating pitch & urgency)
+  const comboVoiceBlobCache = {};
+  (async function preloadComboVoices() {
+    for (let c = 3; c <= 10; c++) {
+      const p = `Audio/combo_${c}.mp3`;
+      try {
+        const res = await fetch(p);
+        if (res.ok) {
+          const b = await res.blob();
+          if (b && b.size > 100) comboVoiceBlobCache[c] = URL.createObjectURL(b);
+        }
+      } catch (_) {}
+    }
+  })();
+
+  function speakCutePuyoCombo(combo) {
+    if (combo < 3 || document.hidden) return;
+    if (typeof SFX !== 'undefined' && SFX.isMuted && SFX.isMuted()) return;
+
+    // 1) Try custom cute voice MP3 first (Audio/combo_3.mp3 ~ combo_10.mp3)
+    const clipIdx = Math.min(10, combo);
+    const cachedUrl = comboVoiceBlobCache[clipIdx];
+    if (cachedUrl) {
+      try {
+        const a = new Audio(cachedUrl);
+        a.volume = 1.0;
+        a.playbackRate = Math.min(1.25, 1.0 + (combo - 3) * 0.035);
+        a.play().catch(() => {});
+        return;
+      } catch (_) {}
+    }
+
+    // 2) Built-in Cute High-Pitch Japanese/Korean Arcade Voice via Web Speech API (Puyo-Puyo style!)
+    try {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const phrases = {
+          3: '쓰리 콤보!',
+          4: '포 콤보!',
+          5: '파이브 콤보!!',
+          6: '식스 콤보!!',
+          7: '세븐 콤보!!',
+          8: '에잇 콤보!!',
+          9: '나인 콤보!!',
+          10: '텐 콤보!!'
+        };
+        const text = phrases[combo] || `${combo} 콤보!!`;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ko-KR';
+        // Cute high-pitched energetic anime voice + increasing speed for urgency!
+        utter.pitch = Math.min(1.95, 1.48 + (combo - 3) * 0.07);
+        utter.rate  = Math.min(1.58, 1.18 + (combo - 3) * 0.06);
+        utter.volume = 1.0;
+        const voices = window.speechSynthesis.getVoices();
+        const koFemale = voices.find(v => v.lang && v.lang.includes('ko') && (v.name.includes('Female') || v.name.includes('여성') || v.name.includes('Heami') || v.name.includes('SunHi') || v.name.includes('Yuna')));
+        if (koFemale) utter.voice = koFemale;
+        window.speechSynthesis.speak(utter);
+      }
+    } catch (_) {}
+  }
+
+  function showBoardComboPopup(combo, mult = 1.0) {
     if (combo < 2) return;
     const gridEl = document.getElementById('puzzleGrid');
     if (!gridEl) return;
-    const old = gridEl.querySelector('.combo-popup-banner');
+    const old = gridEl.querySelector('.combo-puyo-wrap');
     if (old) old.remove();
-    const banner = document.createElement('div');
-    banner.className = 'combo-popup-banner';
-    const subLabel = combo >= 7 ? 'MYTHIC CHAIN!!' : (combo >= 5 ? 'EXCELLENT!' : (combo >= 3 ? 'GREAT CHAIN!' : 'COMBO!'));
-    banner.innerHTML = `<div class="combo-popup-num">${combo} COMBO</div><div class="combo-popup-sub">${subLabel}</div>`;
-    gridEl.appendChild(banner);
-    setTimeout(() => banner.remove(), 1180);
+
+    if (combo >= 3) {
+      speakCutePuyoCombo(combo);
+    }
+
+    const tierCls = combo >= 5 ? 'combo-tier-5' : (combo === 4 ? 'combo-tier-4' : (combo === 3 ? 'combo-tier-3' : 'combo-tier-2'));
+    const imgIndex = Math.min(7, combo);
+    const customImgPath = `images/combo_${imgIndex}.png`;
+    const subTag = combo >= 6 ? 'FEVER CHAIN!!' : (combo === 5 ? 'SUPER COMBO!' : (combo === 4 ? 'GREAT CHAIN!' : (combo === 3 ? 'CHAIN UP!' : 'COMBO')));
+
+    const wrap = document.createElement('div');
+    wrap.className = `combo-puyo-wrap ${tierCls}`;
+    wrap.innerHTML = `
+      <img src="${customImgPath}" class="combo-puyo-img"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" alt="" />
+      <div class="combo-puyo-art" style="display:${combo >= 3 ? 'block' : 'block'};">
+        ${combo} COMBO!
+      </div>
+      <div class="combo-puyo-mult">${subTag} · 배율 x${mult.toFixed(2)}</div>
+    `;
+    // If custom combo image loads successfully, hide text fallback so custom art shines!
+    const imgEl = wrap.querySelector('img');
+    const txtEl = wrap.querySelector('.combo-puyo-art');
+    txtEl.style.display = 'none';
+    imgEl.onload = () => {
+      imgEl.style.display = 'block';
+      txtEl.style.display = 'none';
+    };
+    imgEl.onerror = () => {
+      imgEl.style.display = 'none';
+      txtEl.style.display = 'block';
+    };
+
+    gridEl.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 1260);
   }
 
   // =========================================================================
@@ -2874,13 +3252,14 @@
         startBtn.style.display = 'none';
       }
 
-      // 2) Comprehensive list of ALL real game assets (UI, Maps, 21 Sprites, SSR Transcend Sprites, Cut-ins, BGMs, SFX, 22 Voices)
       const uiImages = [
         'images/arena_bg.png', 'images/gacha_altar.png', 'images/card_back.png',
         'images/victory_crest.png', 'images/rune_dice.png',
         'images/ico_gold.png', 'images/ico_gem.png', 'images/ico_stam.png',
         'images/ico_sword.png', 'images/ico_flame.png', 'images/ico_target.png',
         'images/ico_ticket.png', 'images/ico_stone.png', 'images/ico_crown.png',
+        'images/orb_fire.png', 'images/orb_ice.png', 'images/orb_leaf.png', 'images/orb_bolt.png', 'images/orb_dark.png',
+        'images/combo_2.png', 'images/combo_3.png', 'images/combo_4.png', 'images/combo_5.png', 'images/combo_6.png', 'images/combo_7.png', 'images/fever_banner.png',
         'images/map_ch1.png?v=38', 'images/map_ch2.png?v=38', 'images/map_ch3.png?v=38',
         'images/map_ch4.png?v=38', 'images/map_ch5.png?v=38'
       ];
@@ -2908,13 +3287,11 @@
       const totalItems = uiImages.length + heroImageTasks.length + 15 + voiceTasks.length;
       let doneItems = 0;
 
-      // Smooth visual progress updater combining real asset completion + minimum showcase pacing
       let realAssetFraction = 0;
       let visualPct = 0;
       const smoothBarTimer = setInterval(() => {
         const elapsed = Date.now() - startTimeMs;
         const timeFraction = Math.min(1, elapsed / MIN_SHOWCASE_DURATION_MS);
-        // Progress moves at the slower of real asset download and showcase timer so it never stalls at 99% awkwardly
         const targetPct = Math.min(99, Math.floor(Math.min(realAssetFraction, timeFraction) * 100));
         if (targetPct > visualPct) {
           visualPct = targetPct;
@@ -2930,26 +3307,22 @@
         if (detailEl) detailEl.textContent = `${itemDetail} (${doneItems}/${totalItems})`;
       }
 
-      // Step A: Preload UI & Map Backgrounds
       for (const src of uiImages) {
         await preloadSingleImage(src);
         recordAssetStep('1/3 · UI 및 월드맵 리소스 다운로드 중...', src.split('/').pop().split('?')[0]);
       }
 
-      // Step B: Preload All Hero Sprites, USR Transcend Arts & Strike Shot Cut-ins
       for (const item of heroImageTasks) {
         await preloadSingleImage(item.src);
         recordAssetStep('2/3 · 영웅 일러스트 & 필살기 컷인 검증 중...', item.label);
       }
 
-      // Step C: Preload BGM & SFX Audio Buffers
       if (SFX && SFX.preloadAllAudioAssets) {
         await SFX.preloadAllAudioAssets(async (audioLabel) => {
           recordAssetStep('3/3 · 배경음 · 효과음 · 보이스 사전 다운로드 중...', audioLabel);
         });
       }
 
-      // Step D: Preload All 22 Character MP3 Voice Files into Blob Cache
       for (const vt of voiceTasks) {
         if (GameVoice && GameVoice.preloadVoiceFile) {
           await GameVoice.preloadVoiceFile(vt.path);
@@ -2957,7 +3330,6 @@
         recordAssetStep('3/3 · 배경음 · 효과음 · 보이스 사전 다운로드 중...', vt.label);
       }
 
-      // Ensure at least MIN_SHOWCASE_DURATION_MS has elapsed so user enjoys the full opening sequence
       const remainingWait = MIN_SHOWCASE_DURATION_MS - (Date.now() - startTimeMs);
       if (remainingWait > 0) {
         if (statusEl) statusEl.textContent = '최종 리소스 무결성 및 셰이더 최적화 중...';
@@ -2967,7 +3339,6 @@
 
       clearInterval(smoothBarTimer);
 
-      // 3) Data verification finished! Show bottom entry button ONLY
       loadingFinished = true;
       if (pctEl) pctEl.textContent = '100%';
       if (barEl) barEl.style.width = '100%';
@@ -2979,104 +3350,6 @@
       if (detailEl) {
         detailEl.style.color = '#fef08a';
         detailEl.textContent = '오프닝 감상 후 아래 [TOUCH TO START] 버튼을 눌러 입장하세요';
-      }
-
-      if (startBtn) {
-        startBtn.innerHTML = `<img src="images/ico_sword.png" class="rpg-ico" alt="" /> TOUCH TO START (로비 입장)`;
-        startBtn.classList.remove('hidden', 'connect-mode');
-        startBtn.classList.add('ready-pulse');
-        startBtn.style.display = 'block';
-        startBtn.onclick = (e) => {
-          if (e) e.stopPropagation();
-          if (loadingFinished) enterLobby();
-        };
-      }
-    }
-
-    try { SFX.setBgm('title'); } catch (_) {}
-      try { SFX.gachaCharge(); } catch (_) {}
-      startLoopingShowcaseAnimation();
-
-      if (startBtn) {
-        startBtn.classList.add('hidden');
-        startBtn.style.display = 'none';
-      }
-
-      // 2) Real asset verification & caching
-      const uiImages = [
-        'images/arena_bg.png', 'images/gacha_altar.png', 'images/card_back.png',
-        'images/victory_crest.png', 'images/rune_dice.png',
-        'images/ico_gold.png', 'images/ico_gem.png', 'images/ico_stam.png',
-        'images/ico_sword.png', 'images/ico_flame.png', 'images/ico_target.png',
-        'images/ico_ticket.png', 'images/ico_stone.png', 'images/ico_crown.png',
-        'images/map_ch1.png?v=38', 'images/map_ch2.png?v=38', 'images/map_ch3.png?v=38',
-        'images/map_ch4.png?v=38', 'images/map_ch5.png?v=38'
-      ];
-
-      const heroImageTasks = [];
-      HEROES.forEach(h => {
-        heroImageTasks.push({ label: `일러스트: ${h.name}`, src: `images/${h.id}_sprite.png` });
-        if (h.cutinFrames === 2) {
-          heroImageTasks.push({ label: `필살기 컷인 1: ${h.name}`, src: `images/${h.id}_cutin_1.png` });
-          heroImageTasks.push({ label: `필살기 컷인 2: ${h.name}`, src: `images/${h.id}_cutin_2.png` });
-        } else if (h.cutinFrames === 1) {
-          heroImageTasks.push({ label: `필살기 컷인: ${h.name}`, src: `images/${h.id}_cutin.png` });
-        }
-      });
-
-      const voiceTasks = [];
-      VOICED_HERO_IDS.forEach(vid => {
-        voiceTasks.push({ label: `필살기 보이스: voice_${vid}.mp3`, path: `Audio/voice_${vid}.mp3` });
-        voiceTasks.push({ label: `보관함 보이스: voice_${vid}_lobby.mp3`, path: `Audio/voice_${vid}_lobby.mp3` });
-      });
-
-      const totalItems = uiImages.length + heroImageTasks.length + 15 + voiceTasks.length;
-      let doneItems = 0;
-
-      function updateProgress(phaseTitle, itemDetail) {
-        doneItems = Math.min(totalItems, doneItems + 1);
-        const pct = Math.min(99, Math.round((doneItems / totalItems) * 100));
-        if (pctEl) pctEl.textContent = `${pct}%`;
-        if (barEl) barEl.style.width = `${pct}%`;
-        if (statusEl) statusEl.textContent = phaseTitle;
-        if (detailEl) detailEl.textContent = `${itemDetail} (${doneItems}/${totalItems})`;
-      }
-
-      for (const src of uiImages) {
-        await preloadSingleImage(src);
-        updateProgress('1/3 · UI 및 월드맵 리소스 검증 중...', src.split('/').pop().split('?')[0]);
-      }
-
-      for (const item of heroImageTasks) {
-        await preloadSingleImage(item.src);
-        updateProgress('2/3 · 영웅 일러스트 & 필살기 컷인 로딩 중...', item.label);
-      }
-
-      if (SFX && SFX.preloadAllAudioAssets) {
-        await SFX.preloadAllAudioAssets(async (audioLabel) => {
-          updateProgress('3/3 · 배경음 · 효과음 · 보이스 사전 로딩 중...', audioLabel);
-        });
-      }
-
-      for (const vt of voiceTasks) {
-        if (GameVoice && GameVoice.preloadVoiceFile) {
-          await GameVoice.preloadVoiceFile(vt.path);
-        }
-        updateProgress('3/3 · 배경음 · 효과음 · 보이스 사전 로딩 중...', vt.label);
-      }
-
-      // 3) Data verification finished! Show bottom entry button ONLY (empty taps won't skip the animation)
-      loadingFinished = true;
-      if (pctEl) pctEl.textContent = '100%';
-      if (barEl) barEl.style.width = '100%';
-      if (readyBadgeWrap) readyBadgeWrap.classList.remove('hidden');
-      if (statusEl) {
-        statusEl.style.color = '#4ade80';
-        statusEl.textContent = '데이터 확인 완료!';
-      }
-      if (detailEl) {
-        detailEl.style.color = '#fef08a';
-        detailEl.textContent = '영웅 오프닝 감상 후 아래 [GAME START] 버튼을 터치해 입장하세요';
       }
 
       if (startBtn) {
@@ -3823,6 +4096,10 @@
   (function preloadAllImages() {
     const altarImg = new Image();
     altarImg.src = 'images/gacha_altar.png';
+    ['orb_fire.png','orb_ice.png','orb_leaf.png','orb_bolt.png','orb_dark.png',
+     'combo_2.png','combo_3.png','combo_4.png','combo_5.png','combo_6.png','combo_7.png','fever_banner.png'].forEach(fn => {
+      const im = new Image(); im.src = 'images/' + fn;
+    });
 
     HEROES.forEach(h => {
       const imgSp = new Image();
@@ -3887,52 +4164,20 @@
   };
 
   function renderCuteBlockSVG(type) {
-    const p = PUYO_PALETTE[type] || PUYO_PALETTE.fire;
-    const gid = 'pj_' + type;
-
-    let faceSVG = '';
-    if (p.expr === 'wink') {
-      faceSVG = `
-        <circle cx="24" cy="36" r="3.4" fill="#1e1b18"/><circle cx="22.8" cy="34.6" r="1.3" fill="#fff"/>
-        <path d="M36 36 Q40 32 44 36" fill="none" stroke="#1e1b18" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M28 43 Q32 47 36 43" fill="none" stroke="#1e1b18" stroke-width="2.2" stroke-linecap="round"/>
-      `;
-    } else if (p.expr === 'grin') {
-      faceSVG = `
-        <circle cx="24" cy="36" r="3.4" fill="#1e1b18"/><circle cx="22.8" cy="34.6" r="1.3" fill="#fff"/>
-        <circle cx="40" cy="36" r="3.4" fill="#1e1b18"/><circle cx="38.8" cy="34.6" r="1.3" fill="#fff"/>
-        <path d="M27 42 Q32 49 37 42 Z" fill="#fff" stroke="#1e1b18" stroke-width="1.8" stroke-linejoin="round"/>
-      `;
-    } else if (p.expr === 'smirk') {
-      faceSVG = `
-        <circle cx="24" cy="36" r="3.4" fill="#1e1b18"/><circle cx="22.8" cy="34.6" r="1.3" fill="#fff"/>
-        <circle cx="40" cy="36" r="3.4" fill="#1e1b18"/><circle cx="38.8" cy="34.6" r="1.3" fill="#fff"/>
-        <path d="M28 44 Q33 46 37 42" fill="none" stroke="#1e1b18" stroke-width="2.2" stroke-linecap="round"/>
-      `;
-    } else {
-      faceSVG = `
-        <circle cx="24" cy="36" r="3.5" fill="#1e1b18"/><circle cx="22.8" cy="34.6" r="1.4" fill="#fff"/>
-        <circle cx="40" cy="36" r="3.5" fill="#1e1b18"/><circle cx="38.8" cy="34.6" r="1.4" fill="#fff"/>
-        <path d="M28 42 Q32 47 36 42" fill="none" stroke="#1e1b18" stroke-width="2.3" stroke-linecap="round"/>
-      `;
-    }
-
-    return `<svg width="100%" height="100%" viewBox="0 0 64 64">
-      <defs>
-        <radialGradient id="${gid}" cx="38%" cy="28%" r="68%">
-          <stop offset="0%" stop-color="${p.top}"/>
-          <stop offset="48%" stop-color="${p.mid}"/>
-          <stop offset="100%" stop-color="${p.bot}"/>
-        </radialGradient>
-      </defs>
-      <path d="M32 7 C43 7, 55 21, 55 37 C55 50, 45 58, 32 58 C19 58, 9 50, 9 37 C9 21, 21 7, 32 7 Z"
-        fill="url(#${gid})" stroke="${p.stroke}" stroke-width="3" stroke-linejoin="round"/>
-      <ellipse cx="22" cy="19" rx="7" ry="4" transform="rotate(-28 22 19)" fill="#ffffff" opacity="0.72"/>
-      <circle cx="16" cy="26" r="2.2" fill="#ffffff" opacity="0.55"/>
-      <ellipse cx="18" cy="41" rx="3.5" ry="2" fill="${p.cheek}" opacity="0.75"/>
-      <ellipse cx="46" cy="41" rx="3.5" ry="2" fill="${p.cheek}" opacity="0.75"/>
-      ${faceSVG}
-    </svg>`;
+    const validTypes = ['fire', 'ice', 'leaf', 'bolt', 'dark'];
+    const t = validTypes.includes(type) ? type : 'fire';
+    const p = PUYO_PALETTE[t] || PUYO_PALETTE.fire;
+    const gid = 'pj_' + t;
+    const fallbackSvg = encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+        <defs><radialGradient id="${gid}" cx="35%" cy="28%" r="68%">
+          <stop offset="0%" stop-color="${p.top}"/><stop offset="52%" stop-color="${p.mid}"/><stop offset="100%" stop-color="${p.bot}"/>
+        </radialGradient></defs>
+        <circle cx="32" cy="32" r="27" fill="url(#${gid})" stroke="${p.stroke}" stroke-width="2.5"/>
+        <ellipse cx="22" cy="18" rx="8" ry="4.5" transform="rotate(-28 22 18)" fill="#fff" opacity="0.72"/>
+      </svg>`
+    );
+    return `<img src="images/orb_${t}.png" class="orb-tile-img" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';" alt="" />`;
   }
 
   // =========================================================================
@@ -4843,20 +5088,17 @@
         <div class="map-node-row" style="justify-content:flex-start; padding-left:${leftPct}%;">
           <div class="map-node-btn ${cleared ? 'cleared' : ''} ${isCurrent ? 'current' : ''} ${st.isBoss ? 'boss' : ''} ${!unlocked ? 'locked' : ''}"
             onclick="${unlocked ? `startSingleStage(${st.stageNo})` : `toast('이전 스테이지를 먼저 클리어하세요!')`}">
-            ${st.isBoss ? `<div class="map-boss-crown">${ICO.crown} BOSS</div>` : (isCurrent ? `<div class="map-here-tag">${ICO.sword} 도전</div>` : '')}
+            ${!cleared ? `<div class="map-first-gem-tag">${ICO.gem} 첫클 +${st.gems}</div>` : ''}
+            ${st.isBoss ? `<div class="map-boss-crown" style="${!cleared ? 'top:-24px;' : ''}">${ICO.crown} BOSS</div>` : (isCurrent ? `<div class="map-here-tag" style="${!cleared ? 'top:-24px;' : ''}">${ICO.sword} 도전</div>` : '')}
             <div class="map-circle">
               ${renderCharacterArtSVG(bossHero, st.isBoss ? 66 : 52, true)}
+              ${cleared ? `<div class="map-cleared-stamp">CLEAR</div>` : ''}
             </div>
             <div class="map-stage-pill">
               ${cleared ? ICO.check + ' ' : (!unlocked ? ICO.lock + ' ' : '')}ST.${st.stageNo}
             </div>
-            ${cleared
-              ? `<div class="stage-reward-badge claimed">${ICO.check} 첫클 보상 완료</div>`
-              : (unlocked
-                  ? `<div class="stage-reward-badge unclaimed">${ICO.gem} 첫클 +${st.gems} 획득가능!</div>`
-                  : `<div class="stage-reward-badge locked-rew">${ICO.gem} 첫클 +${st.gems}</div>`)}
-            <div style="font-size:0.58rem; color:#cbd5e1; font-weight:800; margin-top:2px; background:rgba(9,11,16,0.72); padding:1px 6px; border-radius:5px;">
-              행동력 ${st.stamCost}
+            <div style="font-size:0.58rem; color:${cleared ? '#6ee7b7' : '#fde047'}; font-weight:800; margin-top:2px; background:rgba(9,11,16,0.82); padding:1px 6px; border-radius:5px; border:1px solid ${cleared ? 'rgba(16,185,129,0.4)' : 'rgba(250,204,21,0.45)'};">
+              ${cleared ? '보상 수령완료' : `미수령 · 행동력 ${st.stamCost}`}
             </div>
           </div>
         </div>
@@ -5931,6 +6173,57 @@
   let turnScoreDmg = 0;
   let turnComboCount = 0;
   let turnFreezeSend = 0;
+  let feverChainCharge = 0;
+  let isFeverActive = false;
+
+  function updateFeverHUD() {
+    const wrap = document.getElementById('feverGaugeWrap');
+    const lbl = document.getElementById('txtFeverLabel');
+    const fill = document.getElementById('barFeverFill');
+    const multEl = document.getElementById('txtFeverMult');
+    const gridEl = document.getElementById('puzzleGrid');
+    if (!wrap) return;
+
+    if (isFeverActive) {
+      wrap.classList.add('is-fever');
+      if (lbl) lbl.textContent = 'MYTHIC FEVER ACTIVE!!';
+      if (fill) fill.style.width = '100%';
+      if (multEl) multEl.textContent = 'x3 FEVER!';
+      if (gridEl) gridEl.classList.add('fever-board-active');
+    } else {
+      wrap.classList.remove('is-fever');
+      const capped = Math.min(7, feverChainCharge);
+      if (lbl) lbl.textContent = `FEVER GAUGE (${capped}/7)`;
+      if (fill) fill.style.width = `${Math.round((capped / 7) * 100)}%`;
+      if (multEl) multEl.textContent = capped >= 5 ? 'x2 임박!' : 'NORMAL';
+      if (gridEl) gridEl.classList.remove('fever-board-active');
+    }
+  }
+
+  function triggerMythicFeverMode() {
+    if (isFeverActive) return;
+    isFeverActive = true;
+    // Bonus +3.0 seconds added to current puzzle turn when Fever triggers!
+    turnTimeLeft = Math.min(13.0, turnTimeLeft + 3.0);
+    updateFeverHUD();
+    renderPuzzleBoard();
+
+    SFX.ult();
+    triggerHaptic([80, 40, 140]);
+    triggerFullAppShake(true, false);
+
+    const battleEl = document.getElementById('battleScreen');
+    if (battleEl) {
+      const oldFv = battleEl.querySelector('.fever-banner-overlay');
+      if (oldFv) oldFv.remove();
+      const ov = document.createElement('div');
+      ov.className = 'fever-banner-overlay';
+      ov.innerHTML = `<img src="images/fever_banner.png" alt="7 COMBO FEVER!" />`;
+      battleEl.appendChild(ov);
+      setTimeout(() => ov.remove(), 1480);
+    }
+    toast('7 COMBO 달성! MYTHIC FEVER 발동 (데미지 x3 배율 & 시간 +3초)!');
+  }
 
   let ally = { hero: null, hp: 2500, maxHp: 2500, atk: 120, ult: 0, links: null };
   let enemy = { hero: null, name: '', hp: 2500, maxHp: 2500, atk: 120, ult: 0 };
@@ -5980,8 +6273,9 @@
         else if (cell.special === 'bomb') { spCls = 'sp-bomb'; spBadge = `<span class="sp-tag">${ICO.bomb}</span>`; }
         else if (cell.special === 'nova') { spCls = 'sp-nova'; spBadge = `<span class="sp-tag">${ICO.nova}</span>`; }
 
+        const fvBadge = (isFeverActive && (r + c) % 3 === 0) ? `<span class="fever-x3-badge">x3</span>` : '';
         html += `<div class="tile ${spCls} ${dropCls} ${isSel ? 'sel' : ''} ${isPop ? 'pop' : ''} ${cell.frozen ? 'frozen' : ''}"
-          data-r="${r}" data-c="${c}">${renderCuteBlockSVG(cell.type)}${spBadge}</div>`;
+          data-r="${r}" data-c="${c}">${fvBadge}${renderCuteBlockSVG(cell.type)}${spBadge}</div>`;
       }
     }
     el.innerHTML = html;
@@ -6344,8 +6638,18 @@
     while (res.matched.size > 0 && inBattle && isMyTurn) {
       turnComboCount++;
       const count = res.matched.size;
-      const comboStep = 0.28 * (1 + (ally.links.comboBonus || 0));
-      const mult = 1 + (turnComboCount - 1) * comboStep;
+      feverChainCharge = Math.min(7, feverChainCharge + 1);
+      if (feverChainCharge >= 7 && !isFeverActive) {
+        triggerMythicFeverMode();
+      } else {
+        updateFeverHUD();
+      }
+
+      // Progressive Puyo-style Chain Multiplier + x3 Fever Boost!
+      const chainScale = 1 + (ally.links.comboBonus || 0);
+      const c = turnComboCount - 1;
+      const baseChainMult = 1 + (c * 0.28 + c * c * 0.075) * chainScale;
+      const mult = +(baseChainMult * (isFeverActive ? 1.65 : 1.0)).toFixed(2);
 
       let elemMult = 1.0;
       if (res.matchedColors && res.matchedColors.length > 0) {
@@ -6356,7 +6660,7 @@
       const addDmg = Math.round(ally.atk * (0.16 + count * 0.065) * mult * elemMult);
       turnScoreDmg += addDmg;
       if (ally.hero.hasUlt) {
-        const gainUlt = 2 + count * 0.9 + Math.min(4, turnComboCount - 1) * 1.0;
+        const gainUlt = 2 + count * 0.9 + Math.min(5, turnComboCount - 1) * 1.15;
         ally.ult = Math.min(100, ally.ult + gainUlt);
       }
       if (turnComboCount >= 3) {
@@ -6364,7 +6668,10 @@
       }
 
       SFX.match(turnComboCount);
-      showBoardComboPopup(turnComboCount);
+      showBoardComboPopup(turnComboCount, mult);
+      if (turnComboCount >= 3) {
+        triggerHaptic(Math.min(90, 22 + turnComboCount * 9));
+      }
       if (res.matched.size >= 6) SFX.specialBomb();
       renderPuzzleBoard(res.matched);
       updateTurnHUD();
@@ -6408,6 +6715,9 @@
     isMulti = ctx.mode === 'multi';
 
     const build = getSquadBuild();
+    feverChainCharge = 0;
+    isFeverActive = false;
+    updateFeverHUD();
     ally = {
       hero: build.main,
       hp: build.totalHp,
@@ -6500,6 +6810,11 @@
     turnScoreDmg = 0;
     turnComboCount = 0;
     turnFreezeSend = 0;
+    if (isFeverActive) {
+      isFeverActive = false;
+      feverChainCharge = 0;
+    }
+    updateFeverHUD();
     const totalSec = +(BASE_TURN_SEC + (ally.links.extraTime || 0)).toFixed(1);
     turnTimeLeft = totalSec;
 
