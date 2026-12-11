@@ -515,10 +515,25 @@
   .gacha-flip-inner {
     position: relative; width: 100%; height: 100%; min-height: 212px;
     transform-style: preserve-3d;
-    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-transform-style: preserve-3d;
+    transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .gacha-flip-slot.is-flipped .gacha-flip-inner {
+  .gacha-flip-slot.is-flipped .gacha-flip-inner,
+  .gacha-mini-slot.is-flipped .gacha-mini-inner {
     transform: rotateY(180deg);
+  }
+  .gacha-flip-slot.is-flipped .gacha-face-back,
+  .gacha-mini-slot.is-flipped .gacha-face-back {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.16s ease 0.18s, visibility 0s linear 0.34s;
+  }
+  .gacha-flip-slot.is-flipped .gacha-face-front,
+  .gacha-mini-slot.is-flipped .gacha-face-front {
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 6 !important;
   }
   .gacha-flip-slot.seal-shaking {
     animation: sealQuake 0.34s linear;
@@ -563,8 +578,8 @@
     animation: srSealPulse 1.5s ease-in-out infinite alternate;
   }
   @keyframes srSealPulse {
-    0% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(250, 204, 21, 0.25); transform: translateY(0); }
-    100% { box-shadow: 0 0 28px rgba(250, 204, 21, 0.95), 0 0 42px rgba(245, 158, 11, 0.55), inset 0 0 24px rgba(254, 240, 138, 0.48); transform: translateY(-2px); }
+    0% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(250, 204, 21, 0.25); }
+    100% { box-shadow: 0 0 28px rgba(250, 204, 21, 0.95), 0 0 42px rgba(245, 158, 11, 0.55), inset 0 0 24px rgba(254, 240, 138, 0.48); }
   }
   .gacha-face-back.back-SSR {
     border: 3px solid #fff;
@@ -575,15 +590,15 @@
     content: ''; position: absolute; inset: -40%;
     background: conic-gradient(from 0deg, rgba(244,114,182,0.0), rgba(250,204,21,0.42), rgba(56,189,248,0.42), rgba(192,132,252,0.45), rgba(244,114,182,0.0));
     animation: prismSweepSpin 2.6s linear infinite;
-    pointer-events: none; mix-blend-mode: screen;
+    pointer-events: none;
   }
   @keyframes prismSweepSpin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
   }
   @keyframes ssrSealPrism {
-    0% { box-shadow: 0 0 22px rgba(244, 114, 182, 0.85), 0 0 36px rgba(250, 204, 21, 0.65); transform: translateY(0) scale(1); }
-    100% { box-shadow: 0 0 34px rgba(56, 189, 248, 0.98), 0 0 56px rgba(244, 114, 182, 0.92), 0 0 72px rgba(250, 204, 21, 0.75); transform: translateY(-3px) scale(1.02); }
+    0% { box-shadow: 0 0 22px rgba(244, 114, 182, 0.85), 0 0 36px rgba(250, 204, 21, 0.65); }
+    100% { box-shadow: 0 0 34px rgba(56, 189, 248, 0.98), 0 0 56px rgba(244, 114, 182, 0.92), 0 0 72px rgba(250, 204, 21, 0.75); }
   }
 
   .seal-crest-ring {
@@ -995,16 +1010,96 @@
   }
   .tile.pop { animation: popOut 0.38s ease-out forwards; }
   @keyframes popOut { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.15); opacity: 0; } }
+
+  /* ================= VER 1.79: 5 ELEMENTAL BOARD DEBUFFS (ICE / DARK / STONE / BURN / SHOCK) ================= */
+  .tile.frozen {
+    cursor: not-allowed !important;
+  }
   .tile.frozen::after {
-    content: ''; position: absolute; inset: -1px;
+    content: '❄'; position: absolute; inset: -1px;
+    display: flex; align-items: flex-end; justify-content: flex-end;
+    padding: 1px 3px; font-size: 0.68rem; color: #e0f2fe; text-shadow: 0 1px 3px #000;
     background:
-      linear-gradient(135deg, rgba(224, 242, 254, 0.74) 0%, rgba(56, 189, 248, 0.34) 45%, rgba(14, 116, 144, 0.65) 100%);
+      linear-gradient(135deg, rgba(224, 242, 254, 0.78) 0%, rgba(56, 189, 248, 0.42) 45%, rgba(14, 116, 144, 0.72) 100%);
     border: 2px solid #bae6fd;
     box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.85), 0 0 8px rgba(56, 189, 248, 0.7);
     border-radius: 12px;
-    background-image:
-      linear-gradient(135deg, rgba(255,255,255,0.65) 0%, transparent 45%, rgba(125,211,252,0.5) 100%),
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 2px, transparent 2px, transparent 8px);
+    pointer-events: none;
+  }
+
+  /* 2) 암흑 (DARK / BLIND): Hides the orb color/icon completely under abyssal shadow! */
+  .tile.debuff-blind .orb-tile-img,
+  .tile.debuff-blind .sp-tag {
+    opacity: 0 !important;
+  }
+  .tile.debuff-blind::after {
+    content: '?'; position: absolute; inset: -1px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', sans-serif; font-size: 1.25rem; font-weight: 900; color: #e879f9;
+    text-shadow: 0 0 10px #c084fc, 0 2px 4px #000;
+    background: radial-gradient(circle at 40% 35%, #2e1065 0%, #090312 72%, #000000 100%);
+    border: 2px solid #a855f7;
+    box-shadow: inset 0 0 14px rgba(168, 85, 247, 0.75), 0 0 8px rgba(147, 51, 234, 0.65);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  /* 3) 석화 (PETRIFIED / STONE): Unbreakable & immovable stone block for 1 full turn! */
+  .tile.debuff-petrified {
+    cursor: not-allowed !important;
+    background: linear-gradient(145deg, #57534e, #292524) !important;
+    border: 2px solid #a8a29e !important;
+  }
+  .tile.debuff-petrified .orb-tile-img,
+  .tile.debuff-petrified .sp-tag {
+    filter: grayscale(1) contrast(1.35) brightness(0.62) !important;
+  }
+  .tile.debuff-petrified::after {
+    content: '🗿'; position: absolute; inset: -1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.15rem;
+    background:
+      repeating-linear-gradient(135deg, rgba(120, 113, 108, 0.55) 0px, rgba(120, 113, 108, 0.55) 4px, rgba(41, 37, 36, 0.72) 4px, rgba(41, 37, 36, 0.72) 9px);
+    border: 2px solid #d6d3d1;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  /* 4) 화상 (BURN): Scorching magma block that deals burn damage if touched or un-cleared */
+  .tile.debuff-burn::after {
+    content: '🔥'; position: absolute; inset: -1px;
+    display: flex; align-items: flex-start; justify-content: flex-end;
+    padding: 1px 2px; font-size: 0.66rem;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.25) 35%, rgba(220, 38, 38, 0.68) 100%);
+    border: 2px solid #f97316;
+    box-shadow: inset 0 0 10px rgba(249, 115, 22, 0.85), 0 0 8px rgba(239, 68, 68, 0.7);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  /* 5) 감전 (SHOCK): Static overload block that drains 1.2s timer if touched */
+  .tile.debuff-shock::after {
+    content: '⚡'; position: absolute; inset: -1px;
+    display: flex; align-items: flex-start; justify-content: flex-end;
+    padding: 1px 2px; font-size: 0.66rem;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 35%, rgba(202, 138, 4, 0.62) 100%);
+    border: 2px solid #fde047;
+    box-shadow: inset 0 0 10px rgba(250, 204, 21, 0.85), 0 0 8px rgba(234, 179, 8, 0.7);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  /* 6) 맹독 블록 (POISON TILE): Leaf debuff tile — triggers 3-turn Poison DoT on character when popped! */
+  .tile.debuff-poison::after {
+    content: '☠'; position: absolute; inset: -1px;
+    display: flex; align-items: flex-start; justify-content: flex-end;
+    padding: 1px 3px; font-size: 0.66rem; color: #bbf7d0; text-shadow: 0 1px 2px #000;
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.24) 35%, rgba(21, 128, 61, 0.68) 100%);
+    border: 2px solid #4ade80;
+    box-shadow: inset 0 0 10px rgba(74, 222, 128, 0.85), 0 0 8px rgba(34, 197, 94, 0.75);
+    border-radius: 12px;
+    pointer-events: none;
   }
 
   .tile.sp-line { background: radial-gradient(circle, #fef9c3, #f59e0b); box-shadow: 0 0 10px #facc15, 0 0 0 2.5px #fef08a; }
@@ -2890,7 +2985,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.77 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.80 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -3083,24 +3178,45 @@
       <button class="c-btn" style="flex:none; padding:4px 9px; font-size:0.68rem; background:linear-gradient(135deg,#7e22ce,#4c1d95); border-color:#e879f9;" onclick="openGachaHistoryModal()">소환 이력</button>
     </div>
     <div class="scroll-area">
-      <div class="hatcher-stage">
-        <div style="font-size:1.12rem; font-weight:900; color:#fde047; text-shadow:0 2px 6px #000; position:relative; z-index:3;">차원 신화 카드 소환</div>
-        
-        <div id="txtSummonTicketBar" style="margin-top:84px; margin-bottom:8px; position:relative; z-index:3; display:inline-block; background:rgba(15,23,42,0.88); border:1.5px solid #38bdf8; border-radius:99px; padding:4px 14px; font-size:0.74rem; font-weight:900; color:#7dd3fc;">
-          <img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 보유 소환권: 20장
+      <div class="hatcher-stage" style="padding:14px 12px;">
+        <div style="font-size:1.10rem; font-weight:900; color:#fde047; text-shadow:0 2px 6px #000; position:relative; z-index:3;">신화 영웅 소환 제단</div>
+
+        <!-- Clear Currency Distinction: Summon Ticket (1st priority) vs Mythic Gems (2nd priority) -->
+        <div style="margin-top:68px; margin-bottom:9px; position:relative; z-index:3; background:rgba(9,13,24,0.92); border:1.5px solid #475569; border-radius:12px; padding:7px 10px; text-align:left;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+            <span id="txtSummonTicketBar" style="font-size:0.75rem; font-weight:900; color:#7dd3fc;">
+              <img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 소환권: 20장
+            </span>
+            <span id="txtSummonGemBar" style="font-size:0.75rem; font-weight:900; color:#f472b6;">
+              <img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화석: 300개
+            </span>
+          </div>
+          <div style="font-size:0.64rem; color:#cbd5e1; line-height:1.4; border-top:1px solid rgba(148,163,184,0.25); padding-top:4px;">
+            · <b style="color:#7dd3fc;">소환권</b>이 있으면 먼저 차감되며, 소환권이 부족할 때만 <b style="color:#f472b6;">신화석</b>을 사용합니다.<br/>
+            · <b>1회 소환:</b> 소환권 1장 또는 신화석 30개 &nbsp;|&nbsp; <b>10연속:</b> 소환권 10장 또는 신화석 270개
+          </div>
         </div>
+
         <div class="summon-btns" style="margin-top:0;">
-          <button class="s-btn" id="btnGacha1"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> 1회 소환<br/><span style="font-size:0.68rem; color:#bae6fd;" id="lblGacha1Cost">소환권 1장 또는 신화석 30개</span></button>
-          <button class="s-btn x5" id="btnGacha10"><img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 10연속 (10% 할인)<br/><span style="font-size:0.68rem; color:#fef08a;" id="lblGacha10Cost">소환권 10장 또는 신화석 270개</span></button>
+          <button class="s-btn" id="btnGacha1" style="padding:10px 6px;">
+            <div style="font-size:0.86rem; font-weight:900;">1회 소환</div>
+            <div style="font-size:0.66rem; color:#bae6fd; margin-top:2px;" id="lblGacha1Cost">소환권 1장 사용</div>
+          </button>
+          <button class="s-btn x5" id="btnGacha10" style="padding:10px 6px;">
+            <div style="font-size:0.86rem; font-weight:900;">10연속 소환</div>
+            <div style="font-size:0.66rem; color:#fef08a; margin-top:2px;" id="lblGacha10Cost">소환권 10장 사용</div>
+          </button>
         </div>
       </div>
-      <div class="gacha-reveal-StageBar hidden" id="gachaRevealToolbar">
-        <div style="text-align:left;">
-          <div id="txtGachaRevealStatus" style="font-size:0.78rem; font-weight:900; color:#fef08a;">봉인된 신화 카드를 터치해 개봉하세요!</div>
-          <div id="txtGachaRevealHint" style="font-size:0.65rem; color:#bae6fd; margin-top:2px;">황금·무지개 봉인은 SR / SSR 고등급 영웅입니다</div>
-        </div>
-        <button class="btn-reveal-all" id="btnRevealAllCards" onclick="revealAllGachaCards()">일괄 오픈 ▶▶</button>
+
+      <!-- Compact Drop Rate & Rules Summary -->
+      <div style="background:#141824; border:1px solid #334155; border-radius:12px; padding:9px 11px; font-size:0.67rem; color:#94a3b8; line-height:1.5; text-align:left;">
+        <div style="font-weight:900; color:#fde047; margin-bottom:2px;">소환 확률 및 중복 안내</div>
+        <div>· 등급 확률: <b style="color:#f472b6;">SSR 5%</b> · <b style="color:#fde047;">SR 10%</b> · <b style="color:#38bdf8;">R 45%</b> · N 40%</div>
+        <div>· 이미 보유한 영웅 획득 시 <b>각성 조각 +1개</b>와 <b>200 골드</b>로 자동 변환됩니다.</div>
       </div>
+
+      <div class="gacha-reveal-StageBar hidden" id="gachaRevealToolbar"></div>
       <div class="gacha-card-grid" id="gachaResultGrid"></div>
     </div>
   </div>
@@ -3117,6 +3233,7 @@
             <span id="bAllyHpTxt">2500/2500</span>
           </div>
           <div class="hp-track"><div class="hp-fill ally" id="bAllyHpBar" style="width:100%"></div></div>
+          <div id="bAllyStatusRow" style="display:flex; flex-wrap:wrap; gap:3px; margin-top:3px; min-height:14px;"></div>
         </div>
         <button class="back-btn" id="btnSurrender" style="padding:4px 8px; font-size:0.66rem;">항복</button>
         <div class="b-hud-card">
@@ -3125,6 +3242,7 @@
             <span id="bEnemyHpTxt">2500/2500</span>
           </div>
           <div class="hp-track"><div class="hp-fill enemy" id="bEnemyHpBar" style="width:100%"></div></div>
+          <div id="bEnemyStatusRow" style="display:flex; flex-wrap:wrap; gap:3px; margin-top:3px; min-height:14px;"></div>
         </div>
       </div>
 
@@ -3197,7 +3315,7 @@
     </div>
 
     <!-- Single Card Focus View (1 by 1 reveal) -->
-    <div id="gachaSingleStageArea" class="gacha-single-stage-area">
+    <div id="gachaSingleStageArea" class="gacha-single-stage-area" onclick="onSingleGachaCardTap()">
       <div id="gachaSingleCardHolder" class="gacha-single-card-holder"></div>
       <div id="gachaSingleActionHint" style="margin-top:14px; font-size:0.80rem; font-weight:900; color:#fef08a; background:rgba(9,13,24,0.85); border:1px solid rgba(250,204,21,0.55); padding:6px 18px; border-radius:99px;">
         카드를 터치해 개봉하세요!
@@ -4728,92 +4846,125 @@
   // 1. ALL 21 HEROES & MONSTERS DATABASE
   // =========================================================================
   const HEROES = [
-    { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 밸런스형', rarity: 'SSR', theme: '천계', starsDisp: '4성', elem: 'fire', baseHp: 1490, baseAtk: 148,
+    // ==================== SSR (5 Heroes) ====================
+    { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 화염·화상정화형', rarity: 'SSR', theme: '천계', starsDisp: '4성', elem: 'fire', baseHp: 1490, baseAtk: 148,
       sub: '#d97706', trim: '#ef4444', hasUlt: true, cutinFrames: 2,
-      ult: '태양의 심판검', ultDesc: '공격력 320% 신성 화염 + 보드 전체 빙결 해제', transcendDesc: '태양의 대천사 각성: 화염 블록 데미지 +35% & 턴 시작 시 HP 4% 회복', transcendMod: {"elemBonus": {"fire": 0.35}, "regenPct": 0.04},
-      subDesc: '화염 블록 데미지 +18% & 초기 필살 게이지 +10%', subMod: { elemBonus: { fire: 0.18 }, initUlt: 10 } },
-    { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'bolt', baseHp: 1380, baseAtk: 145,
+      ult: '태양의 심판검', ultDesc: '320% 신성 화염 + 상대 화상(2턴 DoT) + 내 독 블록·독 도트 완전 정화',
+      transcendDesc: '태양의 대천사 각성: 화염 데미지 +35% & 3콤보 시 독 정화 + 화상 피해 증폭', transcendMod: { elemBonus: { fire: 0.35 }, purifyOnCombo: 'poison' },
+      subDesc: '화염 데미지 +16% & 3콤보 달성 시 내 독 블록 1칸·독 도트 정화', subMod: { elemBonus: { fire: 0.16 }, purifyOnCombo: 'poison' } },
+
+    { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 빛속·뇌격시간압박형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'bolt', baseHp: 1380, baseAtk: 145,
       sub: '#0284c7', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
-      ult: '케라우노스 천벌', ultDesc: '공격력 310% 뇌격 + 보드 십자 폭파', transcendDesc: '천공의 패왕 각성: 번개 블록 데미지 +35% & 전투 시작 게이지 +20%', transcendMod: {"elemBonus": {"bolt": 0.35}, "initUlt": 20},
-      subDesc: '전투 시작 시 필살기 게이지 +10% 충전', subMod: { initUlt: 18 } },
-    { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 밸런스형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1520, baseAtk: 130,
+      ult: '케라우노스 천벌', ultDesc: '310% 뇌격 + 십자 폭파 + HP 18% 회복 + 블라인드 정화 + 상대 전기 블록 3칸',
+      transcendDesc: '천공의 패왕 각성: 빛속 데미지 +35% & 전투 시작 게이지 +20%', transcendMod: { elemBonus: { bolt: 0.35 }, initUlt: 20 },
+      subDesc: '빛속 데미지 +15% & 3콤보 시 블라인드 1칸 정화 + HP 3% 회복', subMod: { elemBonus: { bolt: 0.15 }, purifyOnCombo: 'blind', comboHealPct: 0.03 } },
+
+    { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 수속·도트힐정화형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1520, baseAtk: 130,
       sub: '#ca8a04', trim: '#eab308', hasUlt: true, cutinFrames: 2,
-      ult: '이지스의 성광', ultDesc: '공격력 275% 신성 일격 + HP 28% 회복', transcendDesc: '전쟁의 여신 각성: 팀 최대 HP +22% & 받는 피해 12% 감소', transcendMod: {"hpMult": 0.22, "dmgReduce": 0.12},
-      subDesc: '매 내 턴 종료 시 최대 HP 5% 자동 회복', subMod: { regenPct: 0.05 } },
-    { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 파워형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'dark', baseHp: 1440, baseAtk: 142,
+      ult: '이지스의 성광', ultDesc: '275% 수속 일격 + 도트 힐(2턴간 매 턴 HP 12%) + 화상 해제 + 빙결 2칸',
+      transcendDesc: '전쟁의 여신 각성: 팀 최대 HP +22% & 3콤보 시 2턴 도트 힐 부여', transcendMod: { hpMult: 0.22, hotOnComboPct: 0.04 },
+      subDesc: '매 턴 HP 4% 재생 & 3콤보 달성 시 내 화상 도트 즉시 해제', subMod: { regenPct: 0.04, purifyOnCombo: 'burn' } },
+
+    { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 암속·암흑흡혈형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'dark', baseHp: 1440, baseAtk: 142,
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
-      ult: '타르타로스 심연', ultDesc: '공격력 295% 암흑 피해 + 상대 보드 3칸 빙결', transcendDesc: '명계의 지배자 각성: 암흑 블록 데미지 +30% & 3콤보 시 빙결 +2칸', transcendMod: {"elemBonus": {"dark": 0.3}, "extraFreeze": 2},
-      subDesc: '3콤보 이상 달성 시 상대 블록 1칸 추가 빙결', subMod: { extraFreeze: 1 } },
-    { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 포격형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1560, baseAtk: 135,
+      ult: '타르타로스 심연', ultDesc: '295% 암흑 피해 + 1턴간 준 데미지 35% 흡혈 + 전기 블록 정화 + 블라인드 3칸',
+      transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 3콤보 시 블라인드 +1칸 & 흡혈 활성화', transcendMod: { elemBonus: { dark: 0.30 }, extraDebuff: 1, lifestealOnCombo: 0.20 },
+      subDesc: '암속 데미지 +15% & 3콤보 시 전기 블록 1칸 정화 + 흡혈 15%', subMod: { elemBonus: { dark: 0.15 }, purifyOnCombo: 'shock', lifestealOnCombo: 0.15 } },
+
+    { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 수속·빙결제어형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
-      ult: '트라이던트 대격류', ultDesc: '공격력 285% 해일 강타 + 내 빙결 전부 해제', transcendDesc: '대해의 지배자 각성: 수속 블록 데미지 +35% & 팀 최대 HP +15%', transcendMod: {"elemBonus": {"ice": 0.35}, "hpMult": 0.15},
-      subDesc: '수속 블록 데미지 +18% & 받는 피해 8% 감소', subMod: { elemBonus: { ice: 0.18 }, dmgReduce: 0.08 } },
+      ult: '트라이던트 대격류', ultDesc: '285% 해일 강타 + 도트 힐(2턴간 매 턴 HP 9%) + 화상 해제 + 상대 빙결 3칸',
+      transcendDesc: '대해의 지배자 각성: 수속 데미지 +35% & 받는 피해 12% 감소', transcendMod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.12 },
+      subDesc: '수속 데미지 +16% & 3콤보 시 빙결 +1칸 추가 + 화상 해제', subMod: { elemBonus: { ice: 0.16 }, extraDebuff: 1, purifyOnCombo: 'burn' } },
 
-    { id: 'apollo', no: 'No.005', name: '태양의 신 아폴론', cat: '신 / 밸런스형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1180, baseAtk: 122,
+    // ==================== SR (6 Heroes) ====================
+    { id: 'apollo', no: 'No.005', name: '태양의 신 아폴론', cat: '신 / 화염·화상치유형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1180, baseAtk: 122,
       sub: '#dc2626', trim: '#facc15', hasUlt: true, cutinFrames: 1,
-      ult: '헬리오스 플레어', ultDesc: '공격력 255% 태양광선 + HP 16% 회복', transcendDesc: '태양신 각성: 화염 블록 데미지 +28% & 턴 종료 HP 4% 회복', transcendMod: {"elemBonus": {"fire": 0.28}, "regenPct": 0.04},
-      subDesc: '매 내 턴 종료 시 최대 HP 3% 자동 회복', subMod: { regenPct: 0.03 } },
-    { id: 'artemis', no: 'No.006', name: '달빛 사냥꾼 아르테미스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'leaf', baseHp: 1140, baseAtk: 120,
+      ult: '헬리오스 플레어', ultDesc: '255% 태양광선 + 상대 화상(2턴 DoT) + 내 독 정화 + HP 14% 회복',
+      transcendDesc: '태양신 각성: 화염 데미지 +28% & 턴 종료 HP 4% 회복', transcendMod: { elemBonus: { fire: 0.28 }, regenPct: 0.04 },
+      subDesc: '매 턴 종료 시 HP 3% 회복 & 3콤보 시 독 블록 1칸 정화', subMod: { regenPct: 0.03, purifyOnCombo: 'poison' } },
+
+    { id: 'artemis', no: 'No.006', name: '달빛 사냥꾼 아르테미스', cat: '신 / 목속·맹독포자형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'leaf', baseHp: 1160, baseAtk: 120,
       sub: '#059669', trim: '#fde047', hasUlt: true, cutinFrames: 1,
-      ult: '은빛 유성우', ultDesc: '공격력 245% 관통 사격 + 무작위 5칸 폭파', transcendDesc: '달빛 사냥꾼 각성: 목속 블록 데미지 +28% & 콤보 배율 +25%', transcendMod: {"elemBonus": {"leaf": 0.28}, "comboBonus": 0.25},
-      subDesc: '연쇄(콤보) 공격 배율 +15% 증가', subMod: { comboBonus: 0.15 } },
-    { id: 'hermes', no: 'No.007', name: '신속의 전령신 헤르메스', cat: '신 / 스피드형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'bolt', baseHp: 1100, baseAtk: 122,
+      ult: '은빛 맹독 유성우', ultDesc: '245% 관통 사격 + 무작위 5칸 폭파 + 빙결 정화 + 상대 독 블록 3칸(폭발 시 3턴 독)',
+      transcendDesc: '달빛 사냥꾼 각성: 목속 데미지 +28% & 콤보 배율 +22%', transcendMod: { elemBonus: { leaf: 0.28 }, comboBonus: 0.22 },
+      subDesc: '연쇄(콤보) 배율 +14% & 3콤보 달성 시 내 빙결 블록 1칸 정화', subMod: { comboBonus: 0.14, purifyOnCombo: 'frozen' } },
+
+    { id: 'hermes', no: 'No.007', name: '신속의 전령신 헤르메스', cat: '신 / 빛속·전격가속형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'bolt', baseHp: 1100, baseAtk: 122,
       sub: '#b45309', trim: '#fef08a', hasUlt: true, cutinFrames: 1,
-      ult: '케리케이온 질주', ultDesc: '공격력 240% 연속 타격 + 게이지 20% 반환', transcendDesc: '신속의 전령 각성: 번개 블록 데미지 +25% & 턴 제한시간 +1.2초', transcendMod: {"elemBonus": {"bolt": 0.25}, "extraTime": 1.2},
-      subDesc: '내 퍼즐 제한 시간 +1.0초 연장', subMod: { extraTime: 1.0 } },
-    { id: 'hephaestus', no: 'No.008', name: '불꽃 대장장이 헤파이스토스', cat: '신 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1220, baseAtk: 118,
+      ult: '케리케이온 질주', ultDesc: '240% 연속 뇌격 + HP 15% 회복 + 게이지 20% 반환 + 블라인드 정화 + 전기 블록 2칸',
+      transcendDesc: '신속의 전령 각성: 빛속 데미지 +25% & 턴 제한시간 +1.2초', transcendMod: { elemBonus: { bolt: 0.25 }, extraTime: 1.2 },
+      subDesc: '내 퍼즐 제한 시간 +1.0초 연장 & 3콤보 시 블라인드 1칸 정화', subMod: { extraTime: 1.0, purifyOnCombo: 'blind' } },
+
+    { id: 'hephaestus', no: 'No.008', name: '불꽃 대장장이 헤파이스토스', cat: '신 / 화염·용광로형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1220, baseAtk: 118,
       sub: '#7c2d12', trim: '#f97316', hasUlt: true, cutinFrames: 1,
-      ult: '신화 대장간 폭발', ultDesc: '공격력 250% 용광로 망치 + 가로 1줄 폭파', transcendDesc: '대장장이 신 각성: 화염 블록 데미지 +30% & 팀 공격력 +12%', transcendMod: {"elemBonus": {"fire": 0.3}, "atkMult": 0.12},
-      subDesc: '화염 블록 데미지 +14% 증가', subMod: { elemBonus: { fire: 0.14 } } },
-    { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 파워형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1280, baseAtk: 126,
+      ult: '신화 대장간 폭발', ultDesc: '250% 용광로 망치 + 가로 1줄 폭파 + 상대 화상(2턴 DoT) + 내 독 정화',
+      transcendDesc: '대장장이 신 각성: 화염 데미지 +30% & 팀 공격력 +12%', transcendMod: { elemBonus: { fire: 0.30 }, atkMult: 0.12 },
+      subDesc: '화염 데미지 +14% & 3콤보 시 독 도트/독 블록 1칸 정화', subMod: { elemBonus: { fire: 0.14 }, purifyOnCombo: 'poison' } },
+
+    { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 화염·파쇄화상형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1280, baseAtk: 126,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
-      ult: '네메아 사자 파쇄격', ultDesc: '공격력 270% 초강력 일격', transcendDesc: '불굴의 영웅 각성: 팀 최종 공격력 +22% & 최대 HP +12%', transcendMod: {"atkMult": 0.22, "hpMult": 0.12},
+      ult: '네메아 사자 파쇄격', ultDesc: '270% 초강력 일격 + 상대 화상(2턴 DoT) + 내 독 정화',
+      transcendDesc: '불굴의 영웅 각성: 팀 최종 공격력 +22% & 최대 HP +12%', transcendMod: { atkMult: 0.22, hpMult: 0.12 },
       subDesc: '팀 최종 공격력 +10% 추가 증폭', subMod: { atkMult: 0.10 } },
-    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 포격형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'dark', baseHp: 1120, baseAtk: 120,
+
+    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 암속·암흑석화형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'dark', baseHp: 1120, baseAtk: 120,
       sub: '#15803d', trim: '#a855f7', hasUlt: true, cutinFrames: 1,
-      ult: '석화의 마안', ultDesc: '공격력 235% 암흑 광선 + 상대 보드 3칸 빙결', transcendDesc: '석화의 여왕 각성: 암흑 블록 데미지 +28% & 3콤보 시 빙결 +1칸', transcendMod: {"elemBonus": {"dark": 0.28}, "extraFreeze": 1},
-      subDesc: '암흑 블록 데미지 +14% 증가', subMod: { elemBonus: { dark: 0.14 } } },
+      ult: '석화의 마안', ultDesc: '235% 암흑 광선 + 1턴간 준 데미지 30% 흡혈 + 전기 정화 + 블라인드 2칸 & 석화 1칸',
+      transcendDesc: '석화의 여왕 각성: 암속 데미지 +28% & 3콤보 시 블라인드 +1칸', transcendMod: { elemBonus: { dark: 0.28 }, extraDebuff: 1 },
+      subDesc: '암속 데미지 +14% & 3콤보 시 전기 블록 1칸 정화', subMod: { elemBonus: { dark: 0.14 }, purifyOnCombo: 'shock' } },
 
-    { id: 'centaur', no: 'No.015', name: '숲의 기수 켄타우로스', cat: '수인 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 980, baseAtk: 102,
+    // ==================== R (5 Heroes) ====================
+    { id: 'centaur', no: 'No.015', name: '숲의 현자 켄타우로스', cat: '수인 / 목속·독포자정화형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 1010, baseAtk: 102,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
-      ult: '질풍 연사', ultDesc: '공격력 210% 정밀 화살', transcendDesc: '질풍의 기수 각성: 목속 블록 데미지 +24% & 콤보 배율 +15%', transcendMod: {"elemBonus": {"leaf": 0.24}, "comboBonus": 0.15},
-      subDesc: '목속 블록 데미지 +12% 증가', subMod: { elemBonus: { leaf: 0.12 } } },
-    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 파워형', rarity: 'R', theme: '그리스', starsDisp: '2성', elem: 'fire', baseHp: 1050, baseAtk: 98,
-      sub: '#451a03', trim: '#f59e0b', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '미궁의 패자 각성: 팀 최대 HP +20% & 팀 공격력 +10%', transcendMod: {"hpMult": 0.2, "atkMult": 0.1},
-      subDesc: '팀 최종 공격력 +7% 추가 증폭', subMod: { atkMult: 0.07 } },
-    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 스피드형', rarity: 'R', theme: '마계', starsDisp: '2성', elem: 'dark', baseHp: 1020, baseAtk: 104,
-      sub: '#0f172a', trim: '#ef4444', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '지옥의 파수견 각성: 암흑 블록 데미지 +24% & 초기 게이지 +15%', transcendMod: {"elemBonus": {"dark": 0.24}, "initUlt": 15},
-      subDesc: '전투 시작 시 필살기 게이지 +10% 충전', subMod: { initUlt: 10 } },
-    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 밸런스형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 1090, baseAtk: 96,
-      sub: '#14532d', trim: '#a3e635', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '불사의 히드라 각성: 목속 블록 데미지 +22% & 매 턴 HP 4% 재생', transcendMod: {"elemBonus": {"leaf": 0.22}, "regenPct": 0.04},
-      subDesc: '매 내 턴 종료 시 최대 HP 2.5% 재생', subMod: { regenPct: 0.025 } },
-    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 스피드형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'bolt', baseHp: 1000, baseAtk: 102,
-      sub: '#d97706', trim: '#fde047', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '폭풍의 환수 각성: 번개 블록 데미지 +22% & 턴 시간 +0.9초', transcendMod: {"elemBonus": {"bolt": 0.22}, "extraTime": 0.9},
-      subDesc: '내 퍼즐 제한 시간 +0.6초 연장', subMod: { extraTime: 0.6 } },
+      ult: '생명의 독포자 화살', ultDesc: '210% 정밀 사격 + 내 모든 빙결 정화 + 상대 독 블록 2칸(폭발 시 3턴 독)',
+      transcendDesc: '숲의 대현자 각성: 목속 데미지 +24% & 콤보 배율 +15%', transcendMod: { elemBonus: { leaf: 0.24 }, comboBonus: 0.15 },
+      subDesc: '목속 데미지 +12% & 3콤보 시 내 빙결 블록 1칸 정화', subMod: { elemBonus: { leaf: 0.12 }, purifyOnCombo: 'frozen' } },
 
-    { id: 'slime', no: 'No.016', name: '푸른 초원 슬라임', cat: '슬라임 / 밸런스형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'ice', baseHp: 880, baseAtk: 78,
+    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 화염·돌파형', rarity: 'R', theme: '그리스', starsDisp: '2성', elem: 'fire', baseHp: 1050, baseAtk: 98,
+      sub: '#451a03', trim: '#f59e0b', hasUlt: false, cutinFrames: 0,
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '미궁의 패자 각성: 팀 최대 HP +20% & 팀 공격력 +10%', transcendMod: { hpMult: 0.20, atkMult: 0.10 },
+      subDesc: '팀 최종 공격력 +7% & 3콤보 시 내 독 블록 1칸 정화', subMod: { atkMult: 0.07, purifyOnCombo: 'poison' } },
+
+    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 암속·암흑흡혈형', rarity: 'R', theme: '마계', starsDisp: '2성', elem: 'dark', baseHp: 1020, baseAtk: 104,
+      sub: '#0f172a', trim: '#ef4444', hasUlt: false, cutinFrames: 0,
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '지옥의 파수견 각성: 암속 데미지 +24% & 초기 게이지 +15%', transcendMod: { elemBonus: { dark: 0.24 }, initUlt: 15 },
+      subDesc: '전투 시작 게이지 +10% & 3콤보 시 전기 블록 1칸 정화', subMod: { initUlt: 10, purifyOnCombo: 'shock' } },
+
+    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 목속·독포자재생형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 1090, baseAtk: 96,
+      sub: '#14532d', trim: '#a3e635', hasUlt: false, cutinFrames: 0,
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '불사의 히드라 각성: 목속 데미지 +22% & 매 턴 HP 4% 재생', transcendMod: { elemBonus: { leaf: 0.22 }, regenPct: 0.04 },
+      subDesc: '매 턴 HP 2.5% 재생 & 3콤보 시 상대 독 블록 +1칸 추가 생성', subMod: { regenPct: 0.025, extraDebuff: 1 } },
+
+    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 빛속·전격가속형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'bolt', baseHp: 1000, baseAtk: 102,
+      sub: '#d97706', trim: '#fde047', hasUlt: false, cutinFrames: 0,
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '폭풍의 환수 각성: 빛속 데미지 +22% & 턴 시간 +0.9초', transcendMod: { elemBonus: { bolt: 0.22 }, extraTime: 0.9 },
+      subDesc: '턴 시간 +0.6초 연장 & 3콤보 시 블라인드 1칸 정화', subMod: { extraTime: 0.6, purifyOnCombo: 'blind' } },
+
+    // ==================== N (5 Monsters) ====================
+    { id: 'slime', no: 'No.016', name: '푸른 초원 슬라임', cat: '슬라임 / 수속·도트힐형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'ice', baseHp: 880, baseAtk: 78,
       sub: '#0284c7', trim: '#bae6fd', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '킹 슬라임 각성: 받는 피해 14% 감소 & 팀 최대 HP +14%', transcendMod: {"dmgReduce": 0.14, "hpMult": 0.14},
-      subDesc: '적에게 받는 피해 7% 감소', subMod: { dmgReduce: 0.07 } },
-    { id: 'goblin', no: 'No.017', name: '숲속 약탈자 고블린', cat: '아인 / 스피드형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'leaf', baseHp: 830, baseAtk: 84,
+      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '킹 슬라임 각성: 받는 피해 14% 감소 & 화상 정화', transcendMod: { dmgReduce: 0.14, purifyOnCombo: 'burn' },
+      subDesc: '받는 피해 7% 감소 & 3콤보 시 내 화상 도트 해제', subMod: { dmgReduce: 0.07, purifyOnCombo: 'burn' } },
+
+    { id: 'goblin', no: 'No.017', name: '숲속 약탈자 고블린', cat: '아인 / 목속·약탈해빙형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'leaf', baseHp: 830, baseAtk: 84,
       sub: '#15803d', trim: '#fde047', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고블린 로드 각성: 골드 획득 +35% & 팀 공격력 +12%', transcendMod: {"goldBonus": 0.35, "atkMult": 0.12},
-      subDesc: '전투 승리 시 골드 획득량 +20% 증가', subMod: { goldBonus: 0.20 } },
-    { id: 'skeleton', no: 'No.018', name: '고대 묘지 스켈레톤', cat: '언데드 / 밸런스형', rarity: 'N', theme: '언데드', starsDisp: '1성', elem: 'dark', baseHp: 850, baseAtk: 82,
+      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고블린 로드 각성: 골드 획득 +35% & 팀 공격력 +12%', transcendMod: { goldBonus: 0.35, atkMult: 0.12 },
+      subDesc: '골드 획득 +20% & 3콤보 시 내 빙결 블록 1칸 정화', subMod: { goldBonus: 0.20, purifyOnCombo: 'frozen' } },
+
+    { id: 'skeleton', no: 'No.018', name: '고대 묘지 스켈레톤', cat: '언데드 / 암속·암흑흡혈형', rarity: 'N', theme: '언데드', starsDisp: '1성', elem: 'dark', baseHp: 850, baseAtk: 82,
       sub: '#64748b', trim: '#cbd5e1', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '데스 나이트 각성: 암흑 블록 데미지 +20% & 초기 게이지 +12%', transcendMod: {"elemBonus": {"dark": 0.2}, "initUlt": 12},
-      subDesc: '전투 시작 시 필살기 게이지 +6% 충전', subMod: { initUlt: 6 } },
-    { id: 'harpy', no: 'No.019', name: '절벽 새인간 하피', cat: '조인 / 스피드형', rarity: 'N', theme: '환수', starsDisp: '1성', elem: 'bolt', baseHp: 820, baseAtk: 85,
+      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '데스 나이트 각성: 암속 데미지 +20% & 초기 게이지 +12%', transcendMod: { elemBonus: { dark: 0.20 }, initUlt: 12 },
+      subDesc: '전투 시작 게이지 +6% & 3콤보 시 전기 블록 1칸 정화', subMod: { initUlt: 6, purifyOnCombo: 'shock' } },
+
+    { id: 'harpy', no: 'No.019', name: '절벽 새인간 하피', cat: '조인 / 빛속·전격형', rarity: 'N', theme: '환수', starsDisp: '1성', elem: 'bolt', baseHp: 820, baseAtk: 85,
       sub: '#be185d', trim: '#fbcfe8', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '폭풍의 하피 각성: 번개 블록 데미지 +20% & 턴 시간 +0.8초', transcendMod: {"elemBonus": {"bolt": 0.2}, "extraTime": 0.8},
+      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '폭풍의 하피 각성: 빛속 데미지 +20% & 턴 시간 +0.8초', transcendMod: { elemBonus: { bolt: 0.20 }, extraTime: 0.8 },
       subDesc: '내 퍼즐 제한 시간 +0.4초 연장', subMod: { extraTime: 0.4 } },
-    { id: 'golem', no: 'No.020', name: '이끼 낀 돌 골렘', cat: '광물 / 파워형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'fire', baseHp: 940, baseAtk: 76,
+
+    { id: 'golem', no: 'No.020', name: '이끼 낀 돌 골렘', cat: '광물 / 화염·수호형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'fire', baseHp: 940, baseAtk: 76,
       sub: '#475569', trim: '#38bdf8', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고대 수호 골렘 각성: 팀 최대 HP +22% & 받는 피해 10% 감소', transcendMod: {"hpMult": 0.22, "dmgReduce": 0.1},
+      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고대 수호 골렘 각성: 팀 최대 HP +22% & 받는 피해 10% 감소', transcendMod: { hpMult: 0.22, dmgReduce: 0.10 },
       subDesc: '팀 최대 HP +8% 추가 증가', subMod: { hpMult: 0.08 } }
   ];
 
@@ -4948,7 +5099,7 @@
       id: 'adv_medusa', heroId: 'medusa', title: '석화의 여왕 메두사',
       epithet: '저주받은 고르곤 · 조각 전용 강림',
       baseHp: 18200, baseAtk: 660, shardChance: 0.22, needShards: 3, gold: 520, exp: 110, stamCost: 8,
-      gimmick: '매 턴 종료 시 보드 2칸 석화 빙결 (HARD +1칸)'
+      gimmick: '매 턴 보드 2칸 석화(1턴간 깨지지 않는 방해블록) 부여'
     },
     {
       id: 'adv_heracles', heroId: 'heracles', title: '불굴의 반신 헤라클레스',
@@ -4960,7 +5111,7 @@
       id: 'adv_hades', heroId: 'hades', title: '명계왕 하데스',
       epithet: '타르타로스의 지배자 · 조각 전용 강림',
       baseHp: 36500, baseAtk: 1080, shardChance: 0.22, needShards: 4, gold: 1350, exp: 210, stamCost: 8,
-      gimmick: '매 턴 빙결 & 필살기 피격 시 다중 빙결 투하'
+      gimmick: '매 턴 암흑 은폐 & 필살기 피격 시 다중 암흑·빙결 투하'
     }
   ];
 
@@ -5458,12 +5609,16 @@
       extraTime: 0,
       initUlt: 0,
       regenPct: 0,
-      extraFreeze: 0,
+      extraDebuff: 0,
       comboBonus: 0,
       dmgReduce: 0,
       goldBonus: 0,
       hpMult: 0,
       atkMult: 0,
+      purifyList: [],
+      hotOnComboPct: 0,
+      comboHealPct: 0,
+      lifestealOnCombo: 0,
       elemBonus: { fire: 0, ice: 0, leaf: 0, bolt: 0, dark: 0 }
     };
 
@@ -5472,12 +5627,17 @@
       if (m.extraTime) links.extraTime += m.extraTime;
       if (m.initUlt) links.initUlt += m.initUlt;
       if (m.regenPct) links.regenPct += m.regenPct;
-      if (m.extraFreeze) links.extraFreeze += m.extraFreeze;
+      if (m.extraFreeze) links.extraDebuff += m.extraFreeze;
+      if (m.extraDebuff) links.extraDebuff += m.extraDebuff;
       if (m.comboBonus) links.comboBonus += m.comboBonus;
       if (m.dmgReduce) links.dmgReduce += m.dmgReduce;
       if (m.goldBonus) links.goldBonus += m.goldBonus;
       if (m.hpMult) links.hpMult += m.hpMult;
       if (m.atkMult) links.atkMult += m.atkMult;
+      if (m.purifyOnCombo && !links.purifyList.includes(m.purifyOnCombo)) links.purifyList.push(m.purifyOnCombo);
+      if (m.hotOnComboPct) links.hotOnComboPct = Math.max(links.hotOnComboPct, m.hotOnComboPct);
+      if (m.comboHealPct) links.comboHealPct += m.comboHealPct;
+      if (m.lifestealOnCombo) links.lifestealOnCombo = Math.max(links.lifestealOnCombo, m.lifestealOnCombo);
       if (m.elemBonus) {
         Object.keys(m.elemBonus).forEach(el => {
           links.elemBonus[el] = (links.elemBonus[el] || 0) + m.elemBonus[el];
@@ -5638,12 +5798,14 @@
     if (lp) lp.textContent = `전투력 ${power.toLocaleString()}`;
 
     const tBar = document.getElementById('txtSummonTicketBar');
+    const gBar = document.getElementById('txtSummonGemBar');
     const lbl1 = document.getElementById('lblGacha1Cost');
     const lbl10 = document.getElementById('lblGacha10Cost');
     const tk = save.summonTickets || 0;
-    if (tBar) tBar.innerHTML = `${ICO.ticket} 보유 무료 소환권: ${tk}장`;
-    if (lbl1) lbl1.textContent = tk >= 1 ? `소환권 1장 사용` : `신화석 30개`;
-    if (lbl10) lbl10.textContent = tk >= 10 ? `소환권 10장 사용` : `270개 (10% 할인)`;
+    if (tBar) tBar.innerHTML = `${ICO.ticket} 소환권: ${tk}장`;
+    if (gBar) gBar.innerHTML = `${ICO.gem} 신화석: ${save.gems.toLocaleString()}개`;
+    if (lbl1) lbl1.innerHTML = tk >= 1 ? `${ICO.ticket} 소환권 1장 소모` : `${ICO.gem} 신화석 30개 소모`;
+    if (lbl10) lbl10.innerHTML = tk >= 10 ? `${ICO.ticket} 소환권 10장 소모` : `${ICO.gem} 신화석 270개 (10%할인)`;
 
     const stEl = document.getElementById('txtAdventStoneCount');
     if (stEl) stEl.innerHTML = `${ICO.stone} 보유 초월석: ${save.transcendStones || 0}개`;
@@ -6218,6 +6380,15 @@
             ${cutinBadge}
           </div>
           <div style="font-size:0.72rem; color:#cbd5e1;">${h.ultDesc}</div>
+          <div style="font-size:0.66rem; color:#fda4af; font-weight:800; margin-top:4px;">
+            · 속성 순환 특성 (3콤보+): ${
+              h.elem === 'fire' ? '🔥 화상(2턴 DoT) + 독 정화' :
+              (h.elem === 'ice' ? '❄ 빙결 + 도트힐(2턴) + 화상 해제' :
+              (h.elem === 'leaf' ? '☠ 독 블록(폭발 시 3턴 독) + 빙결 정화' :
+              (h.elem === 'bolt' ? '⚡ 전기 블록(-0.5초) + HP 회복 + 블라인드 정화' :
+              '🌑 블라인드 + 1턴 흡혈 + 전기 정화')))
+            }
+          </div>
         </div>
 
         <div style="display:flex; gap:5px; margin-top:2px;">
@@ -6528,7 +6699,7 @@
     const newBadge = isNew ? '<div class="gacha-new-ribbon">NEW</div>' : '';
 
     holder.innerHTML = `
-      <div class="gacha-flip-slot ${card.revealed ? 'is-flipped' : ''}" id="singleFocusSlot" style="width:100%; height:100%; min-height:300px;" onclick="onSingleGachaCardTap()">
+      <div class="gacha-flip-slot ${card.revealed ? 'is-flipped' : ''}" id="singleFocusSlot" style="width:100%; height:100%; min-height:300px;">
         <div class="gacha-flip-inner">
           <div class="gacha-face-back ${backCls}">
             ${showRing}
@@ -6570,6 +6741,33 @@
       batchBtn.classList.add('hidden');
       doneBtn.classList.remove('hidden');
     }
+  }
+
+  function spawnCardSealBurst(slotEl, rar) {
+    if (!slotEl) return;
+    try {
+      const flash = document.createElement('div');
+      flash.className = 'seal-break-flash';
+      slotEl.appendChild(flash);
+      setTimeout(() => { if (flash.parentNode) flash.remove(); }, 540);
+
+      const colors = rar === 'SSR'
+        ? ['#ffffff', '#fde047', '#f472b6', '#38bdf8', '#c084fc']
+        : (rar === 'SR' ? ['#ffffff', '#fde047', '#f59e0b'] : ['#bae6fd', '#e2e8f0']);
+      const count = rar === 'SSR' ? 16 : (rar === 'SR' ? 10 : 6);
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'seal-spark-dot';
+        const ang = (Math.PI * 2 * i) / count + (Math.random() * 0.3);
+        const dist = (rar === 'SSR' ? 75 : 52) + Math.random() * 48;
+        spark.style.setProperty('--tx', `${Math.round(Math.cos(ang) * dist)}px`);
+        spark.style.setProperty('--ty', `${Math.round(Math.sin(ang) * dist)}px`);
+        spark.style.background = colors[i % colors.length];
+        spark.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+        slotEl.appendChild(spark);
+        setTimeout(() => { if (spark.parentNode) spark.remove(); }, 680);
+      }
+    } catch (_) {}
   }
 
   window.onSingleGachaCardTap = async function() {
@@ -7278,7 +7476,7 @@
       if (act.type === 'board_sync' && inBattle && isMulti && !isMyTurn) {
         renderEnemySpectatorBoard(act.boardStr, act.popKeys || [], act.combo || 1, act.scoreDmg || 0);
       } else if (act.type === 'turn_attack' && inBattle && isMulti) {
-        onEnemyTurnComplete(act.dmg, act.freeze, act.isUlt, act.ultName);
+        onEnemyTurnComplete(act.dmg, act.freeze, act.isUlt, act.ultName, act.debuffType, act.dotType);
       } else if (act.type === 'surrender' && inBattle && isMulti) {
         toast('상대방이 항복했습니다!');
         finishBattle(true);
@@ -7529,6 +7727,10 @@
   let swipeChainCount = 0;
   let maxTurnChain = 0;
   let turnFreezeSend = 0;
+  let turnDebuffType = 'frozen';
+  let turnDotType = null;
+  let turnLifestealPct = 0;
+  let turnComboTriggered = false;
   let feverChainCharge = 0;
   let isFeverActive = false;
 
@@ -8052,8 +8254,16 @@
         else if (cell.special === 'bomb') { spCls = 'sp-bomb'; spBadge = `<span class="sp-tag">${ICO.bomb}</span>`; }
         else if (cell.special === 'nova') { spCls = 'sp-nova'; spBadge = `<span class="sp-tag">${ICO.nova}</span>`; }
 
-        const fvBadge = (isFeverActive && (r + c) % 3 === 0) ? `<span class="fever-x3-badge">x3</span>` : '';
-        html += `<div class="tile ${spCls} ${dropCls} ${isSel ? 'sel' : ''} ${isPop ? 'pop' : ''} ${cell.frozen ? 'frozen' : ''}"
+        const debuffCls = [
+          cell.frozen ? 'frozen' : '',
+          cell.debuff === 'blind' ? 'debuff-blind' : '',
+          cell.debuff === 'petrified' ? 'debuff-petrified' : '',
+          cell.debuff === 'burn' ? 'debuff-burn' : '',
+          cell.debuff === 'shock' ? 'debuff-shock' : '',
+          cell.debuff === 'poison' ? 'debuff-poison' : ''
+        ].filter(Boolean).join(' ');
+        const fvBadge = (isFeverActive && !cell.debuff && !cell.frozen && (r + c) % 3 === 0) ? `<span class="fever-x3-badge">x3</span>` : '';
+        html += `<div class="tile ${spCls} ${dropCls} ${isSel ? 'sel' : ''} ${isPop ? 'pop' : ''} ${debuffCls}"
           data-r="${r}" data-c="${c}">${fvBadge}${renderCuteBlockSVG(cell.type)}${spBadge}</div>`;
       }
     }
@@ -8077,13 +8287,26 @@
     if (!cell) return;
 
     if (cell.frozen) {
-      cell.frozen = false;
       sel = null;
-      SFX.iceBreak();
-      renderPuzzleBoard();
-      toast('얼음 블록 해제!');
+      SFX.invalid();
+      node.classList.remove('snap-back');
+      void node.offsetWidth;
+      node.classList.add('snap-back');
+      toast('❄ 빙결 블록은 이동 불가! 인접 블록을 터뜨려 해동하세요!');
       return;
     }
+
+    if (cell.debuff === 'petrified') {
+      sel = null;
+      SFX.invalid();
+      node.classList.remove('snap-back');
+      void node.offsetWidth;
+      node.classList.add('snap-back');
+      toast('🗿 석화 방해블록은 1턴 동안 이동 및 매칭이 불가능합니다!');
+      return;
+    }
+
+
 
     SFX.select();
     const gridEl = document.getElementById('puzzleGrid');
@@ -8130,13 +8353,15 @@
 
     if (Math.abs(rawDx) >= Math.abs(rawDy)) {
       const dir = rawDx >= 0 ? 1 : -1;
-      const canMove = (tc + dir >= 0 && tc + dir < COLS);
+      const nextCell = (tc + dir >= 0 && tc + dir < COLS) ? grid[tr][tc + dir] : null;
+      const canMove = !!nextCell && !nextCell.frozen && nextCell.debuff !== 'petrified';
       const damp = canMove ? 1.0 : 0.22;
       visualDx = Math.max(-maxStep, Math.min(maxStep, rawDx * damp));
       if (canMove && Math.abs(rawDx) >= DEADZONE) tc += dir;
     } else {
       const dir = rawDy >= 0 ? 1 : -1;
-      const canMove = (tr + dir >= 0 && tr + dir < ROWS);
+      const nextCell = (tr + dir >= 0 && tr + dir < ROWS) ? grid[tr + dir][tc] : null;
+      const canMove = !!nextCell && !nextCell.frozen && nextCell.debuff !== 'petrified';
       const damp = canMove ? 1.0 : 0.22;
       visualDy = Math.max(-maxStep, Math.min(maxStep, rawDy * damp));
       if (canMove && Math.abs(rawDy) >= DEADZONE) tr += dir;
@@ -8190,6 +8415,14 @@
         const dr = Math.abs(sel.r - r);
         const dc = Math.abs(sel.c - c);
         if (dr + dc === 1) {
+          const targetCell = grid[r][c];
+          if (targetCell && (targetCell.frozen || targetCell.debuff === 'petrified')) {
+            SFX.invalid();
+            toast('빙결 또는 석화된 블록과는 위치를 바꿀 수 없습니다!');
+            sel = null;
+            renderPuzzleBoard();
+            return;
+          }
           const r1 = sel.r, c1 = sel.c;
           sel = null;
           executeSwap(r1, c1, r, c);
@@ -8229,11 +8462,15 @@
     dragState = null;
   }
 
+  function canTileSwap(cell) {
+    return !!cell && !cell.frozen && cell.debuff !== 'petrified';
+  }
+
   function hasPossibleMove() {
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const a = grid[r][c];
-        if (!a) continue;
+        if (!canTileSwap(a)) continue;
         if (a.special === 'nova') return true;
 
         const dirs = [[0, 1], [1, 0]];
@@ -8241,7 +8478,7 @@
           const nr = r + dr, nc = c + dc;
           if (nr >= ROWS || nc >= COLS) continue;
           const b = grid[nr][nc];
-          if (!b) continue;
+          if (!canTileSwap(b)) continue;
           if (b.special === 'nova') return true;
           if (a.type === b.type) continue;
 
@@ -8300,6 +8537,10 @@
     }
   }
 
+  function isTileMatchable(cell) {
+    return !!cell && cell.debuff !== 'petrified';
+  }
+
   function detectMatches() {
     const matched = new Set();
     const specialSpawns = [];
@@ -8308,9 +8549,9 @@
     for (let r = 0; r < ROWS; r++) {
       let c = 0;
       while (c < COLS) {
-        if (!grid[r][c]) { c++; continue; }
+        if (!isTileMatchable(grid[r][c])) { c++; continue; }
         let end = c + 1;
-        while (end < COLS && grid[r][end] && grid[r][end].type === grid[r][c].type) end++;
+        while (end < COLS && isTileMatchable(grid[r][end]) && grid[r][end].type === grid[r][c].type) end++;
         const len = end - c;
         if (len >= 3) {
           matchedColors.push(grid[r][c].type);
@@ -8325,9 +8566,9 @@
     for (let c = 0; c < COLS; c++) {
       let r = 0;
       while (r < ROWS) {
-        if (!grid[r][c]) { r++; continue; }
+        if (!isTileMatchable(grid[r][c])) { r++; continue; }
         let end = r + 1;
-        while (end < ROWS && grid[end][c] && grid[end][c].type === grid[r][c].type) end++;
+        while (end < ROWS && isTileMatchable(grid[end][c]) && grid[end][c].type === grid[r][c].type) end++;
         const len = end - r;
         if (len >= 3) {
           matchedColors.push(grid[r][c].type);
@@ -8449,9 +8690,9 @@
         const gainUlt = 2 + count * 0.9 + Math.min(6, swipeChainCount - 1) * 1.4;
         ally.ult = Math.min(100, ally.ult + gainUlt);
       }
-      if (swipeChainCount >= 3) {
-        const freezeCalc = Math.min(4, Math.floor(swipeChainCount / 2) + (ally.links.extraFreeze || 0));
-        turnFreezeSend = Math.max(turnFreezeSend, freezeCalc);
+      if (swipeChainCount >= 3 && !turnComboTriggered) {
+        turnComboTriggered = true;
+        triggerElementalComboTrait(ally.hero?.elem || 'fire', swipeChainCount);
       }
 
       SFX.match(swipeChainCount);
@@ -8470,9 +8711,45 @@
       }
       await sleep(350);
 
+      let thawedCount = 0;
+      let poppedPoisonCount = 0;
+      let poppedShockCount = 0;
       for (const k of res.matched) {
         const [pr, pc] = k.split(',').map(Number);
+        const curTile = grid[pr][pc];
+        if (curTile) {
+          if (curTile.debuff === 'poison') poppedPoisonCount++;
+          else if (curTile.debuff === 'shock') poppedShockCount++;
+        }
+        // Orthogonal neighbors thaw frozen ice or dispel dark fog!
+        [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => {
+          const nr = pr + dr, nc = pc + dc;
+          if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc] && !res.matched.has(`${nr},${nc}`)) {
+            if (grid[nr][nc].frozen) {
+              grid[nr][nc].frozen = false;
+              thawedCount++;
+            }
+            if (grid[nr][nc].debuff === 'blind') {
+              grid[nr][nc].debuff = null;
+            }
+          }
+        });
         grid[pr][pc] = null;
+      }
+      if (thawedCount > 0) {
+        SFX.iceBreak();
+        toast(`❄ 인접 연쇄 폭발로 빙결 블록 ${thawedCount}칸 해동!`);
+      }
+      if (poppedPoisonCount > 0) {
+        const pInfo = applyCharDot(ally, 'poison', enemy.atk, 3);
+        updateBattleBars();
+        if (pInfo) toast(`☠ 독 블록 폭발! 3턴간 지속 독 피해 (${pInfo.dmg}/턴)!`);
+      }
+      if (poppedShockCount > 0) {
+        const drainSec = +(poppedShockCount * 0.5).toFixed(1);
+        turnTimeLeft = Math.max(0.2, turnTimeLeft - drainSec);
+        SFX.invalid();
+        toast(`⚡ 전기 블록 ${poppedShockCount}개 폭발! 제한시간 -${drainSec}초 감소!`);
       }
       for (const sp of res.specialSpawns) {
         if (!grid[sp.r][sp.c]) {
@@ -8526,7 +8803,11 @@
       maxHp: myMatchHp,
       atk: myMatchAtk,
       ult: build.main.hasUlt ? Math.min(100, build.links.initUlt) : 0,
-      links: build.links
+      links: build.links,
+      dots: [],
+      hots: [],
+      lifestealTurns: 0,
+      lifestealRatio: 0
     };
 
     if (isPvpMatch && p2pEnemy) {
@@ -8539,7 +8820,11 @@
         hp: enMatchHp,
         maxHp: enMatchHp,
         atk: enMatchAtk,
-        ult: 0
+        ult: 0,
+        dots: [],
+        hots: [],
+        lifestealTurns: 0,
+        lifestealRatio: 0
       };
     } else if (ctx.mode === 'advent') {
       const adv = ADVENT_RAIDS.find(a => a.id === ctx.adventId) || ADVENT_RAIDS[0];
@@ -8547,11 +8832,11 @@
       const eh = HEROES.find(x => x.id === adv.heroId) || HEROES[2];
       const aHp = Math.round(adv.baseHp * dObj.hpMult);
       const aAtk = Math.round(adv.baseAtk * dObj.atkMult);
-      enemy = { hero: eh, name: `[${dObj.label}] ${eh.name.split(' ').pop()}`, hp: aHp, maxHp: aHp, atk: aAtk, ult: 0 };
+      enemy = { hero: eh, name: `[${dObj.label}] ${eh.name.split(' ').pop()}`, hp: aHp, maxHp: aHp, atk: aAtk, ult: 0, dots: [], hots: [], lifestealTurns: 0, lifestealRatio: 0 };
     } else {
       const st = ALL_STAGES[ctx.stageNo - 1] || ALL_STAGES[0];
       const eh = HEROES.find(x => x.id === st.bossId) || HEROES[0];
-      enemy = { hero: eh, name: `ST.${st.stageNo} ${eh.name.split(' ').pop()}`, hp: st.hp, maxHp: st.hp, atk: st.atk, ult: 0 };
+      enemy = { hero: eh, name: `ST.${st.stageNo} ${eh.name.split(' ').pop()}`, hp: st.hp, maxHp: st.hp, atk: st.atk, ult: 0, dots: [], hots: [], lifestealTurns: 0, lifestealRatio: 0 };
     }
 
     openSubScreen('battleScreen');
@@ -8630,6 +8915,10 @@
     swipeChainCount = 0;
     maxTurnChain = 0;
     turnFreezeSend = 0;
+    turnDebuffType = ELEM_DEFAULT_DEBUFF[ally.hero?.elem] || 'frozen';
+    turnDotType = null;
+    turnLifestealPct = 0;
+    turnComboTriggered = false;
     if (isFeverActive) {
       isFeverActive = false;
       feverChainCharge = 0;
@@ -8647,6 +8936,7 @@
     renderPuzzleBoard();
     ensurePlayableBoard(false);
     updateTurnHUD();
+    processTurnTickEffects(true);
 
     clearInterval(turnInterval);
     let lastTickMs = Date.now();
@@ -8673,6 +8963,20 @@
     sel = null;
     cleanupDragState();
     while (resolving) await sleep(50);
+
+    // 1-turn Petrified (석화) blocks wear off at the end of the player's turn
+    let unpetrified = 0;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (grid[r][c] && grid[r][c].debuff === 'petrified') {
+          grid[r][c].debuff = null;
+          unpetrified++;
+        }
+      }
+    }
+    if (unpetrified > 0) {
+      renderPuzzleBoard();
+    }
 
     // Safety sweep: if any 3-match is still sitting on the board when timer expires, resolve it now so points are never lost!
     let leftover = detectMatches();
@@ -8720,6 +9024,22 @@
     await animateStrike(true, finalDmg, maxTurnChain >= 3 ? `최고 ${maxTurnChain}연쇄 -${finalDmg}` : `-${finalDmg}`);
     enemy.hp = Math.max(0, enemy.hp - finalDmg);
 
+    // Fire 2-turn Burn DoT application on enemy
+    if (turnDotType === 'burn' && enemy.hp > 0) {
+      const bInfo = applyCharDot(enemy, 'burn', ally.atk, 2);
+      if (bInfo) toast(`🔥 화상 부여! (2턴간 매 턴 -${bInfo.dmg})`);
+    }
+
+    // Dark 1-turn Lifesteal on damage dealt
+    if (ally.lifestealTurns > 0 && ally.lifestealRatio > 0) {
+      const drainHp = Math.max(20, Math.round(finalDmg * ally.lifestealRatio));
+      ally.hp = Math.min(ally.maxHp, ally.hp + drainHp);
+      ally.lifestealTurns = Math.max(0, ally.lifestealTurns - 1);
+      if (ally.lifestealTurns === 0) ally.lifestealRatio = 0;
+      spawnHealFloat(drainHp);
+      toast(`🦇 암흑 흡혈! 준 피해의 ${Math.round(drainHp)} HP 흡수!`);
+    }
+
     if (ally.links.regenPct > 0 && ally.hp < ally.maxHp) {
       const healAmt = Math.round(ally.maxHp * ally.links.regenPct);
       ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
@@ -8728,7 +9048,7 @@
     updateBattleBars();
 
     if (isMulti) {
-      sendMultiRealtimePayload({ type: 'turn_attack', dmg: finalDmg, freeze: turnFreezeSend, isUlt: false });
+      sendMultiRealtimePayload({ type: 'turn_attack', dmg: finalDmg, freeze: turnFreezeSend, debuffType: turnDebuffType, dotType: turnDotType, isUlt: false });
     }
 
     if (enemy.hp <= 0) {
@@ -8760,6 +9080,11 @@
     let simCombo = 0;
     let simDmg = 0;
     renderEnemySpectatorBoard(simBoard.join(''), [], 0, 0);
+    processTurnTickEffects(false);
+    if (enemy.hp <= 0) {
+      setTimeout(() => finishBattle(true), 450);
+      return;
+    }
 
     if (!isMulti) {
       enemySpecTimer = setInterval(() => {
@@ -8799,19 +9124,56 @@
         if (isUlt) enemy.ult = 0;
         const rawEnemyDmg = Math.round(enemy.atk * (isUlt ? 1.85 : (0.9 + Math.random() * 0.45)));
         const dmg = Math.max(10, Math.round(rawEnemyDmg * (1 - Math.min(0.4, ally.links.dmgReduce || 0))));
-        let freeze = 0;
+        let debuffCnt = 0;
+        let enemyDotType = null;
+        const eElem = enemy.hero?.elem || 'fire';
+        let enemyDebuffType = ELEM_DEFAULT_DEBUFF[eElem] || null;
         const advDiffBonus = (activeBattleContext.mode === 'advent' && ADVENT_DIFFS[activeBattleContext.diffKey])
           ? ADVENT_DIFFS[activeBattleContext.diffKey].freezeBonus : 0;
-        if (activeBattleContext.adventId === 'adv_medusa') freeze = 2 + advDiffBonus;
-        else if (activeBattleContext.adventId === 'adv_heracles') freeze = 1 + advDiffBonus;
-        else if (activeBattleContext.adventId === 'adv_hades') freeze = (isUlt ? 3 : 2) + advDiffBonus;
-        else freeze = isUlt ? 2 : (activeBattleContext.isAsyncRival && Math.random() < 0.45 ? 1 : 0);
-        onEnemyTurnComplete(dmg, freeze, isUlt, enemy.hero.ult);
+
+        if (activeBattleContext.adventId === 'adv_medusa') {
+          debuffCnt = 2 + advDiffBonus;
+          enemyDebuffType = 'petrified';
+        } else if (activeBattleContext.adventId === 'adv_hades') {
+          debuffCnt = (isUlt ? 3 : 2) + advDiffBonus;
+          enemyDebuffType = 'blind';
+        } else if (eElem === 'fire') {
+          debuffCnt = 0;
+          if (isUlt || Math.random() < 0.45) enemyDotType = 'burn';
+        } else {
+          debuffCnt = isUlt ? 2 : (Math.random() < 0.48 ? 1 : 0);
+        }
+        onEnemyTurnComplete(dmg, debuffCnt, isUlt, enemy.hero.ult, enemyDebuffType, enemyDotType);
       }
     }, 100);
   }
 
-  async function onEnemyTurnComplete(dmg, freezeCnt, isUlt, ultName) {
+  function applyDebuffToBoard(count, debuffKind) {
+    const kind = debuffKind || 'frozen';
+    const candidates = [];
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (grid[r][c] && !grid[r][c].frozen && !grid[r][c].debuff) {
+          candidates.push([r, c]);
+        }
+      }
+    }
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    const chosen = candidates.slice(0, count);
+    chosen.forEach(([rr, cc]) => {
+      if (kind === 'frozen') {
+        grid[rr][cc].frozen = true;
+      } else {
+        grid[rr][cc].debuff = kind;
+      }
+    });
+    return chosen.length;
+  }
+
+  async function onEnemyTurnComplete(dmg, freezeCnt, isUlt, ultName, debuffTypeOverride = null, dotTypeOverride = null) {
     if (!inBattle) return;
     clearInterval(turnInterval);
     clearEnemySpectatorState();
@@ -8831,14 +9193,22 @@
     ally.hp = Math.max(0, ally.hp - dmg);
     updateBattleBars();
 
+    if (dotTypeOverride === 'burn' && ally.hp > 0) {
+      const bInfo = applyCharDot(ally, 'burn', enemy.atk, 2);
+      updateBattleBars();
+      if (bInfo) toast(`상대 화염 공격! 🔥 화상 부여 (2턴간 매 턴 -${bInfo.dmg})!`);
+    }
+
     if (freezeCnt > 0) {
-      for (let i = 0; i < freezeCnt; i++) {
-        const rr = Math.floor(Math.random() * ROWS);
-        const cc = Math.floor(Math.random() * COLS);
-        if (grid[rr][cc]) grid[rr][cc].frozen = true;
+      const kind = debuffTypeOverride !== undefined ? debuffTypeOverride : (ELEM_DEFAULT_DEBUFF[enemy.hero?.elem] || null);
+      if (kind) {
+        const applied = applyDebuffToBoard(freezeCnt, kind);
+        renderPuzzleBoard();
+        if (applied > 0) {
+          const lbl = DEBUFF_LABELS[kind] || kind;
+          toast(`상대 공격! ${lbl} ${applied}칸 부여!`);
+        }
       }
-      renderPuzzleBoard();
-      toast(`상대 공격으로 블록 ${freezeCnt}칸이 빙결되었습니다!`);
     }
 
     if (ally.hp <= 0) {
@@ -8855,18 +9225,43 @@
   // 9. TIER-DIFFERENTIATED SKILL CUT-IN & ELEMENTAL FULL-SCREEN STRIKE SHOT ENGINE
   // =========================================================================
   const HERO_ULT_SPEC = {
-    uriel:      { mult: 3.20, unfreezeAll: true, freezeSend: 3 },
-    zeus:       { mult: 3.10, blastMode: 'cross', freezeSend: 3 },
-    athena:     { mult: 2.75, healPct: 0.28, unfreezeAll: true, freezeSend: 2 },
-    hades:      { mult: 2.95, freezeSend: 3 },
-    poseidon:   { mult: 2.85, unfreezeAll: true, freezeSend: 3 },
-    apollo:     { mult: 2.55, healPct: 0.16, freezeSend: 2 },
-    artemis:    { mult: 2.45, blastMode: 'random5', freezeSend: 2 },
-    hermes:     { mult: 2.40, refundUlt: 20, freezeSend: 2 },
-    hephaestus: { mult: 2.50, blastMode: 'row', freezeSend: 2 },
-    heracles:   { mult: 2.70, heavyImpact: true, freezeSend: 2 },
-    medusa:     { mult: 2.35, freezeSend: 3 },
-    centaur:    { mult: 2.10, refundUlt: 15, freezeSend: 1 }
+    // FIRE: 2-turn Burn DoT + Purify Poison (No board debuff)
+    uriel:      { mult: 3.20, purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
+    apollo:     { mult: 2.55, healPct: 0.14, purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
+    hephaestus: { mult: 2.50, blastMode: 'row', purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
+    heracles:   { mult: 2.70, heavyImpact: true, purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
+
+    // ICE: Freeze tiles + Purify Burn + 2-turn DoT Heal
+    athena:     { mult: 2.75, hotPct: 0.12, purifyKind: 'burn', debuffType: 'frozen', debuffCount: 2 },
+    poseidon:   { mult: 2.85, hotPct: 0.09, purifyKind: 'burn', debuffType: 'frozen', debuffCount: 3 },
+
+    // LEAF: Poison tiles (3-turn DoT when popped) + Purify Freeze (No direct DoT)
+    artemis:    { mult: 2.45, blastMode: 'random5', purifyKind: 'frozen', debuffType: 'poison', debuffCount: 3 },
+    centaur:    { mult: 2.10, purifyKind: 'frozen', debuffType: 'poison', debuffCount: 2 },
+
+    // BOLT: Electric tiles (-0.5s when popped) + Purify Blind + Instant HP Heal (No DoT)
+    zeus:       { mult: 3.10, blastMode: 'cross', healPct: 0.18, purifyKind: 'blind', debuffType: 'shock', debuffCount: 3 },
+    hermes:     { mult: 2.40, healPct: 0.15, refundUlt: 20, purifyKind: 'blind', debuffType: 'shock', debuffCount: 2 },
+
+    // DARK: Blind 3 tiles + 1-turn Lifesteal + Purify Electric tiles (No DoT)
+    hades:      { mult: 2.95, lifestealRatio: 0.35, purifyKind: 'shock', debuffType: 'blind', debuffCount: 3 },
+    medusa:     { mult: 2.35, lifestealRatio: 0.30, purifyKind: 'shock', debuffType: 'blind', debuffCount: 2, petrifyExtra: 1 }
+  };
+
+  const ELEM_DEFAULT_DEBUFF = {
+    fire: null,
+    ice:  'frozen',
+    leaf: 'poison',
+    bolt: 'shock',
+    dark: 'blind'
+  };
+
+  const DEBUFF_LABELS = {
+    frozen:    '❄ 빙결 (이동불가·목속 정화)',
+    blind:     '🌑 블라인드 (색상 은폐·빛속 정화)',
+    petrified: '🗿 석화 (1턴간 파괴불가 방해블록)',
+    shock:     '⚡ 전기 블록 (폭발 시 시간 -0.5초·암속 정화)',
+    poison:    '☠ 독 블록 (폭발 시 3턴 독 도트·화염 정화)'
   };
 
   async function playElementalUltVfx(elem, isAllyAttacking) {
@@ -9187,25 +9582,59 @@
 
     await animateStrike(true, ultBonus, `${h.ult} -${ultBonus.toLocaleString()}`, true, h.elem);
 
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      if (grid[r][c]) grid[r][c].frozen = false;
+    // Counter-purify target debuff for this hero's element!
+    let purifiedMsg = '';
+    if (spec.purifyKind) {
+      const didPurify = purifySpecificDebuff(spec.purifyKind, 99);
+      if (didPurify) {
+        const pLabels = { poison: '독 정화', burn: '화상 해제', frozen: '빙결 정화', blind: '블라인드 정화', shock: '전기 정화' };
+        purifiedMsg = pLabels[spec.purifyKind] || '정화';
+      }
     }
-    renderPuzzleBoard();
 
     enemy.hp = Math.max(0, enemy.hp - ultBonus);
-    turnFreezeSend = Math.max(turnFreezeSend, spec.freezeSend || 2);
 
-    const healRatio = spec.healPct || 0.15;
-    const healAmt = Math.round(ally.maxHp * healRatio);
-    ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
-    spawnHealFloat(healAmt);
+    // Fire Strike Shot -> 2-turn Burn DoT on Enemy
+    if (spec.dotType === 'burn' && enemy.hp > 0) {
+      applyCharDot(enemy, 'burn', ally.atk, 2);
+    }
+
+    // Ice Strike Shot -> 2-turn DoT Heal on Ally
+    if (spec.hotPct && spec.hotPct > 0) {
+      const hotPerTurn = Math.max(60, Math.round(ally.maxHp * spec.hotPct));
+      applyCharHot(ally, hotPerTurn, 2);
+    }
+
+    // Dark Strike Shot -> 1-turn Lifesteal (heals immediately on Strike Shot hit + remains active for normal turn attack!)
+    if (spec.lifestealRatio && spec.lifestealRatio > 0) {
+      ally.lifestealTurns = 1;
+      ally.lifestealRatio = spec.lifestealRatio;
+      const ultDrain = Math.max(40, Math.round(ultBonus * spec.lifestealRatio));
+      ally.hp = Math.min(ally.maxHp, ally.hp + ultDrain);
+      spawnHealFloat(ultDrain);
+    }
+
+    // Bolt (and Apollo) Strike Shot -> Instant HP Heal
+    if (spec.healPct && spec.healPct > 0) {
+      const healAmt = Math.round(ally.maxHp * spec.healPct);
+      ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
+      spawnHealFloat(healAmt);
+    }
+
+    // Queue board debuff tiles to send to Enemy (0 for Fire, 2~3 for Ice/Leaf/Bolt/Dark)
+    const ultDebuff = spec.debuffType !== undefined ? spec.debuffType : (ELEM_DEFAULT_DEBUFF[h.elem] || null);
+    const ultDebuffCnt = spec.debuffCount !== undefined ? spec.debuffCount : 2;
+    if (ultDebuff && ultDebuffCnt > 0) {
+      turnFreezeSend = Math.max(turnFreezeSend, ultDebuffCnt);
+      turnDebuffType = ultDebuff;
+    }
 
     if (spec.refundUlt) {
       ally.ult = Math.min(100, ally.ult + spec.refundUlt);
     }
 
     if (isMulti) {
-      sendMultiRealtimePayload({ type: 'turn_attack', dmg: ultBonus, freeze: spec.freezeSend || 2, isUlt: true, ultName: h.ult });
+      sendMultiRealtimePayload({ type: 'turn_attack', dmg: ultBonus, freeze: ultDebuffCnt, debuffType: ultDebuff, dotType: spec.dotType || null, isUlt: true, ultName: h.ult });
     }
 
     updateBattleBars();
@@ -9213,9 +9642,13 @@
 
     const extraNotes = [];
     if (blastCount > 0) extraNotes.push(`블록 ${blastCount}칸 폭파`);
+    if (purifiedMsg) extraNotes.push(purifiedMsg);
+    if (spec.dotType === 'burn') extraNotes.push('화상 2턴');
+    if (spec.hotPct) extraNotes.push('도트힐 2턴');
+    if (spec.lifestealRatio) extraNotes.push(`흡혈 ${Math.round(spec.lifestealRatio * 100)}%`);
+    if (spec.healPct) extraNotes.push(`HP +${Math.round(ally.maxHp * spec.healPct)}`);
     if (spec.refundUlt) extraNotes.push(`게이지 ${spec.refundUlt}% 반환`);
-    extraNotes.push(`HP +${healAmt}`);
-    toast(`${h.ult}! 피해 ${ultBonus.toLocaleString()} (${extraNotes.join(' · ')})`);
+    toast(`${h.ult}! 피해 ${ultBonus.toLocaleString()}${extraNotes.length ? ` (${extraNotes.join(' · ')})` : ''}`);
     resolving = false;
 
     if (enemy.hp <= 0) {
@@ -9433,6 +9866,217 @@
     document.getElementById('bEnemyName').textContent = enemy.name;
     document.getElementById('bEnemyHpTxt').textContent = `${enemy.hp}/${enemy.maxHp}`;
     document.getElementById('bEnemyHpBar').style.width = `${(enemy.hp / enemy.maxHp) * 100}%`;
+
+    renderStatusPills('bAllyStatusRow', ally);
+    renderStatusPills('bEnemyStatusRow', enemy);
+  }
+
+  function renderStatusPills(domId, unitObj) {
+    const el = document.getElementById(domId);
+    if (!el || !unitObj) return;
+    const pills = [];
+    (unitObj.dots || []).forEach(d => {
+      const cls = d.type === 'poison'
+        ? 'background:#14532d; border:1px solid #4ade80; color:#bbf7d0;'
+        : 'background:#7f1d1d; border:1px solid #f97316; color:#fed7aa;';
+      pills.push(`<span style="${cls} font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:6px;">${d.label} ${d.turns}턴(-${d.dmg})</span>`);
+    });
+    (unitObj.hots || []).forEach(h => {
+      pills.push(`<span style="background:#0c4a6e; border:1px solid #38bdf8; color:#bae6fd; font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:6px;">💧재생 ${h.turns}턴(+${h.heal})</span>`);
+    });
+    if (unitObj.lifestealTurns > 0) {
+      pills.push(`<span style="background:#4c1d95; border:1px solid #c084fc; color:#f3e8ff; font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:6px;">🦇흡혈 ${Math.round(unitObj.lifestealRatio * 100)}%</span>`);
+    }
+    el.innerHTML = pills.join('');
+  }
+
+  function applyCharDot(targetObj, dotType, attackerAtk, turns = 2) {
+    if (!targetObj || !dotType) return null;
+    const meta = dotType === 'poison'
+      ? { label: '☠맹독', mult: 0.25 }
+      : { label: '🔥화상', mult: 0.28 };
+    const dmg = Math.max(30, Math.round(attackerAtk * meta.mult));
+    if (!Array.isArray(targetObj.dots)) targetObj.dots = [];
+    const existing = targetObj.dots.find(d => d.type === dotType);
+    if (existing) {
+      existing.turns = Math.max(existing.turns, turns);
+      existing.dmg = Math.max(existing.dmg, dmg);
+    } else {
+      targetObj.dots.push({ type: dotType, label: meta.label, turns, dmg });
+    }
+    return { label: meta.label, dmg, turns };
+  }
+
+  function applyCharHot(targetObj, healPerTurn, turns = 2) {
+    if (!targetObj || healPerTurn <= 0) return;
+    if (!Array.isArray(targetObj.hots)) targetObj.hots = [];
+    const existing = targetObj.hots[0];
+    if (existing) {
+      existing.turns = Math.max(existing.turns, turns);
+      existing.heal = Math.max(existing.heal, healPerTurn);
+    } else {
+      targetObj.hots.push({ turns, heal: healPerTurn });
+    }
+  }
+
+  // Counter-Purify specific debuff types on Ally's board & character state!
+  // 'poison' (Fire purifies Leaf poison tiles + poison DoT)
+  // 'burn'   (Ice purifies Fire burn DoT)
+  // 'frozen' (Leaf purifies Ice frozen tiles)
+  // 'blind'  (Bolt purifies Dark blind tiles)
+  // 'shock'  (Dark purifies Bolt electric tiles)
+  function purifySpecificDebuff(kind, maxTiles = 99) {
+    let clearedAny = false;
+    if (kind === 'poison') {
+      if (ally.dots && ally.dots.some(d => d.type === 'poison')) {
+        ally.dots = ally.dots.filter(d => d.type !== 'poison');
+        clearedAny = true;
+      }
+    } else if (kind === 'burn') {
+      if (ally.dots && ally.dots.some(d => d.type === 'burn')) {
+        ally.dots = ally.dots.filter(d => d.type !== 'burn');
+        clearedAny = true;
+      }
+    }
+
+    const targets = [];
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
+        if (!cell) continue;
+        if (kind === 'frozen' && cell.frozen) targets.push([r, c]);
+        else if (kind !== 'frozen' && cell.debuff === kind) targets.push([r, c]);
+      }
+    }
+    if (targets.length > 0) {
+      for (let i = targets.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [targets[i], targets[j]] = [targets[j], targets[i]];
+      }
+      targets.slice(0, maxTiles).forEach(([rr, cc]) => {
+        if (kind === 'frozen') grid[rr][cc].frozen = false;
+        else grid[rr][cc].debuff = null;
+      });
+      clearedAny = true;
+      renderPuzzleBoard();
+    }
+    if (clearedAny) updateBattleBars();
+    return clearedAny;
+  }
+
+  // 3+ Combo Elemental Cycle Trigger + Sub-Slot Passives
+  function triggerElementalComboTrait(elem, comboCnt) {
+    const notes = [];
+    const bonusTiles = (ally.links && ally.links.extraDebuff) ? ally.links.extraDebuff : 0;
+
+    if (elem === 'fire') {
+      // 화염: 캐릭터 화상 도트 2턴 + 독 정화
+      turnDotType = 'burn';
+      turnFreezeSend = 0;
+      if (purifySpecificDebuff('poison', 2)) notes.push('독 정화');
+      notes.push('화상(2턴 DoT) 장전');
+    } else if (elem === 'ice') {
+      // 수속: 빙결 블록 생성 + 화상 해제 + 도트 힐 2턴
+      turnDebuffType = 'frozen';
+      turnFreezeSend = Math.max(turnFreezeSend, 1 + bonusTiles);
+      if (purifySpecificDebuff('burn', 99)) notes.push('화상 해제');
+      const hotAmt = Math.max(40, Math.round(ally.maxHp * (ally.links.hotOnComboPct || 0.045)));
+      applyCharHot(ally, hotAmt, 2);
+      notes.push(`도트힐(+${hotAmt}/2턴) & 빙결 ${turnFreezeSend}칸`);
+    } else if (elem === 'leaf') {
+      // 목속: 적 보드 독 블록 생성 (터질 시 3턴 도트딜) + 빙결 정화
+      turnDebuffType = 'poison';
+      turnFreezeSend = Math.max(turnFreezeSend, 1 + bonusTiles);
+      if (purifySpecificDebuff('frozen', 2)) {
+        SFX.iceBreak();
+        notes.push('빙결 정화');
+      }
+      notes.push(`독 블록 ${turnFreezeSend}칸 장전`);
+    } else if (elem === 'bolt') {
+      // 빛속: 적 보드 전기 블록 생성 (-0.5초) + 블라인드 정화 + 캐릭터 HP 회복
+      turnDebuffType = 'shock';
+      turnFreezeSend = Math.max(turnFreezeSend, 1 + bonusTiles);
+      if (purifySpecificDebuff('blind', 2)) notes.push('블라인드 정화');
+      const healNow = Math.max(50, Math.round(ally.maxHp * 0.06));
+      ally.hp = Math.min(ally.maxHp, ally.hp + healNow);
+      spawnHealFloat(healNow);
+      notes.push(`HP +${healNow} & 전기 블록 ${turnFreezeSend}칸`);
+    } else if (elem === 'dark') {
+      // 암속: 적 블라인드 2~3개 + 1턴간 준 데미지 흡혈 + 전기 블록 정화
+      turnDebuffType = 'blind';
+      turnFreezeSend = Math.max(turnFreezeSend, 2 + bonusTiles);
+      if (purifySpecificDebuff('shock', 2)) notes.push('전기블록 정화');
+      ally.lifestealTurns = 1;
+      ally.lifestealRatio = Math.max(ally.lifestealRatio || 0, 0.25);
+      notes.push(`흡혈 25% & 블라인드 ${turnFreezeSend}칸`);
+    }
+
+    // Apply Sub-Slot passive purifies & heals on 3+ combo
+    if (ally.links && Array.isArray(ally.links.purifyList)) {
+      ally.links.purifyList.forEach(pKind => {
+        if (purifySpecificDebuff(pKind, 1)) {
+          const pName = { poison: '독', burn: '화상', frozen: '빙결', blind: '블라인드', shock: '전기' }[pKind] || pKind;
+          notes.push(`서브:${pName}정화`);
+        }
+      });
+    }
+    if (ally.links && ally.links.comboHealPct > 0 && ally.hp < ally.maxHp) {
+      const subHeal = Math.round(ally.maxHp * ally.links.comboHealPct);
+      ally.hp = Math.min(ally.maxHp, ally.hp + subHeal);
+      spawnHealFloat(subHeal);
+      notes.push(`서브:HP+${subHeal}`);
+    }
+    if (ally.links && ally.links.lifestealOnCombo > 0) {
+      ally.lifestealTurns = 1;
+      ally.lifestealRatio = Math.max(ally.lifestealRatio || 0, ally.links.lifestealOnCombo);
+    }
+
+    updateBattleBars();
+    if (notes.length > 0) {
+      toast(`${comboCnt}콤보 특성! ${notes.join(' · ')}`);
+    }
+  }
+
+  function processTurnTickEffects(isAllyTurnStart) {
+    const unit = isAllyTurnStart ? ally : enemy;
+    if (!unit) return;
+
+    // 1) Process HoT (도트 힐링)
+    if (unit.hots && unit.hots.length > 0) {
+      let totalHeal = 0;
+      unit.hots.forEach(h => {
+        totalHeal += h.heal;
+        h.turns -= 1;
+      });
+      unit.hots = unit.hots.filter(h => h.turns > 0);
+      if (totalHeal > 0 && unit.hp < unit.maxHp) {
+        unit.hp = Math.min(unit.maxHp, unit.hp + totalHeal);
+        if (isAllyTurnStart) {
+          spawnHealFloat(totalHeal);
+          toast(`💧 도트 힐링 발동! HP +${totalHeal} 회복!`);
+        }
+      }
+    }
+
+    // 2) Process DoT (화상 2턴 / 맹독 3턴)
+    if (unit.dots && unit.dots.length > 0) {
+      let totalDot = 0;
+      const labels = [];
+      unit.dots.forEach(d => {
+        totalDot += d.dmg;
+        labels.push(`${d.label}(-${d.dmg})`);
+        d.turns -= 1;
+      });
+      unit.dots = unit.dots.filter(d => d.turns > 0);
+      if (isAllyTurnStart) {
+        unit.hp = Math.max(1, unit.hp - totalDot);
+        toast(`지속 도트 피해! ${labels.join(' · ')}`);
+      } else {
+        unit.hp = Math.max(0, unit.hp - totalDot);
+        toast(`적 지속 도트 피해! ${labels.join(' · ')}`);
+      }
+    }
+    updateBattleBars();
   }
 
   function updateTurnHUD() {
