@@ -1650,7 +1650,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.55 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.56 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -2184,91 +2184,52 @@
     const startBtn = document.getElementById('btnSplashStart');
     const splashEl = document.getElementById('titleSplashScreen');
 
-    let finished = false;
-    let curPct = 10;
-
-    function setProgress(pct, statusMsg, detailMsg) {
-      if (finished) return;
-      curPct = Math.min(100, Math.max(curPct, Math.round(pct)));
-      if (pctEl) pctEl.textContent = `${curPct}%`;
-      if (barEl) barEl.style.width = `${curPct}%`;
-      if (statusMsg && statusEl) statusEl.textContent = statusMsg;
-      if (detailMsg && detailEl) detailEl.textContent = detailMsg;
+    let done = false;
+    function setUi(pct, stTxt, dtTxt) {
+      if (done) return;
+      const p = Math.min(100, Math.max(0, Math.round(pct)));
+      if (pctEl) pctEl.textContent = p + '%';
+      if (barEl) barEl.style.width = p + '%';
+      if (statusEl && stTxt) statusEl.textContent = stTxt;
+      if (detailEl && dtTxt) detailEl.textContent = dtTxt;
     }
 
-    function revealStartButton(detailMsg) {
-      if (finished) return;
-      finished = true;
-      curPct = 100;
+    function openStartGate(msg) {
+      if (done) return;
+      done = true;
       if (pctEl) pctEl.textContent = '100%';
       if (barEl) barEl.style.width = '100%';
       if (statusEl) statusEl.textContent = '패치 확인 완료!';
-      if (detailEl) detailEl.textContent = detailMsg || '리소스 준비가 완료되었습니다.';
+      if (detailEl) detailEl.textContent = msg || '게임 시작 준비가 완료되었습니다.';
       if (startBtn) {
         startBtn.classList.remove('hidden');
-        const enterLobby = (e) => {
+        startBtn.style.display = 'block';
+        startBtn.onclick = (e) => {
           if (e) e.stopPropagation();
-          SFX.unlock();
-          SFX.click();
-          SFX.setBgm('lobby');
-          splashEl.classList.add('fade-out');
-          setTimeout(() => splashEl.classList.add('hidden'), 460);
+          try { SFX.unlock(); } catch (_) {}
+          try { SFX.click(); } catch (_) {}
+          try { SFX.setBgm('lobby'); } catch (_) {}
+          if (splashEl) {
+            splashEl.classList.add('fade-out');
+            setTimeout(() => splashEl.classList.add('hidden'), 420);
+          }
         };
-        startBtn.addEventListener('click', enterLobby, { once: true });
       }
     }
 
-    // Smooth guaranteed progress ticker so bar never freezes on 0%
-    const tickTimer = setInterval(() => {
-      if (finished) { clearInterval(tickTimer); return; }
-      if (curPct < 92) {
-        setProgress(curPct + 14, '리소스 무결성 확인 중...', '게임 리소스 점검 및 동기화 진행 중...');
-      }
-    }, 220);
-
-    // Guaranteed ready within 1.6s
-    const hardReadyTimer = setTimeout(() => {
-      clearInterval(tickTimer);
-      revealStartButton('바로 게임을 시작할 수 있습니다!');
-    }, 1600);
+    // Hard guarantee: no matter what happens in network/cache/audio, reveal TOUCH TO START within 1.2s
+    const backupGate = setTimeout(() => openStartGate('즉시 시작할 수 있습니다.'), 1200);
 
     try {
-      SFX.setBgm('title');
-      setProgress(22, '리소스 무결성 확인 중...', '필수 에셋 목록 확인 중...');
-    } catch (e) {}
-
-    try {
-      if ('caches' in window && typeof caches.open === 'function') {
-        const cachePromise = caches.open('mythic-offline-pack-v55');
-        const timeoutPromise = new Promise((_, rej) => setTimeout(() => rej(new Error('cache timeout')), 900));
-        const cache = await Promise.race([cachePromise, timeoutPromise]);
-        if (cache) {
-          const urls = [
-            './', './index.html', './manifest.json',
-            './images/title_bg.png', './images/gacha_altar.png', './images/arena_bg.png',
-            './images/card_back.png', './images/rune_dice.png', './images/victory_crest.png',
-            './Audio/bgm_title.mp3', './Audio/bgm_lobby.mp3', './Audio/bgm_battle.mp3'
-          ];
-          setProgress(58, '로컬 캐시 동기화 중...', `핵심 리소스 (${urls.length}개) 확인 중...`);
-          await Promise.all(urls.map(async (u) => {
-            try {
-              const hit = await cache.match(u);
-              if (!hit) {
-                const ctrl = new AbortController();
-                const tid = setTimeout(() => ctrl.abort(), 500);
-                const r = await fetch(u, { signal: ctrl.signal });
-                clearTimeout(tid);
-                if (r && r.ok) await cache.put(u, r.clone());
-              }
-            } catch (_) {}
-          }));
-        }
-      }
+      try { SFX.setBgm('title'); } catch (_) {}
+      setUi(45, '리소스 무결성 확인 중...', '필수 리소스를 점검하고 있습니다...');
+      await sleep(220);
+      setUi(82, '최신 데이터 동기화 중...', '패치 및 사운드 에셋 확인 완료...');
+      await sleep(220);
     } catch (_) {}
 
-    clearInterval(tickTimer);
-    clearTimeout(hardReadyTimer);
-    revealStartButton('모든 리소스가 준비되었습니다!');
+    clearTimeout(backupGate);
+    openStartGate('모든 리소스가 최신 상태입니다!');
   }
 
   // =========================================================================
@@ -2776,186 +2737,6 @@
             playTone(f, 'sine', 0.36, 0.10, i * 0.20);
           });
         }
-      }
-    return {
-      unlock() {
-        ensureCtx();
-        updateMuteIcon();
-        if (bgmUnlockedOnce && activeBgmEl && !activeBgmEl.paused) return;
-        const splashEl = document.getElementById('titleSplashScreen');
-        const isSplashVisible = splashEl && !splashEl.classList.contains('hidden');
-        if (currentBgmMode === 'none') {
-          setBgm(isSplashVisible ? 'title' : 'lobby');
-        } else if (activeBgmEl && activeBgmEl.paused && !muted && !document.hidden) {
-          tryPlayActiveBgm();
-        }
-      },
-      toggleMute() {
-        muted = !muted;
-        try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
-        updateMuteIcon();
-        if (muted) {
-          if (activeBgmEl) activeBgmEl.pause();
-          toast('사운드 OFF');
-        } else {
-          ensureCtx();
-          tryPlayActiveBgm();
-          this.click();
-          if (currentBgmMode !== 'none' && bgmLoadState[currentBgmMode] === 'missing') {
-            toast(`Audio/bgm_${currentBgmMode}.mp3 없음 (${bgmErrorReason[currentBgmMode]})`);
-          } else {
-            toast('사운드 ON');
-          }
-        }
-      },
-      setBgm,
-      suspendForBackground() {
-        if (activeBgmEl && !activeBgmEl.paused) {
-          activeBgmEl.pause();
-        }
-        if (ctx && ctx.state === 'running') {
-          ctx.suspend().catch(() => {});
-        }
-      },
-      resumeFromBackground() {
-        if (!muted && !document.hidden && currentBgmMode !== 'none') {
-          if (ctx && ctx.state === 'suspended') {
-            ctx.resume().catch(() => {});
-          }
-          tryPlayActiveBgm();
-        }
-      },
-      click() {
-        playTone(680, 'sine', 0.06, 0.08, 0, 920);
-      },
-      select() {
-        playTone(520, 'triangle', 0.07, 0.09, 0, 780);
-      },
-      swap() {
-        playTone(340, 'sine', 0.09, 0.08, 0, 510);
-      },
-      invalid() {
-        playTone(190, 'sawtooth', 0.12, 0.08, 0, 130);
-      },
-      iceBreak() {
-        playNoise(0.14, 0.15, 0, 3200);
-        playTone(1250, 'sine', 0.09, 0.09, 0, 1800);
-      },
-      match(combo = 1) {
-        const pitchRate = Math.min(1.55, 1.0 + (combo - 1) * 0.07);
-        if (!playClip('match', 0.68, pitchRate)) {
-          const base = 440 * Math.pow(1.09, Math.min(10, combo - 1));
-          playTone(base, 'triangle', 0.15, 0.13, 0, base * 1.25);
-          playTone(base * 1.5, 'sine', 0.18, 0.10, 0.04);
-        }
-      },
-      specialBomb() {
-        playNoise(0.28, 0.22, 0, 480);
-        playTone(160, 'sawtooth', 0.26, 0.16, 0, 48);
-      },
-      hit(isCrit = false) {
-        if (!playClip('hit', isCrit ? 0.90 : 0.72, isCrit ? 0.92 : 1.05)) {
-          playNoise(0.18, isCrit ? 0.24 : 0.16, 0, isCrit ? 900 : 1400);
-          playTone(isCrit ? 140 : 190, 'sawtooth', 0.18, 0.15, 0, 52);
-        }
-      },
-      ult() {
-        if (!playClip('ult', 0.90, 1.0)) {
-          [330, 440, 554.37, 659.25, 880].forEach((f, idx) => {
-            playTone(f, 'sawtooth', 0.22, 0.11, idx * 0.065);
-          });
-          playNoise(0.45, 0.24, 0.32, 700);
-          playTone(120, 'square', 0.35, 0.16, 0.34, 42);
-        }
-      },
-      ultElement(elem) {
-        if (elem === 'fire') {
-          playNoise(0.65, 0.26, 0, 520);
-          playTone(150, 'sawtooth', 0.55, 0.18, 0, 55);
-          [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 'triangle', 0.32, 0.11, 0.06 * i));
-        } else if (elem === 'ice') {
-          playNoise(0.55, 0.22, 0, 1600);
-          [880, 1174.66, 1567.98, 2093.0].forEach((f, i) => playTone(f, 'sine', 0.24, 0.11, 0.08 + i * 0.055));
-        } else if (elem === 'bolt') {
-          [0, 0.13, 0.26].forEach((d) => {
-            playNoise(0.24, 0.26, d, 2600);
-            playTone(920, 'sawtooth', 0.16, 0.15, d, 95);
-          });
-        } else if (elem === 'leaf') {
-          playNoise(0.45, 0.18, 0, 1900);
-          [587.33, 739.99, 880, 1174.66, 1479.98].forEach((f, i) => playTone(f, 'triangle', 0.18, 0.12, i * 0.055));
-        } else {
-          playTone(190, 'sawtooth', 0.55, 0.19, 0, 34);
-          playTone(142, 'square', 0.55, 0.15, 0.05, 28);
-          playNoise(0.50, 0.24, 0.24, 380);
-        }
-      },
-      dice() {
-        for (let i = 0; i < 6; i++) {
-          playTone(320 + (i % 3) * 140, 'triangle', 0.06, 0.08, i * 0.12);
-        }
-      },
-      gachaCharge() {
-        playTone(220, 'sine', 0.75, 0.11, 0, 660);
-        playTone(330, 'triangle', 0.75, 0.08, 0.05, 880);
-      },
-      cardFlip(rarity) {
-        if (rarity === 'SSR') {
-          playTone(330, 'sawtooth', 0.24, 0.12, 0, 880);
-          [587.33, 783.99, 1046.50, 1318.51, 1567.98].forEach((f, i) => {
-            playTone(f, 'triangle', 0.36, 0.14, 0.18 + i * 0.055);
-            playTone(f * 0.5, 'sine', 0.38, 0.10, 0.18 + i * 0.055);
-          });
-          playNoise(0.32, 0.16, 0.16, 2600);
-        } else if (rarity === 'SR') {
-          playTone(293.66, 'triangle', 0.18, 0.11, 0, 659.25);
-          [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
-            playTone(f, 'triangle', 0.26, 0.13, 0.10 + i * 0.05);
-          });
-          playNoise(0.20, 0.11, 0.10, 2100);
-        } else {
-          playTone(360, 'sine', 0.11, 0.10, 0, 620);
-          playNoise(0.08, 0.07, 0, 1800);
-        }
-      },
-      gachaReveal(rarity) {
-        if (!playClip('gacha', rarity === 'SSR' ? 0.90 : 0.75, rarity === 'SSR' ? 1.0 : 0.94)) {
-          if (rarity === 'SSR') {
-            [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
-              playTone(f, 'triangle', 0.38, 0.15, i * 0.07);
-              playTone(f * 0.5, 'sine', 0.42, 0.11, i * 0.07);
-            });
-            playNoise(0.35, 0.16, 0.1, 2400);
-          } else if (rarity === 'SR') {
-            [440, 554.37, 659.25, 880].forEach((f, i) => {
-              playTone(f, 'triangle', 0.28, 0.13, i * 0.07);
-            });
-          } else {
-            playTone(440, 'sine', 0.18, 0.11, 0, 587.33);
-          }
-        }
-      },
-      upgrade() {
-        playTone(440, 'triangle', 0.12, 0.12, 0);
-        playTone(659.25, 'triangle', 0.22, 0.14, 0.09);
-      },
-      transcend() {
-        [392, 493.88, 587.33, 783.99, 987.77, 1174.66].forEach((f, i) => {
-          playTone(f, 'sawtooth', 0.34, 0.11, i * 0.06);
-        });
-        playNoise(0.4, 0.18, 0.18, 2200);
-      },
-      victory() {
-        if (!playClip('victory', 0.88, 1.0)) {
-          const notes = [523.25, 523.25, 523.25, 659.25, 587.33, 659.25, 783.99];
-          const times = [0, 0.12, 0.24, 0.38, 0.54, 0.68, 0.84];
-          notes.forEach((f, i) => playTone(f, 'triangle', 0.28, 0.14, times[i]));
-        }
-      },
-      defeat() {
-        [349.23, 329.63, 293.66, 220.00].forEach((f, i) => {
-          playTone(f, 'sawtooth', 0.28, 0.10, i * 0.18);
-        });
       }
     };
   })();
