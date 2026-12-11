@@ -1011,95 +1011,156 @@
   .tile.pop { animation: popOut 0.38s ease-out forwards; }
   @keyframes popOut { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.15); opacity: 0; } }
 
-  /* ================= VER 1.79: 5 ELEMENTAL BOARD DEBUFFS (ICE / DARK / STONE / BURN / SHOCK) ================= */
+  /* ================= VER 1.81: DISTINCTIVE HIGH-VISIBILITY ELEMENTAL BOARD DEBUFFS ================= */
+  /* 1) 빙결 (FROZEN): Glacial Ice Crystalline Cage */
   .tile.frozen {
     cursor: not-allowed !important;
+    box-shadow: inset 0 0 14px rgba(186, 230, 253, 0.9), 0 0 10px rgba(56, 189, 248, 0.85) !important;
+  }
+  .tile.frozen .orb-tile-img {
+    filter: brightness(1.12) saturate(0.75) hue-rotate(15deg) !important;
   }
   .tile.frozen::after {
     content: '❄'; position: absolute; inset: -1px;
     display: flex; align-items: flex-end; justify-content: flex-end;
-    padding: 1px 3px; font-size: 0.68rem; color: #e0f2fe; text-shadow: 0 1px 3px #000;
+    padding: 2px 4px; font-size: 0.78rem; color: #ffffff;
+    text-shadow: 0 0 6px #0284c7, 0 1px 3px #000;
     background:
-      linear-gradient(135deg, rgba(224, 242, 254, 0.78) 0%, rgba(56, 189, 248, 0.42) 45%, rgba(14, 116, 144, 0.72) 100%);
-    border: 2px solid #bae6fd;
-    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.85), 0 0 8px rgba(56, 189, 248, 0.7);
+      linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(125, 211, 252, 0.35) 38%, rgba(14, 116, 144, 0.68) 100%),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.28) 0px, rgba(255,255,255,0.28) 2px, transparent 2px, transparent 7px);
+    border: 2.5px solid #e0f2fe;
+    box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.92);
     border-radius: 12px;
     pointer-events: none;
   }
 
-  /* 2) 암흑 (DARK / BLIND): Hides the orb color/icon completely under abyssal shadow! */
+  /* 2) 암흑 (BLIND): Charcoal-Black & Dark-Slate Shadow Veil (No purple — sleek obsidian/ash eclipse!) */
   .tile.debuff-blind .orb-tile-img,
   .tile.debuff-blind .sp-tag {
     opacity: 0 !important;
   }
+  .tile.debuff-blind {
+    background: #090b10 !important;
+    border: 2px solid #64748b !important;
+    animation: blindSmokePulse 1.8s ease-in-out infinite alternate;
+  }
   .tile.debuff-blind::after {
     content: '?'; position: absolute; inset: -1px;
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Cinzel', sans-serif; font-size: 1.25rem; font-weight: 900; color: #e879f9;
-    text-shadow: 0 0 10px #c084fc, 0 2px 4px #000;
-    background: radial-gradient(circle at 40% 35%, #2e1065 0%, #090312 72%, #000000 100%);
-    border: 2px solid #a855f7;
-    box-shadow: inset 0 0 14px rgba(168, 85, 247, 0.75), 0 0 8px rgba(147, 51, 234, 0.65);
+    font-family: 'Cinzel', sans-serif; font-size: 1.38rem; font-weight: 900; color: #e2e8f0;
+    text-shadow: 0 0 8px rgba(226, 232, 240, 0.7), 0 2px 4px #000;
+    background:
+      radial-gradient(circle at 38% 32%, #334155 0%, #11151f 55%, #040508 100%);
+    border: 2px solid #94a3b8;
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     border-radius: 12px;
     pointer-events: none;
   }
+  @keyframes blindSmokePulse {
+    0%   { filter: brightness(0.92); }
+    100% { filter: brightness(1.12); }
+  }
 
-  /* 3) 석화 (PETRIFIED / STONE): Unbreakable & immovable stone block for 1 full turn! */
+  /* 3) 석화 (PETRIFIED): Chiseled Granite Stone Block (1-Turn Unbreakable Obstacle) */
   .tile.debuff-petrified {
     cursor: not-allowed !important;
-    background: linear-gradient(145deg, #57534e, #292524) !important;
-    border: 2px solid #a8a29e !important;
+    background: linear-gradient(145deg, #78716c, #292524) !important;
+    border: 2.5px solid #d6d3d1 !important;
   }
   .tile.debuff-petrified .orb-tile-img,
   .tile.debuff-petrified .sp-tag {
-    filter: grayscale(1) contrast(1.35) brightness(0.62) !important;
+    filter: grayscale(1) contrast(1.4) brightness(0.55) !important;
   }
   .tile.debuff-petrified::after {
     content: '🗿'; position: absolute; inset: -1px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.24rem;
     background:
-      repeating-linear-gradient(135deg, rgba(120, 113, 108, 0.55) 0px, rgba(120, 113, 108, 0.55) 4px, rgba(41, 37, 36, 0.72) 4px, rgba(41, 37, 36, 0.72) 9px);
-    border: 2px solid #d6d3d1;
-    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
+      repeating-linear-gradient(135deg, rgba(168, 162, 158, 0.45) 0px, rgba(168, 162, 158, 0.45) 3px, rgba(28, 25, 23, 0.78) 3px, rgba(28, 25, 23, 0.78) 9px);
+    border: 2.5px solid #e7e5e4;
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.95);
     border-radius: 12px;
     pointer-events: none;
   }
 
-  /* 4) 화상 (BURN): Scorching magma block that deals burn damage if touched or un-cleared */
-  .tile.debuff-burn::after {
-    content: '🔥'; position: absolute; inset: -1px;
-    display: flex; align-items: flex-start; justify-content: flex-end;
-    padding: 1px 2px; font-size: 0.66rem;
-    background: radial-gradient(circle, rgba(239, 68, 68, 0.25) 35%, rgba(220, 38, 38, 0.68) 100%);
-    border: 2px solid #f97316;
-    box-shadow: inset 0 0 10px rgba(249, 115, 22, 0.85), 0 0 8px rgba(239, 68, 68, 0.7);
-    border-radius: 12px;
-    pointer-events: none;
+  /* 4) 독 블록 (POISON TILE): Toxic Emerald Spore Ring (Triggers 3-Turn Poison DoT when popped!) */
+  .tile.debuff-poison {
+    animation: poisonSporePulse 1.15s ease-in-out infinite alternate;
   }
-
-  /* 5) 감전 (SHOCK): Static overload block that drains 1.2s timer if touched */
-  .tile.debuff-shock::after {
-    content: '⚡'; position: absolute; inset: -1px;
-    display: flex; align-items: flex-start; justify-content: flex-end;
-    padding: 1px 2px; font-size: 0.66rem;
-    background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 35%, rgba(202, 138, 4, 0.62) 100%);
-    border: 2px solid #fde047;
-    box-shadow: inset 0 0 10px rgba(250, 204, 21, 0.85), 0 0 8px rgba(234, 179, 8, 0.7);
-    border-radius: 12px;
-    pointer-events: none;
-  }
-
-  /* 6) 맹독 블록 (POISON TILE): Leaf debuff tile — triggers 3-turn Poison DoT on character when popped! */
   .tile.debuff-poison::after {
     content: '☠'; position: absolute; inset: -1px;
     display: flex; align-items: flex-start; justify-content: flex-end;
-    padding: 1px 3px; font-size: 0.66rem; color: #bbf7d0; text-shadow: 0 1px 2px #000;
-    background: radial-gradient(circle, rgba(34, 197, 94, 0.24) 35%, rgba(21, 128, 61, 0.68) 100%);
-    border: 2px solid #4ade80;
-    box-shadow: inset 0 0 10px rgba(74, 222, 128, 0.85), 0 0 8px rgba(34, 197, 94, 0.75);
+    padding: 1px 4px; font-size: 0.74rem; font-weight: 900; color: #ecfdf5;
+    text-shadow: 0 0 6px #16a34a, 0 1px 2px #000;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 42%, rgba(22, 163, 74, 0.58) 82%, rgba(5, 46, 22, 0.85) 100%);
+    border: 2.5px solid #4ade80;
+    box-shadow: inset 0 0 12px rgba(74, 222, 128, 0.9), 0 0 10px rgba(34, 197, 94, 0.85);
     border-radius: 12px;
     pointer-events: none;
+  }
+  @keyframes poisonSporePulse {
+    0%   { box-shadow: 0 0 4px rgba(74, 222, 128, 0.5); }
+    100% { box-shadow: 0 0 14px rgba(74, 222, 128, 0.95); }
+  }
+
+  /* 5) 전기 블록 (ELECTRIC / SHOCK TILE): High-Voltage Arc Border (Drains -0.5s when popped!) */
+  .tile.debuff-shock {
+    animation: electricArcJitter 0.55s steps(2, end) infinite;
+  }
+  .tile.debuff-shock::after {
+    content: '⚡'; position: absolute; inset: -1px;
+    display: flex; align-items: flex-start; justify-content: flex-end;
+    padding: 1px 3px; font-size: 0.74rem; color: #fef9c3;
+    text-shadow: 0 0 6px #eab308, 0 1px 2px #000;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 44%, rgba(250, 204, 21, 0.52) 82%, rgba(56, 189, 248, 0.58) 100%);
+    border: 2.5px dashed #fef08a;
+    box-shadow: inset 0 0 12px rgba(250, 204, 21, 0.95), 0 0 10px rgba(56, 189, 248, 0.85);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  @keyframes electricArcJitter {
+    0%   { filter: brightness(1.0); }
+    50%  { filter: brightness(1.22); }
+    100% { filter: brightness(1.04); }
+  }
+
+  /* 6) Subtle, clean DoT / HoT tick impact animations (non-intrusive!) */
+  .sd-unit.dot-tick-burn {
+    animation: dotBurnTickFx 0.48s ease-out;
+  }
+  @keyframes dotBurnTickFx {
+    0%, 100% { filter: brightness(1); transform: translateX(0); }
+    25% { filter: brightness(1.7) sepia(1) saturate(4) hue-rotate(-30deg); transform: translateX(-4px); }
+    60% { filter: brightness(1.35) sepia(0.8) saturate(3) hue-rotate(-25deg); transform: translateX(4px); }
+  }
+  .sd-unit.dot-tick-poison {
+    animation: dotPoisonTickFx 0.48s ease-out;
+  }
+  @keyframes dotPoisonTickFx {
+    0%, 100% { filter: brightness(1); transform: translateY(0); }
+    30% { filter: brightness(1.45) sepia(0.8) saturate(3.5) hue-rotate(65deg); transform: translateY(3px); }
+    70% { filter: brightness(1.25) sepia(0.6) saturate(2.5) hue-rotate(65deg); transform: translateY(-2px); }
+  }
+  .sd-unit.hot-tick-heal {
+    animation: hotHealTickFx 0.52s ease-out;
+  }
+  @keyframes hotHealTickFx {
+    0%, 100% { filter: brightness(1); transform: translateY(0); }
+    40% { filter: brightness(1.45) drop-shadow(0 0 14px #38bdf8); transform: translateY(-5px); }
+  }
+  .dot-float-mini {
+    position: absolute; top: 38%; font-size: 0.96rem; font-weight: 900;
+    pointer-events: none; z-index: 24;
+    text-shadow: 0 2px 5px #000, -1px -1px 0 #000, 1px 1px 0 #000;
+    animation: dotFloatUp 0.95s ease-out forwards;
+  }
+  @keyframes dotFloatUp {
+    0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+    22%  { opacity: 1; transform: translate(-50%, -8px) scale(1.06); }
+    80%  { opacity: 1; transform: translate(-50%, -22px) scale(1.0); }
+    100% { opacity: 0; transform: translate(-50%, -32px) scale(0.92); }
   }
 
   .tile.sp-line { background: radial-gradient(circle, #fef9c3, #f59e0b); box-shadow: 0 0 10px #facc15, 0 0 0 2.5px #fef08a; }
@@ -2985,7 +3046,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.80 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.81 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -9273,199 +9334,281 @@
     stage.classList.remove('hidden');
     const isGuest2P_vfx = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
     const vfxTargetRight = isGuest2P_vfx ? !isAllyAttacking : isAllyAttacking;
+    const txRatio = vfxTargetRight ? 0.75 : 0.25;
     const tx = vfxTargetRight ? '75%' : '25%';
-    const txNum = vfxTargetRight ? 75 : 25;
 
     SFX.ultElement(elem);
     arena.classList.remove('screen-shake', 'ult-heavy-shake');
     void arena.offsetWidth;
     arena.classList.add('ult-heavy-shake');
 
-    const atmo = document.createElement('div');
-    atmo.className = 'ult-atmo-tint';
-    if (elem === 'fire') {
-      atmo.style.background = `radial-gradient(circle at ${tx} 24%, rgba(254,240,138,0.58) 0%, rgba(239,68,68,0.54) 38%, rgba(124,45,18,0.46) 75%, rgba(15,5,5,0.62) 100%)`;
-    } else if (elem === 'ice') {
-      atmo.style.background = `radial-gradient(circle at ${tx} 24%, rgba(224,242,254,0.58) 0%, rgba(14,165,233,0.50) 42%, rgba(12,74,110,0.58) 85%)`;
-    } else if (elem === 'bolt') {
-      atmo.style.background = `radial-gradient(circle at ${tx} 22%, rgba(254,249,195,0.68) 0%, rgba(234,179,8,0.40) 34%, rgba(15,23,42,0.84) 78%)`;
-    } else if (elem === 'leaf') {
-      atmo.style.background = `radial-gradient(circle at ${tx} 24%, rgba(254,249,195,0.50) 0%, rgba(34,197,94,0.48) 42%, rgba(6,78,59,0.54) 85%)`;
-    } else {
-      atmo.style.background = `radial-gradient(circle at ${tx} 24%, rgba(192,132,252,0.48) 0%, rgba(88,28,135,0.70) 38%, rgba(3,1,10,0.90) 82%)`;
+    // High-DPI Full-Arena Canvas Particle & Energy Beam Engine
+    const cvs = document.createElement('canvas');
+    const rect = stage.getBoundingClientRect();
+    const W = Math.max(320, rect.width || 420);
+    const H = Math.max(540, rect.height || 720);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cvs.width = Math.round(W * dpr);
+    cvs.height = Math.round(H * dpr);
+    cvs.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; pointer-events:none;';
+    stage.appendChild(cvs);
+
+    const ctx = cvs.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const targetX = W * txRatio;
+    const targetY = H * 0.23; // Exact center of defender sprite in arenaTop
+    const sourceX = W * (1 - txRatio);
+    const sourceY = H * 0.24;
+
+    const particles = [];
+    const shockwaves = [];
+    const bolts = [];
+
+    function generateFractalBolt(x1, y1, x2, y2, displace) {
+      if (displace < 4) {
+        return [{ x1, y1, x2, y2 }];
+      }
+      const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
+      const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace * 0.65;
+      return [
+        ...generateFractalBolt(x1, y1, midX, midY, displace * 0.52),
+        ...generateFractalBolt(midX, midY, x2, y2, displace * 0.52)
+      ];
     }
-    stage.appendChild(atmo);
 
-    const flash = document.createElement('div');
-    flash.className = 'ult-impact-flash';
-    stage.appendChild(flash);
-
+    // Seed element-specific high-density particles & shockwaves
     if (elem === 'fire') {
-      const seal = document.createElement('div');
-      seal.className = 'ult-fire-seal';
-      seal.style.left = tx;
-      stage.appendChild(seal);
-
-      const pillar = document.createElement('div');
-      pillar.className = 'ult-fire-pillar';
-      pillar.style.left = tx;
-      pillar.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 160 420" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="fpOuter" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#dc2626"/>
-            <stop offset="45%" stop-color="#f97316"/>
-            <stop offset="85%" stop-color="#fde047"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="fpCore" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="65%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M22 420 Q5 280 28 170 Q12 85 52 10 Q80 -10 108 15 Q148 95 132 180 Q155 285 138 420 Z" fill="url(#fpOuter)" opacity="0.92"/>
-        <path d="M48 420 Q38 290 54 180 Q45 95 80 25 Q115 95 106 180 Q122 290 112 420 Z" fill="url(#fpCore)" opacity="0.95"/>
-      </svg>`;
-      stage.appendChild(pillar);
-
-      for (let i = 0; i < 22; i++) {
-        const em = document.createElement('div');
-        em.className = 'ult-ember-dot';
-        em.style.left = `calc(${tx} + ${(Math.random() - 0.5) * 95}px)`;
-        em.style.top = `${26 + (Math.random() - 0.5) * 10}%`;
-        em.style.setProperty('--dx', `${(Math.random() - 0.5) * 150}px`);
-        em.style.setProperty('--dy', `${-95 - Math.random() * 175}px`);
-        stage.appendChild(em);
+      // Solar Inferno Pillar + Swirling Flame Vortex + Rising Embers
+      shockwaves.push({ x: targetX, y: targetY + 25, r: 12, maxR: 155, color: '#fde047', lw: 6, alpha: 1 });
+      shockwaves.push({ x: targetX, y: targetY + 25, r: 6, maxR: 115, color: '#ef4444', lw: 4, alpha: 0.9 });
+      for (let i = 0; i < 85; i++) {
+        const spreadX = (Math.random() - 0.5) * 90;
+        particles.push({
+          x: targetX + spreadX,
+          y: targetY + 45 + Math.random() * 25,
+          vx: -spreadX * 0.02 + (Math.random() - 0.5) * 2.2,
+          vy: -3.8 - Math.random() * 6.5,
+          size: 6 + Math.random() * 14,
+          life: 1.0,
+          decay: 0.018 + Math.random() * 0.014,
+          color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#fde047' : '#f97316'),
+          glow: '#ef4444',
+          shape: 'orb'
+        });
       }
-      await sleep(560);
-
     } else if (elem === 'ice') {
-      const wave = document.createElement('div');
-      wave.className = `ult-ice-wave ${isAllyAttacking ? '' : 'rev'}`;
-      wave.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 600 240" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="tsGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e0f2fe"/>
-            <stop offset="32%" stop-color="#38bdf8"/>
-            <stop offset="75%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.15"/>
-          </linearGradient>
-        </defs>
-        <path d="M0 190 Q120 120 220 140 Q330 40 430 55 Q395 95 435 125 Q520 95 600 175 L600 240 L0 240 Z" fill="url(#tsGrad)" opacity="0.88"/>
-        <path d="M90 165 Q230 80 390 65 Q365 98 405 122" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
-      </svg>`;
-      stage.appendChild(wave);
-
-      await sleep(210);
-      const spire = document.createElement('div');
-      spire.className = 'ult-ice-spire';
-      spire.style.left = tx;
-      spire.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 180 200">
-        <polygon points="90,5 122,195 58,195" fill="rgba(186,230,253,0.92)" stroke="#ffffff" stroke-width="3"/>
-        <polygon points="42,38 82,195 16,195" fill="rgba(56,189,248,0.85)" stroke="#e0f2fe" stroke-width="2.5"/>
-        <polygon points="138,32 164,195 98,195" fill="rgba(56,189,248,0.85)" stroke="#e0f2fe" stroke-width="2.5"/>
-      </svg>`;
-      stage.appendChild(spire);
-
-      for (let i = 0; i < 16; i++) {
-        const sh = document.createElement('div');
-        sh.className = 'ult-ember-dot';
-        sh.style.background = 'radial-gradient(circle, #fff 0%, #bae6fd 55%, #0284c7 100%)';
-        sh.style.boxShadow = '0 0 12px #38bdf8';
-        sh.style.borderRadius = '2px';
-        sh.style.left = tx;
-        sh.style.top = '23%';
-        sh.style.setProperty('--dx', `${(Math.random() - 0.5) * 175}px`);
-        sh.style.setProperty('--dy', `${(Math.random() - 0.65) * 155}px`);
-        stage.appendChild(sh);
+      // Abyssal Tidal Surge + Glacial Crystal Shards + Frost Nova
+      shockwaves.push({ x: targetX, y: targetY, r: 10, maxR: 165, color: '#bae6fd', lw: 5, alpha: 1 });
+      for (let i = 0; i < 75; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2.5 + Math.random() * 7.2;
+        particles.push({
+          x: targetX + (Math.random() - 0.5) * 40,
+          y: targetY + (Math.random() - 0.5) * 40,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.0,
+          size: 5 + Math.random() * 10,
+          rot: ang,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 1.0,
+          decay: 0.018 + Math.random() * 0.012,
+          color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#7dd3fc' : '#0284c7'),
+          glow: '#38bdf8',
+          shape: 'shard'
+        });
       }
-      await sleep(420);
-
     } else if (elem === 'bolt') {
-      const dome = document.createElement('div');
-      dome.className = 'ult-bolt-dome';
-      dome.style.left = tx;
-      stage.appendChild(dome);
+      // Keraunos Sky-to-Ground Fractal Lightning + Plasma Arcs
+      for (let b = 0; b < 4; b++) {
+        const startX = targetX + (Math.random() - 0.5) * 110;
+        bolts.push({
+          segs: generateFractalBolt(startX, 0, targetX + (Math.random() - 0.5) * 24, targetY + 15, 58),
+          life: 1.0,
+          delay: b * 4
+        });
+      }
+      shockwaves.push({ x: targetX, y: targetY + 10, r: 8, maxR: 175, color: '#fef08a', lw: 6, alpha: 1 });
+      shockwaves.push({ x: targetX, y: targetY + 10, r: 4, maxR: 120, color: '#38bdf8', lw: 4, alpha: 0.9 });
+      for (let i = 0; i < 70; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 3.5 + Math.random() * 8.5;
+        particles.push({
+          x: targetX,
+          y: targetY,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          size: 3 + Math.random() * 5,
+          life: 1.0,
+          decay: 0.024 + Math.random() * 0.016,
+          color: i % 2 === 0 ? '#ffffff' : '#fde047',
+          glow: '#38bdf8',
+          shape: 'spark'
+        });
+      }
+    } else if (elem === 'leaf') {
+      // Sylvan Emerald Arrow Volley + Swirling Leaf Petal Tempest
+      for (let i = 0; i < 70; i++) {
+        const ang = (Math.PI * 2 * i) / 35;
+        const rad = 18 + Math.random() * 95;
+        particles.push({
+          x: targetX + Math.cos(ang) * rad,
+          y: targetY + Math.sin(ang) * rad * 0.7,
+          vx: -Math.sin(ang) * 4.2 + (Math.random() - 0.5) * 2,
+          vy: Math.cos(ang) * 3.2 - 1.5,
+          size: 5 + Math.random() * 8,
+          rot: ang,
+          vrot: 0.22,
+          life: 1.0,
+          decay: 0.017 + Math.random() * 0.012,
+          color: i % 3 === 0 ? '#fef08a' : (i % 2 === 0 ? '#4ade80' : '#16a34a'),
+          glow: '#22c55e',
+          shape: 'leaf'
+        });
+      }
+      shockwaves.push({ x: targetX, y: targetY, r: 10, maxR: 150, color: '#86efac', lw: 5, alpha: 1 });
+    } else {
+      // Dark: Gravitational Eclipse Singularity + Imploding Shadow Orbs + Crimson/Violet Rift
+      shockwaves.push({ x: targetX, y: targetY, r: 145, maxR: 12, color: '#c084fc', lw: 6, alpha: 1 });
+      for (let i = 0; i < 80; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 55 + Math.random() * 95;
+        particles.push({
+          x: targetX + Math.cos(ang) * dist,
+          y: targetY + Math.sin(ang) * dist,
+          vx: -Math.cos(ang) * 3.6 - Math.sin(ang) * 2.4,
+          vy: -Math.sin(ang) * 3.6 + Math.cos(ang) * 2.4,
+          size: 4 + Math.random() * 9,
+          life: 1.0,
+          decay: 0.018 + Math.random() * 0.01,
+          color: i % 3 === 0 ? '#f5d0fe' : (i % 2 === 0 ? '#9333ea' : '#1e1b4b'),
+          glow: '#ec4899',
+          shape: 'orb'
+        });
+      }
+    }
 
-      const offsets = [-24, 20, 0];
-      for (let b = 0; b < 3; b++) {
-        const bolt = document.createElement('div');
-        bolt.className = 'ult-bolt-strike';
-        bolt.style.left = `calc(${tx} + ${offsets[b]}px)`;
-        bolt.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 140 340" preserveAspectRatio="none">
-          <polyline points="75,0 42,95 86,115 36,220 78,232 52,338" fill="none" stroke="#facc15" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" opacity="0.78"/>
-          <polyline points="75,0 42,95 86,115 36,220 78,232 52,338" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-          <polyline points="42,95 12,155 26,185" fill="none" stroke="#bae6fd" stroke-width="3.5"/>
-          <polyline points="86,115 122,175 108,210" fill="none" stroke="#fef08a" stroke-width="3.5"/>
-        </svg>`;
-        stage.appendChild(bolt);
-        if (b === 1) {
-          const fl2 = document.createElement('div');
-          fl2.className = 'ult-impact-flash';
-          stage.appendChild(fl2);
+    const totalFrames = 42;
+    for (let frame = 0; frame < totalFrames; frame++) {
+      ctx.clearRect(0, 0, W, H);
+
+      // Atmospheric radial vignette around target
+      const envAlpha = Math.sin((frame / totalFrames) * Math.PI) * 0.55;
+      const bgGrad = ctx.createRadialGradient(targetX, targetY, 10, targetX, targetY, W * 0.65);
+      const tintMap = {
+        fire: `rgba(220, 38, 38, ${envAlpha})`,
+        ice:  `rgba(2, 132, 199, ${envAlpha})`,
+        bolt: `rgba(15, 23, 42, ${envAlpha * 1.25})`,
+        leaf: `rgba(21, 128, 61, ${envAlpha})`,
+        dark: `rgba(9, 11, 16, ${envAlpha * 1.35})`
+      };
+      bgGrad.addColorStop(0, tintMap[elem] || tintMap.fire);
+      bgGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.globalCompositeOperation = 'lighter';
+
+      // Draw Fractal Lightning Bolts (if Bolt)
+      bolts.forEach(b => {
+        if (frame < b.delay || b.life <= 0) return;
+        b.life -= 0.045;
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 9 * b.life;
+        ctx.shadowColor = '#facc15';
+        ctx.shadowBlur = 22;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        b.segs.forEach((s, idx) => {
+          if (idx === 0) ctx.moveTo(s.x1, s.y1);
+          ctx.lineTo(s.x2, s.y2);
+        });
+        ctx.stroke();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3.2 * b.life;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Draw Expanding / Imploding Shockwaves
+      shockwaves.forEach(sw => {
+        sw.r += (sw.maxR - sw.r) * 0.16;
+        sw.alpha *= 0.93;
+        ctx.save();
+        ctx.strokeStyle = sw.color;
+        ctx.globalAlpha = Math.max(0, sw.alpha);
+        ctx.lineWidth = sw.lw;
+        ctx.shadowColor = sw.color;
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, Math.max(2, sw.r), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Draw High-Density Particles
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) return;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        if (p.rot) {
+          p.rot += (p.vrot || 0);
+          ctx.rotate(p.rot);
         }
-        await sleep(135);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.glow;
+        ctx.shadowBlur = 14;
+
+        if (p.shape === 'shard') {
+          const s = p.size * p.life;
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 1.4);
+          ctx.lineTo(s * 0.65, 0);
+          ctx.lineTo(0, s * 1.4);
+          ctx.lineTo(-s * 0.65, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else if (p.shape === 'leaf') {
+          const s = p.size * p.life;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, s * 1.3, s * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.shape === 'spark') {
+          ctx.fillRect(-p.size * 1.6, -1.5, p.size * 3.2, 3);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * p.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      // Dark Singularity Core at frame 24+
+      if (elem === 'dark' && frame > 14) {
+        const coreR = Math.max(4, Math.sin(((frame - 14) / 28) * Math.PI) * 56);
+        const holeGrad = ctx.createRadialGradient(targetX, targetY, 2, targetX, targetY, coreR);
+        holeGrad.addColorStop(0, '#000000');
+        holeGrad.addColorStop(0.55, '#090b10');
+        holeGrad.addColorStop(0.82, '#9333ea');
+        holeGrad.addColorStop(1, 'rgba(236,72,153,0)');
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = holeGrad;
+        ctx.beginPath();
+        ctx.arc(targetX, targetY, coreR, 0, Math.PI * 2);
+        ctx.fill();
       }
-      await sleep(220);
 
-    } else if (elem === 'leaf') {
-      const vortex = document.createElement('div');
-      vortex.className = 'ult-leaf-vortex';
-      vortex.style.left = tx;
-      stage.appendChild(vortex);
-
-      for (let a = 0; a < 12; a++) {
-        const arr = document.createElement('div');
-        arr.className = 'ult-leaf-arrow';
-        arr.style.left = `calc(${tx} + ${(Math.random() - 0.5) * 96 - 48}px)`;
-        arr.style.top = `${15 + Math.random() * 17}%`;
-        stage.appendChild(arr);
-        if (a % 2 === 0) await sleep(48);
-      }
-      for (let i = 0; i < 18; i++) {
-        const pt = document.createElement('div');
-        pt.className = 'ult-ember-dot';
-        pt.style.background = 'radial-gradient(circle, #fff 0%, #fde047 45%, #22c55e 100%)';
-        pt.style.boxShadow = '0 0 12px #4ade80';
-        pt.style.left = tx;
-        pt.style.top = '23%';
-        pt.style.setProperty('--dx', `${(Math.random() - 0.5) * 180}px`);
-        pt.style.setProperty('--dy', `${(Math.random() - 0.5) * 160}px`);
-        stage.appendChild(pt);
-      }
-      await sleep(340);
-
-    } else {
-      const bh = document.createElement('div');
-      bh.className = 'ult-dark-blackhole';
-      bh.style.left = tx;
-      stage.appendChild(bh);
-
-      const dr = document.createElement('div');
-      dr.className = 'ult-dark-ring';
-      dr.style.left = tx;
-      stage.appendChild(dr);
-
-      for (let i = 0; i < 20; i++) {
-        const vd = document.createElement('div');
-        vd.className = 'ult-ember-dot';
-        vd.style.background = 'radial-gradient(circle, #fdf4ff 0%, #e879f9 45%, #581c87 100%)';
-        vd.style.boxShadow = '0 0 14px #c084fc';
-        const ang = (Math.PI * 2 * i) / 20;
-        const rad = 115;
-        vd.style.left = `${txNum}%`;
-        vd.style.top = '23%';
-        vd.style.setProperty('--dx', `${Math.cos(ang) * rad}px`);
-        vd.style.setProperty('--dy', `${Math.sin(ang) * rad}px`);
-        stage.appendChild(vd);
-      }
-      await sleep(580);
+      await sleep(16);
     }
 
-    setTimeout(() => {
-      stage.classList.add('hidden');
-      stage.innerHTML = '';
-    }, 450);
+    stage.classList.add('hidden');
+    stage.innerHTML = '';
   }
 
   async function triggerUltBoardBlast(mode) {
@@ -10037,6 +10180,30 @@
     }
   }
 
+  function spawnUnitTickVisual(isAllyUnit, kind, textStr) {
+    const arena = document.getElementById('arenaTop');
+    const unitEl = document.getElementById(isAllyUnit ? 'allySdUnit' : 'enemySdUnit');
+    const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
+    const onLeft = isGuest2P ? !isAllyUnit : isAllyUnit;
+    const xPct = onLeft ? '25%' : '75%';
+
+    if (unitEl) {
+      const animCls = kind === 'hot' ? 'hot-tick-heal' : (kind === 'poison' ? 'dot-tick-poison' : 'dot-tick-burn');
+      unitEl.classList.remove('dot-tick-burn', 'dot-tick-poison', 'hot-tick-heal');
+      void unitEl.offsetWidth;
+      unitEl.classList.add(animCls);
+    }
+    if (arena && textStr) {
+      const f = document.createElement('div');
+      f.className = 'dot-float-mini';
+      f.style.left = xPct;
+      f.style.color = kind === 'hot' ? '#7dd3fc' : (kind === 'poison' ? '#4ade80' : '#fb923c');
+      f.textContent = textStr;
+      arena.appendChild(f);
+      setTimeout(() => f.remove(), 980);
+    }
+  }
+
   function processTurnTickEffects(isAllyTurnStart) {
     const unit = isAllyTurnStart ? ally : enemy;
     if (!unit) return;
@@ -10051,8 +10218,8 @@
       unit.hots = unit.hots.filter(h => h.turns > 0);
       if (totalHeal > 0 && unit.hp < unit.maxHp) {
         unit.hp = Math.min(unit.maxHp, unit.hp + totalHeal);
+        spawnUnitTickVisual(isAllyTurnStart, 'hot', `💧 +${totalHeal}`);
         if (isAllyTurnStart) {
-          spawnHealFloat(totalHeal);
           toast(`💧 도트 힐링 발동! HP +${totalHeal} 회복!`);
         }
       }
@@ -10061,18 +10228,22 @@
     // 2) Process DoT (화상 2턴 / 맹독 3턴)
     if (unit.dots && unit.dots.length > 0) {
       let totalDot = 0;
+      let primaryKind = 'burn';
       const labels = [];
       unit.dots.forEach(d => {
         totalDot += d.dmg;
+        primaryKind = d.type;
         labels.push(`${d.label}(-${d.dmg})`);
         d.turns -= 1;
       });
       unit.dots = unit.dots.filter(d => d.turns > 0);
       if (isAllyTurnStart) {
         unit.hp = Math.max(1, unit.hp - totalDot);
+        spawnUnitTickVisual(true, primaryKind, `${primaryKind === 'poison' ? '☠' : '🔥'} -${totalDot}`);
         toast(`지속 도트 피해! ${labels.join(' · ')}`);
       } else {
         unit.hp = Math.max(0, unit.hp - totalDot);
+        spawnUnitTickVisual(false, primaryKind, `${primaryKind === 'poison' ? '☠' : '🔥'} -${totalDot}`);
         toast(`적 지속 도트 피해! ${labels.join(' · ')}`);
       }
     }
