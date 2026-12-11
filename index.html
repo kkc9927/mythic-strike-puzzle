@@ -1951,6 +1951,111 @@
     100% { opacity: 0; }
   }
 
+
+  /* ================= VER 1.64: GALAXY Z FOLD 6 COVER SCREEN + TOP WHITE LINE FIX ================= */
+  html, body {
+    background: #090b10 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: -webkit-fill-available !important;
+    overscroll-behavior: none !important;
+  }
+  #app {
+    height: 100dvh !important;
+    min-height: 100% !important;
+    background-color: #10121b !important;
+  }
+  /* Cover status bar / safe-area top inset with dark obsidian background so no white line ever bleeds */
+  #app::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background: #090b10;
+    z-index: 9998;
+    pointer-events: none;
+  }
+  /* Responsive compact HUD for narrow cover screens (Galaxy Z Fold 6 front cover ~344px-375px) */
+  @media screen and (max-width: 390px) {
+    .ms-top-bar {
+      padding: 5px 6px !important;
+      gap: 3px !important;
+    }
+    .ms-rank-wrap {
+      min-width: 64px !important;
+    }
+    .ms-rank-gem {
+      font-size: 0.56rem !important;
+      padding: 1px 4px !important;
+    }
+    .ms-power-txt {
+      font-size: 0.62rem !important;
+    }
+    .ms-stam-box {
+      min-width: 72px !important;
+      padding: 2px 5px !important;
+    }
+    .ms-stam-row {
+      font-size: 0.62rem !important;
+      gap: 2px !important;
+    }
+    .ms-stam-timer {
+      font-size: 0.50rem !important;
+    }
+    .ms-curr-row {
+      gap: 2px !important;
+    }
+    .ms-orb-pill {
+      padding: 2px 5px !important;
+      font-size: 0.62rem !important;
+      gap: 2px !important;
+    }
+    .ms-orb-pill .rpg-ico {
+      width: 14px !important;
+      height: 14px !important;
+    }
+    .ms-orb-pill .svg-ico {
+      width: 13px !important;
+      height: 13px !important;
+    }
+    .ms-ingame-back-btn {
+      padding: 2px 5px !important;
+      font-size: 0.60rem !important;
+    }
+  }
+  @media screen and (max-width: 345px) {
+    .ms-rank-wrap { min-width: 56px !important; }
+    .ms-stam-box { min-width: 64px !important; padding: 2px 4px !important; }
+    .ms-orb-pill { padding: 2px 4px !important; font-size: 0.58rem !important; }
+  }
+
+  /* Cinematic Cut-in Slide inside Title Showcase */
+  .splash-cutin-banner {
+    position: absolute;
+    width: 92%;
+    max-width: 350px;
+    height: 112px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2.5px solid #fde047;
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.85), 0 0 50px rgba(244, 114, 182, 0.6);
+    z-index: 5;
+    animation: splashCutinWhip 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .splash-cutin-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  @keyframes splashCutinWhip {
+    0%   { transform: translateX(-80%) skewX(-10deg) scale(0.8); opacity: 0; }
+    45%  { transform: translateX(0%) skewX(-4deg) scale(1.03); opacity: 1; }
+    100% { transform: translateX(0%) skewX(0deg) scale(1.0); opacity: 1; }
+  }
+
 </style>
 </head>
 <body>
@@ -1969,31 +2074,34 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.63 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.65 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
-    <div class="splash-hero-showcase">
+    <div class="splash-hero-showcase" id="splashShowcaseArea">
       <div class="splash-magic-ring"></div>
       <div class="splash-magic-ring-inner"></div>
       <img id="splashDeityImg" class="splash-deity-img silhouette" src="images/uriel_sprite.png" onerror="this.style.display='none'" alt="" />
-      <div id="splashDeityCaption" class="splash-deity-caption">신화 차원 게이트 동기화 대기 중...</div>
+      <div id="splashCutinWrap" class="splash-cutin-banner hidden">
+        <img id="splashCutinImg" src="" alt="" />
+      </div>
+      <div id="splashDeityCaption" class="splash-deity-caption">아무 곳이나 터치해 주세요</div>
     </div>
 
     <div class="splash-loader-panel">
       <div id="splashReadyBadgeWrap" class="hidden">
-        <span class="splash-ready-banner">✔ ALL RESOURCES VERIFIED · 업데이트 완료</span>
+        <span class="splash-ready-banner">✔ 데이터 확인 완료 · 입장을 원하시면 아래 버튼을 누르세요</span>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; font-weight:900;">
-        <span id="txtSplashStatus" style="color:#fde047;">화면을 터치하여 차원 게이트 연결</span>
+        <span id="txtSplashStatus" style="color:#fde047;">아무 곳이나 터치해 주세요</span>
         <span id="txtSplashPct" style="color:#38bdf8;">0%</span>
       </div>
       <div class="splash-bar-track">
         <div class="splash-bar-fill" id="barSplashFill"></div>
       </div>
       <div id="txtSplashDetail" style="font-size:0.64rem; color:#94a3b8; font-weight:700;">
-        터치 시 타이틀 음악과 함께 전체 이미지·사운드·보이스를 사전 로딩합니다
+        화면 아무 곳이나 터치하면 음악과 함께 영웅 쇼케이스 및 데이터 확인이 시작됩니다
       </div>
-      <button id="btnSplashStart" class="splash-touch-start connect-mode"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 화면을 터치해 데이터 확인 시작</button>
+      <button id="btnSplashStart" class="splash-touch-start connect-mode"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 아무 곳이나 터치해 주세요</button>
     </div>
   </div>
 
@@ -2637,7 +2745,7 @@
   };
 
   // =========================================================================
-  // 0-C. TITLE SPLASH: TAP -> LOOPING SHOWCASE + BGM + REAL ASSET PRELOADER
+  // 0-C. TITLE SPLASH: ANYWHERE TAP -> BGM + SPRITE & CUT-IN LOOP + REAL DATA CHECK -> BUTTON ENTRY
   // =========================================================================
   async function runTitleResourcePatcher() {
     const statusEl = document.getElementById('txtSplashStatus');
@@ -2648,10 +2756,12 @@
     const splashEl = document.getElementById('titleSplashScreen');
     const deityImg = document.getElementById('splashDeityImg');
     const deityCap = document.getElementById('splashDeityCaption');
+    const cutinWrap = document.getElementById('splashCutinWrap');
+    const cutinImg = document.getElementById('splashCutinImg');
     const particleWrap = document.getElementById('splashParticles');
     const readyBadgeWrap = document.getElementById('splashReadyBadgeWrap');
 
-    // Spawn floating golden ember particles on the title screen
+    // Spawn floating golden ember particles
     if (particleWrap && particleWrap.children.length === 0) {
       for (let i = 0; i < 24; i++) {
         const dot = document.createElement('div');
@@ -2664,15 +2774,24 @@
       }
     }
 
-    const showcaseDeities = [
-      { id: 'uriel',    title: 'SSR · 심판의 대천사 우리엘' },
-      { id: 'zeus',     title: 'SSR · 천공의 패왕 제우스' },
-      { id: 'athena',   title: 'SSR · 전쟁의 여신 아테나' },
-      { id: 'hades',    title: 'SSR · 명계의 지배자 하데스' },
-      { id: 'poseidon', title: 'SSR · 대해의 지배자 포세이돈' },
-      { id: 'apollo',   title: 'SR · 태양의 신 아폴론' },
-      { id: 'artemis',  title: 'SR · 달빛 사냥꾼 아르테미스' },
-      { id: 'medusa',   title: 'SR · 저주받은 고르곤 메두사' }
+    // Rich showcase sequence alternating full-body hero awakening & dramatic strike-shot cut-in art
+    const showcaseSlides = [
+      { type: 'sprite', id: 'uriel',    src: 'images/uriel_sprite.png',    title: 'SSR · 심판의 대천사 우리엘' },
+      { type: 'cutin',  id: 'uriel',    src: 'images/uriel_cutin_2.png',   title: 'STRIKE SHOT · 태양의 심판검' },
+      { type: 'sprite', id: 'zeus',     src: 'images/zeus_sprite.png',     title: 'SSR · 천공의 패왕 제우스' },
+      { type: 'cutin',  id: 'zeus',     src: 'images/zeus_cutin_2.png',    title: 'STRIKE SHOT · 케라우노스 천벌' },
+      { type: 'sprite', id: 'athena',   src: 'images/athena_sprite.png',   title: 'SSR · 전쟁의 여신 아테나' },
+      { type: 'cutin',  id: 'athena',   src: 'images/athena_cutin_2.png',  title: 'STRIKE SHOT · 이지스의 성광' },
+      { type: 'sprite', id: 'hades',    src: 'images/hades_sprite.png',    title: 'SSR · 명계의 지배자 하데스' },
+      { type: 'cutin',  id: 'hades',    src: 'images/hades_cutin_2.png',   title: 'STRIKE SHOT · 타르타로스 심연' },
+      { type: 'sprite', id: 'poseidon', src: 'images/poseidon_sprite.png', title: 'SSR · 대해의 지배자 포세이돈' },
+      { type: 'cutin',  id: 'poseidon', src: 'images/poseidon_cutin_2.png',title: 'STRIKE SHOT · 트라이던트 대격류' },
+      { type: 'sprite', id: 'apollo',   src: 'images/apollo_sprite.png',   title: 'SR · 태양의 신 아폴론' },
+      { type: 'cutin',  id: 'apollo',   src: 'images/apollo_cutin.png',    title: 'STRIKE SHOT · 헬리오스 플레어' },
+      { type: 'sprite', id: 'artemis',  src: 'images/artemis_sprite.png',  title: 'SR · 달빛 사냥꾼 아르테미스' },
+      { type: 'cutin',  id: 'artemis',  src: 'images/artemis_cutin.png',   title: 'STRIKE SHOT · 은빛 유성우' },
+      { type: 'sprite', id: 'medusa',   src: 'images/medusa_sprite.png',   title: 'SR · 저주받은 고르곤 메두사' },
+      { type: 'cutin',  id: 'medusa',   src: 'images/medusa_cutin.png',    title: 'STRIKE SHOT · 석화의 마안' }
     ];
 
     let loadingStarted = false;
@@ -2682,21 +2801,38 @@
     function startLoopingShowcaseAnimation() {
       if (showcaseLoopTimer) return;
       let idx = 0;
-      const showNextDeity = () => {
-        const dInfo = showcaseDeities[idx % showcaseDeities.length];
+      const showNextSlide = () => {
+        const slide = showcaseSlides[idx % showcaseSlides.length];
         idx++;
-        if (deityImg) {
-          deityImg.src = `images/${dInfo.id}_sprite.png`;
-          deityImg.classList.remove('silhouette', 'awaken-pop');
-          void deityImg.offsetWidth;
-          deityImg.classList.add('awaken-pop');
+        if (slide.type === 'sprite') {
+          if (cutinWrap) cutinWrap.classList.add('hidden');
+          if (deityImg) {
+            deityImg.style.display = 'block';
+            deityImg.src = slide.src;
+            deityImg.classList.remove('silhouette', 'awaken-pop');
+            void deityImg.offsetWidth;
+            deityImg.classList.add('awaken-pop');
+          }
+        } else {
+          // Show sprite slightly dimmed in background + dramatic cut-in strip in front!
+          if (deityImg) {
+            deityImg.src = `images/${slide.id}_sprite.png`;
+            deityImg.classList.remove('silhouette');
+          }
+          if (cutinWrap && cutinImg) {
+            cutinImg.src = slide.src;
+            cutinWrap.classList.remove('hidden');
+            cutinWrap.style.animation = 'none';
+            void cutinWrap.offsetWidth;
+            cutinWrap.style.animation = '';
+          }
         }
         if (deityCap) {
-          deityCap.textContent = dInfo.title;
+          deityCap.textContent = slide.title;
         }
       };
-      showNextDeity();
-      showcaseLoopTimer = setInterval(showNextDeity, 1650);
+      showNextSlide();
+      showcaseLoopTimer = setInterval(showNextSlide, 1750);
     }
 
     function enterLobby() {
@@ -2724,8 +2860,10 @@
     async function beginRealDataVerification() {
       if (loadingStarted) return;
       loadingStarted = true;
+      const startTimeMs = Date.now();
+      const MIN_SHOWCASE_DURATION_MS = 9600; // ~9.6s generous showcase duration so user sees 5~6 full sprite + cut-in animations
 
-      // 1) Unlock audio & immediately play Title BGM + start continuous looping hero animation
+      // 1) Unlock audio, play Title BGM, and start continuous Sprite + Cut-in animation loop
       try { SFX.unlock(); } catch (_) {}
       try { SFX.setBgm('title'); } catch (_) {}
       try { SFX.gachaCharge(); } catch (_) {}
@@ -2736,7 +2874,135 @@
         startBtn.style.display = 'none';
       }
 
-      // 2) Build comprehensive list of REAL game assets to verify & cache before entering
+      // 2) Comprehensive list of ALL real game assets (UI, Maps, 21 Sprites, SSR Transcend Sprites, Cut-ins, BGMs, SFX, 22 Voices)
+      const uiImages = [
+        'images/arena_bg.png', 'images/gacha_altar.png', 'images/card_back.png',
+        'images/victory_crest.png', 'images/rune_dice.png',
+        'images/ico_gold.png', 'images/ico_gem.png', 'images/ico_stam.png',
+        'images/ico_sword.png', 'images/ico_flame.png', 'images/ico_target.png',
+        'images/ico_ticket.png', 'images/ico_stone.png', 'images/ico_crown.png',
+        'images/map_ch1.png?v=38', 'images/map_ch2.png?v=38', 'images/map_ch3.png?v=38',
+        'images/map_ch4.png?v=38', 'images/map_ch5.png?v=38'
+      ];
+
+      const heroImageTasks = [];
+      HEROES.forEach(h => {
+        heroImageTasks.push({ label: `일러스트: ${h.name}`, src: `images/${h.id}_sprite.png` });
+        if (h.rarity === 'SSR') {
+          heroImageTasks.push({ label: `USR 초월 일러스트: ${h.name}`, src: `images/${h.id}_transcend.png` });
+        }
+        if (h.cutinFrames === 2) {
+          heroImageTasks.push({ label: `필살기 컷인 1: ${h.name}`, src: `images/${h.id}_cutin_1.png` });
+          heroImageTasks.push({ label: `필살기 컷인 2: ${h.name}`, src: `images/${h.id}_cutin_2.png` });
+        } else if (h.cutinFrames === 1) {
+          heroImageTasks.push({ label: `필살기 컷인: ${h.name}`, src: `images/${h.id}_cutin.png` });
+        }
+      });
+
+      const voiceTasks = [];
+      VOICED_HERO_IDS.forEach(vid => {
+        voiceTasks.push({ label: `필살기 보이스: voice_${vid}.mp3`, path: `Audio/voice_${vid}.mp3` });
+        voiceTasks.push({ label: `보관함 보이스: voice_${vid}_lobby.mp3`, path: `Audio/voice_${vid}_lobby.mp3` });
+      });
+
+      const totalItems = uiImages.length + heroImageTasks.length + 15 + voiceTasks.length;
+      let doneItems = 0;
+
+      // Smooth visual progress updater combining real asset completion + minimum showcase pacing
+      let realAssetFraction = 0;
+      let visualPct = 0;
+      const smoothBarTimer = setInterval(() => {
+        const elapsed = Date.now() - startTimeMs;
+        const timeFraction = Math.min(1, elapsed / MIN_SHOWCASE_DURATION_MS);
+        // Progress moves at the slower of real asset download and showcase timer so it never stalls at 99% awkwardly
+        const targetPct = Math.min(99, Math.floor(Math.min(realAssetFraction, timeFraction) * 100));
+        if (targetPct > visualPct) {
+          visualPct = targetPct;
+          if (pctEl) pctEl.textContent = `${visualPct}%`;
+          if (barEl) barEl.style.width = `${visualPct}%`;
+        }
+      }, 60);
+
+      function recordAssetStep(phaseTitle, itemDetail) {
+        doneItems = Math.min(totalItems, doneItems + 1);
+        realAssetFraction = doneItems / totalItems;
+        if (statusEl) statusEl.textContent = phaseTitle;
+        if (detailEl) detailEl.textContent = `${itemDetail} (${doneItems}/${totalItems})`;
+      }
+
+      // Step A: Preload UI & Map Backgrounds
+      for (const src of uiImages) {
+        await preloadSingleImage(src);
+        recordAssetStep('1/3 · UI 및 월드맵 리소스 다운로드 중...', src.split('/').pop().split('?')[0]);
+      }
+
+      // Step B: Preload All Hero Sprites, USR Transcend Arts & Strike Shot Cut-ins
+      for (const item of heroImageTasks) {
+        await preloadSingleImage(item.src);
+        recordAssetStep('2/3 · 영웅 일러스트 & 필살기 컷인 검증 중...', item.label);
+      }
+
+      // Step C: Preload BGM & SFX Audio Buffers
+      if (SFX && SFX.preloadAllAudioAssets) {
+        await SFX.preloadAllAudioAssets(async (audioLabel) => {
+          recordAssetStep('3/3 · 배경음 · 효과음 · 보이스 사전 다운로드 중...', audioLabel);
+        });
+      }
+
+      // Step D: Preload All 22 Character MP3 Voice Files into Blob Cache
+      for (const vt of voiceTasks) {
+        if (GameVoice && GameVoice.preloadVoiceFile) {
+          await GameVoice.preloadVoiceFile(vt.path);
+        }
+        recordAssetStep('3/3 · 배경음 · 효과음 · 보이스 사전 다운로드 중...', vt.label);
+      }
+
+      // Ensure at least MIN_SHOWCASE_DURATION_MS has elapsed so user enjoys the full opening sequence
+      const remainingWait = MIN_SHOWCASE_DURATION_MS - (Date.now() - startTimeMs);
+      if (remainingWait > 0) {
+        if (statusEl) statusEl.textContent = '최종 리소스 무결성 및 셰이더 최적화 중...';
+        if (detailEl) detailEl.textContent = '오프닝 쇼케이스 동기화 마무리 중입니다...';
+        await sleep(remainingWait);
+      }
+
+      clearInterval(smoothBarTimer);
+
+      // 3) Data verification finished! Show bottom entry button ONLY
+      loadingFinished = true;
+      if (pctEl) pctEl.textContent = '100%';
+      if (barEl) barEl.style.width = '100%';
+      if (readyBadgeWrap) readyBadgeWrap.classList.remove('hidden');
+      if (statusEl) {
+        statusEl.style.color = '#4ade80';
+        statusEl.textContent = '데이터 확인 및 다운로드 완료!';
+      }
+      if (detailEl) {
+        detailEl.style.color = '#fef08a';
+        detailEl.textContent = '오프닝 감상 후 아래 [TOUCH TO START] 버튼을 눌러 입장하세요';
+      }
+
+      if (startBtn) {
+        startBtn.innerHTML = `<img src="images/ico_sword.png" class="rpg-ico" alt="" /> TOUCH TO START (로비 입장)`;
+        startBtn.classList.remove('hidden', 'connect-mode');
+        startBtn.classList.add('ready-pulse');
+        startBtn.style.display = 'block';
+        startBtn.onclick = (e) => {
+          if (e) e.stopPropagation();
+          if (loadingFinished) enterLobby();
+        };
+      }
+    }
+
+    try { SFX.setBgm('title'); } catch (_) {}
+      try { SFX.gachaCharge(); } catch (_) {}
+      startLoopingShowcaseAnimation();
+
+      if (startBtn) {
+        startBtn.classList.add('hidden');
+        startBtn.style.display = 'none';
+      }
+
+      // 2) Real asset verification & caching
       const uiImages = [
         'images/arena_bg.png', 'images/gacha_altar.png', 'images/card_back.png',
         'images/victory_crest.png', 'images/rune_dice.png',
@@ -2776,26 +3042,22 @@
         if (detailEl) detailEl.textContent = `${itemDetail} (${doneItems}/${totalItems})`;
       }
 
-      // Step A: Preload UI & Map Backgrounds
       for (const src of uiImages) {
         await preloadSingleImage(src);
         updateProgress('1/3 · UI 및 월드맵 리소스 검증 중...', src.split('/').pop().split('?')[0]);
       }
 
-      // Step B: Preload All 21 Hero Sprites & Strike Shot Cut-ins
       for (const item of heroImageTasks) {
         await preloadSingleImage(item.src);
         updateProgress('2/3 · 영웅 일러스트 & 필살기 컷인 로딩 중...', item.label);
       }
 
-      // Step C: Preload BGM & SFX Audio Buffers
       if (SFX && SFX.preloadAllAudioAssets) {
         await SFX.preloadAllAudioAssets(async (audioLabel) => {
           updateProgress('3/3 · 배경음 · 효과음 · 보이스 사전 로딩 중...', audioLabel);
         });
       }
 
-      // Step D: Preload All 22 Character MP3 Voice Files into Blob Cache
       for (const vt of voiceTasks) {
         if (GameVoice && GameVoice.preloadVoiceFile) {
           await GameVoice.preloadVoiceFile(vt.path);
@@ -2803,47 +3065,52 @@
         updateProgress('3/3 · 배경음 · 효과음 · 보이스 사전 로딩 중...', vt.label);
       }
 
-      // All real resources loaded & cached!
+      // 3) Data verification finished! Show bottom entry button ONLY (empty taps won't skip the animation)
       loadingFinished = true;
       if (pctEl) pctEl.textContent = '100%';
       if (barEl) barEl.style.width = '100%';
       if (readyBadgeWrap) readyBadgeWrap.classList.remove('hidden');
       if (statusEl) {
         statusEl.style.color = '#4ade80';
-        statusEl.textContent = '데이터 확인 및 리소스 로딩 완료!';
+        statusEl.textContent = '데이터 확인 완료!';
       }
       if (detailEl) {
         detailEl.style.color = '#fef08a';
-        detailEl.textContent = '모든 이미지·배경음·보이스 준비 완료! 아래 버튼을 눌러 입장하세요';
+        detailEl.textContent = '영웅 오프닝 감상 후 아래 [GAME START] 버튼을 터치해 입장하세요';
       }
 
       if (startBtn) {
-        startBtn.innerHTML = `<img src="images/ico_sword.png" class="rpg-ico" alt="" /> TOUCH TO START (게임 입장)`;
+        startBtn.innerHTML = `<img src="images/ico_sword.png" class="rpg-ico" alt="" /> TOUCH TO START (로비 입장)`;
         startBtn.classList.remove('hidden', 'connect-mode');
         startBtn.classList.add('ready-pulse');
         startBtn.style.display = 'block';
         startBtn.onclick = (e) => {
           if (e) e.stopPropagation();
-          enterLobby();
+          if (loadingFinished) enterLobby();
         };
       }
     }
 
-    // Attempt autoplay if allowed by WebView
     try { SFX.setBgm('title'); } catch (_) {}
 
-    // Tapping anywhere on the title splash starts BGM + looping animation + real asset preloading
+    // Step 1: Tapping ANYWHERE on the title screen starts BGM + animation + data verification.
+    // Step 2: Once loading is complete, tapping empty background does NOT enter the lobby;
+    //         user must tap the bottom [TOUCH TO START] button so they can enjoy the animation freely!
     if (splashEl) {
       splashEl.onclick = () => {
-        if (!loadingStarted) beginRealDataVerification();
-        else if (loadingFinished) enterLobby();
+        if (!loadingStarted) {
+          beginRealDataVerification();
+        }
       };
     }
     if (startBtn) {
       startBtn.onclick = (e) => {
         if (e) e.stopPropagation();
-        if (!loadingStarted) beginRealDataVerification();
-        else if (loadingFinished) enterLobby();
+        if (!loadingStarted) {
+          beginRealDataVerification();
+        } else if (loadingFinished) {
+          enterLobby();
+        }
       };
     }
   }
