@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" style="background:#090b10 !important; background-color:#090b10 !important;">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -606,18 +606,18 @@
 
   .seal-crest-ring {
     position: absolute; top: 50%; left: 50%;
-    width: 82px; height: 82px; margin-left: -41px; margin-top: -50px;
+    width: 110px; height: 110px; margin-left: -55px; margin-top: -62px;
     border-radius: 50%;
-    border: 2px dashed rgba(254, 240, 138, 0.75);
-    box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
-    animation: prismSweepSpin 7s linear infinite;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.42) 0%, rgba(250, 204, 21, 0.12) 55%, transparent 75%);
+    filter: blur(6px);
+    animation: gachaAuraBreath 1.8s ease-in-out infinite alternate;
     pointer-events: none; z-index: 2;
   }
   .back-SSR .seal-crest-ring {
-    width: 94px; height: 94px; margin-left: -47px; margin-top: -56px;
-    border: 2.5px dashed #fff;
-    box-shadow: 0 0 24px #f472b6, inset 0 0 16px #38bdf8;
-    animation-duration: 3.5s;
+    width: 136px; height: 136px; margin-left: -68px; margin-top: -74px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.52) 0%, rgba(244, 114, 182, 0.34) 45%, rgba(56, 189, 248, 0.18) 68%, transparent 78%);
+    filter: blur(8px);
+    animation: gachaAuraBreath 1.3s ease-in-out infinite alternate;
   }
   .seal-tap-badge {
     position: relative; z-index: 3;
@@ -708,35 +708,29 @@
   }
   /* Rotating Divine Sunburst Rays & Magic Pedestal Ring inside Gacha Card */
   .gacha-card-godrays {
-    position: absolute; inset: -35%; pointer-events: none; z-index: 1;
-    background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.14) 0deg 10deg, transparent 10deg 22deg);
-    animation: spinOrb 16s linear infinite;
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.22) 0%, transparent 68%);
   }
   .card-SR .gacha-card-godrays {
-    background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.24) 0deg 10deg, transparent 10deg 20deg);
-    animation-duration: 11s;
+    background: radial-gradient(circle at 50% 42%, rgba(253, 224, 71, 0.34) 0%, rgba(245, 158, 11, 0.12) 55%, transparent 76%);
   }
   .card-SSR .gacha-card-godrays {
-    background: repeating-conic-gradient(from 0deg, rgba(254, 240, 138, 0.34) 0deg 8deg, rgba(244, 114, 182, 0.22) 8deg 14deg, transparent 14deg 22deg);
-    animation-duration: 7.5s;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.42) 0%, rgba(244, 114, 182, 0.28) 45%, rgba(56, 189, 248, 0.16) 68%, transparent 80%);
+    animation: gachaAuraBreath 2.2s ease-in-out infinite alternate;
   }
   .gacha-card-rune-halo {
     position: absolute; top: 46%; left: 50%;
-    width: 148px; height: 148px; margin-left: -74px; margin-top: -74px;
+    width: 156px; height: 156px; margin-left: -78px; margin-top: -78px;
     border-radius: 50%;
-    border: 1.5px dashed rgba(255, 255, 255, 0.35);
-    box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.18);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
     pointer-events: none; z-index: 1;
-    animation: spinOrbRev 14s linear infinite;
   }
   .card-SR .gacha-card-rune-halo {
-    border-color: rgba(253, 224, 71, 0.72);
-    box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), inset 0 0 22px rgba(253, 224, 71, 0.32);
+    background: radial-gradient(circle, rgba(253, 224, 71, 0.28) 0%, transparent 72%);
   }
   .card-SSR .gacha-card-rune-halo {
-    width: 168px; height: 168px; margin-left: -84px; margin-top: -84px;
-    border: 2px dashed #ffffff;
-    box-shadow: 0 0 30px rgba(244, 114, 182, 0.85), inset 0 0 26px rgba(253, 224, 71, 0.55);
+    width: 180px; height: 180px; margin-left: -90px; margin-top: -90px;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.38) 0%, rgba(244, 114, 182, 0.20) 52%, transparent 75%);
   }
   .gacha-card-pedestal {
     position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%);
@@ -786,21 +780,23 @@
   }
   .gacha-sunburst {
     position: absolute; top: 41%; left: 50%;
-    width: 680px; height: 680px;
-    margin-top: -340px; margin-left: -340px;
-    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.22) 0deg 10deg, transparent 10deg 20deg);
-    animation: spinOrb 5s linear infinite;
+    width: 520px; height: 520px;
+    margin-top: -260px; margin-left: -260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.34) 0%, rgba(253,224,71,0.20) 35%, rgba(244,114,182,0.12) 60%, transparent 76%);
+    filter: blur(22px);
+    animation: gachaAuraBreath 1.8s ease-in-out infinite alternate;
     pointer-events: none;
   }
   @keyframes spinOrb { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   .gacha-lightning-ring {
     position: absolute; top: 41%; left: 50%;
-    width: 220px; height: 220px;
-    margin-top: -110px; margin-left: -110px;
+    width: 230px; height: 230px;
+    margin-top: -115px; margin-left: -115px;
     border-radius: 50%;
-    border: 4px dashed #fde047;
-    box-shadow: 0 0 36px #f59e0b, inset 0 0 28px #f472b6;
-    animation: spinOrb 1.2s linear infinite;
+    border: 1.5px solid rgba(254, 240, 138, 0.75);
+    box-shadow: 0 0 42px rgba(245, 158, 11, 0.85), 0 0 75px rgba(244, 114, 182, 0.55), inset 0 0 32px rgba(255, 255, 255, 0.45);
+    animation: gachaAuraBreath 0.9s ease-in-out infinite alternate;
     pointer-events: none; z-index: 2;
   }
   .gacha-shockwave {
@@ -3035,10 +3031,17 @@
   }
   .gacha-stage-bg-rays {
     position: absolute;
-    inset: -30%;
-    background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.07) 0deg 10deg, transparent 10deg 20deg);
-    animation: spinOrb 24s linear infinite;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 48%, rgba(244, 114, 182, 0.22) 0%, rgba(139, 92, 246, 0.14) 36%, rgba(15, 23, 42, 0.0) 70%),
+      radial-gradient(ellipse at 50% 50%, rgba(253, 224, 71, 0.12) 0%, transparent 55%);
+    filter: blur(18px);
+    animation: gachaAuraBreath 3.6s ease-in-out infinite alternate;
     pointer-events: none;
+  }
+  @keyframes gachaAuraBreath {
+    0%   { transform: scale(0.95); opacity: 0.72; }
+    100% { transform: scale(1.08); opacity: 1; }
   }
   .gacha-stage-top {
     position: relative;
@@ -3580,9 +3583,52 @@
     100% { box-shadow: 0 0 60px rgba(236, 72, 153, 0.25), 0 0 90px rgba(0, 0, 0, 0.95); }
   }
 
+
+  /* =========================================================================
+     VER 1.89: SAMSUNG INTERNET / GALAXY Z FOLD TOP WHITE BAR COMPLETE ERADICATION
+     ========================================================================= */
+  html, body {
+    background: #090b10 !important;
+    background-color: #090b10 !important;
+    color-scheme: dark !important;
+    forced-color-adjust: none !important;
+    height: 100% !important;
+    min-height: 100lvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  /* Fixed full-bleed obsidian curtain covering top status bar / cutout area even when browser chrome shifts */
+  .top-status-curtain {
+    position: fixed;
+    top: -60px;
+    left: -20px;
+    right: -20px;
+    height: calc(60px + env(safe-area-inset-top, 0px));
+    background: #090b10 !important;
+    background-color: #090b10 !important;
+    z-index: 99999;
+    pointer-events: none;
+  }
+  #app {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    height: 100% !important;
+    min-height: 100lvh !important;
+    margin: 0 !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    background-color: #090b10 !important;
+  }
+
 </style>
 </head>
-<body>
+<body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
+<div class="top-status-curtain" aria-hidden="true"></div>
 <div id="portraitGuard">
   <svg style="width:52px;height:52px;margin-bottom:10px;" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><circle cx="12" cy="18" r="1" fill="#fde047"/></svg>
   <div>이 게임은 세로 모드 전용입니다.<br/>스마트폰을 세로로 회전해 주세요!</div>
@@ -3600,7 +3646,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.87 · 별빛 아케이드 & 차원 신화 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.89 · 별빛 아케이드 & 차원 신화 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -3950,6 +3996,7 @@
   <!-- FULL-SCREEN CINEMATIC GACHA REVEAL STAGE (SINGLE CARD STEP + 10-CARD NO-SCROLL GRID) -->
   <div id="gachaStageModal" class="hidden">
     <div class="gacha-stage-bg-rays"></div>
+    <div class="splash-particles" id="gachaStageParticles" style="z-index:2;"></div>
     <div class="gacha-stage-top">
       <div style="text-align:left;">
         <div id="txtGachaStageTitle" style="font-size:0.96rem; font-weight:900; color:#fde047;">신화 소환 결과 (1 / 10)</div>
@@ -7321,6 +7368,20 @@
     const batchBtn = document.getElementById('btnGachaStageBatch');
     const doneBtn = document.getElementById('btnGachaStageDone');
 
+    const gDust = document.getElementById('gachaStageParticles');
+    if (gDust && gDust.children.length === 0) {
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'splash-ember';
+        if (i % 3 === 1) dot.classList.add('stardust-pink');
+        else if (i % 3 === 2) dot.classList.add('stardust-mint');
+        dot.style.left = `${8 + Math.random() * 84}%`;
+        dot.style.animationDuration = `${3.0 + Math.random() * 3.2}s`;
+        dot.style.animationDelay = `${Math.random() * 2.5}s`;
+        dot.style.setProperty('--drift', `${(Math.random() - 0.5) * 60}px`);
+        gDust.appendChild(dot);
+      }
+    }
     singleArea.classList.remove('hidden');
     batchArea.classList.add('hidden');
     batchBtn.classList.remove('hidden');
