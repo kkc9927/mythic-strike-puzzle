@@ -1727,6 +1727,230 @@
     pointer-events: none; z-index: 18; animation: floatUp 0.95s ease-out forwards;
   }
 
+
+  /* ================= VER 1.61: HIGH-QUALITY ULTIMATE IMPACT & STAGE FIRST-CLEAR BADGE ================= */
+  .stage-reward-badge {
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.63rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .stage-reward-badge.unclaimed {
+    background: linear-gradient(90deg, #b45309, #d97706);
+    border: 1.5px solid #fef08a;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.75);
+    animation: gemBadgeGlow 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes gemBadgeGlow {
+    0%   { box-shadow: 0 0 6px rgba(250, 204, 21, 0.45); transform: scale(1); }
+    100% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.95); transform: scale(1.04); }
+  }
+  .stage-reward-badge.claimed {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #334155;
+    color: #64748b;
+  }
+  .stage-reward-badge.locked-rew {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    color: #cbd5e1;
+  }
+
+  /* Cinematic Ultimate Impact Overlay (Anime Impact Frame + Multi-Ring Shockwave + Light Beams + Shards) */
+  .ult-cinema-letterbox-top, .ult-cinema-letterbox-bot {
+    position: absolute; left: 0; right: 0; height: 22px;
+    background: #020308; z-index: 22; pointer-events: none;
+    animation: letterboxFlash 0.85s ease-out forwards;
+  }
+  .ult-cinema-letterbox-top { top: 0; border-bottom: 1.5px solid rgba(253, 224, 71, 0.65); }
+  .ult-cinema-letterbox-bot { bottom: 0; border-top: 1.5px solid rgba(253, 224, 71, 0.65); }
+  @keyframes letterboxFlash {
+    0%   { opacity: 0; transform: scaleY(0.2); }
+    15%  { opacity: 0.95; transform: scaleY(1); }
+    80%  { opacity: 0.9; transform: scaleY(1); }
+    100% { opacity: 0; transform: scaleY(0.2); }
+  }
+
+  .ult-impact-invert-frame {
+    position: absolute; inset: 0; z-index: 21; pointer-events: none;
+    background: radial-gradient(circle at var(--tx, 75%) 42%, #ffffff 0%, #000000 58%, #ffffff 100%);
+    mix-blend-mode: difference;
+    animation: impactFrameBlink 0.16s steps(2, end) forwards;
+  }
+  @keyframes impactFrameBlink {
+    0%   { opacity: 0.95; }
+    50%  { opacity: 0.85; }
+    100% { opacity: 0; }
+  }
+
+  .ult-godray-burst {
+    position: absolute; top: 42%; width: 340px; height: 340px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none; z-index: 15;
+    mix-blend-mode: screen;
+    animation: godraySpinBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes godraySpinBurst {
+    0%   { transform: translate(-50%, -50%) scale(0.15) rotate(0deg); opacity: 1; }
+    45%  { transform: translate(-50%, -50%) scale(1.15) rotate(65deg); opacity: 0.95; }
+    100% { transform: translate(-50%, -50%) scale(1.55) rotate(130deg); opacity: 0; }
+  }
+
+  .ult-shock-ring-outer, .ult-shock-ring-inner {
+    position: absolute; top: 42%; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none; z-index: 17;
+  }
+  .ult-shock-ring-outer {
+    width: 110px; height: 110px;
+    border: 5px solid #fff;
+    animation: ultShockRingExpA 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .ult-shock-ring-inner {
+    width: 84px; height: 84px;
+    border: 3px dashed #fde047;
+    animation: ultShockRingExpB 0.54s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+  }
+  @keyframes ultShockRingExpA {
+    0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(2.45); opacity: 0; }
+  }
+  @keyframes ultShockRingExpB {
+    0%   { transform: translate(-50%, -50%) scale(0.25) rotate(0deg); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.95) rotate(140deg); opacity: 0; }
+  }
+
+  .ult-mega-slash {
+    position: absolute; top: 42%; width: 220px; height: 22px;
+    border-radius: 99px; pointer-events: none; z-index: 18;
+    mix-blend-mode: screen;
+    animation: megaSlashTear 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes megaSlashTear {
+    0%   { transform: translate(-50%, -50%) rotate(var(--ang, -35deg)) scaleX(0.05) scaleY(1.8); opacity: 1; }
+    35%  { transform: translate(-50%, -50%) rotate(var(--ang, -35deg)) scaleX(1.25) scaleY(1.1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotate(var(--ang, -35deg)) scaleX(1.45) scaleY(0.1); opacity: 0; }
+  }
+
+  .ult-ground-crater {
+    position: absolute; top: 72%; width: 175px; height: 42px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none; z-index: 13;
+    animation: groundCraterPulse 0.78s ease-out forwards;
+  }
+  @keyframes groundCraterPulse {
+    0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+    30%  { transform: translate(-50%, -50%) scale(1.12); opacity: 0.95; }
+    100% { transform: translate(-50%, -50%) scale(1.38); opacity: 0; }
+  }
+
+  .ult-hit-shard {
+    position: absolute; top: 42%;
+    width: 10px; height: 10px;
+    pointer-events: none; z-index: 19;
+    animation: hitShardBurst 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes hitShardBurst {
+    0%   { transform: translate(-50%, -50%) rotate(0deg) scale(1.3); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) rotate(var(--rot, 240deg)) scale(0.15); opacity: 0; }
+  }
+
+  .dmg-float.ult-dmg-crit {
+    font-size: 1.78rem !important;
+    font-family: 'Cinzel', 'Pretendard', sans-serif;
+    letter-spacing: 0.5px;
+    background: linear-gradient(180deg, #ffffff 0%, #fef08a 42%, #f97316 78%, #ef4444 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #1c1917) drop-shadow(0 0 14px rgba(250, 204, 21, 0.95));
+    animation: ultDmgCritPop 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  }
+  @keyframes ultDmgCritPop {
+    0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.35); }
+    18%  { opacity: 1; transform: translate(-50%, -18px) scale(1.32); }
+    34%  { opacity: 1; transform: translate(-50%, -22px) scale(1.08); }
+    80%  { opacity: 1; transform: translate(-50%, -36px) scale(1.04); }
+    100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+  }
+
+
+  /* ================= VER 1.62: PREVENT IMAGE DRAG/LONG-PRESS + REAL ASSET PRELOADER ================= */
+  img {
+    pointer-events: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -webkit-user-drag: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  .splash-ready-banner {
+    display: inline-block;
+    background: linear-gradient(90deg, rgba(16,185,129,0.22), rgba(250,204,21,0.28), rgba(16,185,129,0.22));
+    border: 1px solid #4ade80;
+    color: #86efac;
+    font-size: 0.68rem;
+    font-weight: 900;
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 6px;
+    animation: readyBannerPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes readyBannerPop {
+    0%   { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .splash-touch-start.ready-pulse {
+    background: linear-gradient(180deg, #f59e0b 0%, #ea580c 55%, #9a3412 100%);
+    border: 2.5px solid #fef08a;
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.85), inset 0 1px 0 rgba(255,255,255,0.45);
+    animation: startGatePulse 1.15s ease-in-out infinite;
+  }
+  @keyframes startGatePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 16px rgba(250, 204, 21, 0.65); }
+    50%      { transform: scale(1.035); box-shadow: 0 0 30px rgba(250, 204, 21, 1), 0 0 48px rgba(249, 115, 22, 0.75); }
+  }
+
+
+  /* ================= VER 1.63: FULL-APP EARTHQUAKE SHAKE + HAPTIC IMPACT ================= */
+  #app.app-ult-quake {
+    animation: appUltEarthquake 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes appUltEarthquake {
+    0%   { transform: translate(0, 0) scale(1); }
+    8%   { transform: translate(-11px, 8px) scale(1.032); }
+    18%  { transform: translate(11px, -9px) scale(1.036); }
+    28%  { transform: translate(-9px, -6px) scale(1.024); }
+    40%  { transform: translate(9px, 7px) scale(1.028); }
+    52%  { transform: translate(-7px, 5px) scale(1.016); }
+    66%  { transform: translate(6px, -4px) scale(1.012); }
+    80%  { transform: translate(-4px, 3px) scale(1.005); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+  #app.app-hit-shake {
+    animation: appHitLightShake 0.32s ease-out;
+  }
+  @keyframes appHitLightShake {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    20% { transform: translate(-5px, 4px) scale(1.012); }
+    45% { transform: translate(5px, -3px) scale(1.014); }
+    75% { transform: translate(-3px, 2px) scale(1.005); }
+  }
+  .ult-vignette-pulse {
+    position: absolute; inset: 0; pointer-events: none; z-index: 38;
+    box-shadow: inset 0 0 65px rgba(239, 68, 68, 0.85), inset 0 0 110px rgba(250, 204, 21, 0.55);
+    animation: vignetteFlashOut 0.68s ease-out forwards;
+  }
+  @keyframes vignetteFlashOut {
+    0%   { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
 </style>
 </head>
 <body>
@@ -1745,7 +1969,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.60 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.63 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1756,17 +1980,20 @@
     </div>
 
     <div class="splash-loader-panel">
+      <div id="splashReadyBadgeWrap" class="hidden">
+        <span class="splash-ready-banner">✔ ALL RESOURCES VERIFIED · 업데이트 완료</span>
+      </div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; font-weight:900;">
-        <span id="txtSplashStatus" style="color:#fde047;">터치하여 차원 연결 및 리소스 확인</span>
+        <span id="txtSplashStatus" style="color:#fde047;">화면을 터치하여 차원 게이트 연결</span>
         <span id="txtSplashPct" style="color:#38bdf8;">0%</span>
       </div>
       <div class="splash-bar-track">
         <div class="splash-bar-fill" id="barSplashFill"></div>
       </div>
       <div id="txtSplashDetail" style="font-size:0.64rem; color:#94a3b8; font-weight:700;">
-        화면을 터치하면 타이틀 배경음과 함께 패치 점검이 시작됩니다
+        터치 시 타이틀 음악과 함께 전체 이미지·사운드·보이스를 사전 로딩합니다
       </div>
-      <button id="btnSplashStart" class="splash-touch-start connect-mode"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> TAP TO CONNECT (터치하여 시작)</button>
+      <button id="btnSplashStart" class="splash-touch-start connect-mode"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 화면을 터치해 데이터 확인 시작</button>
     </div>
   </div>
 
@@ -1927,9 +2154,7 @@
     <div class="scroll-area">
       <div class="hatcher-stage">
         <div style="font-size:1.12rem; font-weight:900; color:#fde047; text-shadow:0 2px 6px #000; position:relative; z-index:3;">차원 신화 카드 소환</div>
-        <div style="font-size:0.72rem; color:#e2e8f0; margin-top:4px; text-shadow:0 1px 4px #000; position:relative; z-index:3;">
-          신화의 수정구가 빛나며 영웅 카드가 즉시 강림합니다!
-        </div>
+        
         <div id="txtSummonTicketBar" style="margin-top:84px; margin-bottom:8px; position:relative; z-index:3; display:inline-block; background:rgba(15,23,42,0.88); border:1.5px solid #38bdf8; border-radius:99px; padding:4px 14px; font-size:0.74rem; font-weight:900; color:#7dd3fc;">
           <img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 보유 소환권: 20장
         </div>
@@ -2163,7 +2388,7 @@
   <div id="diceModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div style="font-size:1.12rem; font-weight:900; color:#fde047;">선공 / 후공 룬 주사위 결정!</div>
-      <div style="font-size:0.74rem; color:#cbd5e1; margin-top:4px;">후공에게는 <b>초기 필살기 게이지 +10%</b> 보정이 주어집니다!</div>
+      <div style="font-size:0.74rem; color:#cbd5e1; margin-top:4px;">후공 보정: 초기 게이지 +10%</div>
       <div class="dice-arena">
         <div>
           <div style="font-size:0.74rem; color:#4ade80; font-weight:900; margin-bottom:6px;">나 (MY)</div>
@@ -2370,15 +2595,39 @@
       return true;
     }
 
+    const voiceBlobCache = {};
+
+    async function preloadVoiceFile(path) {
+      if (voiceBlobCache[path]) return true;
+      try {
+        const res = await fetch(path);
+        if (!res.ok) return false;
+        const blob = await res.blob();
+        if (blob && blob.size > 100) {
+          voiceBlobCache[path] = URL.createObjectURL(blob);
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function resolveVoiceSrc(path) {
+      return voiceBlobCache[path] || path;
+    }
+
     return {
       stop,
+      preloadVoiceFile,
       playUlt(heroId) {
         if (!VOICED_HERO_IDS.has(heroId)) return false;
-        return playFile(`Audio/voice_${heroId}.mp3`, null, null);
+        const p = `Audio/voice_${heroId}.mp3`;
+        return playFile(resolveVoiceSrc(p), null, null);
       },
       playLobby(heroId, btnDomId = null) {
         if (!VOICED_HERO_IDS.has(heroId)) return false;
-        return playFile(`Audio/voice_${heroId}_lobby.mp3`, `Audio/voice_${heroId}.mp3`, btnDomId);
+        const pLobby = `Audio/voice_${heroId}_lobby.mp3`;
+        const pUlt = `Audio/voice_${heroId}.mp3`;
+        return playFile(resolveVoiceSrc(pLobby), resolveVoiceSrc(pUlt), btnDomId);
       }
     };
   })();
@@ -2388,7 +2637,7 @@
   };
 
   // =========================================================================
-  // 0-C. TITLE SPLASH: AUDIO UNLOCK + 5-DEITY AWAKENING SHOWCASE LOADER
+  // 0-C. TITLE SPLASH: TAP -> LOOPING SHOWCASE + BGM + REAL ASSET PRELOADER
   // =========================================================================
   async function runTitleResourcePatcher() {
     const statusEl = document.getElementById('txtSplashStatus');
@@ -2400,10 +2649,11 @@
     const deityImg = document.getElementById('splashDeityImg');
     const deityCap = document.getElementById('splashDeityCaption');
     const particleWrap = document.getElementById('splashParticles');
+    const readyBadgeWrap = document.getElementById('splashReadyBadgeWrap');
 
     // Spawn floating golden ember particles on the title screen
     if (particleWrap && particleWrap.children.length === 0) {
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; i < 24; i++) {
         const dot = document.createElement('div');
         dot.className = 'splash-ember';
         dot.style.left = `${Math.random() * 100}%`;
@@ -2415,17 +2665,45 @@
     }
 
     const showcaseDeities = [
-      { id: 'uriel',    title: 'SSR · 심판의 대천사 우리엘', detail: '천계 성광 데이터 무결성 확인 중...' },
-      { id: 'zeus',     title: 'SSR · 천공의 패왕 제우스',   detail: '올림포스 신격 보이스 리소스 동기화 중...' },
-      { id: 'athena',   title: 'SSR · 전쟁의 여신 아테나',   detail: '전투 퍼즐 보드 및 이펙트 패키지 확인 중...' },
-      { id: 'hades',    title: 'SSR · 명계의 지배자 하데스', detail: '강림 던전 및 암흑 셰이더 검증 중...' },
-      { id: 'poseidon', title: 'SSR · 대해의 지배자 포세이돈', detail: '최신 버전 v1.60 패치 적용 완료 중...' }
+      { id: 'uriel',    title: 'SSR · 심판의 대천사 우리엘' },
+      { id: 'zeus',     title: 'SSR · 천공의 패왕 제우스' },
+      { id: 'athena',   title: 'SSR · 전쟁의 여신 아테나' },
+      { id: 'hades',    title: 'SSR · 명계의 지배자 하데스' },
+      { id: 'poseidon', title: 'SSR · 대해의 지배자 포세이돈' },
+      { id: 'apollo',   title: 'SR · 태양의 신 아폴론' },
+      { id: 'artemis',  title: 'SR · 달빛 사냥꾼 아르테미스' },
+      { id: 'medusa',   title: 'SR · 저주받은 고르곤 메두사' }
     ];
 
     let loadingStarted = false;
     let loadingFinished = false;
+    let showcaseLoopTimer = null;
+
+    function startLoopingShowcaseAnimation() {
+      if (showcaseLoopTimer) return;
+      let idx = 0;
+      const showNextDeity = () => {
+        const dInfo = showcaseDeities[idx % showcaseDeities.length];
+        idx++;
+        if (deityImg) {
+          deityImg.src = `images/${dInfo.id}_sprite.png`;
+          deityImg.classList.remove('silhouette', 'awaken-pop');
+          void deityImg.offsetWidth;
+          deityImg.classList.add('awaken-pop');
+        }
+        if (deityCap) {
+          deityCap.textContent = dInfo.title;
+        }
+      };
+      showNextDeity();
+      showcaseLoopTimer = setInterval(showNextDeity, 1650);
+    }
 
     function enterLobby() {
+      if (showcaseLoopTimer) {
+        clearInterval(showcaseLoopTimer);
+        showcaseLoopTimer = null;
+      }
       try { SFX.unlock(); } catch (_) {}
       try { SFX.setBgm('lobby'); } catch (_) {}
       if (splashEl) {
@@ -2434,60 +2712,115 @@
       }
     }
 
-    async function beginLoadingSequence() {
+    function preloadSingleImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = src;
+      });
+    }
+
+    async function beginRealDataVerification() {
       if (loadingStarted) return;
       loadingStarted = true;
 
-      // Unlock WebAudio & HTML5 Audio on user gesture and immediately play Title BGM
+      // 1) Unlock audio & immediately play Title BGM + start continuous looping hero animation
       try { SFX.unlock(); } catch (_) {}
       try { SFX.setBgm('title'); } catch (_) {}
       try { SFX.gachaCharge(); } catch (_) {}
+      startLoopingShowcaseAnimation();
 
       if (startBtn) {
         startBtn.classList.add('hidden');
         startBtn.style.display = 'none';
       }
 
-      const totalMs = 3400;
-      const stepMs = 50;
-      const totalSteps = Math.floor(totalMs / stepMs);
-      let lastDeityIdx = -1;
+      // 2) Build comprehensive list of REAL game assets to verify & cache before entering
+      const uiImages = [
+        'images/arena_bg.png', 'images/gacha_altar.png', 'images/card_back.png',
+        'images/victory_crest.png', 'images/rune_dice.png',
+        'images/ico_gold.png', 'images/ico_gem.png', 'images/ico_stam.png',
+        'images/ico_sword.png', 'images/ico_flame.png', 'images/ico_target.png',
+        'images/ico_ticket.png', 'images/ico_stone.png', 'images/ico_crown.png',
+        'images/map_ch1.png?v=38', 'images/map_ch2.png?v=38', 'images/map_ch3.png?v=38',
+        'images/map_ch4.png?v=38', 'images/map_ch5.png?v=38'
+      ];
 
-      for (let s = 1; s <= totalSteps; s++) {
-        const pct = Math.min(100, Math.round((s / totalSteps) * 100));
-        if (pctEl) pctEl.textContent = pct + '%';
-        if (barEl) barEl.style.width = pct + '%';
-
-        const dIdx = Math.min(showcaseDeities.length - 1, Math.floor((s - 1) / (totalSteps / showcaseDeities.length)));
-        const dInfo = showcaseDeities[dIdx];
-
-        if (statusEl) {
-          statusEl.textContent = pct < 50 ? '신규 리소스 및 버전 확인 중...' : (pct < 92 ? '신화 영웅 & 보이스 데이터 동기화 중...' : '최종 무결성 검증 완료 중...');
+      const heroImageTasks = [];
+      HEROES.forEach(h => {
+        heroImageTasks.push({ label: `일러스트: ${h.name}`, src: `images/${h.id}_sprite.png` });
+        if (h.cutinFrames === 2) {
+          heroImageTasks.push({ label: `필살기 컷인 1: ${h.name}`, src: `images/${h.id}_cutin_1.png` });
+          heroImageTasks.push({ label: `필살기 컷인 2: ${h.name}`, src: `images/${h.id}_cutin_2.png` });
+        } else if (h.cutinFrames === 1) {
+          heroImageTasks.push({ label: `필살기 컷인: ${h.name}`, src: `images/${h.id}_cutin.png` });
         }
-        if (detailEl) detailEl.textContent = dInfo.detail;
+      });
 
-        if (dIdx !== lastDeityIdx && deityImg) {
-          lastDeityIdx = dIdx;
-          deityImg.src = `images/${dInfo.id}_sprite.png`;
-          deityImg.classList.remove('silhouette', 'awaken-pop');
-          void deityImg.offsetWidth;
-          deityImg.classList.add('awaken-pop');
-          if (deityCap) deityCap.textContent = dInfo.title;
-        }
+      const voiceTasks = [];
+      VOICED_HERO_IDS.forEach(vid => {
+        voiceTasks.push({ label: `필살기 보이스: voice_${vid}.mp3`, path: `Audio/voice_${vid}.mp3` });
+        voiceTasks.push({ label: `보관함 보이스: voice_${vid}_lobby.mp3`, path: `Audio/voice_${vid}_lobby.mp3` });
+      });
 
-        await sleep(stepMs);
+      const totalItems = uiImages.length + heroImageTasks.length + 15 + voiceTasks.length;
+      let doneItems = 0;
+
+      function updateProgress(phaseTitle, itemDetail) {
+        doneItems = Math.min(totalItems, doneItems + 1);
+        const pct = Math.min(99, Math.round((doneItems / totalItems) * 100));
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (barEl) barEl.style.width = `${pct}%`;
+        if (statusEl) statusEl.textContent = phaseTitle;
+        if (detailEl) detailEl.textContent = `${itemDetail} (${doneItems}/${totalItems})`;
       }
 
+      // Step A: Preload UI & Map Backgrounds
+      for (const src of uiImages) {
+        await preloadSingleImage(src);
+        updateProgress('1/3 · UI 및 월드맵 리소스 검증 중...', src.split('/').pop().split('?')[0]);
+      }
+
+      // Step B: Preload All 21 Hero Sprites & Strike Shot Cut-ins
+      for (const item of heroImageTasks) {
+        await preloadSingleImage(item.src);
+        updateProgress('2/3 · 영웅 일러스트 & 필살기 컷인 로딩 중...', item.label);
+      }
+
+      // Step C: Preload BGM & SFX Audio Buffers
+      if (SFX && SFX.preloadAllAudioAssets) {
+        await SFX.preloadAllAudioAssets(async (audioLabel) => {
+          updateProgress('3/3 · 배경음 · 효과음 · 보이스 사전 로딩 중...', audioLabel);
+        });
+      }
+
+      // Step D: Preload All 22 Character MP3 Voice Files into Blob Cache
+      for (const vt of voiceTasks) {
+        if (GameVoice && GameVoice.preloadVoiceFile) {
+          await GameVoice.preloadVoiceFile(vt.path);
+        }
+        updateProgress('3/3 · 배경음 · 효과음 · 보이스 사전 로딩 중...', vt.label);
+      }
+
+      // All real resources loaded & cached!
       loadingFinished = true;
       if (pctEl) pctEl.textContent = '100%';
       if (barEl) barEl.style.width = '100%';
-      if (statusEl) statusEl.textContent = '리소스 및 패치 업데이트 완료!';
-      if (detailEl) detailEl.textContent = '모든 데이터가 최신 상태입니다. 터치하여 입장하세요!';
-      if (deityCap) deityCap.textContent = 'MYTHIC STRIKE PUZZLE · READY';
+      if (readyBadgeWrap) readyBadgeWrap.classList.remove('hidden');
+      if (statusEl) {
+        statusEl.style.color = '#4ade80';
+        statusEl.textContent = '데이터 확인 및 리소스 로딩 완료!';
+      }
+      if (detailEl) {
+        detailEl.style.color = '#fef08a';
+        detailEl.textContent = '모든 이미지·배경음·보이스 준비 완료! 아래 버튼을 눌러 입장하세요';
+      }
 
       if (startBtn) {
-        startBtn.innerHTML = `<img src="images/ico_sword.png" class="rpg-ico" alt="" /> TOUCH TO START`;
+        startBtn.innerHTML = `<img src="images/ico_sword.png" class="rpg-ico" alt="" /> TOUCH TO START (게임 입장)`;
         startBtn.classList.remove('hidden', 'connect-mode');
+        startBtn.classList.add('ready-pulse');
         startBtn.style.display = 'block';
         startBtn.onclick = (e) => {
           if (e) e.stopPropagation();
@@ -2496,20 +2829,20 @@
       }
     }
 
-    // Attempt autoplay immediately (works in Android WebView / TWA when autoplay is allowed)
+    // Attempt autoplay if allowed by WebView
     try { SFX.setBgm('title'); } catch (_) {}
 
-    // Tapping anywhere on the title splash starts the BGM + loading showcase (or enters lobby once done)
+    // Tapping anywhere on the title splash starts BGM + looping animation + real asset preloading
     if (splashEl) {
       splashEl.onclick = () => {
-        if (!loadingStarted) beginLoadingSequence();
+        if (!loadingStarted) beginRealDataVerification();
         else if (loadingFinished) enterLobby();
       };
     }
     if (startBtn) {
       startBtn.onclick = (e) => {
         if (e) e.stopPropagation();
-        if (!loadingStarted) beginLoadingSequence();
+        if (!loadingStarted) beginRealDataVerification();
         else if (loadingFinished) enterLobby();
       };
     }
@@ -2849,8 +3182,37 @@
       tryPlayActiveBgm();
     }
 
+    async function preloadAllAudioAssets(onAssetStep) {
+      // Wait up to 2.5s for BGM blobs to finish downloading
+      const bgmKeys = Object.keys(bgmUrls);
+      for (const bk of bgmKeys) {
+        let waited = 0;
+        while (bgmLoadState[bk] === 'loading' && waited < 1800) {
+          await new Promise(r => setTimeout(r, 60));
+          waited += 60;
+        }
+        if (onAssetStep) await onAssetStep(`배경음 검증: bgm_${bk}.mp3`);
+      }
+      // Verify all SFX buffers are fetched
+      const sfxEntries = Object.entries(sfxPaths);
+      for (const [sk, sPath] of sfxEntries) {
+        if (!sfxBuffers[sk]) {
+          try {
+            const r = await fetch(sPath);
+            if (r.ok) {
+              const ab = await r.arrayBuffer();
+              if (ctx) decodeBufferFromArrayBuf(sk, ab);
+              else pendingDecodes.push([sk, ab]);
+            }
+          } catch (_) {}
+        }
+        if (onAssetStep) await onAssetStep(`효과음 검증: sfx_${sk}.wav`);
+      }
+    }
+
     return {
       isMuted() { return muted; },
+      preloadAllAudioAssets,
       setBgmDuck(ducked) {
         bgmDucked = !!ducked;
         applyBgmVolume();
@@ -4155,12 +4517,19 @@
       b.classList.toggle('active', parseInt(b.dataset.ch, 10) === selectedChapter);
     });
     const ch = CHAPTER_META[selectedChapter];
+    const chStages = ALL_STAGES.filter(s => s.chIdx === selectedChapter);
+    const remainGems = chStages.reduce((acc, s) => acc + (s.stageNo > save.maxClearedStage ? s.gems : 0), 0);
     document.getElementById('chapterInfoBox').innerHTML = `
       <div>
         <strong style="font-size:0.84rem; color:#fde047; display:block;">${ch.title}</strong>
         <span style="font-size:0.68rem; color:#94a3b8;">${ch.desc}</span>
       </div>
-      <span style="font-size:0.74rem; font-weight:900; color:#38bdf8;">STAGE ${selectedChapter * 10 + 1}~${(selectedChapter + 1) * 10}</span>
+      <div style="text-align:right;">
+        <span style="font-size:0.74rem; font-weight:900; color:#38bdf8; display:block;">STAGE ${selectedChapter * 10 + 1}~${(selectedChapter + 1) * 10}</span>
+        <span style="font-size:0.64rem; font-weight:900; color:${remainGems > 0 ? '#fde047' : '#4ade80'};">
+          ${remainGems > 0 ? `미수령 첫클 ${ICO.gem}+${remainGems}` : `${ICO.check} 챕터 첫클 완료`}
+        </span>
+      </div>
     `;
 
     const grid = document.getElementById('stageGrid');
@@ -4214,8 +4583,13 @@
             <div class="map-stage-pill">
               ${cleared ? ICO.check + ' ' : (!unlocked ? ICO.lock + ' ' : '')}ST.${st.stageNo}
             </div>
-            <div style="font-size:0.62rem; color:#fef08a; font-weight:900; margin-top:3px; background:rgba(9,11,16,0.78); padding:1px 6px; border-radius:6px; border:1px solid rgba(234,179,8,0.45);">
-              ${ICO.gem}${st.gems} · 행동력 5
+            ${cleared
+              ? `<div class="stage-reward-badge claimed">${ICO.check} 첫클 보상 완료</div>`
+              : (unlocked
+                  ? `<div class="stage-reward-badge unclaimed">${ICO.gem} 첫클 +${st.gems} 획득가능!</div>`
+                  : `<div class="stage-reward-badge locked-rew">${ICO.gem} 첫클 +${st.gems}</div>`)}
+            <div style="font-size:0.58rem; color:#cbd5e1; font-weight:800; margin-top:2px; background:rgba(9,11,16,0.72); padding:1px 6px; border-radius:5px;">
+              행동력 ${st.stamCost}
             </div>
           </div>
         </div>
@@ -6284,6 +6658,7 @@
     updateTurnHUD();
 
     SFX.ult();
+    triggerHaptic(45);
     GameVoice.playUlt(h.id);
     if (h.id === 'medusa') {
       SFX.medusaSnakePetrify();
@@ -6373,6 +6748,32 @@
     }
   });
 
+  function triggerHaptic(pattern) {
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(pattern);
+      }
+    } catch (_) {}
+  }
+
+  function triggerFullAppShake(isUlt = false, isAllyHurt = false) {
+    const appEl = document.getElementById('app');
+    if (!appEl) return;
+    appEl.classList.remove('app-ult-quake', 'app-hit-shake');
+    void appEl.offsetWidth;
+    appEl.classList.add(isUlt ? 'app-ult-quake' : 'app-hit-shake');
+
+    if (isUlt) {
+      const vig = document.createElement('div');
+      vig.className = 'ult-vignette-pulse';
+      if (isAllyHurt) {
+        vig.style.boxShadow = 'inset 0 0 75px rgba(220, 38, 38, 0.95), inset 0 0 120px rgba(127, 29, 29, 0.85)';
+      }
+      appEl.appendChild(vig);
+      setTimeout(() => vig.remove(), 700);
+    }
+  }
+
   async function animateStrike(isAllyAttacking, dmg, label, isUltMotion = false, elemOverride = null) {
     const arena = document.getElementById('arenaTop');
     const attacker = document.getElementById(isAllyAttacking ? 'allySdUnit' : 'enemySdUnit');
@@ -6390,9 +6791,15 @@
       await sleep(330);
     }
 
-    arena.classList.remove('screen-shake');
+    arena.classList.remove('screen-shake', 'ult-heavy-shake');
     void arena.offsetWidth;
-    arena.classList.add('screen-shake');
+    arena.classList.add(isUltMotion ? 'ult-heavy-shake' : 'screen-shake');
+    triggerFullAppShake(isUltMotion, !isAllyAttacking);
+    if (isUltMotion) {
+      triggerHaptic(isAllyAttacking ? [95, 45, 190] : [150, 50, 120]);
+    } else if (dmg >= 350) {
+      triggerHaptic(40);
+    }
     SFX.hit(isUltMotion || dmg >= 350);
 
     defender.classList.remove('hit-fx');
@@ -6406,42 +6813,129 @@
       leaf: 'linear-gradient(90deg, transparent, #ffffff, #bbf7d0, #16a34a, transparent)',
       dark: 'linear-gradient(90deg, transparent, #ffffff, #f5d0fe, #9333ea, transparent)'
     };
-    const elemRingBorder = {
-      fire: '#ef4444', ice: '#38bdf8', bolt: '#facc15', leaf: '#22c55e', dark: '#c084fc'
-    };
+    const elemTheme = {
+      fire: { primary: '#ef4444', secondary: '#fde047', glow: 'rgba(239, 68, 68, 0.85)', shard: '#fb923c' },
+      ice:  { primary: '#0284c7', secondary: '#bae6fd', glow: 'rgba(56, 189, 248, 0.85)', shard: '#7dd3fc' },
+      bolt: { primary: '#eab308', secondary: '#fef9c3', glow: 'rgba(250, 204, 21, 0.90)', shard: '#fde047' },
+      leaf: { primary: '#16a34a', secondary: '#bbf7d0', glow: 'rgba(34, 197, 94, 0.85)', shard: '#4ade80' },
+      dark: { primary: '#7e22ce', secondary: '#f5d0fe', glow: 'rgba(192, 132, 252, 0.90)', shard: '#e879f9' }
+    }[elem] || { primary: '#ef4444', secondary: '#fde047', glow: 'rgba(239, 68, 68, 0.85)', shard: '#fb923c' };
 
     const targetX = isAllyAttacking ? '75%' : '25%';
-    const slashVfx = document.createElement('div');
-    slashVfx.className = 'slash-impact-vfx';
-    slashVfx.style.left = targetX;
-    slashVfx.style.borderColor = elemRingBorder[elem] || '#fde047';
-    arena.appendChild(slashVfx);
 
-    const sc1 = document.createElement('div');
-    sc1.className = 'slash-cross-1';
-    sc1.style.left = targetX;
-    sc1.style.background = elemSlashColors[elem] || elemSlashColors.fire;
-    arena.appendChild(sc1);
+    if (isUltMotion) {
+      // 1) Anime-style black & white inverted impact frame + cinema letterbox bars
+      const lbTop = document.createElement('div');
+      lbTop.className = 'ult-cinema-letterbox-top';
+      const lbBot = document.createElement('div');
+      lbBot.className = 'ult-cinema-letterbox-bot';
+      const invFrame = document.createElement('div');
+      invFrame.className = 'ult-impact-invert-frame';
+      invFrame.style.setProperty('--tx', targetX);
+      arena.appendChild(lbTop);
+      arena.appendChild(lbBot);
+      arena.appendChild(invFrame);
+      setTimeout(() => { lbTop.remove(); lbBot.remove(); invFrame.remove(); }, 880);
 
-    const sc2 = document.createElement('div');
-    sc2.className = 'slash-cross-2';
-    sc2.style.left = targetX;
-    sc2.style.background = elemSlashColors[elem] || elemSlashColors.fire;
-    arena.appendChild(sc2);
+      // 2) Radiant God-Ray Starburst behind the target
+      const godray = document.createElement('div');
+      godray.className = 'ult-godray-burst';
+      godray.style.left = targetX;
+      godray.style.background = `repeating-conic-gradient(from 0deg, ${elemTheme.secondary} 0deg 8deg, transparent 8deg 22deg)`;
+      godray.style.filter = `drop-shadow(0 0 24px ${elemTheme.primary})`;
+      arena.appendChild(godray);
+      setTimeout(() => godray.remove(), 750);
 
-    setTimeout(() => { slashVfx.remove(); sc1.remove(); sc2.remove(); }, 480);
+      // 3) Double Expanding Shockwave Rings
+      const ringOut = document.createElement('div');
+      ringOut.className = 'ult-shock-ring-outer';
+      ringOut.style.left = targetX;
+      ringOut.style.borderColor = elemTheme.secondary;
+      ringOut.style.boxShadow = `0 0 32px ${elemTheme.primary}, inset 0 0 22px #fff`;
+
+      const ringIn = document.createElement('div');
+      ringIn.className = 'ult-shock-ring-inner';
+      ringIn.style.left = targetX;
+      ringIn.style.borderColor = '#fff';
+      ringIn.style.boxShadow = `0 0 24px ${elemTheme.secondary}`;
+      arena.appendChild(ringOut);
+      arena.appendChild(ringIn);
+      setTimeout(() => { ringOut.remove(); ringIn.remove(); }, 660);
+
+      // 4) Triple Dimensional Spatial-Tear Slashes
+      const slashAngles = [-36, 36, 0];
+      slashAngles.forEach((ang, idx) => {
+        const ms = document.createElement('div');
+        ms.className = 'ult-mega-slash';
+        ms.style.left = targetX;
+        ms.style.setProperty('--ang', `${ang}deg`);
+        ms.style.background = elemSlashColors[elem] || elemSlashColors.fire;
+        ms.style.boxShadow = `0 0 26px #fff, 0 0 44px ${elemTheme.primary}`;
+        ms.style.animationDelay = `${idx * 0.045}s`;
+        arena.appendChild(ms);
+        setTimeout(() => ms.remove(), 580);
+      });
+
+      // 5) Ground Crater Shockwave beneath defender
+      const crater = document.createElement('div');
+      crater.className = 'ult-ground-crater';
+      crater.style.left = targetX;
+      crater.style.border = `3px solid ${elemTheme.secondary}`;
+      crater.style.background = `radial-gradient(ellipse, rgba(255,255,255,0.85) 0%, ${elemTheme.glow} 52%, transparent 78%)`;
+      crater.style.boxShadow = `0 0 28px ${elemTheme.primary}`;
+      arena.appendChild(crater);
+      setTimeout(() => crater.remove(), 820);
+
+      // 6) 24 Elemental Energy Shards & Sparks exploding outward
+      for (let i = 0; i < 24; i++) {
+        const sh = document.createElement('div');
+        sh.className = 'ult-hit-shard';
+        sh.style.left = targetX;
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.25);
+        const dist = 68 + Math.random() * 95;
+        sh.style.setProperty('--sx', `${Math.cos(angle) * dist}px`);
+        sh.style.setProperty('--sy', `${Math.sin(angle) * dist}px`);
+        sh.style.setProperty('--rot', `${160 + Math.random() * 240}deg`);
+        const isDiamond = i % 2 === 0;
+        sh.style.borderRadius = isDiamond ? '2px' : '50%';
+        sh.style.width = isDiamond ? '11px' : '7px';
+        sh.style.height = isDiamond ? '11px' : '7px';
+        sh.style.background = i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? elemTheme.secondary : elemTheme.shard);
+        sh.style.boxShadow = `0 0 12px ${elemTheme.primary}, 0 0 20px #fff`;
+        arena.appendChild(sh);
+        setTimeout(() => sh.remove(), 700);
+      }
+    } else {
+      // Standard Attack Impact VFX
+      const slashVfx = document.createElement('div');
+      slashVfx.className = 'slash-impact-vfx';
+      slashVfx.style.left = targetX;
+      slashVfx.style.borderColor = elemTheme.primary;
+      arena.appendChild(slashVfx);
+
+      const sc1 = document.createElement('div');
+      sc1.className = 'slash-cross-1';
+      sc1.style.left = targetX;
+      sc1.style.background = elemSlashColors[elem] || elemSlashColors.fire;
+      arena.appendChild(sc1);
+
+      const sc2 = document.createElement('div');
+      sc2.className = 'slash-cross-2';
+      sc2.style.left = targetX;
+      sc2.style.background = elemSlashColors[elem] || elemSlashColors.fire;
+      arena.appendChild(sc2);
+
+      setTimeout(() => { slashVfx.remove(); sc1.remove(); sc2.remove(); }, 480);
+    }
 
     const pop = document.createElement('div');
-    pop.className = 'dmg-float';
-    pop.style.left = isAllyAttacking ? '75%' : '25%';
-    if (isUltMotion) {
-      pop.style.fontSize = '1.52rem';
-    }
+    pop.className = isUltMotion ? 'dmg-float ult-dmg-crit' : 'dmg-float';
+    pop.style.left = targetX;
     pop.textContent = label;
     arena.appendChild(pop);
-    setTimeout(() => pop.remove(), 1550);
+    setTimeout(() => pop.remove(), isUltMotion ? 1680 : 1550);
 
-    await sleep(isUltMotion ? 520 : 450);
+    await sleep(isUltMotion ? 620 : 450);
     attacker.classList.remove('atk-r', 'atk-l', 'ult-motion');
     attacker.classList.add('sd-idle');
   }
