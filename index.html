@@ -2536,6 +2536,93 @@
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 18px rgba(250, 204, 21, 0.75);
   }
 
+
+  /* ================= VER 1.72: SERVER-SYNCED MULTIPLAYER WAITING ROOM & COUNTDOWN ================= */
+  .waiting-room-header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(90deg, #1e1b4b, #312e81, #1e1b4b);
+    border: 1.5px solid #facc15; border-radius: 12px;
+    padding: 8px 12px; margin-bottom: 10px;
+  }
+  .room-code-pill {
+    background: #090d16; border: 1.5px solid #38bdf8; color: #7dd3fc;
+    font-family: 'Cinzel', monospace; font-size: 0.96rem; font-weight: 900;
+    padding: 3px 10px; border-radius: 8px; letter-spacing: 1.5px;
+    cursor: pointer;
+  }
+  .waiting-slots-arena {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center;
+    margin-bottom: 12px;
+  }
+  .wait-player-card {
+    background: linear-gradient(165deg, #1e293b, #0b0f19);
+    border: 2px solid #475569; border-radius: 14px;
+    padding: 10px 6px; text-align: center; position: relative;
+    min-height: 185px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all 0.25s ease;
+  }
+  .wait-player-card.is-ready {
+    border-color: #4ade80;
+    background: linear-gradient(165deg, #064e3b, #090d16);
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.45);
+  }
+  .wait-player-card.is-empty {
+    border-style: dashed; border-color: #475569; opacity: 0.72;
+  }
+  .wait-role-tag {
+    position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+    font-size: 0.58rem; font-weight: 900; padding: 2px 9px; border-radius: 99px;
+    white-space: nowrap;
+  }
+  .wait-role-tag.p1 { background: linear-gradient(90deg, #d97706, #b45309); border: 1px solid #fde047; color: #fff; }
+  .wait-role-tag.p2 { background: linear-gradient(90deg, #0284c7, #1d4ed8); border: 1px solid #7dd3fc; color: #fff; }
+  .wait-ready-stamp {
+    margin-top: 6px; padding: 4px 6px; border-radius: 8px;
+    font-size: 0.72rem; font-weight: 900; letter-spacing: 0.5px;
+  }
+  .wait-ready-stamp.on {
+    background: linear-gradient(90deg, #16a34a, #22c55e); color: #fff;
+    border: 1px solid #bbf7d0; box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+  }
+  .wait-ready-stamp.off {
+    background: rgba(15, 23, 42, 0.85); color: #94a3b8; border: 1px solid #334155;
+  }
+  .waiting-countdown-box {
+    background: linear-gradient(135deg, rgba(180,83,9,0.9), rgba(190,24,93,0.9));
+    border: 2px solid #fef08a; border-radius: 14px;
+    padding: 10px; margin-bottom: 10px;
+    animation: adventPulse 0.6s infinite;
+  }
+  .waiting-countdown-num {
+    font-family: 'Cinzel', sans-serif; font-size: 2.1rem; font-weight: 900;
+    color: #fff; text-shadow: 0 3px 8px #000, 0 0 18px #fde047; line-height: 1.05;
+  }
+
+
+  /* ================= VER 1.73: DEDICATED IN-GAME FLOATING BACK BUTTON ================= */
+  .ms-floating-back-btn {
+    position: absolute;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    z-index: 65;
+    background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
+    border: 2px solid #facc15;
+    color: #fef08a;
+    border-radius: 99px;
+    padding: 8px 15px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 14px rgba(250, 204, 21, 0.35);
+    transition: transform 0.12s ease, opacity 0.2s ease;
+  }
+  .ms-floating-back-btn:active {
+    transform: scale(0.93);
+  }
+
 </style>
 </head>
 <body>
@@ -2545,6 +2632,7 @@
 </div>
 <div id="app">
   <div id="toast"></div>
+  <button id="btnFloatingInGameBack" class="ms-floating-back-btn hidden" onclick="handleInAppBackNavigation()" title="게임 내 뒤로가기">◀ 뒤로가기</button>
   <div id="screenFeverAuraFrame" class="screen-fever-aura-frame hidden"></div>
 
   <!-- ================= TITLE SPLASH & PATCH DOWNLOAD SCREEN ================= -->
@@ -2555,7 +2643,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.71 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.73 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -2565,7 +2653,13 @@
       <div id="splashCutinWrap" class="splash-cutin-banner hidden">
         <img id="splashCutinImg" src="" alt="" />
       </div>
-      <div id="splashDeityCaption" class="splash-deity-caption">아무 곳이나 터치해 주세요</div>
+      <div id="splashTapPromptOverlay" style="position:absolute; inset:0; z-index:7; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none;">
+        <div style="background:rgba(9,13,24,0.86); border:2px solid #fde047; border-radius:16px; padding:10px 20px; box-shadow:0 0 28px rgba(250,204,21,0.75); animation:startGatePulse 1.3s ease-in-out infinite;">
+          <div style="font-size:1.05rem; font-weight:900; color:#fde047; letter-spacing:1px; text-shadow:0 2px 6px #000;">TOUCH SCREEN</div>
+          <div style="font-size:0.84rem; font-weight:900; color:#fff; margin-top:2px;">아무 곳이나 터치하세요</div>
+        </div>
+      </div>
+      <div id="splashDeityCaption" class="splash-deity-caption">아무 곳이나 터치하세요</div>
     </div>
 
     <div class="splash-loader-panel">
@@ -2573,16 +2667,16 @@
         <span class="splash-ready-banner">✔ 데이터 확인 완료 · 입장을 원하시면 아래 버튼을 누르세요</span>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; font-weight:900;">
-        <span id="txtSplashStatus" style="color:#fde047;">아무 곳이나 터치해 주세요</span>
+        <span id="txtSplashStatus" style="color:#fde047;">화면 아무 곳이나 터치하세요</span>
         <span id="txtSplashPct" style="color:#38bdf8;">0%</span>
       </div>
       <div class="splash-bar-track">
         <div class="splash-bar-fill" id="barSplashFill"></div>
       </div>
-      <div id="txtSplashDetail" style="font-size:0.64rem; color:#94a3b8; font-weight:700;">
-        화면 아무 곳이나 터치하면 음악과 함께 영웅 쇼케이스 및 데이터 확인이 시작됩니다
+      <div id="txtSplashDetail" style="font-size:0.64rem; color:#cbd5e1; font-weight:700;">
+        화면을 터치하면 배경음악과 함께 영웅 쇼케이스 및 데이터 확인이 시작됩니다
       </div>
-      <button id="btnSplashStart" class="splash-touch-start connect-mode"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 아무 곳이나 터치해 주세요</button>
+      <button id="btnSplashStart" class="splash-touch-start ready-pulse"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 아무 곳이나 터치하세요</button>
     </div>
   </div>
 
@@ -2953,26 +3047,62 @@
         <strong style="font-size:1.06rem; color:#38bdf8;"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 차원 1:1 아레나</strong>
         <button class="c-btn" style="flex:none; padding:5px 10px; background:linear-gradient(135deg,#eab308,#b45309); border-color:#fef08a;" onclick="openLeaderboardModal()"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 전체 랭킹</button>
       </div>
-      <div style="font-size:0.69rem; color:#94a3b8; margin-bottom:8px; text-align:left;">스태미나 소모 없음 · 승리 시 랭크 점수(RP) & 신화석 획득!</div>
+      <div style="font-size:0.69rem; color:#94a3b8; margin-bottom:8px; text-align:left;">중앙 서버(Firebase) 실시간 방 동기화 · 1P/2P 모두 READY 시 카운트다운 후 즉시 시작!</div>
 
       <div class="arena-tier-card" id="arenaTierSummary"></div>
 
       <button class="s-btn x5" id="btnQuickRankMatch" style="width:100%; margin-bottom:10px; padding:13px 10px;">
         <img src="images/ico_sword.png" class="rpg-ico" alt="" /> 비슷한 랭크 자동 매칭 시작!
-        <span style="display:block; font-size:0.64rem; color:#fef9c3; font-weight:700; margin-top:2px;">실시간 유저 탐색 → 없으면 실제 랭커/동급 라이벌과 즉시 대전</span>
+        <span style="display:block; font-size:0.64rem; color:#fef9c3; font-weight:700; margin-top:2px;">서버 대기방 자동 매칭 → 대기 유저 없으면 동급 라이벌과 대전</span>
       </button>
 
-      <div style="background:#0b0e17; border:1px solid #334155; border-radius:12px; padding:10px; margin-bottom:10px;">
-        <div style="font-size:0.74rem; font-weight:900; color:#7dd3fc; margin-bottom:6px;">실시간 친구 1:1 친선 방 코드</div>
-        <input id="inpMultiCode" value="MYTH77" maxlength="12" style="width:100%; padding:8px; border-radius:8px; background:#141824; border:1px solid #38bdf8; color:#fff; font-weight:800; text-align:center; margin-bottom:8px;" />
+      <div style="background:#0b0e17; border:1.5px solid #38bdf8; border-radius:12px; padding:10px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.74rem; font-weight:900; color:#7dd3fc;">실시간 친선 대기방 (방 코드 공유)</span>
+          <button class="c-btn" style="flex:none; padding:2px 8px; font-size:0.62rem;" onclick="randomizeRoomCode()">새 코드 생성</button>
+        </div>
+        <input id="inpMultiCode" value="MYTH77" maxlength="12" style="width:100%; padding:8px; border-radius:8px; background:#141824; border:1px solid #38bdf8; color:#fff; font-weight:900; font-size:0.92rem; letter-spacing:1.5px; text-align:center; margin-bottom:8px;" placeholder="방 코드 입력 (예: MYTH77)" />
         <div style="display:flex; gap:6px;">
-          <button class="s-btn" id="btnHostMulti" style="padding:9px 6px; font-size:0.76rem;">방 만들기</button>
-          <button class="s-btn" id="btnJoinMulti" style="padding:9px 6px; font-size:0.76rem; background:linear-gradient(135deg,#059669,#065f46); border-color:#6ee7b7;">방 입장하기</button>
+          <button class="s-btn" id="btnHostMulti" style="padding:10px 6px; font-size:0.78rem;">방 만들기 (대기방 입장)</button>
+          <button class="s-btn" id="btnJoinMulti" style="padding:10px 6px; font-size:0.78rem; background:linear-gradient(135deg,#059669,#065f46); border-color:#6ee7b7;">방 입장하기</button>
         </div>
       </div>
 
-      <div id="multiStatusTxt" style="font-size:0.75rem; color:#fde047; font-weight:800; margin-bottom:10px;">매칭 대기 중</div>
+      <div id="multiStatusTxt" style="font-size:0.75rem; color:#fde047; font-weight:800; margin-bottom:10px;">방 만들기 또는 방 입장하기를 선택하세요</div>
       <button class="back-btn" style="width:100%; padding:9px;" onclick="cancelMultiAndClose()">닫기</button>
+    </div>
+  </div>
+
+  <!-- MULTIPLAYER WAITING ROOM POPUP MODAL -->
+  <div id="waitingRoomModal" class="modal-overlay hidden" style="z-index:46;">
+    <div class="modal-box" style="max-width:420px; border-color:#38bdf8;">
+      <div class="waiting-room-header">
+        <div style="text-align:left;">
+          <div style="font-size:0.64rem; color:#93c5fd; font-weight:800;">실시간 1:1 대전 대기방</div>
+          <div id="wrModeLabel" style="font-size:0.84rem; font-weight:900; color:#fde047;">친선 대전 대기실</div>
+        </div>
+        <div class="room-code-pill" id="wrRoomCodeDisplay" onclick="copyWaitingRoomCode()" title="터치 시 방 코드 복사">MYTH77</div>
+      </div>
+
+      <div id="wrCountdownBanner" class="waiting-countdown-box hidden">
+        <div style="font-size:0.72rem; font-weight:900; color:#fef08a;">양쪽 플레이어 READY 완료! 곧 전투가 시작됩니다!</div>
+        <div class="waiting-countdown-num" id="wrCountdownNum">3</div>
+      </div>
+
+      <div class="waiting-slots-arena">
+        <div class="wait-player-card" id="wrSlot1Card"></div>
+        <div style="font-family:'Cinzel',serif; font-size:1.15rem; font-weight:900; color:#facc15;">VS</div>
+        <div class="wait-player-card" id="wrSlot2Card"></div>
+      </div>
+
+      <div id="wrStatusHint" style="font-size:0.72rem; color:#bae6fd; font-weight:800; margin-bottom:10px; line-height:1.4;">
+        상대방이 방 코드로 입장하기를 기다리는 중입니다...
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="back-btn" style="flex:1; padding:11px 8px; background:#334155; border-color:#64748b;" onclick="leaveWaitingRoom(true)">나가기</button>
+        <button class="s-btn x5" id="btnToggleRoomReady" style="flex:2; padding:11px 8px; font-size:0.86rem;" onclick="toggleWaitingRoomReady()">READY 준비완료</button>
+      </div>
     </div>
   </div>
 
@@ -3449,6 +3579,8 @@
       try { SFX.gachaCharge(); } catch (_) {}
       startLoopingShowcaseAnimation();
 
+      const tapOverlay = document.getElementById('splashTapPromptOverlay');
+      if (tapOverlay) tapOverlay.classList.add('hidden');
       if (startBtn) {
         startBtn.classList.add('hidden');
         startBtn.style.display = 'none';
@@ -3567,31 +3699,23 @@
       }
     }
 
-    try { SFX.setBgm('title'); } catch (_) {}
-
-    // Auto-start data verification shortly after boot so users never get stuck waiting,
-    // and tapping anywhere immediately unlocks audio + starts showcase!
-    setTimeout(() => {
-      if (!loadingStarted) beginRealDataVerification();
-    }, 350);
+    // Wait strictly for user's first touch ("아무 곳이나 터치하세요") before starting BGM, showcase animation & data verification
+    const handleFirstSplashTouch = (e) => {
+      if (e) e.stopPropagation();
+      requestImmersiveModeSilent();
+      try { SFX.unlock(); SFX.setBgm('title'); } catch (_) {}
+      if (!loadingStarted) {
+        beginRealDataVerification();
+      } else if (loadingFinished) {
+        enterLobby();
+      }
+    };
 
     if (splashEl) {
-      splashEl.onclick = () => {
-        try { SFX.unlock(); SFX.setBgm('title'); } catch (_) {}
-        if (!loadingStarted) {
-          beginRealDataVerification();
-        }
-      };
+      splashEl.onclick = handleFirstSplashTouch;
     }
     if (startBtn) {
-      startBtn.onclick = (e) => {
-        if (e) e.stopPropagation();
-        if (!loadingStarted) {
-          beginRealDataVerification();
-        } else if (loadingFinished) {
-          enterLobby();
-        }
-      };
+      startBtn.onclick = handleFirstSplashTouch;
     }
   }
 
@@ -3623,11 +3747,12 @@
     const splashEl = document.getElementById('titleSplashScreen');
     if (splashEl && !splashEl.classList.contains('hidden')) return;
 
-    const openModals = ['detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
+    const openModals = ['waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
     for (const mid of openModals) {
       const mEl = document.getElementById(mid);
       if (mEl && !mEl.classList.contains('hidden')) {
-        if (mid === 'multiModal') cancelMultiAndClose();
+        if (mid === 'waitingRoomModal') leaveWaitingRoom(true);
+        else if (mid === 'multiModal') cancelMultiAndClose();
         else closeModals();
         SFX.click();
         return;
@@ -3643,7 +3768,7 @@
 
     if (inBattle) {
       showMythicConfirm('전투 포기 확인', '전투를 포기하고 로비로 돌아가시겠습니까? (패배 처리됩니다)', () => {
-        if (isMulti && conn && conn.open) conn.send({ type: 'surrender' });
+        if (isMulti) sendMultiRealtimePayload({ type: 'surrender' });
         finishBattle(false);
       });
       return;
@@ -4143,20 +4268,29 @@
     };
   })();
 
-  window.toggleImmersiveFullscreen = function() {
+  function requestImmersiveModeSilent() {
     const el = document.documentElement;
-    if (!document.fullscreenElement) {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
       if (el.requestFullscreen) {
         el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
       } else if (el.webkitRequestFullscreen) {
         el.webkitRequestFullscreen();
       }
-      if (screen.orientation && screen.orientation.lock) {
-        screen.orientation.lock('portrait').catch(() => {});
-      }
-      toast('전체화면 모드 적용 (하단 시스템 바 숨김)');
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock('portrait').catch(() => {});
+    }
+  }
+
+  window.toggleImmersiveFullscreen = function() {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      requestImmersiveModeSilent();
+      toast('전체화면 몰입 모드 적용 (휴대폰 하단 네비게이션 숨김)');
     } else {
       if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      toast('전체화면 해제');
     }
   };
 
@@ -5195,6 +5329,26 @@
     }
   }
 
+
+  function syncInGameBackButtons() {
+    const splashEl = document.getElementById('titleSplashScreen');
+    const isSplash = splashEl && !splashEl.classList.contains('hidden');
+    const homeEl = document.getElementById('homeScreen');
+    const isHome = homeEl && !homeEl.classList.contains('hidden');
+    const modalIds = ['waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal', 'endModal'];
+    const anyModalOpen = modalIds.some(id => {
+      const el = document.getElementById(id);
+      return el && !el.classList.contains('hidden');
+    });
+
+    const showBack = !isSplash && (!isHome || anyModalOpen);
+    const topBack = document.getElementById('btnGlobalInGameBack');
+    const floatBack = document.getElementById('btnFloatingInGameBack');
+    if (topBack) topBack.classList.toggle('hidden', !showBack);
+    if (floatBack) floatBack.classList.toggle('hidden', !showBack);
+  }
+  setInterval(syncInGameBackButtons, 250);
+
   window.openSubScreen = function(id) {
     if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
     ['homeScreen', 'campaignScreen', 'adventScreen', 'rosterScreen', 'shopScreen', 'battleScreen'].forEach(s => {
@@ -5218,6 +5372,7 @@
   window.closeModals = () => {
     if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
     document.getElementById('multiModal').classList.add('hidden');
+    document.getElementById('waitingRoomModal').classList.add('hidden');
     document.getElementById('detailModal').classList.add('hidden');
     document.getElementById('staminaModal').classList.add('hidden');
     document.getElementById('accountModal').classList.add('hidden');
@@ -6099,12 +6254,116 @@
   document.getElementById('btnGacha10').addEventListener('click', () => summonHeroes(10, 270));
 
   // =========================================================================
-  // 7. HYBRID MULTIPLAYER: REALTIME + CLOUD ASYNC RIVAL + FRIEND ROOM
+  // 7. SERVER-SYNCED MULTIPLAYER WAITING ROOM & REALTIME BATTLE ENGINE (FIREBASE RTDB)
   // =========================================================================
-  let peer = null, conn = null, isMulti = false, isMultiHost = false;
-  let quickMatchTimer = null;
-  let p2pHeartbeatTimer = null;
+  let isMulti = false, isMultiHost = false;
   let activeBattleContext = { mode: 'stage', stageNo: 1, adventId: null, isAsyncRival: false, isGuestSlot: false };
+
+  const sessionPlayerId = (() => {
+    try {
+      let sid = sessionStorage.getItem('mythic_mp_sid');
+      if (!sid) {
+        sid = 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+        sessionStorage.setItem('mythic_mp_sid', sid);
+      }
+      return sid;
+    } catch (_) {
+      return 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+  })();
+
+  let mpRoomRef = null;
+  let mpRoomId = null;
+  let mpRoomRole = null; // 'host' (1P) or 'guest' (2P)
+  let mpRoomState = null;
+  let mpCountdownTimer = null;
+  let mpHeartbeatTimer = null;
+  let mpProcessedTurns = new Set();
+  let mpQuickMatchTimeout = null;
+  let mpMatchStartedLock = false;
+
+  function sanitizeDisplayNickname(rawName) {
+    if (!rawName || typeof rawName !== 'string') return '신화도전자';
+    const cleaned = rawName.replace(/[\u0000-\u001F\uFFFD<>]/g, '').trim();
+    return cleaned.length > 0 ? cleaned.slice(0, 12) : '신화도전자';
+  }
+
+  function buildMyRoomProfile() {
+    const build = getSquadBuild();
+    const tier = getTierByRp(save.arenaRp);
+    return {
+      sid: sessionPlayerId,
+      uid: currentUser ? currentUser.uid : sessionPlayerId,
+      nickname: sanitizeDisplayNickname(save.nickname),
+      heroId: build.main.id,
+      maxHp: build.totalHp,
+      atk: build.totalAtk,
+      rp: save.arenaRp,
+      tierName: tier.name,
+      ready: false,
+      lastSeen: Date.now()
+    };
+  }
+
+  window.randomizeRoomCode = function() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = 'M';
+    for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    const inp = document.getElementById('inpMultiCode');
+    if (inp) inp.value = code;
+    SFX.click();
+  };
+
+  window.copyWaitingRoomCode = function() {
+    const code = document.getElementById('wrRoomCodeDisplay')?.textContent || '';
+    if (!code) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => toast(`방 코드 [${code}] 복사 완료!`)).catch(() => toast(`방 코드: ${code}`));
+    } else {
+      toast(`방 코드: ${code}`);
+    }
+  };
+
+  function cleanupMultiplayerRoom(removeFromServer = false) {
+    clearInterval(mpCountdownTimer);
+    mpCountdownTimer = null;
+    clearInterval(mpHeartbeatTimer);
+    mpHeartbeatTimer = null;
+    clearTimeout(mpQuickMatchTimeout);
+    mpQuickMatchTimeout = null;
+
+    if (mpRoomRef) {
+      try { mpRoomRef.off(); } catch (_) {}
+      if (removeFromServer) {
+        try {
+          if (mpRoomRole === 'host') {
+            mpRoomRef.remove();
+          } else if (mpRoomRole === 'guest') {
+            mpRoomRef.child('guest').remove();
+            mpRoomRef.child('status').set('waiting');
+            mpRoomRef.child('countdownStart').remove();
+          }
+        } catch (_) {}
+      }
+      mpRoomRef = null;
+    }
+    mpRoomId = null;
+    mpRoomRole = null;
+    mpRoomState = null;
+    mpProcessedTurns.clear();
+    mpMatchStartedLock = false;
+  }
+
+  function sendMultiRealtimePayload(payload) {
+    if (!isMulti || !mpRoomRef || !mpRoomRole) return;
+    const turnKey = 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    mpRoomRef.child('actions').child(turnKey).set({
+      ...payload,
+      senderRole: mpRoomRole,
+      senderSid: sessionPlayerId,
+      ts: Date.now()
+    }).catch(() => {});
+  }
 
   window.openMultiArenaModal = function() {
     checkDailyReset();
@@ -6133,7 +6392,7 @@
               : `<span style="color:#fde047; font-weight:900;">보상: ${ICO.gem} 60개</span>`)}
       </div>
     `;
-    document.getElementById('multiStatusTxt').textContent = '비슷한 랭크 자동 매칭 또는 친구 방 코드를 선택하세요';
+    document.getElementById('multiStatusTxt').textContent = '방 만들기 또는 방 입장하기를 선택하세요';
     document.getElementById('multiModal').classList.remove('hidden');
   };
 
@@ -6149,192 +6408,437 @@
   document.getElementById('btnOpenMulti').addEventListener('click', openMultiArenaModal);
 
   window.cancelMultiAndClose = function() {
-    clearTimeout(quickMatchTimer);
-    if (peer && !inBattle) {
-      try { peer.destroy(); } catch (e) {}
-      peer = null;
-    }
+    if (!inBattle) cleanupMultiplayerRoom(true);
     closeModals();
   };
 
-  function cleanupPeerSafe() {
-    clearTimeout(quickMatchTimer);
-    clearInterval(p2pHeartbeatTimer);
-    if (conn) { try { conn.close(); } catch (e) {} conn = null; }
-    if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+  window.leaveWaitingRoom = function(notifyUser = true) {
+    cleanupMultiplayerRoom(true);
+    document.getElementById('waitingRoomModal').classList.add('hidden');
+    document.getElementById('multiModal').classList.remove('hidden');
+    if (notifyUser) toast('대기방에서 퇴장했습니다.');
+  };
+
+  function renderWaitingRoomCard(slotEl, playerObj, roleNum, isMe) {
+    if (!slotEl) return;
+    if (!playerObj) {
+      slotEl.className = 'wait-player-card is-empty';
+      slotEl.innerHTML = `
+        <div class="wait-role-tag ${roleNum === 1 ? 'p1' : 'p2'}">${roleNum}P (${roleNum === 1 ? '방장' : '도전자'})</div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:10px;">
+          <div style="width:54px; height:54px; border-radius:50%; border:2px dashed #64748b; display:flex; align-items:center; justify-content:center; color:#64748b; font-size:1.3rem; font-weight:900;">?</div>
+          <div style="font-size:0.74rem; font-weight:900; color:#94a3b8; margin-top:8px;">입장 대기 중...</div>
+        </div>
+        <div class="wait-ready-stamp off">WAITING</div>
+      `;
+      return;
+    }
+
+    const h = HEROES.find(x => x.id === playerObj.heroId) || HEROES[0];
+    const isReady = !!playerObj.ready;
+    slotEl.className = `wait-player-card ${isReady ? 'is-ready' : ''}`;
+    slotEl.innerHTML = `
+      <div class="wait-role-tag ${roleNum === 1 ? 'p1' : 'p2'}">${roleNum}P ${roleNum === 1 ? '방장' : '도전자'}${isMe ? ' (나)' : ''}</div>
+      <div style="margin-top:6px; display:flex; justify-content:center;">
+        ${renderCharacterArtSVG(h, 88, roleNum === 2)}
+      </div>
+      <div>
+        <div style="font-size:0.78rem; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          ${sanitizeDisplayNickname(playerObj.nickname)}
+        </div>
+        <div style="font-size:0.62rem; color:#7dd3fc; font-weight:800;">
+          ${sanitizeDisplayNickname(playerObj.tierName || '브론즈')} · ${playerObj.rp || 1000} RP
+        </div>
+        <div style="font-size:0.58rem; color:#cbd5e1; margin-top:1px;">
+          HP ${(playerObj.maxHp || 2000).toLocaleString()} · ATK ${(playerObj.atk || 200).toLocaleString()}
+        </div>
+        <div class="wait-ready-stamp ${isReady ? 'on' : 'off'}">
+          ${isReady ? '✔ READY 완료!' : '준비 대기 중'}
+        </div>
+      </div>
+    `;
   }
 
-  function sanitizeDisplayNickname(rawName) {
-    if (!rawName || typeof rawName !== 'string') return '신화도전자';
-    const cleaned = rawName.replace(/[\u0000-\u001F\uFFFD<>]/g, '').trim();
-    return cleaned.length > 0 ? cleaned.slice(0, 12) : '신화도전자';
-  }
+  function updateWaitingRoomUI(roomData) {
+    if (!roomData) return;
+    const hostObj = roomData.host || null;
+    const guestObj = roomData.guest || null;
+    const iAmHost = (mpRoomRole === 'host');
 
-  function bindP2p(c) {
-    conn = c;
-    let helloSent = false;
-    let diceSent = false;
+    renderWaitingRoomCard(document.getElementById('wrSlot1Card'), hostObj, 1, iAmHost);
+    renderWaitingRoomCard(document.getElementById('wrSlot2Card'), guestObj, 2, !iAmHost);
 
-    const sendHelloPacket = () => {
-      if (!conn || !conn.open) return;
-      const build = getSquadBuild();
-      const tier = getTierByRp(save.arenaRp);
-      const safeNick = sanitizeDisplayNickname(save.nickname);
-      conn.send({
-        type: 'hello_p2p',
-        heroId: build.main.id,
-        maxHp: build.totalHp,
-        atk: build.totalAtk,
-        nicknameEncoded: encodeURIComponent(safeNick),
-        tierPlain: tier.name,
-        rp: save.arenaRp
-      });
-    };
-
-    const onConnOpen = () => {
-      clearTimeout(quickMatchTimer);
-      document.getElementById('multiStatusTxt').textContent = isMultiHost
-        ? '1P(방장) 연결 완료! 2P(게스트) 정보 동기화 중...'
-        : '2P(게스트) 입장 완료! 1P(방장)와 동기화 중...';
-      if (!helloSent) {
-        helloSent = true;
-        sendHelloPacket();
-        setTimeout(() => { if (!inBattle && conn && conn.open) sendHelloPacket(); }, 500);
+    const myObj = iAmHost ? hostObj : guestObj;
+    const myReady = !!(myObj && myObj.ready);
+    const readyBtn = document.getElementById('btnToggleRoomReady');
+    if (readyBtn) {
+      if (myReady) {
+        readyBtn.textContent = 'READY 취소';
+        readyBtn.style.background = 'linear-gradient(135deg, #475569, #1e293b)';
+        readyBtn.style.borderColor = '#94a3b8';
+      } else {
+        readyBtn.textContent = 'READY 준비완료';
+        readyBtn.style.background = 'linear-gradient(135deg, #16a34a, #065f46)';
+        readyBtn.style.borderColor = '#86efac';
       }
-      clearInterval(p2pHeartbeatTimer);
-      p2pHeartbeatTimer = setInterval(() => {
-        if (conn && conn.open) {
-          try { conn.send({ type: 'ping', ts: Date.now() }); } catch (_) {}
-        }
-      }, 3000);
-    };
+    }
 
-    if (conn.open) onConnOpen();
-    else conn.on('open', onConnOpen);
+    const hintEl = document.getElementById('wrStatusHint');
+    const cdBox = document.getElementById('wrCountdownBanner');
+    const cdNumEl = document.getElementById('wrCountdownNum');
 
-    conn.on('data', d => {
-      if (!d || d.type === 'ping') return;
-      if (d.type === 'hello_p2p') {
-        let decodedNick = '유저';
-        try {
-          decodedNick = d.nicknameEncoded ? decodeURIComponent(d.nicknameEncoded) : sanitizeDisplayNickname(d.nickname);
-        } catch (_) {
-          decodedNick = sanitizeDisplayNickname(d.nickname);
-        }
-        const safeTier = sanitizeDisplayNickname(d.tierPlain || '브론즈');
-        const oppSlotTag = isMultiHost ? '[2P]' : '[1P 방장]';
-        const oppLabel = `${oppSlotTag} ${safeTier} · ${decodedNick}`;
+    if (!hostObj || !guestObj) {
+      cdBox.classList.add('hidden');
+      clearInterval(mpCountdownTimer);
+      mpCountdownTimer = null;
+      hintEl.textContent = `상대방에게 방 코드 [${mpRoomId}]를 알려주세요. 입장 즉시 화면에 표시됩니다!`;
+      return;
+    }
 
-        if (isMultiHost) {
-          if (diceSent) return;
-          diceSent = true;
-          const myD = Math.floor(Math.random() * 6) + 1;
-          let enD = Math.floor(Math.random() * 6) + 1;
-          if (myD === enD) enD = (myD % 6) + 1;
-          const hostFirst = myD > enD;
-          conn.send({ type: 'dice_sync', hostDice: myD, guestDice: enD, hostFirst });
-          beginMatch(
-            { mode: 'multi', isAsyncRival: false, isGuestSlot: false },
-            { heroId: d.heroId, maxHp: d.maxHp, atk: d.atk, label: oppLabel },
-            { myD, enD, iGoFirst: hostFirst }
-          );
-        } else {
-          window._pendingEnemyInfo = { heroId: d.heroId, maxHp: d.maxHp, atk: d.atk, label: oppLabel };
-          if (window._pendingDiceSync && !inBattle) {
-            const ds = window._pendingDiceSync;
-            window._pendingDiceSync = null;
-            beginMatch(
-              { mode: 'multi', isAsyncRival: false, isGuestSlot: true },
-              window._pendingEnemyInfo,
-              { myD: ds.guestDice, enD: ds.hostDice, iGoFirst: !ds.hostFirst }
-            );
+    const bothReady = !!(hostObj.ready && guestObj.ready);
+    if (!bothReady) {
+      cdBox.classList.add('hidden');
+      clearInterval(mpCountdownTimer);
+      mpCountdownTimer = null;
+      if (iAmHost && roomData.countdownStart) {
+        mpRoomRef.child('countdownStart').remove().catch(() => {});
+        mpRoomRef.child('status').set('waiting').catch(() => {});
+      }
+      hintEl.textContent = myReady
+        ? '상대방이 READY 버튼을 누르기를 기다리는 중입니다...'
+        : '양쪽 모두 입장했습니다! [READY 준비완료] 버튼을 눌러주세요!';
+      return;
+    }
+
+    // Both players are READY! Host sets authoritative countdown & dice roll once on server
+    if (iAmHost && !roomData.countdownStart) {
+      const hostDice = Math.floor(Math.random() * 6) + 1;
+      let guestDice = Math.floor(Math.random() * 6) + 1;
+      if (hostDice === guestDice) guestDice = (hostDice % 6) + 1;
+      mpRoomRef.update({
+        status: 'countdown',
+        countdownStart: Date.now(),
+        dice: { hostDice, guestDice, hostFirst: hostDice > guestDice }
+      }).catch(() => {});
+      return;
+    }
+
+    if (roomData.countdownStart && roomData.dice) {
+      cdBox.classList.remove('hidden');
+      hintEl.textContent = '양쪽 READY 확인! 카운트다운 종료 후 1:1 아레나에 동시 입장합니다!';
+      if (!mpCountdownTimer) {
+        const startTs = roomData.countdownStart;
+        const tickCountdown = () => {
+          const elapsed = (Date.now() - startTs) / 1000;
+          const rem = Math.max(0, Math.ceil(3.2 - elapsed));
+          if (cdNumEl) cdNumEl.textContent = rem > 0 ? String(rem) : 'FIGHT!';
+          if (elapsed >= 3.2 && !mpMatchStartedLock) {
+            mpMatchStartedLock = true;
+            clearInterval(mpCountdownTimer);
+            mpCountdownTimer = null;
+            launchServerSyncedMatch(roomData);
           }
+        };
+        tickCountdown();
+        mpCountdownTimer = setInterval(tickCountdown, 120);
+      }
+    }
+  }
+
+  function launchServerSyncedMatch(roomData) {
+    if (inBattle) return;
+    const iAmHost = (mpRoomRole === 'host');
+    const opp = iAmHost ? roomData.guest : roomData.host;
+    if (!opp) {
+      mpMatchStartedLock = false;
+      toast('상대방이 퇴장하여 전투 시작이 취소되었습니다.');
+      return;
+    }
+
+    if (iAmHost && mpRoomRef) {
+      mpRoomRef.child('status').set('playing').catch(() => {});
+    }
+
+    const oppSlotTag = iAmHost ? '[2P]' : '[1P 방장]';
+    const oppLabel = `${oppSlotTag} ${sanitizeDisplayNickname(opp.tierName || '브론즈')} · ${sanitizeDisplayNickname(opp.nickname)}`;
+    const d = roomData.dice || { hostDice: 6, guestDice: 2, hostFirst: true };
+    const myD = iAmHost ? d.hostDice : d.guestDice;
+    const enD = iAmHost ? d.guestDice : d.hostDice;
+    const iGoFirst = iAmHost ? d.hostFirst : !d.hostFirst;
+
+    document.getElementById('waitingRoomModal').classList.add('hidden');
+    document.getElementById('multiModal').classList.add('hidden');
+
+    beginMatch(
+      { mode: 'multi', isAsyncRival: false, isGuestSlot: !iAmHost },
+      { heroId: opp.heroId, maxHp: opp.maxHp, atk: opp.atk, label: oppLabel },
+      { myD, enD, iGoFirst }
+    );
+  }
+
+  function attachWaitingRoomListeners(roomRef, roomId, role, modeTitle) {
+    mpRoomRef = roomRef;
+    mpRoomId = roomId;
+    mpRoomRole = role;
+    isMultiHost = (role === 'host');
+    mpProcessedTurns.clear();
+    mpMatchStartedLock = false;
+
+    document.getElementById('multiModal').classList.add('hidden');
+    document.getElementById('wrModeLabel').textContent = modeTitle;
+    document.getElementById('wrRoomCodeDisplay').textContent = roomId;
+    document.getElementById('wrCountdownBanner').classList.add('hidden');
+    document.getElementById('waitingRoomModal').classList.remove('hidden');
+
+    // Auto-cleanup disconnect hook on Firebase server so ghost rooms never split players
+    if (role === 'host') {
+      roomRef.onDisconnect().remove();
+    } else {
+      roomRef.child('guest').onDisconnect().remove();
+    }
+
+    clearInterval(mpHeartbeatTimer);
+    mpHeartbeatTimer = setInterval(() => {
+      if (mpRoomRef && mpRoomRole) {
+        mpRoomRef.child(mpRoomRole).child('lastSeen').set(Date.now()).catch(() => {});
+      }
+    }, 3000);
+
+    roomRef.on('value', snap => {
+      const val = snap.val();
+      if (!val) {
+        if (inBattle && isMulti) {
+          toast('상대방이 방을 나가 부전승 처리됩니다!');
+          finishBattle(true);
+        } else if (!document.getElementById('waitingRoomModal').classList.contains('hidden')) {
+          toast('방장이 대기방을 종료했습니다.');
+          leaveWaitingRoom(false);
         }
-      } else if (d.type === 'dice_sync') {
-        if (inBattle) return;
-        if (window._pendingEnemyInfo) {
-          beginMatch(
-            { mode: 'multi', isAsyncRival: false, isGuestSlot: true },
-            window._pendingEnemyInfo,
-            { myD: d.guestDice, enD: d.hostDice, iGoFirst: !d.hostFirst }
-          );
+        return;
+      }
+
+      // If host vanished while in battle or waiting room
+      if (!val.host && role === 'guest') {
+        if (inBattle && isMulti) {
+          toast('방장 연결이 종료되어 부전승 처리됩니다!');
+          finishBattle(true);
         } else {
-          window._pendingDiceSync = d;
+          toast('방장이 대기방을 나갔습니다.');
+          leaveWaitingRoom(false);
         }
-      } else if (d.type === 'turn_attack') {
-        onEnemyTurnComplete(d.dmg, d.freeze, d.isUlt, d.ultName);
-      } else if (d.type === 'surrender') {
+        return;
+      }
+
+      // If guest left during active battle
+      if (!val.guest && role === 'host' && inBattle && isMulti) {
+        toast('상대 플레이어가 퇴장하여 부전승 처리됩니다!');
+        finishBattle(true);
+        return;
+      }
+
+      mpRoomState = val;
+      if (!inBattle && !mpMatchStartedLock) {
+        updateWaitingRoomUI(val);
+      }
+    });
+
+    // Listen to real-time turn attacks & surrender actions via Firebase server
+    roomRef.child('actions').on('child_added', snap => {
+      const act = snap.val();
+      const key = snap.key;
+      if (!act || !key || mpProcessedTurns.has(key)) return;
+      mpProcessedTurns.add(key);
+
+      if (act.senderSid === sessionPlayerId) return; // Ignore my own action
+
+      if (act.type === 'turn_attack' && inBattle && isMulti) {
+        onEnemyTurnComplete(act.dmg, act.freeze, act.isUlt, act.ultName);
+      } else if (act.type === 'surrender' && inBattle && isMulti) {
         toast('상대방이 항복했습니다!');
         finishBattle(true);
       }
     });
-    conn.on('close', () => {
-      clearInterval(p2pHeartbeatTimer);
-      if (inBattle && isMulti) {
-        toast('상대방 연결이 끊어져 부전승 처리됩니다!');
-        finishBattle(true);
-      }
-    });
-    conn.on('error', (err) => {
-      if (!inBattle) {
-        document.getElementById('multiStatusTxt').textContent = '연결 지연이 발생했습니다. 다시 시도해 주세요.';
-      }
-    });
   }
 
-  document.getElementById('btnQuickRankMatch').addEventListener('click', () => {
-    cleanupPeerSafe();
-    const tier = getTierByRp(save.arenaRp);
-    const tierQueueId = `myth-rank-q-${tier.id}-slot1`;
+  window.toggleWaitingRoomReady = function() {
+    if (!mpRoomRef || !mpRoomRole || !mpRoomState) return;
+    const myNode = mpRoomState[mpRoomRole];
+    if (!myNode) return;
+    const nextReady = !myNode.ready;
+    SFX.click();
+    mpRoomRef.child(mpRoomRole).child('ready').set(nextReady).catch(() => {
+      toast('서버 상태 동기화 중 오류가 발생했습니다.');
+    });
+  };
+
+  // [1] HOST ROOM -> Immediately opens Waiting Room Popup and registers room on Firebase server
+  document.getElementById('btnHostMulti').addEventListener('click', async () => {
+    if (!fbDb) {
+      toast('서버 연결을 확인할 수 없습니다.');
+      return;
+    }
+    cleanupMultiplayerRoom(true);
+    const rawCode = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    const code = rawCode || 'MYTH77';
+    document.getElementById('inpMultiCode').value = code;
+
     const statusEl = document.getElementById('multiStatusTxt');
-    statusEl.textContent = `[${tier.icon} ${tier.name} 티어] 비슷한 랭크 실시간 상대를 찾는 중...`;
+    statusEl.textContent = `서버에 대기방 [${code}] 생성 중...`;
 
-    peer = new Peer({ config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
-    peer.on('open', () => {
-      const tryConn = peer.connect(tierQueueId, { reliable: true });
-      let connected = false;
+    const roomRef = fbDb.ref(`pvp_rooms/${code}`);
+    try {
+      const snap = await roomRef.once('value');
+      const existing = snap.val();
+      const isStale = existing && existing.host && (Date.now() - (existing.host.lastSeen || existing.createdAt || 0) > 25000);
 
-      tryConn.on('open', () => {
-        connected = true;
-        isMultiHost = false;
-        bindP2p(tryConn);
+      if (existing && existing.host && !isStale) {
+        statusEl.textContent = `이미 활성화된 방 코드 [${code}]입니다! [방 입장하기]를 누르거나 새 코드를 생성하세요.`;
+        toast(`방 [${code}]이 이미 존재합니다. 입장하기를 눌러보세요!`);
+        return;
+      }
+
+      const myProf = buildMyRoomProfile();
+      await roomRef.set({
+        roomId: code,
+        isPublic: false,
+        status: 'waiting',
+        createdAt: Date.now(),
+        host: myProf,
+        guest: null,
+        dice: null,
+        countdownStart: null,
+        actions: null
       });
 
-      setTimeout(() => {
-        if (connected || inBattle) return;
-        try { tryConn.close(); } catch (e) {}
-        try { peer.destroy(); } catch (e) {}
+      SFX.upgrade();
+      attachWaitingRoomListeners(roomRef, code, 'host', '친선 대전 대기방 (1P 방장)');
+    } catch (err) {
+      statusEl.textContent = `방 생성 오류: ${err.message}`;
+    }
+  });
 
-        peer = new Peer(tierQueueId, { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
-        isMultiHost = true;
-        peer.on('connection', c => {
-          connected = true;
-          bindP2p(c);
-        });
-        peer.on('error', () => {
-          if (!connected && !inBattle) startAsyncRankRivalBattle();
-        });
+  // [2] JOIN ROOM -> Joins exact same Firebase room node so rooms NEVER split!
+  document.getElementById('btnJoinMulti').addEventListener('click', async () => {
+    if (!fbDb) {
+      toast('서버 연결을 확인할 수 없습니다.');
+      return;
+    }
+    cleanupMultiplayerRoom(true);
+    const rawCode = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    const code = rawCode || 'MYTH77';
+    document.getElementById('inpMultiCode').value = code;
 
-        quickMatchTimer = setTimeout(() => {
-          if (!connected && !inBattle) {
-            cleanupPeerSafe();
-            statusEl.innerHTML = `현재 대기 중인 실시간 유저가 없습니다.<br/><button class="c-btn deck" style="margin-top:6px; padding:7px 14px;" onclick="window.triggerAsyncRivalNow()">랭커 라이벌 데이터와 대전하기 ▶</button>`;
-          }
-        }, 4000);
-      }, 1500);
-    });
+    const statusEl = document.getElementById('multiStatusTxt');
+    statusEl.textContent = `서버에서 대기방 [${code}] 탐색 중...`;
 
-    peer.on('error', () => {
-      if (!inBattle) {
-        cleanupPeerSafe();
-        statusEl.innerHTML = `매칭 서버 응답 지연.<br/><button class="c-btn deck" style="margin-top:6px; padding:7px 14px;" onclick="window.triggerAsyncRivalNow()">랭커 라이벌 데이터와 대전하기 ▶</button>`;
+    const roomRef = fbDb.ref(`pvp_rooms/${code}`);
+    try {
+      const snap = await roomRef.once('value');
+      const room = snap.val();
+      const isStale = room && room.host && (Date.now() - (room.host.lastSeen || room.createdAt || 0) > 25000);
+
+      if (!room || !room.host || isStale) {
+        statusEl.textContent = `대기방 [${code}]이 없습니다. 먼저 [방 만들기]로 방을 개설해 주세요!`;
+        toast(`존재하지 않는 방 코드 [${code}]입니다.`);
+        return;
       }
-    });
+      if (room.guest && room.guest.sid !== sessionPlayerId) {
+        statusEl.textContent = `방 [${code}]은 이미 정원(2/2명)이 가득 찼습니다!`;
+        return;
+      }
+      if (room.status === 'playing') {
+        statusEl.textContent = `방 [${code}]은 이미 전투가 진행 중입니다!`;
+        return;
+      }
+
+      const myProf = buildMyRoomProfile();
+      await roomRef.update({
+        guest: myProf,
+        status: 'waiting',
+        countdownStart: null
+      });
+
+      SFX.upgrade();
+      attachWaitingRoomListeners(roomRef, code, 'guest', '친선 대전 대기방 (2P 도전자)');
+    } catch (err) {
+      statusEl.textContent = `방 입장 오류: ${err.message}`;
+    }
+  });
+
+  // [3] QUICK RANK MATCH -> Checks public waiting rooms on Firebase first, joins or hosts waiting room!
+  document.getElementById('btnQuickRankMatch').addEventListener('click', async () => {
+    if (!fbDb) {
+      startAsyncRankRivalBattle();
+      return;
+    }
+    cleanupMultiplayerRoom(true);
+    const tier = getTierByRp(save.arenaRp);
+    const statusEl = document.getElementById('multiStatusTxt');
+    statusEl.textContent = `[${tier.icon} ${tier.name} 티어] 서버 공개 대기방 탐색 중...`;
+
+    try {
+      const roomsSnap = await fbDb.ref('pvp_rooms').orderByChild('isPublic').equalTo(true).once('value');
+      let targetRoomCode = null;
+      const now = Date.now();
+
+      roomsSnap.forEach(child => {
+        if (targetRoomCode) return;
+        const r = child.val();
+        if (r && r.status === 'waiting' && r.host && !r.guest && r.host.sid !== sessionPlayerId) {
+          if (now - (r.host.lastSeen || r.createdAt || 0) < 20000) {
+            targetRoomCode = child.key;
+          }
+        }
+      });
+
+      if (targetRoomCode) {
+        const roomRef = fbDb.ref(`pvp_rooms/${targetRoomCode}`);
+        const myProf = buildMyRoomProfile();
+        await roomRef.update({
+          guest: myProf,
+          status: 'waiting',
+          countdownStart: null
+        });
+        SFX.upgrade();
+        attachWaitingRoomListeners(roomRef, targetRoomCode, 'guest', `랭크 자동 매칭 (${tier.name} 티어)`);
+        return;
+      }
+
+      // No waiting opponent found -> Create a public waiting room and wait 5s before offering instant rival match
+      const pubCode = 'RANK_' + Math.random().toString(36).substring(2, 6).toUpperCase();
+      const pubRef = fbDb.ref(`pvp_rooms/${pubCode}`);
+      await pubRef.set({
+        roomId: pubCode,
+        isPublic: true,
+        status: 'waiting',
+        createdAt: Date.now(),
+        host: buildMyRoomProfile(),
+        guest: null,
+        dice: null,
+        countdownStart: null,
+        actions: null
+      });
+
+      attachWaitingRoomListeners(pubRef, pubCode, 'host', `랭크 자동 매칭 (${tier.name} 티어)`);
+      document.getElementById('wrStatusHint').innerHTML = `실시간 상대를 찾는 중... (5초 내 미매칭 시 동급 랭커와 즉시 대전 가능)`;
+
+      mpQuickMatchTimeout = setTimeout(() => {
+        if (!inBattle && mpRoomState && !mpRoomState.guest) {
+          const hintEl = document.getElementById('wrStatusHint');
+          if (hintEl) {
+            hintEl.innerHTML = `현재 대기 중인 실시간 유저가 없습니다.<br/><button class="c-btn deck" style="margin-top:6px; padding:6px 14px;" onclick="window.triggerAsyncRivalNow()">동급 랭커 라이벌과 즉시 대전 ▶</button>`;
+          }
+        }
+      }, 5000);
+    } catch (_) {
+      startAsyncRankRivalBattle();
+    }
   });
 
   window.triggerAsyncRivalNow = startAsyncRankRivalBattle;
   async function startAsyncRankRivalBattle() {
-    cleanupPeerSafe();
+    cleanupMultiplayerRoom(true);
+    document.getElementById('waitingRoomModal').classList.add('hidden');
     const build = getSquadBuild();
     const tier = getTierByRp(save.arenaRp);
 
@@ -6391,30 +6895,6 @@
       { heroId: rivalHero.id, maxHp: rivalHp, atk: rivalAtk, label: `${tier.icon} ${rivalName}` }
     );
   }
-
-  document.getElementById('btnHostMulti').addEventListener('click', () => {
-    cleanupPeerSafe();
-    const code = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase();
-    peer = new Peer('myth-turn-' + code, { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
-    isMultiHost = true;
-    document.getElementById('multiStatusTxt').textContent = `친구 방 [${code}] 개설 완료 · 상대 입장 대기 중...`;
-    peer.on('connection', c => bindP2p(c));
-    peer.on('error', () => {
-      document.getElementById('multiStatusTxt').textContent = `이미 사용 중인 방 코드입니다. 입장하기를 누르거나 다른 코드를 입력하세요.`;
-    });
-  });
-
-  document.getElementById('btnJoinMulti').addEventListener('click', () => {
-    cleanupPeerSafe();
-    const code = (document.getElementById('inpMultiCode').value.trim() || 'MYTH77').toUpperCase();
-    peer = new Peer({ config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
-    isMultiHost = false;
-    document.getElementById('multiStatusTxt').textContent = `친구 방 [${code}] 접속 중...`;
-    peer.on('open', () => {
-      const c = peer.connect('myth-turn-' + code, { reliable: true });
-      bindP2p(c);
-    });
-  });
 
   window.startSingleStage = function(stageNo) {
     const st = ALL_STAGES[stageNo - 1] || ALL_STAGES[0];
@@ -7566,8 +8046,8 @@
     }
     updateBattleBars();
 
-    if (isMulti && conn && conn.open) {
-      conn.send({ type: 'turn_attack', dmg: finalDmg, freeze: turnFreezeSend, isUlt: false });
+    if (isMulti) {
+      sendMultiRealtimePayload({ type: 'turn_attack', dmg: finalDmg, freeze: turnFreezeSend, isUlt: false });
     }
 
     if (enemy.hp <= 0) {
@@ -8012,8 +8492,8 @@
       ally.ult = Math.min(100, ally.ult + spec.refundUlt);
     }
 
-    if (isMulti && conn && conn.open) {
-      conn.send({ type: 'turn_attack', dmg: ultBonus, freeze: spec.freezeSend || 2, isUlt: true, ultName: h.ult });
+    if (isMulti) {
+      sendMultiRealtimePayload({ type: 'turn_attack', dmg: ultBonus, freeze: spec.freezeSend || 2, isUlt: true, ultName: h.ult });
     }
 
     updateBattleBars();
@@ -8316,7 +8796,7 @@
         desc.innerHTML = `아쉽게 패배했습니다. (참가 보상 지급)<br/>
           <b>결과: ${ICO.crown} -${rpLoss} RP (${save.arenaRp}) · ${ICO.gold} +180 · EXP +35</b>`;
       }
-      cleanupPeerSafe();
+      cleanupMultiplayerRoom(true);
     } else if (victory) {
       if (activeBattleContext.mode === 'advent') {
         if (!Array.isArray(save.adventCleared)) save.adventCleared = [];
@@ -8381,7 +8861,7 @@
   };
 
   document.getElementById('btnSurrender').addEventListener('click', () => {
-    if (isMulti && conn && conn.open) conn.send({ type: 'surrender' });
+    if (isMulti) sendMultiRealtimePayload({ type: 'surrender' });
     finishBattle(false);
   });
 
@@ -8393,15 +8873,14 @@
     }, { passive: true });
   });
 
-  document.addEventListener('pointerdown', function lockMobileView() {
-    const el = document.documentElement;
-    if (el.requestFullscreen && !document.fullscreenElement) {
-      el.requestFullscreen().catch(() => {});
-    }
-    if (screen.orientation && screen.orientation.lock) {
-      screen.orientation.lock('portrait').catch(() => {});
-    }
-  }, { once: true });
+  ['pointerdown', 'touchend', 'click'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      requestImmersiveModeSilent();
+    }, { passive: true });
+  });
+  document.addEventListener('fullscreenchange', () => {
+    pushNavGuardState(true);
+  });
 
   document.getElementById('btnResetGuestData').addEventListener('click', () => {
     if (currentUser) {
