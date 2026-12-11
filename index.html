@@ -2623,6 +2623,253 @@
     transform: scale(0.93);
   }
 
+
+  /* ================= VER 1.74: OPTION POPUP, COMBO IMAGE IMPACT & FLOATING BACK FIX ================= */
+  .ms-floating-back-btn {
+    z-index: 95 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+  .opt-toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b0e17;
+    border: 1.5px solid #334155;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+  }
+  .opt-switch-btn {
+    min-width: 76px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    font-weight: 900;
+    cursor: pointer;
+    border: 1.5px solid #64748b;
+    transition: all 0.15s ease;
+  }
+  .opt-switch-btn.on {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    border-color: #bbf7d0;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.65);
+  }
+  .opt-switch-btn.off {
+    background: #1e293b;
+    border-color: #475569;
+    color: #94a3b8;
+  }
+  .combo-puyo-wrap {
+    z-index: 42 !important;
+    overflow: visible !important;
+    width: 92%;
+    max-width: 340px;
+  }
+  .combo-puyo-img {
+    display: block !important;
+    margin: 0 auto !important;
+    width: 265px !important;
+    max-width: 84% !important;
+    height: auto !important;
+    animation: comboImgPopImpact 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 22px rgba(250, 204, 21, 0.85)) !important;
+  }
+  @keyframes comboImgPopImpact {
+    0%   { transform: scale(0.22) rotate(-8deg); opacity: 0; }
+    24%  { transform: scale(1.26) rotate(4deg); opacity: 1; }
+    44%  { transform: scale(1.04) rotate(-2deg); opacity: 1; }
+    78%  { transform: scale(1.10) rotate(0deg); opacity: 1; }
+    100% { transform: scale(0.95) translateY(-16px); opacity: 0; }
+  }
+  .combo-impact-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 110px; height: 110px;
+    margin-left: -55px; margin-top: -55px;
+    border-radius: 50%;
+    border: 4px solid #fde047;
+    box-shadow: 0 0 28px #f97316, inset 0 0 20px #fff;
+    pointer-events: none;
+    z-index: -1;
+    animation: comboRingShock 0.58s ease-out forwards;
+  }
+  @keyframes comboRingShock {
+    0%   { transform: scale(0.2); opacity: 1; }
+    100% { transform: scale(2.35); opacity: 0; }
+  }
+
+
+  /* ================= VER 1.75: OPPONENT LIVE BOARD SPECTATOR VIEW & PVP BALANCE ================= */
+  .puzzle-grid.spectator-enemy-board {
+    border-color: #fb923c !important;
+    box-shadow: inset 0 0 24px rgba(234, 88, 12, 0.35), 0 0 24px rgba(249, 115, 22, 0.55), 0 10px 28px rgba(0, 0, 0, 0.85) !important;
+  }
+  .spectator-live-hud {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    background: linear-gradient(90deg, rgba(124, 45, 18, 0.94), rgba(153, 27, 27, 0.94));
+    border: 1.5px solid #fdba74;
+    border-radius: 99px;
+    padding: 3px 13px;
+    font-size: 0.68rem;
+    font-weight: 900;
+    color: #fef08a;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .spectator-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+    animation: adventPulse 0.8s infinite;
+  }
+
+
+  /* ================= VER 1.76: LOBBY HERO VOICE BUBBLE & NO-SCROLL GACHA STAGE ================= */
+  .lobby-speech-bubble {
+    position: absolute;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    max-width: 82%;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(49, 46, 129, 0.94));
+    border: 2px solid #fde047;
+    border-radius: 16px;
+    padding: 7px 14px;
+    color: #fef08a;
+    font-size: 0.76rem;
+    font-weight: 900;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85), 0 0 16px rgba(250, 204, 21, 0.45);
+    animation: bannerPop 0.28s ease-out;
+    pointer-events: none;
+  }
+  .hero-float-box.voice-bounce {
+    animation: lobbyHeroTalkBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes lobbyHeroTalkBounce {
+    0%   { transform: scale(1) translateY(0); }
+    35%  { transform: scale(1.06) translateY(-10px); filter: brightness(1.18); }
+    100% { transform: scale(1) translateY(0); filter: brightness(1); }
+  }
+
+  #gachaStageModal {
+    position: absolute;
+    inset: 0;
+    z-index: 47;
+    background: radial-gradient(circle at 50% 42%, #1e1b4b 0%, #090c16 70%, #04050a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 10px 14px 10px;
+    overflow: hidden;
+  }
+  .gacha-stage-bg-rays {
+    position: absolute;
+    inset: -30%;
+    background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.07) 0deg 10deg, transparent 10deg 20deg);
+    animation: spinOrb 24s linear infinite;
+    pointer-events: none;
+  }
+  .gacha-stage-top {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid #eab308;
+    border-radius: 12px;
+    padding: 8px 11px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+  }
+  .gacha-single-stage-area {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+  .gacha-single-card-holder {
+    width: 220px;
+    height: 300px;
+    perspective: 1200px;
+    cursor: pointer;
+  }
+  .gacha-single-card-holder .gacha-flip-inner {
+    min-height: 300px;
+    height: 300px;
+  }
+
+  /* Compact 5 columns x 2 rows grid so all 10 cards fit on 1 screen with ZERO scrolling! */
+  .gacha-batch-grid-area {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 6px;
+    padding: 8px 2px 4px 2px;
+    align-items: stretch;
+  }
+  .gacha-mini-slot {
+    perspective: 900px;
+    cursor: pointer;
+    position: relative;
+    min-height: 0;
+  }
+  .gacha-mini-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gacha-mini-slot.is-flipped .gacha-mini-inner {
+    transform: rotateY(180deg);
+  }
+  .gacha-mini-card {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(170deg, #1e2538, #0e111a);
+    border: 1.5px solid #475569;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+  }
+  .gacha-mini-card.card-SR {
+    border: 2px solid #facc15;
+    background: linear-gradient(165deg, #422006, #1e1b18 65%, #0e111a 100%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+  }
+  .gacha-mini-card.card-SSR {
+    border: 2px solid #fff;
+    background: linear-gradient(145deg, #581c87, #be185d 45%, #1e3a8a 100%);
+    box-shadow: 0 0 16px rgba(244, 114, 182, 0.9), 0 0 24px rgba(250, 204, 21, 0.7);
+  }
+
 </style>
 </head>
 <body>
@@ -2632,7 +2879,7 @@
 </div>
 <div id="app">
   <div id="toast"></div>
-  <button id="btnFloatingInGameBack" class="ms-floating-back-btn hidden" onclick="handleInAppBackNavigation()" title="게임 내 뒤로가기">◀ 뒤로가기</button>
+  <button id="btnFloatingInGameBack" type="button" class="ms-floating-back-btn hidden" title="게임 내 뒤로가기">◀ 뒤로가기</button>
   <div id="screenFeverAuraFrame" class="screen-fever-aura-frame hidden"></div>
 
   <!-- ================= TITLE SPLASH & PATCH DOWNLOAD SCREEN ================= -->
@@ -2643,7 +2890,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.73 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.76 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -2701,7 +2948,7 @@
     <div class="ms-curr-row">
       <div class="ms-orb-pill"><img src="images/ico_gold.png" class="rpg-ico" alt="" /> <span id="txtGold">1,600</span></div>
       <div class="ms-orb-pill"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> <span id="txtGems">800</span></div>
-      <div class="ms-orb-pill" id="btnToggleSound" onclick="toggleGameSound()" style="cursor:pointer; border-color:#38bdf8; padding:3px 6px;" title="배경음/효과음/보이스 켜기·끄기"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#38bdf8"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
+      <div class="ms-orb-pill" id="btnOpenOptionModal" onclick="openOptionModal()" style="cursor:pointer; border-color:#38bdf8; padding:3px 7px;" title="게임 옵션 설정 (효과음/배경음/진동)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> <span style="font-size:0.64rem; color:#bae6fd;">옵션</span></div>
       <div class="ms-orb-pill" onclick="toggleImmersiveFullscreen()" style="cursor:pointer; border-color:#fde047; padding:3px 6px;" title="전체화면 전환 (하단바 숨김)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
     </div>
   </div>
@@ -2742,7 +2989,8 @@
     </div>
 
     <div class="lobby-stage">
-      <div class="hero-float-box" id="lobbyMainIllust" onclick="openSubScreen('rosterScreen')"></div>
+      <div id="lobbySpeechBubble" class="lobby-speech-bubble hidden"></div>
+      <div class="hero-float-box" id="lobbyMainIllust" onclick="onLobbyHeroTap()"></div>
       <div class="ms-title-plate" id="lobbyLeaderBanner">
         <strong>심판의 대천사 우리엘</strong>
         <span>팀 HP 2,420 · 팀 ATK 235</span>
@@ -2762,7 +3010,7 @@
       </div>
       <div class="ms-nav-grid">
         <button class="ms-nav-btn" onclick="openSubScreen('rosterScreen')">
-          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg> 몬스터 박스 (<span id="txtOwnedCount">5/21</span>)
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg> 내 캐릭터 (<span id="txtOwnedCount">5/21</span>)
         </button>
         <button class="ms-nav-btn gacha" onclick="openSubScreen('shopScreen')">
           <img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화 소환 (즉시강림)
@@ -2810,7 +3058,7 @@
   <div id="rosterScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#fde047;">몬스터 박스 (<span id="txtBoxHeaderCnt">5/21</span>)</strong>
+      <strong style="font-size:0.88rem; color:#fde047;">내 캐릭터 (<span id="txtBoxHeaderCnt">5/21</span>)</strong>
       <span style="font-size:0.68rem; color:#bae6fd;">터치 시 상세·서포트 편성</span>
     </div>
     <div class="scroll-area">
@@ -2932,6 +3180,32 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- FULL-SCREEN CINEMATIC GACHA REVEAL STAGE (SINGLE CARD STEP + 10-CARD NO-SCROLL GRID) -->
+  <div id="gachaStageModal" class="hidden">
+    <div class="gacha-stage-bg-rays"></div>
+    <div class="gacha-stage-top">
+      <div style="text-align:left;">
+        <div id="txtGachaStageTitle" style="font-size:0.96rem; font-weight:900; color:#fde047;">신화 소환 결과 (1 / 10)</div>
+        <div id="txtGachaStageSub" style="font-size:0.68rem; color:#bae6fd; font-weight:700;">카드를 터치하여 봉인을 해제하세요!</div>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button id="btnGachaStageBatch" type="button" class="btn-reveal-all" onclick="revealAllGachaStage()">일괄 확인 ▶▶</button>
+        <button id="btnGachaStageDone" type="button" class="back-btn hidden" style="padding:7px 14px; font-size:0.78rem; background:linear-gradient(135deg,#16a34a,#065f46); border-color:#86efac;" onclick="closeGachaStageModal()">확인 완료</button>
+      </div>
+    </div>
+
+    <!-- Single Card Focus View (1 by 1 reveal) -->
+    <div id="gachaSingleStageArea" class="gacha-single-stage-area">
+      <div id="gachaSingleCardHolder" class="gacha-single-card-holder"></div>
+      <div id="gachaSingleActionHint" style="margin-top:14px; font-size:0.80rem; font-weight:900; color:#fef08a; background:rgba(9,13,24,0.85); border:1px solid rgba(250,204,21,0.55); padding:6px 18px; border-radius:99px;">
+        카드를 터치해 개봉하세요!
+      </div>
+    </div>
+
+    <!-- 10-Card Compact No-Scroll Summary Grid (5 columns x 2 rows) -->
+    <div id="gachaBatchGridArea" class="gacha-batch-grid-area hidden"></div>
   </div>
 
   <!-- GACHA CINEMATIC ANIMATION OVERLAY (CALIBRATED 41% ORB CORE) -->
@@ -3139,6 +3413,40 @@
     </div>
   </div>
 
+  <!-- GAME OPTIONS MODAL (SFX, MUSIC, VIBRATION) -->
+  <div id="optionModal" class="modal-overlay hidden" style="z-index:55;">
+    <div class="modal-box" style="max-width:360px; border-color:#38bdf8;">
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;">게임 환경 설정 (OPTION)</div>
+      <div style="font-size:0.68rem; color:#94a3b8; margin-bottom:14px;">효과음 · 배경음악 · 진동 피드백을 개별적으로 켜고 끌 수 있습니다</div>
+
+      <div class="opt-toggle-row">
+        <div style="text-align:left;">
+          <div style="font-size:0.84rem; font-weight:900; color:#fff;">효과음 &amp; 보이스 (SFX)</div>
+          <div style="font-size:0.64rem; color:#94a3b8;">퍼즐 연쇄, 타격음, 캐릭터 대사</div>
+        </div>
+        <button id="btnOptSfxToggle" type="button" class="opt-switch-btn on" onclick="toggleOptionSetting('sfx')">ON</button>
+      </div>
+
+      <div class="opt-toggle-row">
+        <div style="text-align:left;">
+          <div style="font-size:0.84rem; font-weight:900; color:#fff;">배경음악 (MUSIC)</div>
+          <div style="font-size:0.64rem; color:#94a3b8;">타이틀 · 로비 · 아레나 BGM</div>
+        </div>
+        <button id="btnOptBgmToggle" type="button" class="opt-switch-btn on" onclick="toggleOptionSetting('bgm')">ON</button>
+      </div>
+
+      <div class="opt-toggle-row">
+        <div style="text-align:left;">
+          <div style="font-size:0.84rem; font-weight:900; color:#fff;">진동 효과 (VIBRATION)</div>
+          <div style="font-size:0.64rem; color:#94a3b8;">콤보 연쇄 및 필살기 타격 진동</div>
+        </div>
+        <button id="btnOptVibToggle" type="button" class="opt-switch-btn on" onclick="toggleOptionSetting('vib')">ON</button>
+      </div>
+
+      <button class="s-btn x5" type="button" style="width:100%; margin-top:6px; padding:10px;" onclick="closeModals()">설정 완료 (닫기)</button>
+    </div>
+  </div>
+
   <!-- CUSTOM MYTHIC CONFIRM DIALOG -->
   <div id="mythicConfirmModal" class="modal-overlay hidden" style="z-index:60;">
     <div class="modal-box" style="max-width:340px;">
@@ -3269,45 +3577,46 @@
 
   function showBoardComboPopup(combo, mult = 1.0) {
     if (combo < 2) return;
-    const gridEl = document.getElementById('puzzleGrid');
-    if (!gridEl) return;
-    const old = gridEl.querySelector('.combo-puyo-wrap');
+    const containerEl = document.getElementById('boardContainer') || document.getElementById('puzzleGrid');
+    if (!containerEl) return;
+    const old = containerEl.querySelector('.combo-puyo-wrap');
     if (old) old.remove();
 
     if (combo >= 3) {
       speakCutePuyoCombo(combo);
     }
 
+    // Trigger tactile combo vibration + subtle board impact shake
+    triggerHaptic(combo >= 5 ? [45, 25, 75] : (combo >= 3 ? [35, 20, 45] : 28));
+    const gridEl = document.getElementById('puzzleGrid');
+    if (gridEl && combo >= 3) {
+      gridEl.classList.remove('screen-shake');
+      void gridEl.offsetWidth;
+      gridEl.classList.add('screen-shake');
+    }
+
     const tierCls = combo >= 5 ? 'combo-tier-5' : (combo === 4 ? 'combo-tier-4' : (combo === 3 ? 'combo-tier-3' : 'combo-tier-2'));
     const imgIndex = Math.min(7, combo);
-    const customImgPath = `images/combo_${imgIndex}.png?v=171`;
+    const customImgPath = `images/combo_${imgIndex}.png?v=174`;
     const subTag = combo >= 6 ? 'FEVER CHAIN!!' : (combo === 5 ? 'SUPER COMBO!' : (combo === 4 ? 'GREAT CHAIN!' : (combo === 3 ? 'CHAIN UP!' : 'COMBO')));
 
     const wrap = document.createElement('div');
     wrap.className = `combo-puyo-wrap ${tierCls}`;
     wrap.innerHTML = `
-      <img src="${customImgPath}" class="combo-puyo-img"
-           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" alt="" />
-      <div class="combo-puyo-art" style="display:${combo >= 3 ? 'block' : 'block'};">
-        ${combo} COMBO!
-      </div>
+      <div class="combo-impact-ring"></div>
+      <img src="${customImgPath}" class="combo-puyo-img" alt="${combo} COMBO" />
+      <div class="combo-puyo-art" style="display:none;">${combo} COMBO!</div>
       <div class="combo-puyo-mult">${subTag} · 배율 x${mult.toFixed(2)}</div>
     `;
-    // If custom combo image loads successfully, hide text fallback so custom art shines!
     const imgEl = wrap.querySelector('img');
     const txtEl = wrap.querySelector('.combo-puyo-art');
-    txtEl.style.display = 'none';
-    imgEl.onload = () => {
-      imgEl.style.display = 'block';
-      txtEl.style.display = 'none';
-    };
     imgEl.onerror = () => {
       imgEl.style.display = 'none';
       txtEl.style.display = 'block';
     };
 
-    gridEl.appendChild(wrap);
-    setTimeout(() => wrap.remove(), 1260);
+    containerEl.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 1180);
   }
 
   // =========================================================================
@@ -3747,11 +4056,12 @@
     const splashEl = document.getElementById('titleSplashScreen');
     if (splashEl && !splashEl.classList.contains('hidden')) return;
 
-    const openModals = ['waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
+    const openModals = ['gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
     for (const mid of openModals) {
       const mEl = document.getElementById(mid);
       if (mEl && !mEl.classList.contains('hidden')) {
-        if (mid === 'waitingRoomModal') leaveWaitingRoom(true);
+        if (mid === 'gachaStageModal') closeGachaStageModal();
+        else if (mid === 'waitingRoomModal') leaveWaitingRoom(true);
         else if (mid === 'multiModal') cancelMultiAndClose();
         else closeModals();
         SFX.click();
@@ -3817,9 +4127,19 @@
   // =========================================================================
   const SFX = (() => {
     let ctx = null;
-    let muted = false;
+    let sfxEnabled = true;
+    let bgmEnabled = true;
+    let vibEnabled = true;
     let bgmDucked = false;
-    try { muted = localStorage.getItem('mythic_sound_muted') === '1'; } catch (e) {}
+    try {
+      const legacyMute = localStorage.getItem('mythic_sound_muted') === '1';
+      const sfxRaw = localStorage.getItem('mythic_opt_sfx');
+      const bgmRaw = localStorage.getItem('mythic_opt_bgm');
+      const vibRaw = localStorage.getItem('mythic_opt_vib');
+      sfxEnabled = sfxRaw !== null ? (sfxRaw === '1') : !legacyMute;
+      bgmEnabled = bgmRaw !== null ? (bgmRaw === '1') : !legacyMute;
+      vibEnabled = vibRaw !== null ? (vibRaw === '1') : true;
+    } catch (e) {}
 
     let currentBgmMode = 'none';
     let activeBgmEl = null;
@@ -3858,7 +4178,7 @@
           if (!blob || blob.size < 100) throw new Error('빈 파일');
           a.src = URL.createObjectURL(blob);
           bgmLoadState[mode] = 'ready';
-          if (currentBgmMode === mode && !muted && !document.hidden) {
+          if (currentBgmMode === mode && bgmEnabled && !document.hidden) {
             tryPlayActiveBgm();
           }
         })
@@ -3920,7 +4240,7 @@
     }
 
     function playClip(key, vol = 0.82, rate = 1.0) {
-      if (muted || document.hidden) return false;
+      if (!sfxEnabled || document.hidden) return false;
       const c = ensureCtx();
       if (!c) return false;
       flushPendingDecodes();
@@ -3962,7 +4282,7 @@
     }
 
     function playTone(freq, type, dur, vol = 0.12, delay = 0, slideTo = null) {
-      if (muted || document.hidden) return;
+      if (!sfxEnabled || document.hidden) return;
       const c = ensureCtx();
       if (!c) return;
       const now = c.currentTime + delay;
@@ -3983,7 +4303,7 @@
     }
 
     function playNoise(dur, vol = 0.14, delay = 0, filterFreq = 1200) {
-      if (muted || document.hidden) return;
+      if (!sfxEnabled || document.hidden) return;
       const c = ensureCtx();
       if (!c) return;
       const now = c.currentTime + delay;
@@ -4012,7 +4332,7 @@
     let bgmUnlockedOnce = false;
 
     function tryPlayActiveBgm() {
-      if (muted || document.hidden || currentBgmMode === 'none' || !activeBgmEl) return;
+      if (!bgmEnabled || document.hidden || currentBgmMode === 'none' || !activeBgmEl) return;
       if (!activeBgmEl.src) return;
       applyBgmVolume();
       if (!activeBgmEl.paused || bgmPlayLock) return;
@@ -4086,7 +4406,34 @@
     }
 
     return {
-      isMuted() { return muted; },
+      isMuted() { return !sfxEnabled; },
+      isSfxEnabled() { return sfxEnabled; },
+      isBgmEnabled() { return bgmEnabled; },
+      isVibEnabled() { return vibEnabled; },
+      setSfxEnabled(val) {
+        sfxEnabled = !!val;
+        try { localStorage.setItem('mythic_opt_sfx', sfxEnabled ? '1' : '0'); } catch (e) {}
+        if (!sfxEnabled && typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
+        else if (sfxEnabled) { ensureCtx(); this.click(); }
+      },
+      setBgmEnabled(val) {
+        bgmEnabled = !!val;
+        try { localStorage.setItem('mythic_opt_bgm', bgmEnabled ? '1' : '0'); } catch (e) {}
+        if (!bgmEnabled) {
+          if (activeBgmEl) activeBgmEl.pause();
+        } else {
+          ensureCtx();
+          if (currentBgmMode === 'none') setBgm('lobby');
+          else tryPlayActiveBgm();
+        }
+      },
+      setVibEnabled(val) {
+        vibEnabled = !!val;
+        try { localStorage.setItem('mythic_opt_vib', vibEnabled ? '1' : '0'); } catch (e) {}
+        if (vibEnabled) {
+          try { if (navigator.vibrate) navigator.vibrate(45); } catch (_) {}
+        }
+      },
       preloadAllAudioAssets,
       setBgmDuck(ducked) {
         bgmDucked = !!ducked;
@@ -4100,24 +4447,14 @@
         const isSplashVisible = splashEl && !splashEl.classList.contains('hidden');
         if (currentBgmMode === 'none') {
           setBgm(isSplashVisible ? 'title' : 'lobby');
-        } else if (activeBgmEl && activeBgmEl.paused && !muted && !document.hidden) {
+        } else if (activeBgmEl && activeBgmEl.paused && bgmEnabled && !document.hidden) {
           tryPlayActiveBgm();
         }
       },
       toggleMute() {
-        muted = !muted;
-        try { localStorage.setItem('mythic_sound_muted', muted ? '1' : '0'); } catch (e) {}
-        updateMuteIcon();
-        if (muted) {
-          if (activeBgmEl) activeBgmEl.pause();
-          if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
-          toast('사운드 OFF');
-        } else {
-          ensureCtx();
-          tryPlayActiveBgm();
-          this.click();
-          toast('사운드 ON');
-        }
+        const next = !(sfxEnabled || bgmEnabled);
+        this.setSfxEnabled(next);
+        this.setBgmEnabled(next);
       },
       setBgm,
       suspendForBackground() {
@@ -4130,7 +4467,7 @@
         }
       },
       resumeFromBackground() {
-        if (!muted && !document.hidden && currentBgmMode !== 'none') {
+        if (bgmEnabled && !document.hidden && currentBgmMode !== 'none') {
           if (ctx && ctx.state === 'suspended') {
             ctx.resume().catch(() => {});
           }
@@ -4296,6 +4633,40 @@
 
   window.toggleGameSound = function() {
     SFX.toggleMute();
+  };
+
+  function syncOptionModalButtons() {
+    const sfxBtn = document.getElementById('btnOptSfxToggle');
+    const bgmBtn = document.getElementById('btnOptBgmToggle');
+    const vibBtn = document.getElementById('btnOptVibToggle');
+    if (sfxBtn) {
+      const on = SFX.isSfxEnabled();
+      sfxBtn.textContent = on ? 'ON' : 'OFF';
+      sfxBtn.className = `opt-switch-btn ${on ? 'on' : 'off'}`;
+    }
+    if (bgmBtn) {
+      const on = SFX.isBgmEnabled();
+      bgmBtn.textContent = on ? 'ON' : 'OFF';
+      bgmBtn.className = `opt-switch-btn ${on ? 'on' : 'off'}`;
+    }
+    if (vibBtn) {
+      const on = SFX.isVibEnabled();
+      vibBtn.textContent = on ? 'ON' : 'OFF';
+      vibBtn.className = `opt-switch-btn ${on ? 'on' : 'off'}`;
+    }
+  }
+
+  window.openOptionModal = function() {
+    SFX.click();
+    syncOptionModalButtons();
+    document.getElementById('optionModal').classList.remove('hidden');
+  };
+
+  window.toggleOptionSetting = function(kind) {
+    if (kind === 'sfx') SFX.setSfxEnabled(!SFX.isSfxEnabled());
+    else if (kind === 'bgm') SFX.setBgmEnabled(!SFX.isBgmEnabled());
+    else if (kind === 'vib') SFX.setVibEnabled(!SFX.isVibEnabled());
+    syncOptionModalButtons();
   };
 
   function handleAppVisibilityAudio() {
@@ -5311,6 +5682,51 @@
     dark: { icon: ICO.elemDark, bg: '#9333ea', frame: 'frame-dark' }
   };
 
+
+  const HERO_LOBBY_QUOTES = {
+    uriel:      '빛의 심판이 그대와 함께하리라!',
+    zeus:       '하늘의 패왕 제우스가 강림했다!',
+    athena:     '지혜와 승리의 방패로 그대를 지키겠노라.',
+    hades:      '명계의 그림자조차 내 명령을 따른다.',
+    poseidon:   '거친 파도처럼 모든 적을 집어삼키자!',
+    apollo:     '태양의 찬란한 빛으로 어둠을 불태우마!',
+    artemis:    '달빛 아래 내 화살을 피할 자는 없다.',
+    hermes:     '바람보다 빠르게 승리를 가져오지!',
+    hephaestus: '신화의 불꽃으로 최강의 무기를 벼려주마!',
+    heracles:   '어떤 시련이든 이 주먹으로 부숴버리겠다!',
+    medusa:     '내 눈을 똑바로 바라볼 용기가 있느냐...?'
+  };
+
+  let lobbyBubbleTimer = null;
+  window.onLobbyHeroTap = function() {
+    SFX.unlock();
+    const build = getSquadBuild();
+    const leader = build.main;
+    const box = document.getElementById('lobbyMainIllust');
+    if (box) {
+      box.classList.remove('voice-bounce');
+      void box.offsetWidth;
+      box.classList.add('voice-bounce');
+    }
+
+    if (VOICED_HERO_IDS.has(leader.id)) {
+      GameVoice.playLobby(leader.id, null);
+    } else {
+      SFX.click();
+    }
+
+    const bubble = document.getElementById('lobbySpeechBubble');
+    if (bubble) {
+      const quote = HERO_LOBBY_QUOTES[leader.id] || `${leader.name}: 출격 준비 완료!`;
+      bubble.textContent = `“${quote}”`;
+      bubble.classList.remove('hidden');
+      clearTimeout(lobbyBubbleTimer);
+      lobbyBubbleTimer = setTimeout(() => {
+        bubble.classList.add('hidden');
+      }, 2800);
+    }
+  };
+
   function renderHomeLobby() {
     const build = getSquadBuild();
     const leader = build.main;
@@ -5335,19 +5751,38 @@
     const isSplash = splashEl && !splashEl.classList.contains('hidden');
     const homeEl = document.getElementById('homeScreen');
     const isHome = homeEl && !homeEl.classList.contains('hidden');
-    const modalIds = ['waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal', 'endModal'];
+    const modalIds = ['gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal', 'endModal'];
     const anyModalOpen = modalIds.some(id => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden');
     });
 
-    const showBack = !isSplash && (!isHome || anyModalOpen);
+    const battleEl = document.getElementById('battleScreen');
+    const isBattleScreen = battleEl && !battleEl.classList.contains('hidden');
+    const showBack = !isSplash && !isBattleScreen && (!isHome || anyModalOpen);
     const topBack = document.getElementById('btnGlobalInGameBack');
     const floatBack = document.getElementById('btnFloatingInGameBack');
     if (topBack) topBack.classList.toggle('hidden', !showBack);
     if (floatBack) floatBack.classList.toggle('hidden', !showBack);
   }
   setInterval(syncInGameBackButtons, 250);
+
+  const floatBackBtnEl = document.getElementById('btnFloatingInGameBack');
+  if (floatBackBtnEl) {
+    let lastBackTapTs = 0;
+    const triggerBackOnce = (ev) => {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      const now = Date.now();
+      if (now - lastBackTapTs < 260) return;
+      lastBackTapTs = now;
+      handleInAppBackNavigation();
+    };
+    floatBackBtnEl.addEventListener('pointerup', triggerBackOnce);
+    floatBackBtnEl.addEventListener('click', triggerBackOnce);
+  }
 
   window.openSubScreen = function(id) {
     if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
@@ -5356,7 +5791,7 @@
     });
     const backBtn = document.getElementById('btnGlobalInGameBack');
     if (backBtn) {
-      backBtn.classList.toggle('hidden', id === 'homeScreen');
+      backBtn.classList.toggle('hidden', id === 'homeScreen' || id === 'battleScreen');
     }
     if (id === 'battleScreen') SFX.setBgm('battle');
     else SFX.setBgm('lobby');
@@ -5379,6 +5814,7 @@
     document.getElementById('leaderboardModal').classList.add('hidden');
     document.getElementById('gachaHistoryModal').classList.add('hidden');
     document.getElementById('missionModal').classList.add('hidden');
+    document.getElementById('optionModal').classList.add('hidden');
   };
 
   let selectedChapter = 0;
@@ -6018,108 +6454,212 @@
   }
 
   let currentGachaDeck = [];
-  let gachaRevealBusyAll = false;
-
-  function updateGachaRevealToolbar() {
-    const bar = document.getElementById('gachaRevealToolbar');
-    const statusEl = document.getElementById('txtGachaRevealStatus');
-    const hintEl = document.getElementById('txtGachaRevealHint');
-    const btnAll = document.getElementById('btnRevealAllCards');
-    if (!bar) return;
-
-    const total = currentGachaDeck.length;
-    if (total === 0) {
-      bar.classList.add('hidden');
-      return;
-    }
-    bar.classList.remove('hidden');
-    const revealedCnt = currentGachaDeck.filter(c => c.revealed).length;
-    const remain = total - revealedCnt;
-
-    if (remain > 0) {
-      const highRemain = currentGachaDeck.filter(c => !c.revealed && (c.h.rarity === 'SSR' || c.h.rarity === 'SR')).length;
-      statusEl.textContent = `봉인 카드 개봉 중 (${revealedCnt} / ${total})`;
-      hintEl.textContent = highRemain > 0
-        ? `미개봉 고등급(SR/SSR) 봉인 ${highRemain}장 감지! 카드를 터치해 뒤집으세요`
-        : `카드를 직접 터치하거나 우측 [일괄 오픈]으로 모두 뒤집을 수 있습니다`;
-      btnAll.disabled = false;
-      btnAll.textContent = remain === 1 ? '즉시 오픈 ▶' : `일괄 오픈 (${remain}) ▶▶`;
-    } else {
-      statusEl.textContent = `소환 카드 ${total}장 개봉 완료!`;
-      hintEl.textContent = `공개된 영웅 카드를 터치하면 상세 능력치를 확인할 수 있습니다`;
-      btnAll.disabled = true;
-      btnAll.textContent = '오픈 완료';
-    }
-  }
-
-  function spawnCardSealBurst(slotEl, rarity) {
-    const flash = document.createElement('div');
-    flash.className = 'seal-break-flash';
-    slotEl.appendChild(flash);
-    setTimeout(() => flash.remove(), 560);
-
-    const sparkCnt = rarity === 'SSR' ? 18 : (rarity === 'SR' ? 12 : 6);
-    const palette = rarity === 'SSR'
-      ? ['#f472b6', '#fde047', '#38bdf8', '#c084fc', '#ffffff']
-      : (rarity === 'SR' ? ['#fde047', '#f59e0b', '#ffffff'] : ['#7dd3fc', '#e2e8f0']);
-
-    for (let i = 0; i < sparkCnt; i++) {
-      const sp = document.createElement('div');
-      sp.className = 'seal-spark-dot';
-      const ang = (Math.PI * 2 * i) / sparkCnt + (Math.random() * 0.35);
-      const dist = (rarity === 'SSR' ? 78 : 58) + Math.random() * 34;
-      sp.style.setProperty('--tx', `${Math.cos(ang) * dist}px`);
-      sp.style.setProperty('--ty', `${Math.sin(ang) * dist}px`);
-      sp.style.background = palette[i % palette.length];
-      sp.style.boxShadow = `0 0 8px ${palette[i % palette.length]}`;
-      slotEl.appendChild(sp);
-      setTimeout(() => sp.remove(), 680);
-    }
-  }
+  let gachaSingleIndex = 0;
+  let gachaStageMode = 'single'; // 'single' (1 by 1) or 'batch' (5x2 grid all at once)
 
   function renderInteractiveGachaDeck(pulled) {
-    gachaRevealBusyAll = false;
     currentGachaDeck = pulled.map((item, idx) => ({
       ...item,
       idx,
       revealed: false,
       flipping: false
     }));
+    gachaSingleIndex = 0;
+    gachaStageMode = 'single';
 
-    const box = document.getElementById('gachaResultGrid');
-    box.innerHTML = currentGachaDeck.map((card, idx) => {
-      const { h, statusText, isNew } = card;
+    // Hide old inline grid/toolbar so shop screen stays clean
+    const oldBar = document.getElementById('gachaRevealToolbar');
+    const oldGrid = document.getElementById('gachaResultGrid');
+    if (oldBar) oldBar.classList.add('hidden');
+    if (oldGrid) oldGrid.innerHTML = '';
+
+    const modal = document.getElementById('gachaStageModal');
+    const singleArea = document.getElementById('gachaSingleStageArea');
+    const batchArea = document.getElementById('gachaBatchGridArea');
+    const batchBtn = document.getElementById('btnGachaStageBatch');
+    const doneBtn = document.getElementById('btnGachaStageDone');
+
+    singleArea.classList.remove('hidden');
+    batchArea.classList.add('hidden');
+    batchBtn.classList.remove('hidden');
+    doneBtn.classList.add('hidden');
+    modal.classList.remove('hidden');
+
+    renderCurrentSingleGachaCard();
+  }
+
+  function renderCurrentSingleGachaCard() {
+    const total = currentGachaDeck.length;
+    const card = currentGachaDeck[gachaSingleIndex];
+    if (!card) return;
+
+    const titleEl = document.getElementById('txtGachaStageTitle');
+    const subEl = document.getElementById('txtGachaStageSub');
+    const holder = document.getElementById('gachaSingleCardHolder');
+    const hintEl = document.getElementById('gachaSingleActionHint');
+    const batchBtn = document.getElementById('btnGachaStageBatch');
+    const doneBtn = document.getElementById('btnGachaStageDone');
+
+    titleEl.textContent = total > 1
+      ? `신화 소환 (${gachaSingleIndex + 1} / ${total})`
+      : `신화 단차 소환 (1 / 1)`;
+    subEl.textContent = card.revealed
+      ? (gachaSingleIndex + 1 < total ? '터치하면 다음 카드를 확인합니다' : '모든 소환 카드 확인 완료!')
+      : '봉인된 카드를 터치하여 개봉하세요!';
+
+    const { h, statusText, isNew } = card;
+    const em = ELEM_META[h.elem] || ELEM_META.fire;
+    const tierCls = h.rarity === 'SSR' ? 'card-SSR' : (h.rarity === 'SR' ? 'card-SR' : '');
+    const backCls = h.rarity === 'SSR' ? 'back-SSR' : (h.rarity === 'SR' ? 'back-SR' : (h.rarity === 'R' ? 'back-R' : 'back-N'));
+    const sealLabel = h.rarity === 'SSR' ? 'PRISM SEAL' : (h.rarity === 'SR' ? 'GOLDEN SEAL' : '터치하여 개봉');
+    const showRing = (h.rarity === 'SSR' || h.rarity === 'SR') ? '<div class="seal-crest-ring"></div>' : '';
+    const newBadge = isNew ? '<div class="gacha-new-ribbon">NEW</div>' : '';
+
+    holder.innerHTML = `
+      <div class="gacha-flip-slot ${card.revealed ? 'is-flipped' : ''}" id="singleFocusSlot" style="width:100%; height:100%; min-height:300px;" onclick="onSingleGachaCardTap()">
+        <div class="gacha-flip-inner">
+          <div class="gacha-face-back ${backCls}">
+            ${showRing}
+            <div class="seal-tap-badge" style="font-size:0.76rem; padding:5px 14px;">${sealLabel}</div>
+          </div>
+          <div class="gacha-face-front">
+            <div class="gacha-full-card ${tierCls}" style="padding:12px 10px;">
+              ${newBadge}
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="background:${em.bg}; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center;">${em.icon}</span>
+                <span style="font-size:0.86rem; color:${h.rarity === 'SSR' ? '#f9a8d4' : '#fde047'}; font-weight:900;">${h.rarity}</span>
+              </div>
+              <div style="display:flex; justify-content:center; align-items:center; flex:1;">
+                ${renderCharacterArtSVG(h, 168, false)}
+              </div>
+              <div>
+                <div style="font-size:0.95rem; font-weight:900; color:#fff;">${h.name}</div>
+                <div style="font-size:0.70rem; color:${isNew ? '#4ade80' : '#bae6fd'}; font-weight:800; margin-top:4px; line-height:1.3;">
+                  ${statusText}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (!card.revealed) {
+      hintEl.textContent = '카드를 터치하여 개봉하세요!';
+      if (total > 1) batchBtn.classList.remove('hidden');
+      else batchBtn.classList.add('hidden');
+      doneBtn.classList.add('hidden');
+    } else if (gachaSingleIndex + 1 < total) {
+      hintEl.textContent = `터치하여 다음 카드 (${gachaSingleIndex + 2}/${total}) 보기 ▶`;
+      batchBtn.classList.remove('hidden');
+      doneBtn.classList.add('hidden');
+    } else {
+      hintEl.textContent = total > 1 ? '터치하면 전체 10장 요약을 한눈에 봅니다!' : '소환이 완료되었습니다!';
+      batchBtn.classList.add('hidden');
+      doneBtn.classList.remove('hidden');
+    }
+  }
+
+  window.onSingleGachaCardTap = async function() {
+    const total = currentGachaDeck.length;
+    const card = currentGachaDeck[gachaSingleIndex];
+    if (!card) return;
+
+    if (!card.revealed) {
+      if (card.flipping) return;
+      card.flipping = true;
+      const slotEl = document.getElementById('singleFocusSlot');
+      const rar = card.h.rarity;
+      if (SFX && SFX.cardFlip) SFX.cardFlip(rar);
+
+      if (rar === 'SSR' || rar === 'SR') {
+        if (slotEl) slotEl.classList.add('seal-shaking');
+        await sleep(rar === 'SSR' ? 280 : 170);
+        if (slotEl) slotEl.classList.remove('seal-shaking');
+      }
+      if (slotEl) {
+        spawnCardSealBurst(slotEl, rar);
+        slotEl.classList.add('is-flipped');
+      }
+      card.revealed = true;
+      card.flipping = false;
+
+      // Play SSR lobby voice automatically when an SSR card is revealed!
+      if (rar === 'SSR') {
+        triggerHaptic([60, 30, 110]);
+        if (VOICED_HERO_IDS.has(card.h.id)) {
+          GameVoice.playLobby(card.h.id, null);
+        }
+        toast(`SSR 신화 영웅 [${card.h.name}] 강림!!`);
+      }
+
+      const hintEl = document.getElementById('gachaSingleActionHint');
+      const batchBtn = document.getElementById('btnGachaStageBatch');
+      const doneBtn = document.getElementById('btnGachaStageDone');
+      if (gachaSingleIndex + 1 < total) {
+        hintEl.textContent = `터치하여 다음 카드 (${gachaSingleIndex + 2}/${total}) 보기 ▶`;
+      } else {
+        hintEl.textContent = total > 1 ? '터치하면 전체 10장 요약을 한눈에 봅니다!' : '소환이 완료되었습니다!';
+        batchBtn.classList.add('hidden');
+        doneBtn.classList.remove('hidden');
+      }
+      return;
+    }
+
+    // Already revealed -> advance to next card or show 10-card summary grid
+    if (gachaSingleIndex + 1 < total) {
+      gachaSingleIndex++;
+      renderCurrentSingleGachaCard();
+    } else if (total > 1) {
+      revealAllGachaStage();
+    } else {
+      closeGachaStageModal();
+    }
+  };
+
+  window.revealAllGachaStage = async function() {
+    gachaStageMode = 'batch';
+    const singleArea = document.getElementById('gachaSingleStageArea');
+    const batchArea = document.getElementById('gachaBatchGridArea');
+    const batchBtn = document.getElementById('btnGachaStageBatch');
+    const doneBtn = document.getElementById('btnGachaStageDone');
+    const titleEl = document.getElementById('txtGachaStageTitle');
+    const subEl = document.getElementById('txtGachaStageSub');
+
+    singleArea.classList.add('hidden');
+    batchArea.classList.remove('hidden');
+    batchBtn.classList.add('hidden');
+    doneBtn.classList.remove('hidden');
+
+    titleEl.textContent = `신화 소환 결과 (${currentGachaDeck.length}장 일괄 확인)`;
+    subEl.textContent = '카드를 터치하면 영웅 상세 정보를 확인할 수 있습니다';
+
+    // Render all 10 cards in compact 5x2 grid (zero scrolling!)
+    batchArea.innerHTML = currentGachaDeck.map((card, idx) => {
+      const { h, isNew, revealed } = card;
       const em = ELEM_META[h.elem] || ELEM_META.fire;
       const tierCls = h.rarity === 'SSR' ? 'card-SSR' : (h.rarity === 'SR' ? 'card-SR' : '');
       const backCls = h.rarity === 'SSR' ? 'back-SSR' : (h.rarity === 'SR' ? 'back-SR' : (h.rarity === 'R' ? 'back-R' : 'back-N'));
-      const sealLabel = h.rarity === 'SSR'
-        ? 'PRISM SEAL'
-        : (h.rarity === 'SR' ? 'GOLDEN SEAL' : '터치하여 개봉');
-      const showRing = (h.rarity === 'SSR' || h.rarity === 'SR') ? '<div class="seal-crest-ring"></div>' : '';
-      const newBadge = isNew ? '<div class="gacha-new-ribbon">NEW</div>' : '';
-
+      const newBadge = isNew ? `<div style="position:absolute; top:3px; left:3px; background:#16a34a; color:#fff; font-size:0.46rem; font-weight:900; padding:1px 4px; border-radius:4px; z-index:4;">NEW</div>` : '';
       return `
-        <div class="gacha-flip-slot" id="gachaSlot_${idx}" style="animation-delay:${idx * 0.045}s;" onclick="handleGachaCardTap(${idx})">
-          <div class="gacha-flip-inner">
-            <div class="gacha-face-back ${backCls}">
-              ${showRing}
-              <div class="seal-tap-badge">${sealLabel}</div>
+        <div class="gacha-mini-slot ${revealed ? 'is-flipped' : ''}" id="miniGachaSlot_${idx}" onclick="openHeroDetail('${h.id}')">
+          <div class="gacha-mini-inner">
+            <div class="gacha-face-back ${backCls}" style="border-radius:10px; padding:4px;">
+              <div style="font-size:0.50rem; font-weight:900; color:#fde047; background:rgba(0,0,0,0.75); padding:2px 5px; border-radius:6px;">${h.rarity}</div>
             </div>
-            <div class="gacha-face-front">
-              <div class="gacha-full-card ${tierCls}">
+            <div class="gacha-face-front" style="border-radius:10px;">
+              <div class="gacha-mini-card ${tierCls}">
                 ${newBadge}
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-                  <span style="background:${em.bg}; border-radius:50%; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; font-size:0.65rem;">${em.icon}</span>
-                  <span style="font-size:0.70rem; color:${h.rarity === 'SSR' ? '#f9a8d4' : '#fde047'}; font-weight:900;">${h.rarity}</span>
+                <div style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:0 2px;">
+                  <span style="background:${em.bg}; border-radius:50%; width:13px; height:13px; display:inline-flex; align-items:center; justify-content:center; transform:scale(0.75);">${em.icon}</span>
+                  <span style="font-size:0.56rem; font-weight:900; color:${h.rarity === 'SSR' ? '#f9a8d4' : '#fde047'};">${h.rarity}</span>
                 </div>
-                <div style="display:flex; justify-content:center; align-items:center; flex:1;">
-                  ${renderCharacterArtSVG(h, 114, false)}
+                <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                  ${renderCharacterArtSVG(h, 66, false)}
                 </div>
-                <div>
-                  <div style="font-size:0.78rem; font-weight:900; color:#fff; margin-top:2px;">${h.name}</div>
-                  <div style="font-size:0.62rem; color:${isNew ? '#4ade80' : '#bae6fd'}; font-weight:800; margin-top:2px; line-height:1.25;">
-                    ${statusText}
-                  </div>
+                <div style="width:100%;">
+                  <div style="font-size:0.58rem; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${h.name.split(' ').pop()}</div>
+                  <div style="font-size:0.50rem; color:${isNew ? '#4ade80' : '#93c5fd'}; font-weight:800;">${isNew ? '신규 획득' : '조각 +1'}</div>
                 </div>
               </div>
             </div>
@@ -6128,70 +6668,40 @@
       `;
     }).join('');
 
-    updateGachaRevealToolbar();
-    const scrollArea = box.closest('.scroll-area');
-    if (scrollArea) {
-      setTimeout(() => {
-        const bar = document.getElementById('gachaRevealToolbar');
-        if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 120);
-    }
-  }
-
-  window.handleGachaCardTap = async function(idx, fromBatch = false) {
-    const card = currentGachaDeck[idx];
-    if (!card) return;
-    if (card.revealed) {
-      if (!fromBatch) openHeroDetail(card.h.id);
-      return;
-    }
-    if (card.flipping) return;
-    card.flipping = true;
-
-    const slotEl = document.getElementById(`gachaSlot_${idx}`);
-    if (!slotEl) return;
-
-    const rar = card.h.rarity;
-    if (SFX && SFX.cardFlip) SFX.cardFlip(rar);
-
-    if (rar === 'SSR' || rar === 'SR') {
-      slotEl.classList.add('seal-shaking');
-      await new Promise(r => setTimeout(r, rar === 'SSR' ? 280 : 170));
-      slotEl.classList.remove('seal-shaking');
+    // Flip all unrevealed cards simultaneously with staggered wave & play SSR voice if any SSR was newly revealed!
+    let newlyRevealedSsr = null;
+    for (let i = 0; i < currentGachaDeck.length; i++) {
+      const card = currentGachaDeck[i];
+      if (!card.revealed) {
+        if (card.h.rarity === 'SSR' && !newlyRevealedSsr) {
+          newlyRevealedSsr = card.h;
+        }
+        setTimeout(() => {
+          const el = document.getElementById(`miniGachaSlot_${i}`);
+          if (el) {
+            if (card.h.rarity === 'SSR' || card.h.rarity === 'SR') {
+              spawnCardSealBurst(el, card.h.rarity);
+            }
+            el.classList.add('is-flipped');
+          }
+          card.revealed = true;
+        }, i * 55);
+      }
     }
 
-    spawnCardSealBurst(slotEl, rar);
-    slotEl.classList.add('is-flipped');
-    card.revealed = true;
-    card.flipping = false;
-    updateGachaRevealToolbar();
-
-    if (rar === 'SSR' && !fromBatch) {
-      toast(`SSR 신화 영웅 [${card.h.name}] 강림!!`);
+    SFX.gachaReveal(newlyRevealedSsr ? 'SSR' : 'SR');
+    if (newlyRevealedSsr) {
+      triggerHaptic([60, 30, 110]);
+      if (VOICED_HERO_IDS.has(newlyRevealedSsr.id)) {
+        GameVoice.playLobby(newlyRevealedSsr.id, null);
+      }
+      toast(`SSR 신화 영웅 [${newlyRevealedSsr.name}] 강림!!`);
     }
   };
 
-  window.revealAllGachaCards = async function() {
-    if (gachaRevealBusyAll) return;
-    gachaRevealBusyAll = true;
-    for (let i = 0; i < currentGachaDeck.length; i++) {
-      if (!currentGachaDeck[i].revealed) {
-        const rar = currentGachaDeck[i].h.rarity;
-        if (rar === 'SSR' || rar === 'SR') {
-          await window.handleGachaCardTap(i, true);
-          await new Promise(r => setTimeout(r, 110));
-        } else {
-          window.handleGachaCardTap(i, true);
-          await new Promise(r => setTimeout(r, 75));
-        }
-      }
-    }
-    const ssrPulled = currentGachaDeck.filter(c => c.h.rarity === 'SSR').map(c => c.h.name);
-    if (ssrPulled.length > 0) {
-      toast(`SSR 영웅 획득: ${ssrPulled.join(', ')}!`);
-    }
-    gachaRevealBusyAll = false;
-    updateGachaRevealToolbar();
+  window.closeGachaStageModal = function() {
+    if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
+    document.getElementById('gachaStageModal').classList.add('hidden');
   };
 
   function triggerGachaFlash(parent) {
@@ -6388,8 +6898,8 @@
         ${save.dailyPvpClaimed
           ? `<span style="color:#4ade80; font-weight:900;">${ICO.check} 수령 완료</span>`
           : (save.dailyPvpCount >= 3
-              ? `<button class="c-btn deck" style="flex:none; padding:4px 10px;" onclick="claimDailyPvpReward()">${ICO.gem} 60개 받기!</button>`
-              : `<span style="color:#fde047; font-weight:900;">보상: ${ICO.gem} 60개</span>`)}
+              ? `<button class="c-btn deck" style="flex:none; padding:4px 10px;" onclick="claimDailyPvpReward()">${ICO.gem} 30개 받기!</button>`
+              : `<span style="color:#fde047; font-weight:900;">보상: ${ICO.gem} 30개</span>`)}
       </div>
     `;
     document.getElementById('multiStatusTxt').textContent = '방 만들기 또는 방 입장하기를 선택하세요';
@@ -6399,10 +6909,10 @@
   window.claimDailyPvpReward = function() {
     if (save.dailyPvpCount < 3 || save.dailyPvpClaimed) return;
     save.dailyPvpClaimed = true;
-    save.gems += 60;
+    save.gems += 30;
     persist();
     openMultiArenaModal();
-    toast('일일 1:1 아레나 미션 보상: 신화석 +60개 획득!');
+    toast('일일 1:1 아레나 미션 보상: 신화석 +30개 획득!');
   };
 
   document.getElementById('btnOpenMulti').addEventListener('click', openMultiArenaModal);
@@ -6651,7 +7161,9 @@
 
       if (act.senderSid === sessionPlayerId) return; // Ignore my own action
 
-      if (act.type === 'turn_attack' && inBattle && isMulti) {
+      if (act.type === 'board_sync' && inBattle && isMulti && !isMyTurn) {
+        renderEnemySpectatorBoard(act.boardStr, act.popKeys || [], act.combo || 1, act.scoreDmg || 0);
+      } else if (act.type === 'turn_attack' && inBattle && isMulti) {
         onEnemyTurnComplete(act.dmg, act.freeze, act.isUlt, act.ultName);
       } else if (act.type === 'surrender' && inBattle && isMulti) {
         toast('상대방이 항복했습니다!');
@@ -7369,6 +7881,73 @@
     ensurePlayableBoard(true);
   }
 
+
+  const TYPE_TO_CHAR = { fire: 'F', ice: 'I', leaf: 'L', bolt: 'B', dark: 'D' };
+  const CHAR_TO_TYPE = { F: 'fire', I: 'ice', L: 'leaf', B: 'bolt', D: 'dark' };
+  let enemySpecTimer = null;
+
+  function serializeCurrentGrid() {
+    let out = '';
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r] && grid[r][c];
+        out += cell ? (TYPE_TO_CHAR[cell.type] || 'F') : 'F';
+      }
+    }
+    return out;
+  }
+
+  function broadcastMyBoardSnapshot(popKeys, combo, scoreDmg) {
+    if (!isMulti || !mpRoomRef || !mpRoomRole) return;
+    sendMultiRealtimePayload({
+      type: 'board_sync',
+      boardStr: serializeCurrentGrid(),
+      popKeys: popKeys.slice(0, 36),
+      combo,
+      scoreDmg
+    });
+  }
+
+  function renderEnemySpectatorBoard(boardStr, popKeys = [], combo = 1, estDmg = 0) {
+    if (!inBattle || isMyTurn) return;
+    const gridEl = document.getElementById('puzzleGrid');
+    const containerEl = document.getElementById('boardContainer');
+    if (!gridEl || !containerEl) return;
+
+    gridEl.classList.add('spectator-enemy-board');
+    const popSet = new Set(popKeys);
+    let html = '';
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const ch = (boardStr && boardStr[r * COLS + c]) || 'F';
+        const t = CHAR_TO_TYPE[ch] || 'fire';
+        const isPop = popSet.has(`${r},${c}`);
+        html += `<div class="tile ${isPop ? 'pop' : ''}" style="pointer-events:none;">${renderCuteBlockSVG(t)}</div>`;
+      }
+    }
+    gridEl.innerHTML = html;
+
+    let badge = containerEl.querySelector('.spectator-live-hud');
+    if (!badge) {
+      badge = document.createElement('div');
+      badge.className = 'spectator-live-hud';
+      containerEl.appendChild(badge);
+    }
+    badge.innerHTML = `<span class="spectator-live-dot"></span> LIVE 관전 · ${enemy.name} ${combo >= 2 ? `(${combo} COMBO!)` : ''} · 누적 ${estDmg.toLocaleString()}`;
+  }
+
+  function clearEnemySpectatorState() {
+    clearInterval(enemySpecTimer);
+    enemySpecTimer = null;
+    const gridEl = document.getElementById('puzzleGrid');
+    if (gridEl) gridEl.classList.remove('spectator-enemy-board');
+    const containerEl = document.getElementById('boardContainer');
+    if (containerEl) {
+      const badge = containerEl.querySelector('.spectator-live-hud');
+      if (badge) badge.remove();
+    }
+  }
+
   function renderPuzzleBoard(poppingKeys = null) {
     const el = document.getElementById('puzzleGrid');
     let html = '';
@@ -7754,7 +8333,7 @@
       return;
     }
 
-    while (res.matched.size > 0 && inBattle && isMyTurn) {
+    while (res.matched.size > 0 && inBattle && (isMyTurn || turnTimeLeft <= 0)) {
       swipeChainCount++;
       if (swipeChainCount > maxTurnChain) maxTurnChain = swipeChainCount;
       const count = res.matched.size;
@@ -7803,6 +8382,9 @@
       if (res.matched.size >= 6) SFX.specialBomb();
       renderPuzzleBoard(res.matched);
       updateTurnHUD();
+      if (isMulti) {
+        broadcastMyBoardSnapshot(Array.from(res.matched), swipeChainCount, turnScoreDmg);
+      }
       await sleep(350);
 
       for (const k of res.matched) {
@@ -7828,6 +8410,9 @@
         }
       }
       renderPuzzleBoard();
+      if (isMulti) {
+        broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg);
+      }
       await sleep(340);
       res = detectMatches();
     }
@@ -7846,23 +8431,31 @@
     feverChainCharge = 0;
     isFeverActive = false;
     updateFeverHUD();
+    const isPvpMatch = (ctx.mode === 'multi' || ctx.mode === 'async_pvp');
+    const pvpHpScale = isPvpMatch ? 2.55 : 1.0;
+    const pvpAtkScale = isPvpMatch ? 0.78 : 1.0;
+    const myMatchHp = Math.round(build.totalHp * pvpHpScale);
+    const myMatchAtk = Math.round(build.totalAtk * pvpAtkScale);
+
     ally = {
       hero: build.main,
-      hp: build.totalHp,
-      maxHp: build.totalHp,
-      atk: build.totalAtk,
+      hp: myMatchHp,
+      maxHp: myMatchHp,
+      atk: myMatchAtk,
       ult: build.main.hasUlt ? Math.min(100, build.links.initUlt) : 0,
       links: build.links
     };
 
-    if ((ctx.mode === 'multi' || ctx.mode === 'async_pvp') && p2pEnemy) {
+    if (isPvpMatch && p2pEnemy) {
       const eh = HEROES.find(x => x.id === p2pEnemy.heroId) || HEROES[2];
+      const enMatchHp = Math.round((p2pEnemy.maxHp || build.totalHp) * pvpHpScale);
+      const enMatchAtk = Math.round((p2pEnemy.atk || build.totalAtk) * pvpAtkScale);
       enemy = {
         hero: eh,
         name: p2pEnemy.label || `유저 · ${eh.name.split(' ').pop()}`,
-        hp: p2pEnemy.maxHp,
-        maxHp: p2pEnemy.maxHp,
-        atk: p2pEnemy.atk,
+        hp: enMatchHp,
+        maxHp: enMatchHp,
+        atk: enMatchAtk,
         ult: 0
       };
     } else if (ctx.mode === 'advent') {
@@ -7962,6 +8555,7 @@
     const totalSec = +(BASE_TURN_SEC + (ally.links.extraTime || 0)).toFixed(1);
     turnTimeLeft = totalSec;
 
+    clearEnemySpectatorState();
     document.getElementById('boardLockMask').classList.add('hidden');
     document.getElementById('txtTurnOwner').textContent = `내 퍼즐 턴 (${totalSec}초)! 블록을 드래그해 연쇄 폭파하세요!`;
     document.getElementById('txtTurnOwner').style.color = '#4ade80';
@@ -7972,11 +8566,15 @@
     updateTurnHUD();
 
     clearInterval(turnInterval);
+    let lastTickMs = Date.now();
     turnInterval = setInterval(() => {
       if (!inBattle || !isMyTurn) return;
-      // Pause countdown while matches/cascades are actively exploding so combos never get cut off mid-animation!
-      if (resolving) return;
-      turnTimeLeft = Math.max(0, turnTimeLeft - 0.1);
+      const nowMs = Date.now();
+      const dtSec = Math.min(0.35, (nowMs - lastTickMs) / 1000);
+      lastTickMs = nowMs;
+
+      // Always count down real elapsed turn time so rapid block matching never freezes the timer!
+      turnTimeLeft = Math.max(0, turnTimeLeft - dtSec);
       document.getElementById('txtTurnClock').textContent = `${turnTimeLeft.toFixed(1)}s`;
       document.getElementById('barTurnTimer').style.width = `${(turnTimeLeft / totalSec) * 100}%`;
 
@@ -8064,18 +8662,46 @@
     if (!inBattle) return;
     isMyTurn = false;
     clearInterval(turnInterval);
-    document.getElementById('boardLockMask').textContent = isMulti
-      ? '실시간 상대 유저의 10초 퍼즐 턴 진행 중...'
-      : (activeBattleContext.isAsyncRival
-          ? '랭커 라이벌이 퍼즐 연쇄를 계산 중...'
-          : '상대가 퍼즐 에너지를 모으는 중...');
-    document.getElementById('boardLockMask').classList.remove('hidden');
-    document.getElementById('txtTurnOwner').innerHTML = `${ICO.shield} 상대방의 퍼즐 턴! 방어 준비!`;
-    document.getElementById('txtTurnOwner').style.color = '#fb923c';
-    document.getElementById('allyTurnBadge').textContent = '방어 중';
-    document.getElementById('enemyTurnBadge').innerHTML = `${ICO.sword} 공격 턴`;
+    clearInterval(enemySpecTimer);
 
-    const simSec = isMulti ? 10.0 : 3.4;
+    // Hide opaque lock mask so player can watch the opponent's live 6x6 board clearly!
+    document.getElementById('boardLockMask').classList.add('hidden');
+    document.getElementById('txtTurnOwner').innerHTML = `${ICO.shield} 상대방의 퍼즐 턴! 실시간 보드 관전 중`;
+    document.getElementById('txtTurnOwner').style.color = '#fb923c';
+    document.getElementById('allyTurnBadge').textContent = '방어 관전';
+    document.getElementById('enemyTurnBadge').innerHTML = `${ICO.sword} 퍼즐 조작 중`;
+
+    // Initialize opponent's live board view immediately
+    const chars = ['F', 'I', 'L', 'B', 'D'];
+    let simBoard = Array.from({ length: ROWS * COLS }, () => chars[Math.floor(Math.random() * chars.length)]);
+    let simCombo = 0;
+    let simDmg = 0;
+    renderEnemySpectatorBoard(simBoard.join(''), [], 0, 0);
+
+    if (!isMulti) {
+      enemySpecTimer = setInterval(() => {
+        if (!inBattle || isMyTurn) {
+          clearInterval(enemySpecTimer);
+          return;
+        }
+        simCombo++;
+        const popCount = 3 + Math.floor(Math.random() * 4);
+        const popKeys = [];
+        const startR = Math.floor(Math.random() * (ROWS - 1));
+        const startC = Math.floor(Math.random() * (COLS - 2));
+        for (let k = 0; k < popCount; k++) {
+          const rr = (startR + Math.floor(k / 3)) % ROWS;
+          const cc = (startC + (k % 3)) % COLS;
+          popKeys.push(`${rr},${cc}`);
+          simBoard[rr * COLS + cc] = chars[Math.floor(Math.random() * chars.length)];
+        }
+        simDmg += Math.round(enemy.atk * (0.24 + simCombo * 0.11));
+        SFX.match(Math.min(4, simCombo));
+        renderEnemySpectatorBoard(simBoard.join(''), popKeys, simCombo, simDmg);
+      }, 820);
+    }
+
+    const simSec = isMulti ? 10.0 : 3.6;
     let eSec = simSec;
     turnInterval = setInterval(() => {
       if (!inBattle || isMyTurn) return;
@@ -8105,7 +8731,10 @@
   async function onEnemyTurnComplete(dmg, freezeCnt, isUlt, ultName) {
     if (!inBattle) return;
     clearInterval(turnInterval);
+    clearEnemySpectatorState();
+    renderPuzzleBoard();
 
+    document.getElementById('boardLockMask').classList.remove('hidden');
     document.getElementById('boardLockMask').innerHTML = `${ICO.sword} ${enemy.name}의 공격 발동!`;
     await sleep(1150);
     if (!inBattle) return;
@@ -8512,6 +9141,7 @@
   });
 
   function triggerHaptic(pattern) {
+    if (typeof SFX !== 'undefined' && SFX.isVibEnabled && !SFX.isVibEnabled()) return;
     try {
       if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(pattern);
@@ -8765,8 +9395,8 @@
         const rpGain = (activeBattleContext.mode === 'multi' ? 35 : 28) + streakBonusRp;
         save.arenaRp += rpGain;
 
-        const rGems = activeBattleContext.mode === 'multi' ? 120 : 80;
-        const rGold = Math.round((650 + save.arenaStreak * 120) * goldMult);
+        const rGems = activeBattleContext.mode === 'multi' ? 15 : 10;
+        const rGold = Math.round((450 + save.arenaStreak * 80) * goldMult);
         save.gems += rGems;
         save.gold += rGold;
         const rankedUp = grantAccountExp(110);
@@ -8842,7 +9472,7 @@
       save.gold += 100;
       grantAccountExp(15);
       title.textContent = '퀘스트 실패...';
-      desc.innerHTML = `몬스터 박스에서 영웅을 강화하거나 서포트 덱을 재편성해 보세요!<br/>참가 보상: ${ICO.gold} 골드 +100 · EXP +15`;
+      desc.innerHTML = `내 캐릭터에서 영웅을 강화하거나 서포트 덱을 재편성해 보세요!<br/>참가 보상: ${ICO.gold} 골드 +100 · EXP +15`;
     }
     const crestEl = document.getElementById('endCrestImg');
     if (crestEl) crestEl.classList.toggle('hidden', !victory);
