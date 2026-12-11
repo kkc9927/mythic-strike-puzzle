@@ -2339,6 +2339,116 @@
     filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 16px rgba(250, 204, 21, 0.55));
   }
 
+
+  /* ================= VER 1.69: COMMERCIAL-GRADE FEVER AURA, PRISM FRAME & CANVAS VFX ================= */
+  .puzzle-vfx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 32;
+    mix-blend-mode: screen;
+  }
+
+  /* Full-Screen Rainbow Prism Edge Aura during Mythic Fever */
+  .screen-fever-aura-frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 36;
+    border: 3px solid rgba(253, 224, 71, 0.78);
+    box-shadow:
+      inset 0 0 28px rgba(250, 204, 21, 0.75),
+      inset 0 0 58px rgba(244, 114, 182, 0.55),
+      inset 0 0 92px rgba(56, 189, 248, 0.42);
+    animation: feverScreenAuraFlow 1.1s ease-in-out infinite alternate;
+  }
+  @keyframes feverScreenAuraFlow {
+    0% {
+      border-color: rgba(253, 224, 71, 0.85);
+      box-shadow:
+        inset 0 0 26px rgba(250, 204, 21, 0.75),
+        inset 0 0 55px rgba(244, 114, 182, 0.55),
+        inset 0 0 88px rgba(56, 189, 248, 0.45);
+    }
+    50% {
+      border-color: rgba(56, 189, 248, 0.9);
+      box-shadow:
+        inset 0 0 32px rgba(56, 189, 248, 0.8),
+        inset 0 0 64px rgba(168, 85, 247, 0.6),
+        inset 0 0 96px rgba(250, 204, 21, 0.5);
+    }
+    100% {
+      border-color: rgba(244, 114, 182, 0.92);
+      box-shadow:
+        inset 0 0 34px rgba(244, 114, 182, 0.82),
+        inset 0 0 68px rgba(250, 204, 21, 0.62),
+        inset 0 0 100px rgba(74, 222, 128, 0.48);
+    }
+  }
+
+  /* Fever Awakening Spin Ring & Golden Core Pulse on Every Tile */
+  .puzzle-grid.fever-board-active .tile {
+    overflow: visible;
+    background: radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.24), rgba(30, 27, 75, 0.92)) !important;
+    border-color: #fde047 !important;
+    box-shadow:
+      inset 0 0 12px rgba(253, 224, 71, 0.55),
+      0 0 10px rgba(250, 204, 21, 0.55) !important;
+  }
+  .puzzle-grid.fever-board-active .tile::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(254, 249, 195, 0.88);
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.85), inset 0 0 8px rgba(56, 189, 248, 0.55);
+    animation: feverTileRuneSpin 2.6s linear infinite;
+    pointer-events: none;
+    z-index: 4;
+  }
+  @keyframes feverTileRuneSpin {
+    0%   { transform: rotate(0deg) scale(0.95); opacity: 0.78; }
+    50%  { transform: rotate(180deg) scale(1.04); opacity: 1; }
+    100% { transform: rotate(360deg) scale(0.95); opacity: 0.78; }
+  }
+  .puzzle-grid.fever-board-active .orb-tile-img {
+    filter: brightness(1.16) contrast(1.08) drop-shadow(0 0 10px rgba(253, 224, 71, 0.95)) drop-shadow(0 0 18px rgba(249, 115, 22, 0.75)) !important;
+    animation: feverOrbBreath 0.85s ease-in-out infinite alternate;
+  }
+  @keyframes feverOrbBreath {
+    0%   { transform: scale(0.97); }
+    100% { transform: scale(1.05); }
+  }
+
+  /* Fever Ignition God-Ray Burst Overlay */
+  .fever-godray-burst {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    width: 440px;
+    height: 440px;
+    margin-left: -220px;
+    margin-top: -220px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(253, 224, 71, 0.55) 0deg 8deg,
+      rgba(244, 114, 182, 0.35) 8deg 14deg,
+      transparent 14deg 24deg
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 35;
+    animation: feverGodraySpin 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes feverGodraySpin {
+    0%   { transform: scale(0.15) rotate(0deg); opacity: 1; }
+    35%  { transform: scale(1.12) rotate(75deg); opacity: 0.95; }
+    100% { transform: scale(1.45) rotate(165deg); opacity: 0; }
+  }
+
 </style>
 </head>
 <body>
@@ -2348,6 +2458,7 @@
 </div>
 <div id="app">
   <div id="toast"></div>
+  <div id="screenFeverAuraFrame" class="screen-fever-aura-frame hidden"></div>
 
   <!-- ================= TITLE SPLASH & PATCH DOWNLOAD SCREEN ================= -->
   <div id="titleSplashScreen">
@@ -2357,7 +2468,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.68 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.69 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -2620,8 +2731,9 @@
       </div>
     </div>
 
-    <div class="board-container">
+    <div class="board-container" id="boardContainer">
       <div class="puzzle-grid" id="puzzleGrid"></div>
+      <canvas id="puzzleVfxCanvas" class="puzzle-vfx-canvas"></canvas>
       <div class="board-lock-mask hidden" id="boardLockMask">상대방의 퍼즐 턴 진행 중...</div>
     </div>
 
@@ -6176,12 +6288,342 @@
   let feverChainCharge = 0;
   let isFeverActive = false;
 
+
+  // =========================================================================
+  // 8-B. COMMERCIAL-GRADE CANVAS PARTICLE, SHOCKWAVE & RAINBOW CHAIN TRAIL VFX
+  // =========================================================================
+  const PuzzleVFX = (() => {
+    let canvas = null;
+    let ctx = null;
+    let rafId = null;
+    let lastAnchor = null;
+
+    const particles = [];
+    const rings = [];
+    const trails = [];
+    const beams = [];
+
+    const ELEM_PALETTE = {
+      fire: ['#ffffff', '#fef08a', '#f97316', '#ef4444'],
+      ice:  ['#ffffff', '#e0f2fe', '#38bdf8', '#0284c7'],
+      leaf: ['#ffffff', '#dcfce7', '#4ade80', '#16a34a'],
+      bolt: ['#ffffff', '#fef9c3', '#facc15', '#38bdf8'],
+      dark: ['#ffffff', '#f5d0fe', '#c084fc', '#ec4899'],
+      rainbow: ['#fde047', '#f472b6', '#38bdf8', '#4ade80', '#c084fc', '#ffffff']
+    };
+
+    function ensureCanvas() {
+      if (!canvas) canvas = document.getElementById('puzzleVfxCanvas');
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      if (!ctx) ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { width: rect.width, height: rect.height };
+    }
+
+    function getTileCenter(r, c) {
+      const container = document.getElementById('boardContainer');
+      const gridEl = document.getElementById('puzzleGrid');
+      if (!container || !gridEl) return null;
+      const cRect = container.getBoundingClientRect();
+      const gRect = gridEl.getBoundingClientRect();
+      const pad = 6;
+      const innerW = gRect.width - pad * 2;
+      const innerH = gRect.height - pad * 2;
+      const cellW = innerW / COLS;
+      const cellH = innerH / ROWS;
+      return {
+        x: (gRect.left - cRect.left) + pad + (c + 0.5) * cellW,
+        y: (gRect.top - cRect.top) + pad + (r + 0.5) * cellH
+      };
+    }
+
+    function startLoop() {
+      if (rafId) return;
+      const tick = () => {
+        const dims = ensureCanvas();
+        if (!dims || !ctx) {
+          rafId = null;
+          return;
+        }
+        ctx.clearRect(0, 0, dims.width, dims.height);
+        ctx.globalCompositeOperation = 'lighter';
+
+        // 1) Update & draw rainbow/elemental chain trails
+        for (let i = trails.length - 1; i >= 0; i--) {
+          const tr = trails[i];
+          tr.life -= 0.032;
+          if (tr.life <= 0) {
+            trails.splice(i, 1);
+            continue;
+          }
+          const alpha = Math.max(0, tr.life);
+          const grad = ctx.createLinearGradient(tr.x1, tr.y1, tr.x2, tr.y2);
+          grad.addColorStop(0, `rgba(56, 189, 248, ${alpha})`);
+          grad.addColorStop(0.35, `rgba(74, 222, 128, ${alpha})`);
+          grad.addColorStop(0.7, `rgba(250, 204, 21, ${alpha})`);
+          grad.addColorStop(1, `rgba(244, 114, 182, ${alpha})`);
+
+          ctx.save();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = tr.width * alpha;
+          ctx.lineCap = 'round';
+          ctx.shadowColor = '#fde047';
+          ctx.shadowBlur = 16;
+          ctx.beginPath();
+          ctx.moveTo(tr.x1, tr.y1);
+          ctx.quadraticCurveTo(tr.cx, tr.cy, tr.x2, tr.y2);
+          ctx.stroke();
+
+          // White core filament
+          ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.9})`;
+          ctx.lineWidth = Math.max(1.5, tr.width * 0.32 * alpha);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 2) Update & draw expanding shockwave rings
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const rg = rings[i];
+          rg.r += rg.vr;
+          rg.life -= rg.decay;
+          if (rg.life <= 0) {
+            rings.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.strokeStyle = rg.color;
+          ctx.globalAlpha = Math.max(0, rg.life);
+          ctx.lineWidth = rg.lw * rg.life;
+          ctx.shadowColor = rg.color;
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 3) Update & draw cross-laser beams for special/fever clears
+        for (let i = beams.length - 1; i >= 0; i--) {
+          const bm = beams[i];
+          bm.life -= 0.055;
+          if (bm.life <= 0) {
+            beams.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, bm.life);
+          ctx.fillStyle = bm.color;
+          ctx.shadowColor = '#fde047';
+          ctx.shadowBlur = 18;
+          const thick = bm.thick * bm.life;
+          ctx.fillRect(bm.x - bm.len / 2, bm.y - thick / 2, bm.len, thick);
+          ctx.fillRect(bm.x - thick / 2, bm.y - bm.len / 2, thick, bm.len);
+          ctx.restore();
+        }
+
+        // 4) Update & draw 4-point star & orb spark particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.94;
+          p.vy = p.vy * 0.94 + p.gravity;
+          p.rot += p.vrot;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 10;
+
+          if (p.star) {
+            const s = p.size * (0.45 + p.life * 0.65);
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 1.5);
+            ctx.quadraticCurveTo(0, 0, s * 1.5, 0);
+            ctx.quadraticCurveTo(0, 0, 0, s * 1.5);
+            ctx.quadraticCurveTo(0, 0, -s * 1.5, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -s * 1.5);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * p.life, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (particles.length > 0 || rings.length > 0 || trails.length > 0 || beams.length > 0) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function resetChainAnchor() {
+      lastAnchor = null;
+    }
+
+    function burstMatch(matchedSet, combo, feverOn) {
+      if (!matchedSet || matchedSet.size === 0) return;
+      ensureCanvas();
+      let sumX = 0, sumY = 0, cnt = 0;
+
+      matchedSet.forEach(key => {
+        const [r, c] = key.split(',').map(Number);
+        const cell = grid[r] && grid[r][c];
+        const pt = getTileCenter(r, c);
+        if (!pt) return;
+        sumX += pt.x;
+        sumY += pt.y;
+        cnt++;
+
+        const elem = (cell && cell.type) ? cell.type : 'fire';
+        const pal = (feverOn || combo >= 4) ? ELEM_PALETTE.rainbow : (ELEM_PALETTE[elem] || ELEM_PALETTE.fire);
+
+        // Shockwave ring per tile
+        rings.push({
+          x: pt.x, y: pt.y,
+          r: 6, vr: feverOn ? 3.4 : 2.5,
+          life: 0.95, decay: 0.055,
+          lw: feverOn ? 4.5 : 3.0,
+          color: pal[1]
+        });
+
+        // Cross beam on special blocks or high combo
+        if ((cell && cell.special) || combo >= 5) {
+          beams.push({
+            x: pt.x, y: pt.y,
+            len: feverOn ? 140 : 95,
+            thick: feverOn ? 8 : 5,
+            life: 1.0,
+            color: pal[0]
+          });
+        }
+
+        // 4-point star & orb sparks
+        const pCount = Math.min(14, (feverOn ? 9 : 5) + Math.floor(combo * 0.8));
+        for (let k = 0; k < pCount; k++) {
+          const ang = (Math.PI * 2 * k) / pCount + (Math.random() * 0.45);
+          const spd = (feverOn ? 3.2 : 2.2) + Math.random() * 3.8;
+          particles.push({
+            x: pt.x, y: pt.y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.6,
+            gravity: 0.06,
+            size: (feverOn ? 5.2 : 3.8) + Math.random() * 2.5,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.25,
+            life: 1.0,
+            decay: 0.032 + Math.random() * 0.02,
+            star: k % 2 === 0,
+            color: pal[k % pal.length]
+          });
+        }
+      });
+
+      if (cnt > 0) {
+        const curCenter = { x: sumX / cnt, y: sumY / cnt };
+        if (lastAnchor && combo >= 2) {
+          const midX = (lastAnchor.x + curCenter.x) / 2 + (Math.random() - 0.5) * 48;
+          const midY = (lastAnchor.y + curCenter.y) / 2 - 26;
+          trails.push({
+            x1: lastAnchor.x, y1: lastAnchor.y,
+            cx: midX, cy: midY,
+            x2: curCenter.x, y2: curCenter.y,
+            width: Math.min(18, 7 + combo * 1.4),
+            life: 1.0
+          });
+          // Sparkles along trail midpoint
+          for (let s = 0; s < 10; s++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 1.5 + Math.random() * 3.0;
+            particles.push({
+              x: midX, y: midY,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              gravity: 0.03,
+              size: 4.5 + Math.random() * 2,
+              rot: Math.random() * Math.PI,
+              vrot: 0.18,
+              life: 1.0,
+              decay: 0.035,
+              star: true,
+              color: ELEM_PALETTE.rainbow[s % ELEM_PALETTE.rainbow.length]
+            });
+          }
+        }
+        lastAnchor = curCenter;
+      }
+
+      startLoop();
+    }
+
+    function burstFeverSupernova() {
+      const dims = ensureCanvas();
+      if (!dims) return;
+      const cx = dims.width / 2;
+      const cy = dims.height / 2;
+
+      for (let w = 0; w < 3; w++) {
+        rings.push({
+          x: cx, y: cy,
+          r: 14 + w * 22,
+          vr: 7.5 + w * 2.2,
+          life: 1.0,
+          decay: 0.028,
+          lw: 7 - w * 1.5,
+          color: ELEM_PALETTE.rainbow[w % ELEM_PALETTE.rainbow.length]
+        });
+      }
+
+      for (let i = 0; i < 48; i++) {
+        const ang = (Math.PI * 2 * i) / 48;
+        const spd = 3.5 + Math.random() * 6.5;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          gravity: 0.02,
+          size: 6.5 + Math.random() * 3.5,
+          rot: ang,
+          vrot: 0.22,
+          life: 1.15,
+          decay: 0.024,
+          star: true,
+          color: ELEM_PALETTE.rainbow[i % ELEM_PALETTE.rainbow.length]
+        });
+      }
+      startLoop();
+    }
+
+    return { resetChainAnchor, burstMatch, burstFeverSupernova };
+  })();
+
   function updateFeverHUD() {
     const wrap = document.getElementById('feverGaugeWrap');
     const lbl = document.getElementById('txtFeverLabel');
     const fill = document.getElementById('barFeverFill');
     const multEl = document.getElementById('txtFeverMult');
     const gridEl = document.getElementById('puzzleGrid');
+    const auraFrame = document.getElementById('screenFeverAuraFrame');
     if (!wrap) return;
 
     if (isFeverActive) {
@@ -6190,6 +6632,7 @@
       if (fill) fill.style.width = '100%';
       if (multEl) multEl.textContent = 'x3 FEVER!';
       if (gridEl) gridEl.classList.add('fever-board-active');
+      if (auraFrame) auraFrame.classList.remove('hidden');
     } else {
       wrap.classList.remove('is-fever');
       const capped = Math.min(7, feverChainCharge);
@@ -6197,6 +6640,7 @@
       if (fill) fill.style.width = `${Math.round((capped / 7) * 100)}%`;
       if (multEl) multEl.textContent = capped >= 5 ? 'x2 임박!' : 'NORMAL';
       if (gridEl) gridEl.classList.remove('fever-board-active');
+      if (auraFrame) auraFrame.classList.add('hidden');
     }
   }
 
@@ -6212,10 +6656,19 @@
     triggerHaptic([80, 40, 140]);
     triggerFullAppShake(true, false);
 
+    PuzzleVFX.burstFeverSupernova();
     const battleEl = document.getElementById('battleScreen');
     if (battleEl) {
       const oldFv = battleEl.querySelector('.fever-banner-overlay');
       if (oldFv) oldFv.remove();
+      const oldGr = battleEl.querySelector('.fever-godray-burst');
+      if (oldGr) oldGr.remove();
+
+      const gr = document.createElement('div');
+      gr.className = 'fever-godray-burst';
+      battleEl.appendChild(gr);
+      setTimeout(() => gr.remove(), 1380);
+
       const ov = document.createElement('div');
       ov.className = 'fever-banner-overlay';
       ov.innerHTML = `<img src="images/fever_banner.png" alt="7 COMBO FEVER!" />`;
@@ -6599,6 +7052,7 @@
 
   async function executeSwap(r1, c1, r2, c2) {
     resolving = true;
+    PuzzleVFX.resetChainAnchor();
     const tA = grid[r1][c1], tB = grid[r2][c2];
     grid[r1][c1] = tB;
     grid[r2][c2] = tA;
@@ -6668,6 +7122,7 @@
       }
 
       SFX.match(turnComboCount);
+      PuzzleVFX.burstMatch(res.matched, turnComboCount, isFeverActive);
       showBoardComboPopup(turnComboCount, mult);
       if (turnComboCount >= 3) {
         triggerHaptic(Math.min(90, 22 + turnComboCount * 9));
@@ -7557,6 +8012,9 @@
     if (!inBattle) return;
     inBattle = false;
     clearInterval(turnInterval);
+    isFeverActive = false;
+    const auraFrame = document.getElementById('screenFeverAuraFrame');
+    if (auraFrame) auraFrame.classList.add('hidden');
 
     const goldMult = 1 + (ally.links.goldBonus || 0);
     const title = document.getElementById('endTitle');
