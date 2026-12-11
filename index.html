@@ -352,6 +352,29 @@
     display: flex; align-items: center; justify-content: center;
     border-bottom: 2px solid #475569;
   }
+  .ms-voice-btn {
+    background: linear-gradient(180deg, #9333ea, #581c87);
+    border: 1.5px solid #e879f9;
+    color: #fdf4ff;
+    border-radius: 99px;
+    padding: 5px 11px;
+    font-size: 0.70rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.75);
+    transition: transform 0.12s ease, box-shadow 0.2s ease;
+  }
+  .ms-voice-btn:active { transform: scale(0.94); }
+  .ms-voice-btn.playing {
+    background: linear-gradient(180deg, #ec4899, #9d174d);
+    border-color: #fde047;
+    color: #fff;
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.85);
+    animation: adventPulse 0.9s infinite;
+  }
   .ms-stat-bars {
     background: #131622; padding: 9px 12px; border-bottom: 2px solid #2d354d;
     display: flex; flex-direction: column; gap: 6px;
@@ -1650,7 +1673,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.58 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:6px;">Ver 1.59 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase">
@@ -1694,8 +1717,7 @@
     <div class="ms-curr-row">
       <div class="ms-orb-pill"><img src="images/ico_gold.png" class="rpg-ico" alt="" /> <span id="txtGold">1,600</span></div>
       <div class="ms-orb-pill"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> <span id="txtGems">800</span></div>
-      <div class="ms-orb-pill" id="btnToggleVoice" onclick="toggleGameVoice()" style="cursor:pointer; border-color:#c084fc; padding:3px 6px;" title="필살기/전투 음성(TTS) 켜기·끄기 · 길게 누르면 테스트"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" fill="rgba(192,132,252,0.25)"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></div>
-      <div class="ms-orb-pill" id="btnToggleSound" onclick="toggleGameSound()" style="cursor:pointer; border-color:#38bdf8; padding:3px 6px;" title="배경음/효과음 켜기·끄기"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#38bdf8"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
+      <div class="ms-orb-pill" id="btnToggleSound" onclick="toggleGameSound()" style="cursor:pointer; border-color:#38bdf8; padding:3px 6px;" title="배경음/효과음/보이스 켜기·끄기"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#38bdf8"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
       <div class="ms-orb-pill" onclick="toggleImmersiveFullscreen()" style="cursor:pointer; border-color:#fde047; padding:3px 6px;" title="전체화면 전환 (하단바 숨김)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
     </div>
   </div>
@@ -2116,8 +2138,6 @@
 (() => {
 
   // =========================================================================
-  
-  // =========================================================================
   // 0-D. MYTHIC VECTOR ICONS, STAR PIPS & CUSTOM CONFIRM HELPER
   // =========================================================================
   const ICO = {
@@ -2138,6 +2158,7 @@
     bolt:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="#facc15" stroke="#fef08a" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
     bomb:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="#fb7185" stroke="#fff" stroke-width="1.6"><circle cx="11" cy="13" r="7"/><path d="M16 8l3-3m-1-2l3 3"/></svg>`,
     nova:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="#fef08a" stroke="#fff" stroke-width="1.5"><polygon points="12 2 14.8 9.2 22 12 14.8 14.8 12 22 9.2 14.8 2 12 9.2 9.2 12 2"/></svg>`,
+    speaker:`<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.35"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
     elemFire: `<svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C9 6 6 9.5 6 14a6 6 0 0 0 12 0c0-3.5-2-6.5-4-9-1 2-2 3-2 3s1-3 0-6z"/></svg>`,
     elemIce:  `<svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
     elemLeaf: `<svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="#fff"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>`,
@@ -2175,95 +2196,121 @@
     setTimeout(() => banner.remove(), 1180);
   }
 
+  // =========================================================================
+  // 0-E. CHARACTER MP3 VOICE ENGINE + BGM DUCKING (VER 1.59)
+  // =========================================================================
+  const VOICED_HERO_IDS = new Set([
+    'uriel', 'zeus', 'athena', 'hades', 'poseidon',
+    'apollo', 'artemis', 'hermes', 'hephaestus', 'heracles', 'medusa'
+  ]);
 
-  // =========================================================================
-  // 0-E. CHARACTER VOICE / TTS ENGINE (VER 1.57)
-  // =========================================================================
   const GameVoice = (() => {
-    let enabled = false;
-    try { enabled = localStorage.getItem('mythic_voice_enabled') === '1'; } catch (e) {}
+    let activeAudio = null;
+    let activeBtnId = null;
 
-    function updateVoiceBtn() {
-      const btn = document.getElementById('btnToggleVoice');
-      if (!btn) return;
-      btn.style.borderColor = enabled ? '#e879f9' : '#64748b';
-      btn.style.background = enabled
-        ? 'linear-gradient(180deg, rgba(147,51,234,0.45), rgba(15,23,42,0.95))'
-        : 'linear-gradient(180deg, #1f2433, #0b0d14)';
-      btn.innerHTML = enabled
-        ? `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#f5d0fe" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" fill="#c084fc"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`
-        : `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><line x1="3" y1="3" x2="21" y2="21" stroke="#f87171" stroke-width="2"/></svg>`;
-    }
-
-    function pickKoreanVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      return voices.find(v => /ko/i.test(v.lang)) || null;
-    }
-
-    function speak(text, rate = 1.06, pitch = 1.05) {
-      if (!enabled || document.hidden) return false;
-      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-        return false;
-      }
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        const koVoice = pickKoreanVoice();
-        if (koVoice) utter.voice = koVoice;
-        utter.lang = 'ko-KR';
-        utter.rate = rate;
-        utter.pitch = pitch;
-        utter.volume = 0.95;
-        window.speechSynthesis.speak(utter);
-        return true;
-      } catch (e) {
-        return false;
+    function clearPlayingUi() {
+      if (activeBtnId) {
+        const el = document.getElementById(activeBtnId);
+        if (el) {
+          el.classList.remove('playing');
+          const lbl = el.querySelector('.voice-btn-lbl');
+          if (lbl) lbl.textContent = '보이스 듣기';
+        }
+        activeBtnId = null;
       }
     }
 
-    if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-      window.speechSynthesis.onvoiceschanged = () => { updateVoiceBtn(); };
+    function stop() {
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (e) {}
+        activeAudio = null;
+      }
+      clearPlayingUi();
+      if (typeof SFX !== 'undefined' && SFX.setBgmDuck) {
+        SFX.setBgmDuck(false);
+      }
+    }
+
+    function playFile(primaryPath, fallbackPath = null, btnDomId = null) {
+      if (document.hidden) return false;
+      if (typeof SFX !== 'undefined' && SFX.isMuted && SFX.isMuted()) {
+        toast('전체 사운드가 음소거 상태입니다.');
+        return false;
+      }
+
+      stop();
+
+      const audio = new Audio(primaryPath);
+      audio.volume = 1.0;
+      activeAudio = audio;
+      activeBtnId = btnDomId;
+
+      if (btnDomId) {
+        const btn = document.getElementById(btnDomId);
+        if (btn) {
+          btn.classList.add('playing');
+          const lbl = btn.querySelector('.voice-btn-lbl');
+          if (lbl) lbl.textContent = '재생 중...';
+        }
+      }
+
+      if (typeof SFX !== 'undefined' && SFX.setBgmDuck) {
+        SFX.setBgmDuck(true);
+      }
+
+      const onFinish = () => {
+        if (activeAudio === audio) {
+          activeAudio = null;
+          clearPlayingUi();
+          if (typeof SFX !== 'undefined' && SFX.setBgmDuck) {
+            SFX.setBgmDuck(false);
+          }
+        }
+      };
+
+      audio.addEventListener('ended', onFinish, { once: true });
+      audio.addEventListener('error', () => {
+        if (fallbackPath && audio.src.indexOf(fallbackPath) === -1) {
+          audio.src = fallbackPath;
+          audio.play().catch(onFinish);
+        } else {
+          onFinish();
+          if (btnDomId) {
+            toast(`보이스 파일을 찾을 수 없습니다 (${primaryPath})`);
+          }
+        }
+      }, { once: true });
+
+      audio.play().catch(() => {
+        if (fallbackPath) {
+          audio.src = fallbackPath;
+          audio.play().catch(onFinish);
+        } else {
+          onFinish();
+        }
+      });
+
+      return true;
     }
 
     return {
-      init() { updateVoiceBtn(); },
-      isEnabled() { return enabled; },
-      toggle() {
-        enabled = !enabled;
-        try { localStorage.setItem('mythic_voice_enabled', enabled ? '1' : '0'); } catch (e) {}
-        updateVoiceBtn();
-        if (enabled) {
-          const ok = speak('음성 보이스가 활성화되었습니다!', 1.08, 1.08);
-          toast(ok ? '캐릭터 음성(TTS) ON' : '음성 ON (기기 TTS 미지원 시 무음 처리)');
-        } else {
-          if ('speechSynthesis' in window) {
-            try { window.speechSynthesis.cancel(); } catch (_) {}
-          }
-          toast('캐릭터 음성 OFF');
-        }
+      stop,
+      playUlt(heroId) {
+        if (!VOICED_HERO_IDS.has(heroId)) return false;
+        return playFile(`Audio/voice_${heroId}.mp3`, null, null);
       },
-      sayUlt(heroName) {
-        if (!enabled) return;
-        const shortName = (heroName || '').split(' ').pop() || '영웅';
-        const lines = [
-          `${shortName}, 지금이다!`,
-          `받아라, ${shortName}의 일격!`,
-          `${shortName}, 한계를 돌파한다!`,
-          `끝을 내주마!`
-        ];
-        const pick = lines[Math.floor(Math.random() * lines.length)];
-        speak(pick, 1.10, 1.08);
-      },
-      sayOutcome(isVictory) {
-        if (!enabled) return;
-        speak(isVictory ? '승리했습니다!' : '전투에서 패배했습니다.', 1.02, isVictory ? 1.1 : 0.92);
+      playLobby(heroId, btnDomId = null) {
+        if (!VOICED_HERO_IDS.has(heroId)) return false;
+        return playFile(`Audio/voice_${heroId}_lobby.mp3`, `Audio/voice_${heroId}.mp3`, btnDomId);
       }
     };
   })();
 
-  window.toggleGameVoice = function() {
-    GameVoice.toggle();
+  window.playLobbyCharacterVoice = function(heroId, btnDomId) {
+    GameVoice.playLobby(heroId, btnDomId);
   };
 
   // =========================================================================
@@ -2300,7 +2347,6 @@
         startBtn.onclick = (e) => {
           if (e) e.stopPropagation();
           try { SFX.unlock(); } catch (_) {}
-          
           try { SFX.setBgm('lobby'); } catch (_) {}
           if (splashEl) {
             splashEl.classList.add('fade-out');
@@ -2310,12 +2356,11 @@
       }
     }
 
-    // Hard guarantee: no matter what happens in network/cache/audio, reveal TOUCH TO START within 1.2s
     const backupGate = setTimeout(() => openStartGate('즉시 시작할 수 있습니다.'), 1200);
 
     try {
       try { SFX.setBgm('title'); } catch (_) {}
-      setUi(45, '리소스 무결성 확인 중...', '필수 리소스를 점검하고 있습니다...');
+      setUi(45, '리소스 무결성 확인 중...', '필수 리소스 및 캐릭터 보이스 점검 중...');
       await sleep(220);
       setUi(82, '최신 데이터 동기화 중...', '패치 및 사운드 에셋 확인 완료...');
       await sleep(220);
@@ -2326,13 +2371,12 @@
   }
 
   // =========================================================================
-  // 0-B. HARDWARE BACK BUTTON INTERCEPTOR (CHROME USER-ACTIVATION + NAVIGATION API)
+  // 0-B. HARDWARE BACK BUTTON INTERCEPTOR
   // =========================================================================
   let navGuardDepth = 0;
 
   function pushNavGuardState(force = false) {
     try {
-      // Chrome/Android TWA ignores pushState entries without user activation unless pushed during/after tap
       if (force || navGuardDepth < 2) {
         window.history.pushState({ mythicGuard: true, step: Date.now() }, '', '#mythic');
         navGuardDepth++;
@@ -2340,7 +2384,6 @@
     } catch (e) {}
   }
 
-  // Initial state + re-arm on every user touch/gesture so Chrome's History Manipulation Intervention never skips it
   pushNavGuardState(true);
   ['pointerdown', 'touchstart', 'click'].forEach(evtName => {
     window.addEventListener(evtName, () => {
@@ -2351,11 +2394,9 @@
   });
 
   function handleInAppBackNavigation() {
-    // 0. If Title Splash is open -> ignore Back button
     const splashEl = document.getElementById('titleSplashScreen');
     if (splashEl && !splashEl.classList.contains('hidden')) return;
 
-    // 1. Check if any modal or detail sheet is open -> close it
     const openModals = ['detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
     for (const mid of openModals) {
       const mEl = document.getElementById(mid);
@@ -2367,7 +2408,6 @@
       }
     }
 
-    // 2. If battle end modal is open -> finish battle to home
     const endEl = document.getElementById('endModal');
     if (endEl && !endEl.classList.contains('hidden')) {
       finishBattleToHome();
@@ -2375,7 +2415,6 @@
       return;
     }
 
-    // 3. If currently in Battle -> ask to surrender/retreat
     if (inBattle) {
       showMythicConfirm('전투 포기 확인', '전투를 포기하고 로비로 돌아가시겠습니까? (패배 처리됩니다)', () => {
         if (isMulti && conn && conn.open) conn.send({ type: 'surrender' });
@@ -2384,7 +2423,6 @@
       return;
     }
 
-    // 4. If in a sub-screen (Campaign, Advent, Roster, Shop) -> go back to Home Lobby
     const subScreens = ['campaignScreen', 'adventScreen', 'rosterScreen', 'shopScreen'];
     for (const sid of subScreens) {
       const sEl = document.getElementById(sid);
@@ -2395,7 +2433,6 @@
       }
     }
 
-    // 5. Already on Home Lobby -> stay in app & notify user
     toast('메인 로비입니다. 앱을 닫으려면 홈 버튼이나 최근 앱에서 종료해 주세요.');
   }
 
@@ -2405,7 +2442,6 @@
     handleInAppBackNavigation();
   });
 
-  // Modern Chromium Navigation API backup intercept (supported in Android Chrome 102+ / TWA)
   if (window.navigation && typeof window.navigation.addEventListener === 'function') {
     window.navigation.addEventListener('navigate', (event) => {
       if (event.navigationType === 'traverse' && event.canIntercept) {
@@ -2418,7 +2454,6 @@
     });
   }
 
-  // Extra browser/WebView unload guard while playing
   window.addEventListener('beforeunload', (e) => {
     if (inBattle) {
       e.preventDefault();
@@ -2427,14 +2462,15 @@
   });
 
   // =========================================================================
-  // 0-A. HYBRID AUDIO ENGINE (HTML5 AUDIO + GUARANTEED WEBAUDIO BGM FALLBACK)
+  // 0-A. HYBRID AUDIO ENGINE (HTML5 AUDIO + WEBAUDIO SFX + BGM DUCKING)
   // =========================================================================
   const SFX = (() => {
     let ctx = null;
     let muted = false;
+    let bgmDucked = false;
     try { muted = localStorage.getItem('mythic_sound_muted') === '1'; } catch (e) {}
 
-    let currentBgmMode = 'none'; // 'title' | 'lobby' | 'battle' | 'none'
+    let currentBgmMode = 'none';
     let activeBgmEl = null;
 
     const bgmUrls = {
@@ -2449,6 +2485,13 @@
     };
     const bgmLoadState = { title: 'loading', lobby: 'loading', battle: 'loading' };
     const bgmErrorReason = { title: '', lobby: '', battle: '' };
+
+    function applyBgmVolume() {
+      const targetVol = bgmDucked ? 0.16 : 0.65;
+      Object.values(bgmTracks).forEach(a => {
+        try { a.volume = targetVol; } catch (e) {}
+      });
+    }
 
     Object.entries(bgmUrls).forEach(([mode, url]) => {
       const a = bgmTracks[mode];
@@ -2474,14 +2517,11 @@
           bgmLoadState[mode] = 'direct';
           a.addEventListener('error', () => {
             bgmLoadState[mode] = 'missing';
-            if (currentBgmMode === mode) {
-              toast(`Audio/bgm_${mode}.mp3 파일을 찾을 수 없습니다 (${bgmErrorReason[mode]})`);
-            }
           }, { once: true });
         });
     });
 
-        const sfxPaths = {
+    const sfxPaths = {
       click:     'Audio/sfx_click.wav',
       swap:      'Audio/sfx_swap.wav',
       match:     'Audio/sfx_match.wav',
@@ -2606,6 +2646,7 @@
       const filter = c.createBiquadFilter();
       filter.type = 'bandpass';
       filter.frequency.setValueAtTime(filterFreq, now);
+      filter.Q.setValueAtTime(3.2, now);
       const gain = c.createGain();
       gain.gain.setValueAtTime(vol, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
@@ -2622,6 +2663,7 @@
     function tryPlayActiveBgm() {
       if (muted || document.hidden || currentBgmMode === 'none' || !activeBgmEl) return;
       if (!activeBgmEl.src) return;
+      applyBgmVolume();
       if (!activeBgmEl.paused || bgmPlayLock) return;
       bgmPlayLock = true;
       const p = activeBgmEl.play();
@@ -2638,7 +2680,6 @@
     }
 
     function setBgm(mode) {
-      // Never restart if the requested track is already selected and playing (or about to play)
       if (currentBgmMode === mode && activeBgmEl === bgmTracks[mode]) {
         if (activeBgmEl.paused) tryPlayActiveBgm();
         return;
@@ -2658,11 +2699,17 @@
 
       if (mode === 'none' || !bgmTracks[mode]) return;
       activeBgmEl = bgmTracks[mode];
+      applyBgmVolume();
       try { activeBgmEl.currentTime = 0; } catch (e) {}
       tryPlayActiveBgm();
     }
 
     return {
+      isMuted() { return muted; },
+      setBgmDuck(ducked) {
+        bgmDucked = !!ducked;
+        applyBgmVolume();
+      },
       unlock() {
         ensureCtx();
         updateMuteIcon();
@@ -2681,16 +2728,13 @@
         updateMuteIcon();
         if (muted) {
           if (activeBgmEl) activeBgmEl.pause();
+          if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
           toast('사운드 OFF');
         } else {
           ensureCtx();
           tryPlayActiveBgm();
           this.click();
-          if (currentBgmMode !== 'none' && bgmLoadState[currentBgmMode] === 'missing') {
-            toast(`Audio/bgm_${currentBgmMode}.mp3 없음 (${bgmErrorReason[currentBgmMode]})`);
-          } else {
-            toast('사운드 ON');
-          }
+          toast('사운드 ON');
         }
       },
       setBgm,
@@ -2698,6 +2742,7 @@
         if (activeBgmEl && !activeBgmEl.paused) {
           activeBgmEl.pause();
         }
+        if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
         if (ctx && ctx.state === 'running') {
           ctx.suspend().catch(() => {});
         }
@@ -2758,28 +2803,35 @@
         }
       },
       ult() {
-        if (!playClip('ult', 0.92, 1.0)) {
+        if (!playClip('ult', 0.85, 1.0)) {
           [261.63, 392.00, 523.25, 659.25].forEach((f, idx) => {
-            playTone(f, 'triangle', 0.32, 0.10, idx * 0.07);
+            playTone(f, 'triangle', 0.32, 0.09, idx * 0.07);
           });
         }
       },
+      medusaSnakePetrify() {
+        // Serpentine hiss + crystalline stone petrification SFX layered with Medusa's voice
+        playNoise(0.42, 0.16, 0.04, 3400);
+        playNoise(0.32, 0.13, 0.26, 4200);
+        playClip('ice_break', 0.78, 0.78);
+        playTone(1320, 'sine', 0.25, 0.09, 0.18, 420);
+      },
       ultElement(elem) {
         if (elem === 'fire') {
-          playClip('bomb', 0.92, 0.88);
-          [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 'triangle', 0.34, 0.10, 0.06 * i));
+          playClip('bomb', 0.85, 0.88);
+          [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 'triangle', 0.34, 0.09, 0.06 * i));
         } else if (elem === 'ice') {
-          playClip('ice_break', 0.85, 0.85);
-          [880, 1174.66, 1567.98].forEach((f, i) => playTone(f, 'sine', 0.28, 0.10, 0.08 + i * 0.06));
+          playClip('ice_break', 0.82, 0.85);
+          [880, 1174.66, 1567.98].forEach((f, i) => playTone(f, 'sine', 0.28, 0.09, 0.08 + i * 0.06));
         } else if (elem === 'bolt') {
-          playClip('crit', 0.95, 1.18);
-          playClip('ult', 0.72, 1.12);
+          playClip('crit', 0.88, 1.18);
+          playClip('ult', 0.68, 1.12);
         } else if (elem === 'leaf') {
-          playClip('match', 0.86, 1.15);
-          [587.33, 880, 1174.66].forEach((f, i) => playTone(f, 'triangle', 0.24, 0.10, i * 0.06));
+          playClip('match', 0.82, 1.15);
+          [587.33, 880, 1174.66].forEach((f, i) => playTone(f, 'triangle', 0.24, 0.09, i * 0.06));
         } else {
-          playClip('bomb', 0.92, 0.75);
-          playTone(164.81, 'sine', 0.45, 0.12, 0.05, 55);
+          playClip('bomb', 0.85, 0.75);
+          playTone(164.81, 'sine', 0.45, 0.10, 0.05, 55);
         }
       },
       dice() {
@@ -2855,7 +2907,6 @@
     SFX.toggleMute();
   };
 
-  // Suspend WebAudio immediately when app/browser tab goes to background or closes
   function handleAppVisibilityAudio() {
     if (document.hidden) {
       SFX.suspendForBackground && SFX.suspendForBackground();
@@ -3560,8 +3611,8 @@
     const info = document.getElementById('stamModalInfo');
     info.innerHTML = `
       현재 보유 스태미나: <b style="color:#4ade80; font-size:0.95rem;">${ICO.stam} ${save.stamina} / ${maxStam}</b><br/>
-      • 3분마다 자동으로 1씩 회복됩니다.<br/>
-      • <b>계정 LV UP</b> 시 최대치까지 즉시 가득 충전됩니다!
+      · 3분마다 자동으로 1씩 회복됩니다.<br/>
+      · <b>계정 LV UP</b> 시 최대치까지 즉시 가득 충전됩니다!
     `;
     document.getElementById('staminaModal').classList.remove('hidden');
   };
@@ -3606,12 +3657,10 @@
   const SHARDS_PER_STAR = 1;
 
   function getNextRarity(curRar) {
-    // Only SSR can transcend into USR! (Base USR heroes are currently unreleased)
     if (curRar === 'SSR') return 'USR';
     return null;
   }
 
-  // Filled stars ('') = awakened count (starts at 0), Empty stars ('') = remaining up to rarity's star count (1~5)
   function formatStarBar(filledStars, totalStars) {
     const t = Math.max(1, Math.min(5, totalStars));
     const f = Math.max(0, Math.min(t, filledStars));
@@ -3626,7 +3675,6 @@
     const effRarity = (st && st.rarity) ? st.rarity : base.rarity;
     const isTranscended = !!(st && st.transcended);
     const maxStars = RARITY_BASE_STARS[effRarity] || 1;
-    // `awakenLv` tracks colored/filled stars (0 up to maxStars). Migrate legacy `stars` cleanly.
     let filledStars = 0;
     if (st) {
       if (typeof st.awakenLv === 'number') {
@@ -3691,12 +3739,10 @@
       }
     }
 
-    // Apply main hero's Transcendence Special Ability if transcended
     if (main.transcended && main.transcendMod) {
       applyMod(main.transcendMod);
     }
 
-    // Apply Sub 1 & Sub 2 passive abilities
     [sub1, sub2].forEach(s => applyMod(s.subMod));
 
     const totalHp = Math.round(rawHp * (1 + links.hpMult));
@@ -3704,9 +3750,8 @@
     return { main, sub1, sub2, totalHp, totalAtk, links };
   }
 
-
   // =========================================================================
-  // 5-B. DAILY & ACHIEVEMENT MISSIONS (SUMMON STONE & TICKET GENERATOR)
+  // 5-B. DAILY & ACHIEVEMENT MISSIONS
   // =========================================================================
   function getMissionList() {
     checkDailyReset();
@@ -3922,6 +3967,7 @@
   }
 
   window.openSubScreen = function(id) {
+    if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
     ['homeScreen', 'campaignScreen', 'adventScreen', 'rosterScreen', 'shopScreen', 'battleScreen'].forEach(s => {
       document.getElementById(s).classList.toggle('hidden', s !== id);
     });
@@ -3941,6 +3987,7 @@
   };
   window.goHome = () => openSubScreen('homeScreen');
   window.closeModals = () => {
+    if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
     document.getElementById('multiModal').classList.add('hidden');
     document.getElementById('detailModal').classList.add('hidden');
     document.getElementById('staminaModal').classList.add('hidden');
@@ -3975,7 +4022,6 @@
     grid.className = `map-canvas-wrap map-theme-${selectedChapter}`;
     const stList = ALL_STAGES.filter(s => s.chIdx === selectedChapter);
 
-    // Winding S-curve horizontal positions (%) + Illustrated World Map Trail & Scenery SVG
     const xOffsets = [14, 46, 70, 44, 16, 44, 68, 46, 18, 44];
     const chPalette = [
       { bg1: '#14532d', bg2: '#052e16', road: '#d6b88d', deco: '' },
@@ -3985,7 +4031,6 @@
       { bg1: '#a16207', bg2: '#422006', road: '#fde047', deco: '' }
     ][selectedChapter] || { bg1: '#14532d', bg2: '#052e16', road: '#d6b88d', deco: '' };
 
-    // Build SVG winding road connecting all 10 nodes + scenic landmarks
     const pts = stList.map((_, idx) => {
       const cx = xOffsets[idx % xOffsets.length] + 13;
       const cy = 5 + idx * 9.8;
@@ -4228,6 +4273,7 @@
   }
 
   window.openHeroDetail = function(id) {
+    if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
     if (save.owned[id] && save.owned[id].isNew) {
       save.owned[id].isNew = false;
       persist();
@@ -4254,6 +4300,14 @@
       ? `<span style="background:#be185d; color:#fff; font-size:0.60rem; padding:1px 6px; border-radius:4px; margin-left:6px;">2프레임 컷인</span>`
       : (h.cutinFrames === 1 ? `<span style="background:#b45309; color:#fef08a; font-size:0.60rem; padding:1px 6px; border-radius:4px; margin-left:6px;">전용 컷인</span>` : '');
 
+    // Character Voice Button for SR+ heroes (11 voiced heroes)
+    const hasVoice = VOICED_HERO_IDS.has(id);
+    const voiceBtnHtml = hasVoice
+      ? `<button id="btnHeroLobbyVoice_${id}" class="ms-voice-btn" onclick="playLobbyCharacterVoice('${id}', 'btnHeroLobbyVoice_${id}')">
+          ${ICO.speaker} <span class="voice-btn-lbl">보이스 듣기</span>
+         </button>`
+      : '';
+
     const modal = document.getElementById('detailModal');
     modal.innerHTML = `
       <div class="ms-sheet-header">
@@ -4270,6 +4324,7 @@
       <div class="ms-sheet-stage">
         <div class="temple-stage-bg"></div>
         <div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
+        <div style="position:absolute; top:10px; right:12px; z-index:8;">${voiceBtnHtml}</div>
         <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false)}</div>
         <div style="position:absolute; bottom:8px; left:12px; z-index:6; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.65); padding:3px 8px; border-radius:99px;">
           <span style="background:${em.bg}; border:1.5px solid #fff; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:0.74rem;">${em.icon}</span>
@@ -4975,7 +5030,6 @@
     const build = getSquadBuild();
     const tier = getTierByRp(save.arenaRp);
 
-    // Try picking a real player's snapshot from Firebase leaderboard within ±280 RP
     let chosenCloudRival = null;
     if (fbDb) {
       try {
@@ -5009,7 +5063,6 @@
       return;
     }
 
-    // Fallback scaled rival if no other cloud players exist yet
     let pool = HEROES.filter(h => h.rarity === 'SR' || h.rarity === 'R');
     if (tier.id === 'gold' || tier.id === 'diamond' || tier.id === 'olympus') {
       pool = HEROES.filter(h => h.rarity === 'SSR' || h.rarity === 'SR');
@@ -5164,7 +5217,6 @@
     const cell = grid[r][c];
     if (!cell) return;
 
-    // Frozen tile breaks immediately on touch/drag attempt
     if (cell.frozen) {
       cell.frozen = false;
       sel = null;
@@ -5178,7 +5230,7 @@
     const gridEl = document.getElementById('puzzleGrid');
     const gridRect = gridEl.getBoundingClientRect();
     const rect = node.getBoundingClientRect();
-    const cellStep = rect.width + 5; // tile width + 5px grid gap
+    const cellStep = rect.width + 5;
     node.classList.add('dragging');
     node.style.transform = 'translate3d(0px, 0px, 0) scale(1.16)';
 
@@ -5210,7 +5262,6 @@
     const dist = Math.hypot(rawDx, rawDy);
     if (dist > 6) dragState.moved = true;
 
-    // Clamp visual preview strictly to 1 adjacent cell along the primary cardinal axis (up/down/left/right)
     const maxStep = dragState.cellStep;
     let visualDx = 0;
     let visualDy = 0;
@@ -5234,7 +5285,6 @@
 
     dragState.node.style.transform = `translate3d(${visualDx.toFixed(1)}px, ${visualDy.toFixed(1)}px, 0) scale(1.16)`;
 
-    // Update hover highlight on the currently aimed neighbor tile (or clear it if dragged back to origin!)
     const validTarget = (tr !== dragState.r || tc !== dragState.c);
     if (!validTarget || tr !== dragState.targetR || tc !== dragState.targetC) {
       if (dragState.hoverNode) {
@@ -5267,14 +5317,12 @@
 
     if (!inBattle || !isMyTurn || resolving) return;
 
-    // ONLY execute swap when finger is physically lifted (`pointerup` / `touchend`)!
     if (targetR !== -1 && targetC !== -1) {
       sel = null;
       executeSwap(r, c, targetR, targetC);
       return;
     }
 
-    // Tap-to-swap fallback if user tapped without dragging
     if (!moved) {
       if (!sel) {
         sel = { r, c };
@@ -5306,8 +5354,6 @@
 
   document.addEventListener('pointerup', finishTileDrag);
   document.addEventListener('pointercancel', (ev) => {
-    // On mobile Chrome, touchmove outside element can fire pointercancel if pointer isn't released;
-    // commit swap if a valid target was hovered, otherwise cleanly reset
     finishTileDrag(ev);
   });
 
@@ -5324,9 +5370,7 @@
     dragState = null;
   }
 
-
   function hasPossibleMove() {
-    // Check every adjacent swap (right and down) to see if at least one valid match or Nova swap exists
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const a = grid[r][c];
@@ -5342,7 +5386,6 @@
           if (b.special === 'nova') return true;
           if (a.type === b.type) continue;
 
-          // Temporarily swap and test match
           grid[r][c] = b;
           grid[nr][nc] = a;
           const found = detectMatches().matched.size > 0;
@@ -5359,7 +5402,6 @@
     let tries = 0;
     while (!hasPossibleMove() && tries < 25) {
       tries++;
-      // Collect all existing tiles (preserving specials & frozen states) and Fisher-Yates shuffle
       const pool = [];
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
@@ -5378,7 +5420,6 @@
           grid[r][c] = tile;
         }
       }
-      // Avoid accidental pre-matched triples after shuffle
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           while (
@@ -5711,7 +5752,6 @@
     document.getElementById('boardLockMask').textContent = `퍼즐 종료! 누적 공격력 ${finalDmg.toLocaleString()} 집중 중...`;
     document.getElementById('boardLockMask').classList.remove('hidden');
 
-    // Pause so player's eyes shift smoothly from puzzle board to top battle arena
     await sleep(1850);
     if (!inBattle) return;
 
@@ -5791,6 +5831,8 @@
     if (!inBattle) return;
 
     if (isUlt && enemy.hero) {
+      GameVoice.playUlt(enemy.hero.id);
+      if (enemy.hero.id === 'medusa') SFX.medusaSnakePetrify();
       await playElementalUltVfx(enemy.hero.elem || 'dark', false);
     }
     await animateStrike(false, dmg, isUlt ? `${ultName} -${dmg}` : `-${dmg}`, isUlt);
@@ -6097,12 +6139,15 @@
     updateTurnHUD();
 
     SFX.ult();
-    GameVoice.sayUlt(h.name);
+    GameVoice.playUlt(h.id);
+    if (h.id === 'medusa') {
+      SFX.medusaSnakePetrify();
+    }
+
     const cutin = document.getElementById('ultCutin');
     const stripBox = document.getElementById('cutinStripBox');
     const bannerContent = document.getElementById('cutinBannerContent');
 
-    // Apply elemental theme class to the horizontal skill cut-in strip
     stripBox.classList.remove('cutin-elem-fire', 'cutin-elem-ice', 'cutin-elem-bolt', 'cutin-elem-leaf', 'cutin-elem-dark');
     stripBox.classList.add(`cutin-elem-${h.elem || 'fire'}`);
 
@@ -6133,24 +6178,20 @@
 
     cutin.classList.add('hidden');
 
-    // Play full-screen elemental Strike Shot VFX matched to the character's attribute!
     const spec = HERO_ULT_SPEC[h.id] || { mult: (h.rarity === 'SSR' || h.rarity === 'USR' ? 2.85 : 2.35), freezeSend: 2 };
     await playElementalUltVfx(h.elem || 'fire', true);
 
-    // Execute character-specific puzzle board blast if applicable (Zeus cross, Hephaestus row, Artemis meteor 5)
     let blastCount = 0;
     if (spec.blastMode) {
       blastCount = await triggerUltBoardBlast(spec.blastMode);
     }
 
-    // Calculate total Strike Shot damage (+ bonus from blasted tiles & USR transcendence)
     const trBonus = h.transcended ? 1.12 : 1.0;
     const blastBonusDmg = blastCount > 0 ? Math.round(ally.atk * 0.08 * blastCount) : 0;
     const ultBonus = Math.round(ally.atk * spec.mult * trBonus) + blastBonusDmg;
 
     await animateStrike(true, ultBonus, `${h.ult} -${ultBonus.toLocaleString()}`, true, h.elem);
 
-    // Purify frozen tiles on board
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       if (grid[r][c]) grid[r][c].frozen = false;
     }
@@ -6159,13 +6200,11 @@
     enemy.hp = Math.max(0, enemy.hp - ultBonus);
     turnFreezeSend = Math.max(turnFreezeSend, spec.freezeSend || 2);
 
-    // Character-specific heal (Athena 28%, Apollo 16%, default 15% sustain)
     const healRatio = spec.healPct || 0.15;
     const healAmt = Math.round(ally.maxHp * healRatio);
     ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
     spawnHealFloat(healAmt);
 
-    // Character-specific gauge refund (Hermes +20%, Centaur +15%)
     if (spec.refundUlt) {
       ally.ult = Math.min(100, ally.ult + spec.refundUlt);
     }
@@ -6393,7 +6432,7 @@
     }
     const crestEl = document.getElementById('endCrestImg');
     if (crestEl) crestEl.classList.toggle('hidden', !victory);
-    if (victory) { save.dailyBattleWins = (save.dailyBattleWins || 0) + 1; persist(); SFX.victory(); GameVoice.sayOutcome(true); } else { SFX.defeat(); GameVoice.sayOutcome(false); }
+    if (victory) { save.dailyBattleWins = (save.dailyBattleWins || 0) + 1; persist(); SFX.victory(); } else { SFX.defeat(); }
     document.getElementById('endModal').classList.remove('hidden');
   }
 
@@ -6419,7 +6458,6 @@
       SFX.unlock();
     }, { passive: true });
   });
-  // Removed noisy 'ppok-ppok' generic click sound on every tap per user feedback
 
   document.addEventListener('pointerdown', function lockMobileView() {
     const el = document.documentElement;
@@ -6444,7 +6482,6 @@
 
   try { syncStaminaRegen(); } catch (_) {}
   try { persist(false); } catch (_) {}
-  try { GameVoice.init(); } catch (_) {}
   try { renderHomeLobby(); } catch (_) {}
   runTitleResourcePatcher();
 })();
