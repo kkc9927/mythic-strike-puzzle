@@ -664,22 +664,90 @@
     box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
   }
   .gacha-full-card {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(170deg, #1e2538, #0e111a);
-    border: 2px solid #475569; border-radius: 14px;
+    border: 2px solid #64748b; border-radius: 14px;
     padding: 8px 6px; text-align: center; cursor: pointer;
     width: 100%; height: 100%; box-sizing: border-box;
     display: flex; flex-direction: column; justify-content: space-between;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.8);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.85);
+  }
+  /* Elemental Illustrated Backdrop Scenes behind Gacha Card Characters */
+  .gacha-card-art-bg {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-size: cover; background-position: center;
+  }
+  .gacha-card-art-bg.bg-fire {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(254, 240, 138, 0.38) 0%, rgba(239, 68, 68, 0.45) 45%, rgba(69, 10, 10, 0.85) 100%),
+      url('images/map_ch4.png?v=38') center/cover no-repeat;
+  }
+  .gacha-card-art-bg.bg-ice {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(224, 242, 254, 0.42) 0%, rgba(14, 165, 233, 0.45) 45%, rgba(8, 47, 73, 0.88) 100%),
+      url('images/map_ch2.png?v=38') center/cover no-repeat;
+  }
+  .gacha-card-art-bg.bg-leaf {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(220, 252, 231, 0.38) 0%, rgba(22, 163, 74, 0.45) 45%, rgba(5, 46, 22, 0.88) 100%),
+      url('images/map_ch1.png?v=38') center/cover no-repeat;
+  }
+  .gacha-card-art-bg.bg-bolt {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(254, 249, 195, 0.46) 0%, rgba(234, 179, 8, 0.42) 45%, rgba(30, 27, 75, 0.88) 100%),
+      url('images/map_ch5.png?v=38') center/cover no-repeat;
+  }
+  .gacha-card-art-bg.bg-dark {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(226, 232, 240, 0.25) 0%, rgba(71, 85, 105, 0.42) 45%, rgba(9, 11, 16, 0.92) 100%),
+      url('images/map_ch3.png?v=38') center/cover no-repeat;
+  }
+  /* Rotating Divine Sunburst Rays & Magic Pedestal Ring inside Gacha Card */
+  .gacha-card-godrays {
+    position: absolute; inset: -35%; pointer-events: none; z-index: 1;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.14) 0deg 10deg, transparent 10deg 22deg);
+    animation: spinOrb 16s linear infinite;
+  }
+  .card-SR .gacha-card-godrays {
+    background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.24) 0deg 10deg, transparent 10deg 20deg);
+    animation-duration: 11s;
+  }
+  .card-SSR .gacha-card-godrays {
+    background: repeating-conic-gradient(from 0deg, rgba(254, 240, 138, 0.34) 0deg 8deg, rgba(244, 114, 182, 0.22) 8deg 14deg, transparent 14deg 22deg);
+    animation-duration: 7.5s;
+  }
+  .gacha-card-rune-halo {
+    position: absolute; top: 46%; left: 50%;
+    width: 148px; height: 148px; margin-left: -74px; margin-top: -74px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.18);
+    pointer-events: none; z-index: 1;
+    animation: spinOrbRev 14s linear infinite;
+  }
+  .card-SR .gacha-card-rune-halo {
+    border-color: rgba(253, 224, 71, 0.72);
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), inset 0 0 22px rgba(253, 224, 71, 0.32);
+  }
+  .card-SSR .gacha-card-rune-halo {
+    width: 168px; height: 168px; margin-left: -84px; margin-top: -84px;
+    border: 2px dashed #ffffff;
+    box-shadow: 0 0 30px rgba(244, 114, 182, 0.85), inset 0 0 26px rgba(253, 224, 71, 0.55);
+  }
+  .gacha-card-pedestal {
+    position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%);
+    width: 150px; height: 28px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(253, 224, 71, 0.48) 0%, rgba(250, 204, 21, 0.12) 60%, transparent 80%);
+    pointer-events: none; z-index: 1;
   }
   .gacha-full-card.card-SR {
     border: 2.5px solid #facc15;
-    background: linear-gradient(165deg, #422006, #1e1b18 60%, #0e111a 100%);
-    box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.65);
   }
   .gacha-full-card.card-SSR {
     border: 3px solid #fff;
-    background: linear-gradient(145deg, #581c87, #be185d 45%, #1e3a8a 100%);
-    box-shadow: 0 0 26px rgba(244, 114, 182, 0.85), 0 0 40px rgba(250, 204, 21, 0.65);
+    box-shadow: 0 0 30px rgba(244, 114, 182, 0.9), 0 0 46px rgba(250, 204, 21, 0.7);
   }
   @keyframes cardFlipIn {
     0% { transform: scale(0.65) rotateY(85deg); opacity: 0; }
@@ -828,11 +896,11 @@
   /* ================= BATTLE SCREEN ================= */
   #battleScreen { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
   .arena-top {
-    height: 36dvh; min-height: 215px; max-height: 265px;
+    height: 39dvh; min-height: 235px; max-height: 295px;
     background: radial-gradient(ellipse at 50% 85%, #3d3528 0%, #1a1815 65%, #090a0f 100%);
     border-bottom: 2.5px solid #eab308; position: relative;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 8px 10px;
+    padding: 7px 10px 6px 10px;
   }
   .arena-top.screen-shake { animation: arenaShake 0.35s ease-in-out; }
   @keyframes arenaShake {
@@ -3001,11 +3069,12 @@
     transform: rotateY(180deg);
   }
   .gacha-mini-card {
+    position: relative;
     width: 100%;
     height: 100%;
     border-radius: 10px;
     background: linear-gradient(170deg, #1e2538, #0e111a);
-    border: 1.5px solid #475569;
+    border: 1.5px solid #64748b;
     padding: 4px 2px;
     display: flex;
     flex-direction: column;
@@ -3046,7 +3115,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">DIMENSION CROSSOVER PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.81 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.82 · 차원 신화 & 몬스터 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -6768,17 +6837,21 @@
           </div>
           <div class="gacha-face-front">
             <div class="gacha-full-card ${tierCls}" style="padding:12px 10px;">
+              <div class="gacha-card-art-bg bg-${h.elem || 'fire'}"></div>
+              <div class="gacha-card-godrays"></div>
+              <div class="gacha-card-rune-halo"></div>
+              <div class="gacha-card-pedestal"></div>
               ${newBadge}
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="background:${em.bg}; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center;">${em.icon}</span>
-                <span style="font-size:0.86rem; color:${h.rarity === 'SSR' ? '#f9a8d4' : '#fde047'}; font-weight:900;">${h.rarity}</span>
+              <div style="position:relative; z-index:3; display:flex; justify-content:space-between; align-items:center;">
+                <span style="background:${em.bg}; border:1.5px solid #fff; border-radius:50%; width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 2px 6px #000;">${em.icon}</span>
+                <span style="font-size:0.88rem; color:${h.rarity === 'SSR' ? '#f9a8d4' : '#fde047'}; font-weight:900; text-shadow:0 2px 5px #000;">${h.rarity}</span>
               </div>
-              <div style="display:flex; justify-content:center; align-items:center; flex:1;">
-                ${renderCharacterArtSVG(h, 168, false)}
+              <div style="position:relative; z-index:3; display:flex; justify-content:center; align-items:center; flex:1;">
+                ${renderCharacterArtSVG(h, 178, false)}
               </div>
-              <div>
-                <div style="font-size:0.95rem; font-weight:900; color:#fff;">${h.name}</div>
-                <div style="font-size:0.70rem; color:${isNew ? '#4ade80' : '#bae6fd'}; font-weight:800; margin-top:4px; line-height:1.3;">
+              <div style="position:relative; z-index:3; background:rgba(9,11,16,0.78); border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:5px 6px; backdrop-filter:blur(2px);">
+                <div style="font-size:0.94rem; font-weight:900; color:#fff; text-shadow:0 1px 4px #000;">${h.name}</div>
+                <div style="font-size:0.68rem; color:${isNew ? '#4ade80' : '#bae6fd'}; font-weight:800; margin-top:2px; line-height:1.3;">
                   ${statusText}
                 </div>
               </div>
@@ -6920,15 +6993,17 @@
             </div>
             <div class="gacha-face-front" style="border-radius:10px;">
               <div class="gacha-mini-card ${tierCls}">
+                <div class="gacha-card-art-bg bg-${h.elem || 'fire'}"></div>
+                <div class="gacha-card-godrays"></div>
                 ${newBadge}
-                <div style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:0 2px;">
-                  <span style="background:${em.bg}; border-radius:50%; width:13px; height:13px; display:inline-flex; align-items:center; justify-content:center; transform:scale(0.75);">${em.icon}</span>
-                  <span style="font-size:0.56rem; font-weight:900; color:${h.rarity === 'SSR' ? '#f9a8d4' : '#fde047'};">${h.rarity}</span>
+                <div style="position:relative; z-index:3; width:100%; display:flex; justify-content:space-between; align-items:center; padding:0 2px;">
+                  <span style="background:${em.bg}; border:1px solid #fff; border-radius:50%; width:13px; height:13px; display:inline-flex; align-items:center; justify-content:center; transform:scale(0.8);">${em.icon}</span>
+                  <span style="font-size:0.56rem; font-weight:900; color:${h.rarity === 'SSR' ? '#f9a8d4' : '#fde047'}; text-shadow:0 1px 3px #000;">${h.rarity}</span>
                 </div>
-                <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                  ${renderCharacterArtSVG(h, 66, false)}
+                <div style="position:relative; z-index:3; flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                  ${renderCharacterArtSVG(h, 72, false)}
                 </div>
-                <div style="width:100%;">
+                <div style="position:relative; z-index:3; width:100%; background:rgba(9,11,16,0.75); border-radius:5px; padding:1px 0;">
                   <div style="font-size:0.58rem; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${h.name.split(' ').pop()}</div>
                   <div style="font-size:0.50rem; color:${isNew ? '#4ade80' : '#93c5fd'}; font-weight:800;">${isNew ? '신규 획득' : '조각 +1'}</div>
                 </div>
@@ -8916,8 +8991,8 @@
     if (hudsRow && allyHudCard && enemyHudCard) {
       hudsRow.style.flexDirection = isGuest2P ? 'row-reverse' : 'row';
     }
-    document.getElementById('allySdSprite').innerHTML = renderCharacterArtSVG(ally.hero, 134, isGuest2P);
-    document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 134, !isGuest2P);
+    document.getElementById('allySdSprite').innerHTML = renderCharacterArtSVG(ally.hero, 166, isGuest2P);
+    document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 166, !isGuest2P);
     fillEntireBoardClean();
     renderPuzzleBoard();
 
