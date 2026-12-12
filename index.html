@@ -4068,6 +4068,151 @@
     max-height: 100% !important;
     aspect-ratio: 1 / 1 !important;
   }
+
+  /* ================= VER 2.07: CLEAN ULT CALLOUT + TACTICAL FEVER & ULT CARDS ================= */
+  .dmg-float {
+    top: 44% !important;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 1.32rem !important;
+    font-weight: 900 !important;
+    color: #fef08a !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.85) !important;
+    z-index: 28 !important;
+  }
+  .dmg-float.ult-dmg-crit {
+    top: 45% !important;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 1.54rem !important;
+    font-weight: 900 !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fde047 55%, #f59e0b 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.98)) drop-shadow(0 0 10px rgba(245, 158, 11, 0.55)) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    white-space: nowrap;
+  }
+
+  /* 2-Column Tactical Gauge Cards (Fever & Strike Shot) */
+  .action-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .tactical-gauge-card {
+    position: relative;
+    overflow: hidden;
+    height: 46px;
+    border-radius: 13px;
+    background: #141828;
+    border: 2px solid #475569;
+    padding: 5px 10px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .tactical-gauge-card:active:not(.no-skill) {
+    transform: scale(0.95);
+  }
+  .tactical-gauge-card.no-skill {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-style: dashed;
+  }
+  .tg-fill-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1;
+    opacity: 0.42;
+  }
+  .tg-fill-bg.fever-bg {
+    background: linear-gradient(90deg, #0284c7, #ec4899, #f59e0b);
+  }
+  .tg-fill-bg.ult-bg {
+    background: linear-gradient(90deg, #7c3aed, #db2777, #f59e0b);
+  }
+  .tg-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+  }
+  .tg-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .tg-badge {
+    font-size: 0.62rem;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    color: #cbd5e1;
+  }
+  .tg-pct {
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #fde047;
+    text-shadow: 0 1px 2px #000;
+  }
+  .tg-main-lbl {
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 3px #000;
+  }
+
+  /* Ready & Active Glowing States */
+  .tactical-gauge-card.fever-card.is-ready {
+    border-color: #38bdf8;
+    background: linear-gradient(135deg, #0c4a6e, #701a75);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.75), 0 0 26px rgba(236, 72, 153, 0.55);
+    animation: adventPulse 1.05s infinite;
+  }
+  .tactical-gauge-card.fever-card.is-ready .tg-fill-bg {
+    opacity: 0.75;
+  }
+  .tactical-gauge-card.fever-card.is-ready .tg-badge,
+  .tactical-gauge-card.fever-card.is-ready .tg-pct {
+    color: #ffffff;
+  }
+  .tactical-gauge-card.fever-card.is-active {
+    border-color: #fde047;
+    background: linear-gradient(90deg, #b45309, #be185d, #0369a1);
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.9);
+  }
+  .tactical-gauge-card.ult-card.is-ready {
+    border-color: #fde047;
+    background: linear-gradient(135deg, #b45309, #be185d);
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.8), 0 0 28px rgba(219, 39, 119, 0.6);
+    animation: adventPulse 1.05s infinite;
+  }
+  .tactical-gauge-card.ult-card.is-ready .tg-fill-bg {
+    opacity: 0.78;
+  }
+  .tactical-gauge-card.ult-card.is-ready .tg-badge,
+  .tactical-gauge-card.ult-card.is-ready .tg-pct {
+    color: #fef08a;
+  }
 </style>
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
@@ -4381,20 +4526,33 @@
     <div class="turn-control-bar">
       <div class="turn-top-info">
         <span id="txtTurnOwner" style="color:#fde047;">선공 결정 중...</span>
-        <span id="txtTurnClock" style="color:#38bdf8;">10.0s</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="txtTurnCharge" style="color:#fde047; font-size:0.74rem; font-weight:900;">누적 공격: 0</span>
+          <span id="txtTurnClock" style="color:#38bdf8; font-size:0.80rem;">10.0s</span>
+        </div>
       </div>
       <div class="timer-track"><div class="timer-fill" id="barTurnTimer"></div></div>
-      <div class="fever-gauge-wrap" id="feverGaugeWrap">
-        <span class="fever-lbl" id="txtFeverLabel">FEVER GAUGE (0/7)</span>
-        <div class="fever-track"><div class="fever-fill" id="barFeverFill"></div></div>
-        <span class="fever-mult-pill" id="txtFeverMult">x1.0</span>
-      </div>
-      <div class="skill-action-row">
-        <button class="ult-trigger" id="btnCastUlt">
-          <span id="txtUltTitle">STRIKE SHOT 충전 중</span>
-          <span id="txtUltPct">0%</span>
+      <div class="action-cards-grid">
+        <button type="button" class="tactical-gauge-card fever-card" id="btnCastFever" onclick="activateManualFever()">
+          <div class="tg-fill-bg fever-bg" id="barFeverFill" style="width:0%"></div>
+          <div class="tg-content">
+            <div class="tg-top-row">
+              <span class="tg-badge">🔥 MYTHIC FEVER</span>
+              <span class="tg-pct" id="txtFeverPct">0%</span>
+            </div>
+            <div class="tg-main-lbl" id="txtFeverLabel">연쇄 충전 (0/16)</div>
+          </div>
         </button>
-        <div class="turn-charge-pill" id="txtTurnCharge">누적 공격: 0</div>
+        <button type="button" class="tactical-gauge-card ult-card" id="btnCastUlt">
+          <div class="tg-fill-bg ult-bg" id="barUltFill" style="width:0%"></div>
+          <div class="tg-content">
+            <div class="tg-top-row">
+              <span class="tg-badge">⚡ STRIKE SHOT</span>
+              <span class="tg-pct" id="txtUltPct">0%</span>
+            </div>
+            <div class="tg-main-lbl" id="txtUltTitle">필살기 충전 중</div>
+          </div>
+        </button>
       </div>
     </div>
 
@@ -6103,75 +6261,75 @@
     // ==================== SSR (5 Heroes) ====================
     { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 화염·화상정화형', rarity: 'SSR', theme: '천계', starsDisp: '4성', elem: 'fire', baseHp: 1490, baseAtk: 148,
       sub: '#d97706', trim: '#ef4444', hasUlt: true, cutinFrames: 2,
-      ult: '태양의 심판검', ultDesc: '320% 신성 화염 + 상대 화상(2턴 DoT) + 내 독 블록·독 도트 완전 정화',
+      ult: '태양의 심판검', ultDesc: '370% 신성 화염 + 상대 화상(2턴 DoT) + 내 독 블록·독 도트 완전 정화',
       transcendDesc: '태양의 대천사 각성: 화염 데미지 +35% & 3콤보 시 독 정화 + 화상 피해 증폭', transcendMod: { elemBonus: { fire: 0.35 }, purifyOnCombo: 'poison' },
       subDesc: '화염 데미지 +16% & 3콤보 달성 시 내 독 블록 1칸·독 도트 정화', subMod: { elemBonus: { fire: 0.16 }, purifyOnCombo: 'poison' } },
 
     { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 빛속·뇌격시간압박형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'bolt', baseHp: 1380, baseAtk: 145,
       sub: '#0284c7', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
-      ult: '케라우노스 천벌', ultDesc: '310% 뇌격 + 십자 폭파 + HP 18% 회복 + 블라인드 정화 + 상대 전기 블록 5칸',
+      ult: '케라우노스 천벌', ultDesc: '360% 뇌격 + 십자 폭파 + HP 18% 회복 + 블라인드 정화 + 상대 전기 블록 5칸',
       transcendDesc: '천공의 패왕 각성: 빛속 데미지 +35% & 전투 시작 게이지 +20%', transcendMod: { elemBonus: { bolt: 0.35 }, initUlt: 20 },
       subDesc: '빛속 데미지 +15% & 3콤보 시 블라인드 1칸 정화 + HP 3% 회복', subMod: { elemBonus: { bolt: 0.15 }, purifyOnCombo: 'blind', comboHealPct: 0.03 } },
 
     { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 수속·도트힐정화형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1520, baseAtk: 130,
       sub: '#ca8a04', trim: '#eab308', hasUlt: true, cutinFrames: 2,
-      ult: '이지스의 성광', ultDesc: '275% 수속 일격 + 도트 힐(2턴간 매 턴 HP 12%) + 화상 해제 + 빙결 4칸',
+      ult: '이지스의 성광', ultDesc: '320% 수속 일격 + 도트 힐(2턴간 매 턴 HP 12%) + 화상 해제 + 빙결 4칸',
       transcendDesc: '전쟁의 여신 각성: 팀 최대 HP +22% & 3콤보 시 2턴 도트 힐 부여', transcendMod: { hpMult: 0.22, hotOnComboPct: 0.04 },
       subDesc: '매 턴 HP 4% 재생 & 3콤보 달성 시 내 화상 도트 즉시 해제', subMod: { regenPct: 0.04, purifyOnCombo: 'burn' } },
 
     { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 암속·암흑흡혈형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'dark', baseHp: 1440, baseAtk: 142,
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
-      ult: '타르타로스 심연', ultDesc: '295% 암흑 피해 + 필살기 발동 턴 흡혈 10%(최대 HP 8% 한도) + 전기 정화 + 블라인드 5칸',
+      ult: '타르타로스 심연', ultDesc: '340% 암흑 피해 + 필살기 발동 턴 흡혈 10%(최대 HP 8% 한도) + 전기 정화 + 블라인드 5칸',
       transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 3콤보 시 블라인드 +1칸', transcendMod: { elemBonus: { dark: 0.30 }, extraDebuff: 1 },
       subDesc: '암속 데미지 +15% & 3콤보 달성 시 전기 블록 1칸 정화', subMod: { elemBonus: { dark: 0.15 }, purifyOnCombo: 'shock' } },
 
     { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 수속·빙결제어형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
-      ult: '트라이던트 대격류', ultDesc: '285% 해일 강타 + 도트 힐(2턴간 매 턴 HP 9%) + 화상 해제 + 상대 빙결 5칸',
+      ult: '트라이던트 대격류', ultDesc: '330% 해일 강타 + 도트 힐(2턴간 매 턴 HP 9%) + 화상 해제 + 상대 빙결 5칸',
       transcendDesc: '대해의 지배자 각성: 수속 데미지 +35% & 받는 피해 12% 감소', transcendMod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.12 },
       subDesc: '수속 데미지 +16% & 3콤보 시 빙결 +1칸 추가 + 화상 해제', subMod: { elemBonus: { ice: 0.16 }, extraDebuff: 1, purifyOnCombo: 'burn' } },
 
     // ==================== SR (6 Heroes) ====================
     { id: 'apollo', no: 'No.005', name: '태양의 신 아폴론', cat: '신 / 화염·화상치유형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1180, baseAtk: 122,
       sub: '#dc2626', trim: '#facc15', hasUlt: true, cutinFrames: 1,
-      ult: '헬리오스 플레어', ultDesc: '255% 태양광선 + 상대 화상(2턴 DoT) + 내 독 정화 + HP 14% 회복',
+      ult: '헬리오스 플레어', ultDesc: '295% 태양광선 + 상대 화상(2턴 DoT) + 내 독 정화 + HP 14% 회복',
       transcendDesc: '태양신 각성: 화염 데미지 +28% & 턴 종료 HP 4% 회복', transcendMod: { elemBonus: { fire: 0.28 }, regenPct: 0.04 },
       subDesc: '매 턴 종료 시 HP 3% 회복 & 3콤보 시 독 블록 1칸 정화', subMod: { regenPct: 0.03, purifyOnCombo: 'poison' } },
 
     { id: 'artemis', no: 'No.006', name: '달빛 사냥꾼 아르테미스', cat: '신 / 목속·맹독포자형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'leaf', baseHp: 1160, baseAtk: 120,
       sub: '#059669', trim: '#fde047', hasUlt: true, cutinFrames: 1,
-      ult: '은빛 맹독 유성우', ultDesc: '245% 관통 사격 + 무작위 5칸 폭파 + 빙결 정화 + 상대 독 블록 4칸(폭발 시 3턴 독)',
+      ult: '은빛 맹독 유성우', ultDesc: '285% 관통 사격 + 무작위 5칸 폭파 + 빙결 정화 + 상대 독 블록 4칸(폭발 시 3턴 독)',
       transcendDesc: '달빛 사냥꾼 각성: 목속 데미지 +28% & 콤보 배율 +22%', transcendMod: { elemBonus: { leaf: 0.28 }, comboBonus: 0.22 },
       subDesc: '연쇄(콤보) 배율 +14% & 3콤보 달성 시 내 빙결 블록 1칸 정화', subMod: { comboBonus: 0.14, purifyOnCombo: 'frozen' } },
 
     { id: 'hermes', no: 'No.007', name: '신속의 전령신 헤르메스', cat: '신 / 빛속·전격가속형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'bolt', baseHp: 1100, baseAtk: 122,
       sub: '#b45309', trim: '#fef08a', hasUlt: true, cutinFrames: 1,
-      ult: '케리케이온 질주', ultDesc: '240% 연속 뇌격 + HP 15% 회복 + 게이지 20% 반환 + 블라인드 정화 + 전기 블록 4칸',
+      ult: '케리케이온 질주', ultDesc: '280% 연속 뇌격 + HP 15% 회복 + 게이지 20% 반환 + 블라인드 정화 + 전기 블록 4칸',
       transcendDesc: '신속의 전령 각성: 빛속 데미지 +25% & 턴 제한시간 +1.2초', transcendMod: { elemBonus: { bolt: 0.25 }, extraTime: 1.2 },
       subDesc: '내 퍼즐 제한 시간 +1.0초 연장 & 3콤보 시 블라인드 1칸 정화', subMod: { extraTime: 1.0, purifyOnCombo: 'blind' } },
 
     { id: 'hephaestus', no: 'No.008', name: '불꽃 대장장이 헤파이스토스', cat: '신 / 화염·용광로형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1220, baseAtk: 118,
       sub: '#7c2d12', trim: '#f97316', hasUlt: true, cutinFrames: 1,
-      ult: '신화 대장간 폭발', ultDesc: '250% 용광로 망치 + 가로 1줄 폭파 + 상대 화상(2턴 DoT) + 내 독 정화',
+      ult: '신화 대장간 폭발', ultDesc: '290% 용광로 망치 + 가로 1줄 폭파 + 상대 화상(2턴 DoT) + 내 독 정화',
       transcendDesc: '대장장이 신 각성: 화염 데미지 +30% & 팀 공격력 +12%', transcendMod: { elemBonus: { fire: 0.30 }, atkMult: 0.12 },
       subDesc: '화염 데미지 +14% & 3콤보 시 독 도트/독 블록 1칸 정화', subMod: { elemBonus: { fire: 0.14 }, purifyOnCombo: 'poison' } },
 
     { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 화염·파쇄화상형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1280, baseAtk: 126,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
-      ult: '네메아 사자 파쇄격', ultDesc: '270% 초강력 일격 + 상대 화상(2턴 DoT) + 내 독 정화',
+      ult: '네메아 사자 파쇄격', ultDesc: '315% 초강력 일격 + 상대 화상(2턴 DoT) + 내 독 정화',
       transcendDesc: '불굴의 영웅 각성: 팀 최종 공격력 +22% & 최대 HP +12%', transcendMod: { atkMult: 0.22, hpMult: 0.12 },
       subDesc: '팀 최종 공격력 +10% 추가 증폭', subMod: { atkMult: 0.10 } },
 
     { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 암속·암흑석화형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'dark', baseHp: 1120, baseAtk: 120,
       sub: '#15803d', trim: '#a855f7', hasUlt: true, cutinFrames: 1,
-      ult: '석화의 마안', ultDesc: '235% 암흑 광선 + 필살기 발동 턴 흡혈 8%(최대 HP 6% 한도) + 전기 정화 + 블라인드 4칸 & 석화 2칸',
+      ult: '석화의 마안', ultDesc: '275% 암흑 광선 + 필살기 발동 턴 흡혈 8%(최대 HP 6% 한도) + 전기 정화 + 블라인드 4칸 & 석화 2칸',
       transcendDesc: '석화의 여왕 각성: 암속 데미지 +28% & 3콤보 시 블라인드 +1칸', transcendMod: { elemBonus: { dark: 0.28 }, extraDebuff: 1 },
       subDesc: '암속 데미지 +14% & 3콤보 시 전기 블록 1칸 정화', subMod: { elemBonus: { dark: 0.14 }, purifyOnCombo: 'shock' } },
 
     // ==================== R (5 Heroes) ====================
     { id: 'centaur', no: 'No.015', name: '숲의 현자 켄타우로스', cat: '수인 / 목속·독포자정화형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 1010, baseAtk: 102,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
-      ult: '생명의 독포자 화살', ultDesc: '210% 정밀 사격 + 내 모든 빙결 정화 + 상대 독 블록 3칸(폭발 시 3턴 독)',
+      ult: '생명의 독포자 화살', ultDesc: '245% 정밀 사격 + 내 모든 빙결 정화 + 상대 독 블록 3칸(폭발 시 3턴 독)',
       transcendDesc: '숲의 대현자 각성: 목속 데미지 +24% & 콤보 배율 +15%', transcendMod: { elemBonus: { leaf: 0.24 }, comboBonus: 0.15 },
       subDesc: '목속 데미지 +12% & 3콤보 시 내 빙결 블록 1칸 정화', subMod: { elemBonus: { leaf: 0.12 }, purifyOnCombo: 'frozen' } },
 
@@ -9466,45 +9624,67 @@
   })();
 
   function updateFeverHUD() {
-    const wrap = document.getElementById('feverGaugeWrap');
+    const btn = document.getElementById('btnCastFever');
     const lbl = document.getElementById('txtFeverLabel');
     const fill = document.getElementById('barFeverFill');
-    const multEl = document.getElementById('txtFeverMult');
+    const pctEl = document.getElementById('txtFeverPct');
     const gridEl = document.getElementById('puzzleGrid');
     const auraFrame = document.getElementById('screenFeverAuraFrame');
-    if (!wrap) return;
+    if (!btn) return;
 
     const viewingMyTurn = isMyTurn || !inBattle;
     const activeFlag = viewingMyTurn ? isFeverActive : isEnemyFeverActive;
     const chargeVal = viewingMyTurn ? feverChainCharge : enemyFeverCharge;
-    const ownerTag = viewingMyTurn ? 'MY FEVER' : '상대 FEVER';
+    const FEVER_MAX = 16;
+    const capped = Math.min(FEVER_MAX, chargeVal);
+    const pct = Math.round((capped / FEVER_MAX) * 100);
+
+    btn.classList.remove('is-ready', 'is-active');
 
     if (activeFlag) {
-      wrap.classList.add('is-fever');
-      if (lbl) lbl.textContent = viewingMyTurn ? 'MYTHIC FEVER ACTIVE!!' : '상대 MYTHIC FEVER!!';
+      btn.classList.add('is-active');
+      if (lbl) lbl.textContent = viewingMyTurn ? '피버 폭주 중! (x1.65)' : '상대 피버 폭주 중!';
       if (fill) fill.style.width = '100%';
-      if (multEl) multEl.textContent = 'x3 FEVER!';
+      if (pctEl) pctEl.textContent = 'ACTIVE';
       if (gridEl) gridEl.classList.add('fever-board-active');
       if (auraFrame) {
         if (viewingMyTurn) auraFrame.classList.remove('hidden');
         else auraFrame.classList.add('hidden');
       }
+    } else if (viewingMyTurn && capped >= FEVER_MAX) {
+      btn.classList.add('is-ready');
+      if (lbl) lbl.textContent = '터치하여 피버 발동!';
+      if (fill) fill.style.width = '100%';
+      if (pctEl) pctEl.textContent = 'READY!';
+      if (gridEl) gridEl.classList.remove('fever-board-active');
+      if (auraFrame) auraFrame.classList.add('hidden');
     } else {
-      wrap.classList.remove('is-fever');
-      const FEVER_MAX = 16;
-      const capped = Math.min(FEVER_MAX, chargeVal);
-      if (lbl) lbl.textContent = `${ownerTag} (${capped}/${FEVER_MAX})`;
-      if (fill) fill.style.width = `${Math.round((capped / FEVER_MAX) * 100)}%`;
-      if (multEl) multEl.textContent = capped >= 12 ? '피버 임박!' : 'NORMAL';
+      if (lbl) lbl.textContent = viewingMyTurn ? `연쇄 충전 (${capped}/${FEVER_MAX})` : `상대 충전 (${capped}/${FEVER_MAX})`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
       if (gridEl) gridEl.classList.remove('fever-board-active');
       if (auraFrame) auraFrame.classList.add('hidden');
     }
   }
 
+  window.activateManualFever = function() {
+    if (!inBattle || !isMyTurn || resolving) return;
+    if (isFeverActive) {
+      toast('이미 MYTHIC FEVER가 발동 중입니다!');
+      return;
+    }
+    if (feverChainCharge < 16) {
+      toast(`피버 게이지가 부족합니다! (${feverChainCharge}/16)`);
+      return;
+    }
+    triggerMythicFeverMode();
+  };
+
   function triggerMythicFeverMode() {
     if (isFeverActive) return;
     isFeverActive = true;
-    turnTimeLeft = Math.min(13.0, turnTimeLeft + 3.0);
+    const totalSec = +(BASE_TURN_SEC + (ally.links.extraTime || 0)).toFixed(1);
+    turnTimeLeft = Math.min(totalSec + 3.0, turnTimeLeft + 3.0);
     updateFeverHUD();
     renderPuzzleBoard();
 
@@ -9517,13 +9697,6 @@
     if (battleEl) {
       const oldFv = battleEl.querySelector('.fever-banner-overlay');
       if (oldFv) oldFv.remove();
-      const oldGr = battleEl.querySelector('.fever-godray-burst');
-      if (oldGr) oldGr.remove();
-
-      const gr = document.createElement('div');
-      gr.className = 'fever-godray-burst';
-      battleEl.appendChild(gr);
-      setTimeout(() => gr.remove(), 1380);
 
       const ov = document.createElement('div');
       ov.className = 'fever-banner-overlay';
@@ -9532,20 +9705,20 @@
         <div style="
           margin-top: 2px;
           display: inline-block;
-          background: linear-gradient(90deg, #b45309, #be185d);
-          border: 2px solid #fef08a;
-          color: #fff;
+          background: rgba(15, 23, 42, 0.90);
+          border: 1.5px solid #fde047;
+          color: #fef08a;
           font-size: 0.78rem;
           font-weight: 900;
           padding: 3px 14px;
           border-radius: 99px;
           box-shadow: 0 4px 12px rgba(0,0,0,0.85);
-        ">ALL DAMAGE x3 · TIME +3.0s</div>
+        ">연쇄 배율 UP · 제한시간 +3.0s</div>
       `;
       battleEl.appendChild(ov);
-      setTimeout(() => ov.remove(), 1550);
+      setTimeout(() => ov.remove(), 1450);
     }
-    toast('FEVER GAUGE MAX! MYTHIC FEVER 발동 (데미지 x3 배율 & 시간 +3초)!');
+    toast('🔥 MYTHIC FEVER 발동! (연쇄 데미지 증폭 & 제한시간 +3.0초)!');
   }
 
   let ally = { hero: null, hp: 2500, maxHp: 2500, atk: 120, ult: 0, links: null };
@@ -9707,8 +9880,9 @@
           cell.debuff === 'poison' ? 'debuff-poison' : ''
         ].filter(Boolean).join(' ');
         const fvBadge = (isFeverActive && !cell.debuff && !cell.frozen && (r + c) % 3 === 0) ? `<span class="fever-x3-badge">x3</span>` : '';
+        const blindTurnTag = cell.debuff === 'blind' ? `<span style="position:absolute;bottom:2px;right:4px;font-size:0.56rem;font-weight:900;color:#94a3b8;z-index:5;pointer-events:none;">${cell.blindTurns || 2}T</span>` : '';
         html += `<div class="tile ${spCls} ${dropCls} ${isSel ? 'sel' : ''} ${isPop ? 'pop' : ''} ${debuffCls}"
-          data-r="${r}" data-c="${c}">${fvBadge}${renderCuteBlockSVG(cell.type)}${spBadge}</div>`;
+          data-r="${r}" data-c="${c}">${fvBadge}${renderCuteBlockSVG(cell.type)}${spBadge}${blindTurnTag}</div>`;
       }
     }
     el.innerHTML = html;
@@ -10119,13 +10293,17 @@
       const count = res.matched.size;
 
       const FEVER_TARGET = 16;
-      const feverStepGain = swipeChainCount >= 2 ? 2 : 1;
-      feverChainCharge = Math.min(FEVER_TARGET, feverChainCharge + feverStepGain);
-      if (feverChainCharge >= FEVER_TARGET && !isFeverActive) {
-        triggerMythicFeverMode();
-      } else {
-        updateFeverHUD();
+      if (!isFeverActive) {
+        const wasReady = feverChainCharge >= FEVER_TARGET;
+        const feverStepGain = swipeChainCount >= 2 ? 2 : 1;
+        feverChainCharge = Math.min(FEVER_TARGET, feverChainCharge + feverStepGain);
+        if (!wasReady && feverChainCharge >= FEVER_TARGET) {
+          SFX.ult();
+          triggerHaptic([40, 20, 60]);
+          toast('🔥 FEVER 100% 충전 완료! 원하는 타이밍에 [MYTHIC FEVER] 버튼을 터치하세요!');
+        }
       }
+      updateFeverHUD();
 
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
@@ -10144,9 +10322,10 @@
         const gainUlt = 2 + count * 0.9 + Math.min(6, swipeChainCount - 1) * 1.4;
         ally.ult = Math.min(100, ally.ult + gainUlt);
       }
-      if (swipeChainCount >= 3 && !turnComboTriggered) {
+      if (swipeChainCount >= 3) {
+        const isFirstTrigger = !turnComboTriggered;
         turnComboTriggered = true;
-        triggerElementalComboTrait(ally.hero?.elem || 'fire', swipeChainCount);
+        triggerElementalComboTrait(ally.hero?.elem || 'fire', swipeChainCount, isFirstTrigger);
       }
 
       SFX.match(swipeChainCount);
@@ -10184,6 +10363,7 @@
             }
             if (grid[nr][nc].debuff === 'blind') {
               grid[nr][nc].debuff = null;
+              grid[nr][nc].blindTurns = 0;
             }
           }
         });
@@ -10419,16 +10599,32 @@
     while (resolving) await sleep(50);
 
     let unpetrified = 0;
+    let unblinded = 0;
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
-        if (grid[r][c] && grid[r][c].debuff === 'petrified') {
-          grid[r][c].debuff = null;
+        const cell = grid[r][c];
+        if (!cell) continue;
+        if (cell.debuff === 'petrified') {
+          cell.debuff = null;
           unpetrified++;
+        }
+        if (cell.debuff === 'blind') {
+          const rem = (typeof cell.blindTurns === 'number' ? cell.blindTurns : 2) - 1;
+          if (rem <= 0) {
+            cell.debuff = null;
+            cell.blindTurns = 0;
+            unblinded++;
+          } else {
+            cell.blindTurns = rem;
+          }
         }
       }
     }
-    if (unpetrified > 0) {
+    if (unpetrified > 0 || unblinded > 0) {
       renderPuzzleBoard();
+      if (unblinded > 0) {
+        toast(`🌑 암흑(블라인드) 효과 종료! 블록 ${unblinded}칸 시야 복구`);
+      }
     }
 
     let leftover = detectMatches();
@@ -10689,6 +10885,9 @@
         grid[rr][cc].frozen = true;
       } else {
         grid[rr][cc].debuff = kind;
+        if (kind === 'blind') {
+          grid[rr][cc].blindTurns = 2;
+        }
       }
     });
     return chosen.length;
@@ -10780,18 +10979,18 @@
   // 9. TIER-DIFFERENTIATED SKILL CUT-IN & ELEMENTAL FULL-SCREEN STRIKE SHOT ENGINE
   // =========================================================================
   const HERO_ULT_SPEC = {
-    uriel:      { mult: 3.20, purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
-    apollo:     { mult: 2.55, healPct: 0.14, purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
-    hephaestus: { mult: 2.50, blastMode: 'row', purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
-    heracles:   { mult: 2.70, heavyImpact: true, purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
-    athena:     { mult: 2.75, hotPct: 0.12, purifyKind: 'burn', debuffType: 'frozen', debuffCount: 4 },
-    poseidon:   { mult: 2.85, hotPct: 0.09, purifyKind: 'burn', debuffType: 'frozen', debuffCount: 5 },
-    artemis:    { mult: 2.45, blastMode: 'random5', purifyKind: 'frozen', debuffType: 'poison', debuffCount: 4 },
-    centaur:    { mult: 2.10, purifyKind: 'frozen', debuffType: 'poison', debuffCount: 3 },
-    zeus:       { mult: 3.10, blastMode: 'cross', healPct: 0.18, purifyKind: 'blind', debuffType: 'shock', debuffCount: 5 },
-    hermes:     { mult: 2.40, healPct: 0.15, refundUlt: 20, purifyKind: 'blind', debuffType: 'shock', debuffCount: 4 },
-    hades:      { mult: 2.95, lifestealRatio: 0.10, lifestealCapPct: 0.08, purifyKind: 'shock', debuffType: 'blind', debuffCount: 5 },
-    medusa:     { mult: 2.35, lifestealRatio: 0.08, lifestealCapPct: 0.06, purifyKind: 'shock', debuffType: 'blind', debuffCount: 4, petrifyExtra: 2 }
+    uriel:      { mult: 3.70, purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
+    apollo:     { mult: 2.95, healPct: 0.14, purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
+    hephaestus: { mult: 2.90, blastMode: 'row', purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
+    heracles:   { mult: 3.15, heavyImpact: true, purifyKind: 'poison', dotType: 'burn', debuffCount: 0 },
+    athena:     { mult: 3.20, hotPct: 0.12, purifyKind: 'burn', debuffType: 'frozen', debuffCount: 4 },
+    poseidon:   { mult: 3.30, hotPct: 0.09, purifyKind: 'burn', debuffType: 'frozen', debuffCount: 5 },
+    artemis:    { mult: 2.85, blastMode: 'random5', purifyKind: 'frozen', debuffType: 'poison', debuffCount: 4 },
+    centaur:    { mult: 2.45, purifyKind: 'frozen', debuffType: 'poison', debuffCount: 3 },
+    zeus:       { mult: 3.60, blastMode: 'cross', healPct: 0.18, purifyKind: 'blind', debuffType: 'shock', debuffCount: 5 },
+    hermes:     { mult: 2.80, healPct: 0.15, refundUlt: 20, purifyKind: 'blind', debuffType: 'shock', debuffCount: 4 },
+    hades:      { mult: 3.40, lifestealRatio: 0.10, lifestealCapPct: 0.08, purifyKind: 'shock', debuffType: 'blind', debuffCount: 5 },
+    medusa:     { mult: 2.75, lifestealRatio: 0.08, lifestealCapPct: 0.06, purifyKind: 'shock', debuffType: 'blind', debuffCount: 4, petrifyExtra: 2 }
   };
 
   const ELEM_DEFAULT_DEBUFF = {
@@ -11181,7 +11380,7 @@
 
     cutin.classList.add('hidden');
 
-    const spec = HERO_ULT_SPEC[h.id] || { mult: (h.rarity === 'SSR' || h.rarity === 'USR' ? 2.85 : 2.35), freezeSend: 2 };
+    const spec = HERO_ULT_SPEC[h.id] || { mult: (h.rarity === 'SSR' || h.rarity === 'USR' ? 3.30 : 2.75), freezeSend: 2 };
     await playElementalUltVfx(h.elem || 'fire', true);
 
     let blastCount = 0;
@@ -11364,77 +11563,22 @@
       lbTop.className = 'ult-cinema-letterbox-top';
       const lbBot = document.createElement('div');
       lbBot.className = 'ult-cinema-letterbox-bot';
-      const invFrame = document.createElement('div');
-      invFrame.className = 'ult-impact-invert-frame';
-      invFrame.style.setProperty('--tx', targetX);
       arena.appendChild(lbTop);
       arena.appendChild(lbBot);
-      arena.appendChild(invFrame);
-      setTimeout(() => { lbTop.remove(); lbBot.remove(); invFrame.remove(); }, 880);
+      setTimeout(() => { lbTop.remove(); lbBot.remove(); }, 780);
 
-      const godray = document.createElement('div');
-      godray.className = 'ult-godray-burst';
-      godray.style.left = targetX;
-      godray.style.background = `repeating-conic-gradient(from 0deg, ${elemTheme.secondary} 0deg 8deg, transparent 8deg 22deg)`;
-      godray.style.filter = `drop-shadow(0 0 24px ${elemTheme.primary})`;
-      arena.appendChild(godray);
-      setTimeout(() => godray.remove(), 750);
-
-      const ringOut = document.createElement('div');
-      ringOut.className = 'ult-shock-ring-outer';
-      ringOut.style.left = targetX;
-      ringOut.style.borderColor = elemTheme.secondary;
-      ringOut.style.boxShadow = `0 0 32px ${elemTheme.primary}, inset 0 0 22px #fff`;
-
-      const ringIn = document.createElement('div');
-      ringIn.className = 'ult-shock-ring-inner';
-      ringIn.style.left = targetX;
-      ringIn.style.borderColor = '#fff';
-      ringIn.style.boxShadow = `0 0 24px ${elemTheme.secondary}`;
-      arena.appendChild(ringOut);
-      arena.appendChild(ringIn);
-      setTimeout(() => { ringOut.remove(); ringIn.remove(); }, 660);
-
-      const slashAngles = [-36, 36, 0];
+      const slashAngles = [-34, 34];
       slashAngles.forEach((ang, idx) => {
         const ms = document.createElement('div');
         ms.className = 'ult-mega-slash';
         ms.style.left = targetX;
         ms.style.setProperty('--ang', `${ang}deg`);
         ms.style.background = elemSlashColors[elem] || elemSlashColors.fire;
-        ms.style.boxShadow = `0 0 26px #fff, 0 0 44px ${elemTheme.primary}`;
-        ms.style.animationDelay = `${idx * 0.045}s`;
+        ms.style.boxShadow = `0 0 18px ${elemTheme.primary}`;
+        ms.style.animationDelay = `${idx * 0.05}s`;
         arena.appendChild(ms);
-        setTimeout(() => ms.remove(), 580);
+        setTimeout(() => ms.remove(), 520);
       });
-
-      const crater = document.createElement('div');
-      crater.className = 'ult-ground-crater';
-      crater.style.left = targetX;
-      crater.style.border = `3px solid ${elemTheme.secondary}`;
-      crater.style.background = `radial-gradient(ellipse, rgba(255,255,255,0.85) 0%, ${elemTheme.glow} 52%, transparent 78%)`;
-      crater.style.boxShadow = `0 0 28px ${elemTheme.primary}`;
-      arena.appendChild(crater);
-      setTimeout(() => crater.remove(), 820);
-
-      for (let i = 0; i < 24; i++) {
-        const sh = document.createElement('div');
-        sh.className = 'ult-hit-shard';
-        sh.style.left = targetX;
-        const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.25);
-        const dist = 68 + Math.random() * 95;
-        sh.style.setProperty('--sx', `${Math.cos(angle) * dist}px`);
-        sh.style.setProperty('--sy', `${Math.sin(angle) * dist}px`);
-        sh.style.setProperty('--rot', `${160 + Math.random() * 240}deg`);
-        const isDiamond = i % 2 === 0;
-        sh.style.borderRadius = isDiamond ? '2px' : '50%';
-        sh.style.width = isDiamond ? '11px' : '7px';
-        sh.style.height = isDiamond ? '11px' : '7px';
-        sh.style.background = i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? elemTheme.secondary : elemTheme.shard);
-        sh.style.boxShadow = `0 0 12px ${elemTheme.primary}, 0 0 20px #fff`;
-        arena.appendChild(sh);
-        setTimeout(() => sh.remove(), 700);
-      }
     } else {
       const slashVfx = document.createElement('div');
       slashVfx.className = 'slash-impact-vfx';
@@ -11541,24 +11685,22 @@
       const tag = document.createElement('div');
       tag.className = 'dot-float-mini';
       tag.style.left = enemyOnRight ? '75%' : '25%';
-      tag.style.top = '24%';
-      tag.style.color = '#fef08a';
-      tag.style.background = 'rgba(15,23,42,0.86)';
-      tag.style.border = '1.5px solid #f59e0b';
-      tag.style.padding = '2px 9px';
-      tag.style.borderRadius = '99px';
-      tag.textContent = `적 보드 투하: ${parts.join(' · ')}`;
+      tag.style.top = '23%';
+      tag.style.color = '#fde68a';
+      tag.style.fontSize = '0.78rem';
+      tag.style.letterSpacing = '0.2px';
+      tag.textContent = parts.join(' · ');
       arena.appendChild(tag);
-      setTimeout(() => tag.remove(), 1450);
+      setTimeout(() => tag.remove(), 1300);
     }
   }
 
   function applyCharDot(targetObj, dotType, attackerAtk, turns = 2) {
     if (!targetObj || !dotType) return null;
     const meta = dotType === 'poison'
-      ? { label: '☠맹독', mult: 0.25 }
-      : { label: '🔥화상', mult: 0.28 };
-    const dmg = Math.max(30, Math.round(attackerAtk * meta.mult));
+      ? { label: '☠맹독', mult: 0.34 }
+      : { label: '🔥화상', mult: 0.38 };
+    const dmg = Math.max(45, Math.round(attackerAtk * meta.mult));
     if (!Array.isArray(targetObj.dots)) targetObj.dots = [];
     const existing = targetObj.dots.find(d => d.type === dotType);
     if (existing) {
@@ -11621,58 +11763,94 @@
     return clearedAny;
   }
 
-  function triggerElementalComboTrait(elem, comboCnt) {
+  function getComboScaledDebuffCount(comboCnt, baseCount, bonusTiles) {
+    // 3~4콤보: 기본(1칸), 5~6콤보: +1칸(2칸), 7~8콤보: +2칸(3칸), 9콤보+: +3칸(4칸) (최대 6칸 상한)
+    const comboStepBonus = Math.min(3, Math.floor((comboCnt - 3) / 2));
+    return Math.min(6, baseCount + comboStepBonus + bonusTiles);
+  }
+
+  function triggerElementalComboTrait(elem, comboCnt, isFirstTrigger = true) {
     const notes = [];
     const bonusTiles = (ally.links && ally.links.extraDebuff) ? ally.links.extraDebuff : 0;
 
     if (elem === 'fire') {
       turnDotType = 'burn';
       turnFreezeSend = 0;
-      if (purifySpecificDebuff('poison', 2)) notes.push('독 정화');
-      notes.push('화상(2턴 DoT) 장전');
+      if (isFirstTrigger) {
+        if (purifySpecificDebuff('poison', 2)) notes.push('독 정화');
+        notes.push('화상(2턴 DoT) 장전');
+      } else if (comboCnt === 5 || comboCnt === 7) {
+        notes.push('화상 위력 유지');
+      }
     } else if (elem === 'ice') {
       turnDebuffType = 'frozen';
-      turnFreezeSend = Math.max(turnFreezeSend, 1 + bonusTiles);
-      if (purifySpecificDebuff('burn', 99)) notes.push('화상 해제');
-      const hotAmt = Math.max(40, Math.round(ally.maxHp * (ally.links.hotOnComboPct || 0.045)));
-      applyCharHot(ally, hotAmt, 2);
-      notes.push(`도트힐(+${hotAmt}/2턴) & 빙결 ${turnFreezeSend}칸`);
+      const scaled = getComboScaledDebuffCount(comboCnt, 1, bonusTiles);
+      const increased = scaled > turnFreezeSend;
+      turnFreezeSend = Math.max(turnFreezeSend, scaled);
+      if (isFirstTrigger) {
+        if (purifySpecificDebuff('burn', 99)) notes.push('화상 해제');
+        const hotAmt = Math.max(40, Math.round(ally.maxHp * (ally.links.hotOnComboPct || 0.045)));
+        applyCharHot(ally, hotAmt, 2);
+        notes.push(`도트힐(+${hotAmt}/2턴) & 빙결 ${turnFreezeSend}칸`);
+      } else if (increased) {
+        notes.push(`연쇄 증폭! 빙결 ${turnFreezeSend}칸으로 증가`);
+      }
     } else if (elem === 'leaf') {
       turnDebuffType = 'poison';
-      turnFreezeSend = Math.max(turnFreezeSend, 1 + bonusTiles);
-      if (purifySpecificDebuff('frozen', 2)) {
-        SFX.iceBreak();
-        notes.push('빙결 정화');
+      const scaled = getComboScaledDebuffCount(comboCnt, 1, bonusTiles);
+      const increased = scaled > turnFreezeSend;
+      turnFreezeSend = Math.max(turnFreezeSend, scaled);
+      if (isFirstTrigger) {
+        if (purifySpecificDebuff('frozen', 2)) {
+          SFX.iceBreak();
+          notes.push('빙결 정화');
+        }
+        notes.push(`독 블록 ${turnFreezeSend}칸 장전`);
+      } else if (increased) {
+        notes.push(`연쇄 증폭! 독 블록 ${turnFreezeSend}칸으로 증가`);
       }
-      notes.push(`독 블록 ${turnFreezeSend}칸 장전`);
     } else if (elem === 'bolt') {
       turnDebuffType = 'shock';
-      turnFreezeSend = Math.max(turnFreezeSend, 1 + bonusTiles);
-      if (purifySpecificDebuff('blind', 2)) notes.push('블라인드 정화');
-      const healNow = Math.max(50, Math.round(ally.maxHp * 0.06));
-      ally.hp = Math.min(ally.maxHp, ally.hp + healNow);
-      spawnHealFloat(healNow);
-      notes.push(`HP +${healNow} & 전기 블록 ${turnFreezeSend}칸`);
+      const scaled = getComboScaledDebuffCount(comboCnt, 1, bonusTiles);
+      const increased = scaled > turnFreezeSend;
+      turnFreezeSend = Math.max(turnFreezeSend, scaled);
+      if (isFirstTrigger) {
+        if (purifySpecificDebuff('blind', 2)) notes.push('블라인드 정화');
+        const healNow = Math.max(50, Math.round(ally.maxHp * 0.06));
+        ally.hp = Math.min(ally.maxHp, ally.hp + healNow);
+        spawnHealFloat(healNow);
+        notes.push(`HP +${healNow} & 전기 블록 ${turnFreezeSend}칸`);
+      } else if (increased) {
+        notes.push(`연쇄 증폭! 전기 블록 ${turnFreezeSend}칸으로 증가`);
+      }
     } else if (elem === 'dark') {
       turnDebuffType = 'blind';
-      turnFreezeSend = Math.max(turnFreezeSend, 2 + bonusTiles);
-      if (purifySpecificDebuff('shock', 2)) notes.push('전기블록 정화');
-      notes.push(`블라인드 ${turnFreezeSend}칸`);
+      const scaled = getComboScaledDebuffCount(comboCnt, 2, bonusTiles);
+      const increased = scaled > turnFreezeSend;
+      turnFreezeSend = Math.max(turnFreezeSend, scaled);
+      if (isFirstTrigger) {
+        if (purifySpecificDebuff('shock', 2)) notes.push('전기블록 정화');
+        notes.push(`블라인드 ${turnFreezeSend}칸`);
+      } else if (increased) {
+        notes.push(`연쇄 증폭! 블라인드 ${turnFreezeSend}칸으로 증가`);
+      }
     }
 
-    if (ally.links && Array.isArray(ally.links.purifyList)) {
-      ally.links.purifyList.forEach(pKind => {
-        if (purifySpecificDebuff(pKind, 1)) {
-          const pName = { poison: '독', burn: '화상', frozen: '빙결', blind: '블라인드', shock: '전기' }[pKind] || pKind;
-          notes.push(`서브:${pName}정화`);
-        }
-      });
-    }
-    if (ally.links && ally.links.comboHealPct > 0 && ally.hp < ally.maxHp) {
-      const subHeal = Math.round(ally.maxHp * ally.links.comboHealPct);
-      ally.hp = Math.min(ally.maxHp, ally.hp + subHeal);
-      spawnHealFloat(subHeal);
-      notes.push(`서브:HP+${subHeal}`);
+    if (isFirstTrigger) {
+      if (ally.links && Array.isArray(ally.links.purifyList)) {
+        ally.links.purifyList.forEach(pKind => {
+          if (purifySpecificDebuff(pKind, 1)) {
+            const pName = { poison: '독', burn: '화상', frozen: '빙결', blind: '블라인드', shock: '전기' }[pKind] || pKind;
+            notes.push(`서브:${pName}정화`);
+          }
+        });
+      }
+      if (ally.links && ally.links.comboHealPct > 0 && ally.hp < ally.maxHp) {
+        const subHeal = Math.round(ally.maxHp * ally.links.comboHealPct);
+        ally.hp = Math.min(ally.maxHp, ally.hp + subHeal);
+        spawnHealFloat(subHeal);
+        notes.push(`서브:HP+${subHeal}`);
+      }
     }
 
     updateBattleBars();
@@ -11751,23 +11929,26 @@
 
   function updateTurnHUD() {
     const btn = document.getElementById('btnCastUlt');
+    const fillEl = document.getElementById('barUltFill');
+    document.getElementById('txtTurnCharge').textContent = `누적 공격: ${turnScoreDmg.toLocaleString()}`;
     if (!ally.hero.hasUlt) {
-      btn.classList.remove('ready');
+      btn.classList.remove('is-ready');
       btn.classList.add('no-skill');
-      document.getElementById('txtUltTitle').textContent = `전용 필살기 없음 (${ally.hero.rarity}등급)`;
+      if (fillEl) fillEl.style.width = '0%';
+      document.getElementById('txtUltTitle').textContent = `필살기 미보유 (${ally.hero.rarity})`;
       document.getElementById('txtUltPct').textContent = `-`;
-      document.getElementById('txtTurnCharge').textContent = `누적 공격: ${turnScoreDmg}`;
       return;
     }
 
     btn.classList.remove('no-skill');
-    const ready = ally.ult >= 100 && isMyTurn;
-    btn.classList.toggle('ready', ready);
+    const pct = Math.min(100, Math.floor(ally.ult));
+    const ready = pct >= 100 && isMyTurn;
+    btn.classList.toggle('is-ready', ready);
+    if (fillEl) fillEl.style.width = `${pct}%`;
     document.getElementById('txtUltTitle').textContent = ready
-      ? `[터치] STRIKE SHOT 발동!`
-      : `STRIKE SHOT: ${ally.hero.ult}`;
-    document.getElementById('txtUltPct').textContent = `${Math.floor(ally.ult)}%`;
-    document.getElementById('txtTurnCharge').textContent = `누적 공격: ${turnScoreDmg}`;
+      ? `터치하여 필살기 발동!`
+      : `${ally.hero.ult}`;
+    document.getElementById('txtUltPct').textContent = ready ? 'READY!' : `${pct}%`;
   }
 
   function finishBattle(victory) {
