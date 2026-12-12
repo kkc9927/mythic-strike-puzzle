@@ -2928,8 +2928,9 @@
     width: 265px !important;
     max-width: 84% !important;
     height: auto !important;
-    animation: comboImgPopImpact 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 22px rgba(250, 204, 21, 0.85)) !important;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    animation: comboImgPopImpact 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   @keyframes comboImgPopImpact {
     0%   { transform: scale(0.22) rotate(-8deg); opacity: 0; }
@@ -3648,7 +3649,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.90 · 별빛 아케이드 & 차원 신화 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.92 · 별빛 아케이드 & 차원 신화 1:1 턴제 대전</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -4339,6 +4340,19 @@
   // Cute Puyo-style Combo Voice Announcer (3+ combos, escalating pitch & urgency)
   const comboVoiceBlobCache = {};
 
+  let cachedKoFemaleVoice = null;
+  let activeComboSpeechTimer = null;
+  const preloadedComboImgs = {};
+  const brokenComboImgs = {};
+  for (let ci = 2; ci <= 7; ci++) {
+    const p = `images/combo_${ci}.png?v=174`;
+    const im = new Image();
+    im.decoding = 'async';
+    im.onerror = () => { brokenComboImgs[ci] = true; };
+    im.src = p;
+    preloadedComboImgs[ci] = p;
+  }
+
   function speakCutePuyoCombo(combo) {
     if (combo < 3 || document.hidden) return;
     if (typeof SFX !== 'undefined' && SFX.isMuted && SFX.isMuted()) return;
@@ -4356,85 +4370,95 @@
       } catch (_) {}
     }
 
-    // 2) Built-in Cute High-Pitch Japanese/Korean Arcade Voice via Web Speech API (Puyo-Puyo style!)
-    try {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const phrases = {
-          3: '쓰리 콤보!',
-          4: '포 콤보!',
-          5: '파이브 콤보!!',
-          6: '식스 콤보!!',
-          7: '세븐 콤보!!',
-          8: '에잇 콤보!!',
-          9: '나인 콤보!!',
-          10: '텐 콤보!!'
-        };
-        const text = phrases[combo] || `${combo} 콤보!!`;
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'ko-KR';
-        // Cute high-pitched energetic anime voice + increasing speed for urgency!
-        utter.pitch = Math.min(1.95, 1.48 + (combo - 3) * 0.07);
-        utter.rate  = Math.min(1.58, 1.18 + (combo - 3) * 0.06);
-        utter.volume = 1.0;
-        const voices = window.speechSynthesis.getVoices();
-        const koFemale = voices.find(v => v.lang && v.lang.includes('ko') && (v.name.includes('Female') || v.name.includes('여성') || v.name.includes('Heami') || v.name.includes('SunHi') || v.name.includes('Yuna')));
-        if (koFemale) utter.voice = koFemale;
-        window.speechSynthesis.speak(utter);
-      }
-    } catch (_) {}
+    // 2) Every combo step (3, 4, 5, 6...) speaks without skipping,
+    //    using a 40ms micro-debounce so rapid simultaneous bursts play cleanly without blocking the UI thread!
+    clearTimeout(activeComboSpeechTimer);
+    activeComboSpeechTimer = setTimeout(() => {
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const phrases = {
+            3: '쓰리 콤보!',
+            4: '포 콤보!',
+            5: '파이브 콤보!!',
+            6: '식스 콤보!!',
+            7: '세븐 콤보!!',
+            8: '에잇 콤보!!',
+            9: '나인 콤보!!',
+            10: '텐 콤보!!'
+          };
+          const text = phrases[combo] || `${combo} 콤보!!`;
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ko-KR';
+          utter.pitch = Math.min(1.95, 1.48 + (combo - 3) * 0.07);
+          utter.rate  = Math.min(1.68, 1.24 + (combo - 3) * 0.06);
+          utter.volume = 1.0;
+          if (!cachedKoFemaleVoice) {
+            const voices = window.speechSynthesis.getVoices();
+            cachedKoFemaleVoice = voices.find(v => v.lang && v.lang.includes('ko') && (v.name.includes('Female') || v.name.includes('여성') || v.name.includes('Heami') || v.name.includes('SunHi') || v.name.includes('Yuna'))) || null;
+          }
+          if (cachedKoFemaleVoice) utter.voice = cachedKoFemaleVoice;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (_) {}
+    }, 40);
   }
 
+  let comboPopupHideTimer = null;
   function showBoardComboPopup(combo, mult = 1.0) {
     if (combo < 2) return;
     const containerEl = document.getElementById('boardContainer') || document.getElementById('puzzleGrid');
     if (!containerEl) return;
-    const old = containerEl.querySelector('.combo-puyo-wrap');
-    if (old) old.remove();
 
     if (combo >= 3) {
       speakCutePuyoCombo(combo);
-    }
-
-    // Trigger tactile combo vibration + rainbow screen edge rhythm pulse
-    triggerHaptic(combo >= 5 ? [45, 25, 75] : (combo >= 3 ? [35, 20, 45] : 28));
-    if (combo >= 3) {
-      const appEl = document.getElementById('app');
-      if (appEl) {
-        appEl.classList.remove('arcade-combo-pulse');
-        void appEl.offsetWidth;
-        appEl.classList.add('arcade-combo-pulse');
-      }
-    }
-    const gridEl = document.getElementById('puzzleGrid');
-    if (gridEl && combo >= 3) {
-      gridEl.classList.remove('screen-shake');
-      void gridEl.offsetWidth;
-      gridEl.classList.add('screen-shake');
+      triggerHaptic(combo >= 5 ? [45, 25, 75] : 32);
     }
 
     const tierCls = combo >= 5 ? 'combo-tier-5' : (combo === 4 ? 'combo-tier-4' : (combo === 3 ? 'combo-tier-3' : 'combo-tier-2'));
     const imgIndex = Math.min(7, combo);
-    const customImgPath = `images/combo_${imgIndex}.png?v=174`;
     const subTag = combo >= 6 ? 'FEVER CHAIN!!' : (combo === 5 ? 'SUPER COMBO!' : (combo === 4 ? 'GREAT CHAIN!' : (combo === 3 ? 'CHAIN UP!' : 'COMBO')));
+    const useImg = !brokenComboImgs[imgIndex];
 
-    const wrap = document.createElement('div');
+    // Reuse a single persistent overlay node (zero DOM churn, zero forced layout reflow!)
+    let wrap = document.getElementById('persistentComboPopup');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'persistentComboPopup';
+      wrap.innerHTML = `
+        <img class="combo-puyo-img" decoding="async" alt="" />
+        <div class="combo-puyo-art"></div>
+        <div class="combo-puyo-mult"></div>
+      `;
+      containerEl.appendChild(wrap);
+    }
+
     wrap.className = `combo-puyo-wrap ${tierCls}`;
-    wrap.innerHTML = `
-      <div class="combo-impact-ring"></div>
-      <img src="${customImgPath}" class="combo-puyo-img" alt="${combo} COMBO" />
-      <div class="combo-puyo-art" style="display:none;">${combo} COMBO!</div>
-      <div class="combo-puyo-mult">${subTag} · 배율 x${mult.toFixed(2)}</div>
-    `;
-    const imgEl = wrap.querySelector('img');
+    wrap.style.display = 'flex';
+    const imgEl = wrap.querySelector('.combo-puyo-img');
     const txtEl = wrap.querySelector('.combo-puyo-art');
-    imgEl.onerror = () => {
-      imgEl.style.display = 'none';
-      txtEl.style.display = 'block';
-    };
+    const multEl = wrap.querySelector('.combo-puyo-mult');
 
-    containerEl.appendChild(wrap);
-    setTimeout(() => wrap.remove(), 1180);
+    if (useImg) {
+      const targetSrc = preloadedComboImgs[imgIndex];
+      if (imgEl.getAttribute('src') !== targetSrc) {
+        imgEl.src = targetSrc;
+      }
+      imgEl.style.display = 'block';
+      imgEl.style.animation = 'none';
+      txtEl.style.display = 'none';
+      requestAnimationFrame(() => { imgEl.style.animation = ''; });
+    } else {
+      imgEl.style.display = 'none';
+      txtEl.textContent = `${combo} COMBO!`;
+      txtEl.style.display = 'block';
+    }
+    multEl.textContent = `${subTag} · 배율 x${mult.toFixed(2)}`;
+
+    clearTimeout(comboPopupHideTimer);
+    comboPopupHideTimer = setTimeout(() => {
+      if (wrap) wrap.style.display = 'none';
+    }, 1050);
   }
 
   // =========================================================================
@@ -8186,6 +8210,14 @@
       }
     });
 
+    roomRef.child('liveBoard').on('value', snap => {
+      const lb = snap.val();
+      if (!lb || lb.senderSid === sessionPlayerId) return;
+      if (inBattle && isMulti && !isMyTurn) {
+        renderEnemySpectatorBoard(lb.boardStr, lb.popKeys || [], lb.combo || 1, lb.scoreDmg || 0);
+      }
+    });
+
     roomRef.child('actions').on('child_added', snap => {
       const act = snap.val();
       const key = snap.key;
@@ -8545,8 +8577,6 @@
           ctx.strokeStyle = grad;
           ctx.lineWidth = tr.width * alpha;
           ctx.lineCap = 'round';
-          ctx.shadowColor = '#fde047';
-          ctx.shadowBlur = 16;
           ctx.beginPath();
           ctx.moveTo(tr.x1, tr.y1);
           ctx.quadraticCurveTo(tr.cx, tr.cy, tr.x2, tr.y2);
@@ -8559,7 +8589,7 @@
           ctx.restore();
         }
 
-        // 2) Update & draw expanding shockwave rings
+        // 2) Update & draw expanding shockwave rings (no shadowBlur for 60fps mobile performance)
         for (let i = rings.length - 1; i >= 0; i--) {
           const rg = rings[i];
           rg.r += rg.vr;
@@ -8568,44 +8598,38 @@
             rings.splice(i, 1);
             continue;
           }
-          ctx.save();
           ctx.strokeStyle = rg.color;
           ctx.globalAlpha = Math.max(0, rg.life);
           ctx.lineWidth = rg.lw * rg.life;
-          ctx.shadowColor = rg.color;
-          ctx.shadowBlur = 14;
           ctx.beginPath();
           ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.restore();
         }
 
         // 3) Update & draw cross-laser beams for special/fever clears
         for (let i = beams.length - 1; i >= 0; i--) {
           const bm = beams[i];
-          bm.life -= 0.055;
+          bm.life -= 0.065;
           if (bm.life <= 0) {
             beams.splice(i, 1);
             continue;
           }
-          ctx.save();
           ctx.globalAlpha = Math.max(0, bm.life);
           ctx.fillStyle = bm.color;
-          ctx.shadowColor = '#fde047';
-          ctx.shadowBlur = 18;
           const thick = bm.thick * bm.life;
           ctx.fillRect(bm.x - bm.len / 2, bm.y - thick / 2, bm.len, thick);
           ctx.fillRect(bm.x - thick / 2, bm.y - bm.len / 2, thick, bm.len);
-          ctx.restore();
         }
 
-        // 4) Update & draw 4-point star & orb spark particles
+        // 4) Update & draw 4-point star & orb spark particles (capped at 75 for zero lag)
+        if (particles.length > 75) particles.splice(0, particles.length - 75);
+        if (rings.length > 18) rings.splice(0, rings.length - 18);
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vx *= 0.94;
-          p.vy = p.vy * 0.94 + p.gravity;
+          p.vx *= 0.93;
+          p.vy = p.vy * 0.93 + p.gravity;
           p.rot += p.vrot;
           p.life -= p.decay;
           if (p.life <= 0) {
@@ -8617,8 +8641,6 @@
           ctx.rotate(p.rot);
           ctx.globalAlpha = Math.max(0, p.life);
           ctx.fillStyle = p.color;
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 10;
 
           if (p.heart) {
             const s = p.size * (0.5 + p.life * 0.65);
@@ -8695,7 +8717,7 @@
         }
 
         // 4-point star & orb sparks
-        const pCount = Math.min(14, (feverOn ? 9 : 5) + Math.floor(combo * 0.8));
+        const pCount = Math.min(7, (feverOn ? 5 : 3) + Math.floor(combo * 0.4));
         for (let k = 0; k < pCount; k++) {
           const ang = (Math.PI * 2 * k) / pCount + (Math.random() * 0.45);
           const spd = (feverOn ? 3.2 : 2.2) + Math.random() * 3.8;
@@ -8913,15 +8935,22 @@
     return out;
   }
 
+  let lastBoardBroadcastAt = 0;
   function broadcastMyBoardSnapshot(popKeys, combo, scoreDmg) {
     if (!isMulti || !mpRoomRef || !mpRoomRole) return;
-    sendMultiRealtimePayload({
-      type: 'board_sync',
+    const now = Date.now();
+    // Throttle network board syncs during rapid high-combo cascades (max ~4 updates/sec)
+    if (now - lastBoardBroadcastAt < 240 && combo > 2) return;
+    lastBoardBroadcastAt = now;
+    // Overwrite a single 'liveBoard' node instead of appending endless child nodes!
+    mpRoomRef.child('liveBoard').set({
       boardStr: serializeCurrentGrid(),
       popKeys: popKeys.slice(0, 36),
       combo,
-      scoreDmg
-    });
+      scoreDmg,
+      senderSid: sessionPlayerId,
+      ts: now
+    }).catch(() => {});
   }
 
   function renderEnemySpectatorBoard(boardStr, popKeys = [], combo = 1, estDmg = 0, enemyDebuffList = []) {
@@ -8932,19 +8961,46 @@
 
     gridEl.classList.add('spectator-enemy-board');
     const popSet = new Set(popKeys);
-    let html = '';
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const flatIdx = r * COLS + c;
-        const ch = (boardStr && boardStr[flatIdx]) || 'F';
-        const t = CHAR_TO_TYPE[ch] || 'fire';
-        const isPop = popSet.has(`${r},${c}`);
-        const dbKind = enemyDebuffList[flatIdx] || '';
-        const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
-        html += `<div class="tile ${isPop ? 'pop' : ''} ${dbCls}" style="pointer-events:none;">${renderCuteBlockSVG(t)}</div>`;
+    const existingTiles = gridEl.children;
+
+    // Fast in-place DOM diffing on the 36 existing tile elements (avoids recreating 36 <img> nodes!)
+    if (existingTiles.length === ROWS * COLS) {
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const flatIdx = r * COLS + c;
+          const tileEl = existingTiles[flatIdx];
+          const ch = (boardStr && boardStr[flatIdx]) || 'F';
+          const t = CHAR_TO_TYPE[ch] || 'fire';
+          const isPop = popSet.has(`${r},${c}`);
+          const dbKind = enemyDebuffList[flatIdx] || '';
+          const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
+          const nextCls = `tile ${isPop ? 'pop' : ''} ${dbCls}`;
+          if (tileEl.className !== nextCls) tileEl.className = nextCls;
+          tileEl.style.pointerEvents = 'none';
+          const img = tileEl.querySelector('img');
+          const targetSrc = `images/orb_${t}.png`;
+          if (img) {
+            if (img.getAttribute('src') !== targetSrc) img.src = targetSrc;
+          } else {
+            tileEl.innerHTML = renderCuteBlockSVG(t);
+          }
+        }
       }
+    } else {
+      let html = '';
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const flatIdx = r * COLS + c;
+          const ch = (boardStr && boardStr[flatIdx]) || 'F';
+          const t = CHAR_TO_TYPE[ch] || 'fire';
+          const isPop = popSet.has(`${r},${c}`);
+          const dbKind = enemyDebuffList[flatIdx] || '';
+          const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
+          html += `<div class="tile ${isPop ? 'pop' : ''} ${dbCls}" style="pointer-events:none;">${renderCuteBlockSVG(t)}</div>`;
+        }
+      }
+      gridEl.innerHTML = html;
     }
-    gridEl.innerHTML = html;
 
     let badge = containerEl.querySelector('.spectator-live-hud');
     if (!badge) {
