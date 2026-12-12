@@ -4041,7 +4041,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.03 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.04 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -4778,8 +4778,8 @@
 
   const preloadedComboImgs = {};
   const brokenComboImgs = {};
-  for (let ci = 2; ci <= 7; ci++) {
-    const p = `images/combo_${ci}.png?v=174`;
+  for (let ci = 2; ci <= 10; ci++) {
+    const p = `images/combo_${ci}.png?v=204`;
     const im = new Image();
     im.decoding = 'async';
     im.onerror = () => { brokenComboImgs[ci] = true; };
@@ -4787,24 +4787,85 @@
     preloadedComboImgs[ci] = p;
   }
 
+  function playTaikoFestivalPercussion(combo) {
+    if (typeof SFX === 'undefined' || (SFX.isMuted && SFX.isMuted())) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!window._taikoCtx) window._taikoCtx = new AudioCtx();
+      const c = window._taikoCtx;
+      if (c.state === 'suspended') c.resume().catch(() => {});
+      const now = c.currentTime;
+
+      // 1) Taiko "DON!" deep skin punch + rim "KA!" snap
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = 'sine';
+      const baseFreq = combo >= 7 ? 165 : 140;
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(52, now + 0.16);
+      gain.gain.setValueAtTime(0.32, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + 0.19);
+
+      // 2) Rim click ("KA!") on higher combos
+      if (combo >= 5) {
+        const rimOsc = c.createOscillator();
+        const rimGain = c.createGain();
+        rimOsc.type = 'triangle';
+        rimOsc.frequency.setValueAtTime(920, now + 0.06);
+        rimOsc.frequency.exponentialRampToValueAtTime(420, now + 0.12);
+        rimGain.gain.setValueAtTime(0.22, now + 0.06);
+        rimGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        rimOsc.connect(rimGain);
+        rimGain.connect(c.destination);
+        rimOsc.start(now + 0.06);
+        rimOsc.stop(now + 0.14);
+      }
+
+      // 3) Festival bell/chime sparkle on 7+ combos!
+      if (combo >= 7) {
+        const notes = combo >= 10 ? [1046.5, 1318.5, 1568.0, 2093.0] : [1046.5, 1318.5, 1568.0];
+        notes.forEach((freq, idx) => {
+          const bOsc = c.createOscillator();
+          const bGain = c.createGain();
+          bOsc.type = 'sine';
+          bOsc.frequency.setValueAtTime(freq, now + idx * 0.045);
+          bGain.gain.setValueAtTime(0.14, now + idx * 0.045);
+          bGain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.22);
+          bOsc.connect(bGain);
+          bGain.connect(c.destination);
+          bOsc.start(now + idx * 0.045);
+          bOsc.stop(now + idx * 0.045 + 0.24);
+        });
+      }
+    } catch (_) {}
+  }
+
   function speakCutePuyoCombo(combo) {
     if (combo < 3 || document.hidden) return;
     if (typeof SFX !== 'undefined' && SFX.isMuted && SFX.isMuted()) return;
 
-    // 1) Try custom cute voice MP3 first (Audio/combo_3.mp3 ~ combo_10.mp3)
+    // Layer crisp Taiko-no-Tatsujin festival drum ("DON! KA!") underneath!
+    playTaikoFestivalPercussion(combo);
+
+    // 1) Try custom voice MP3 first (Audio/combo_3.mp3 ~ combo_10.mp3) with lively Taiko pitch-up!
     const clipIdx = Math.min(10, combo);
     const cachedUrl = comboVoiceBlobCache[clipIdx];
     if (cachedUrl) {
       try {
         const a = new Audio(cachedUrl);
         a.volume = 1.0;
-        a.playbackRate = Math.min(1.22, 1.0 + (combo - 3) * 0.03);
+        a.playbackRate = Math.min(1.28, 1.04 + (combo - 3) * 0.032);
         a.play().catch(() => {});
         return;
       } catch (_) {}
     }
 
-    // 2) Web Speech API (Chrome / Safari / Edge / Samsung Internet)
+    // 2) Web Speech API — Lively Taiko-no-Tatsujin Festival Announcer Style!
     try {
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         loadPreferredKoVoice();
@@ -4814,24 +4875,23 @@
         if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
           window.speechSynthesis.cancel();
         }
-        const phrases = {
-          3: '쓰리 콤보!',
-          4: '포 콤보!',
-          5: '파이브 콤보!',
-          6: '식스 콤보!',
-          7: '세븐 콤보!',
-          8: '에잇 콤보!',
-          9: '나인 콤보!',
-          10: '텐 콤보!'
+        const taikoPhrases = {
+          3: '좋아! 쓰리 콤보!!',
+          4: '앗싸! 포 콤보!!',
+          5: '대박! 파이브 콤보!!',
+          6: '신난다! 식스 콤보!!',
+          7: '최고야! 세븐 콤보!!',
+          8: '굉장해! 에잇 콤보!!',
+          9: '멈출 수 없어! 나인 콤보!!',
+          10: '축제의 왕! 텐 콤보!!'
         };
-        const text = phrases[combo] || `${combo} 콤보!`;
+        const text = taikoPhrases[combo] || `초절정! ${combo} 콤보!!`;
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'ko-KR';
-        utter.pitch = Math.min(1.85, 1.42 + (combo - 3) * 0.06);
-        utter.rate  = Math.min(1.55, 1.20 + (combo - 3) * 0.05);
+        utter.pitch = Math.min(1.98, 1.56 + (combo - 3) * 0.055);
+        utter.rate  = Math.min(1.65, 1.32 + (combo - 3) * 0.045);
         utter.volume = 1.0;
         if (cachedKoFemaleVoice) utter.voice = cachedKoFemaleVoice;
-        // Keep reference on window so mobile GC doesn't drop utterance mid-speech
         window._activeComboUtter = utter;
         window.speechSynthesis.speak(utter);
       }
@@ -4850,7 +4910,7 @@
     }
 
     const tierCls = combo >= 5 ? 'combo-tier-5' : (combo === 4 ? 'combo-tier-4' : (combo === 3 ? 'combo-tier-3' : 'combo-tier-2'));
-    const imgIndex = Math.min(7, combo);
+    const imgIndex = Math.min(10, combo);
     const subTag = combo >= 6 ? 'FEVER CHAIN!!' : (combo === 5 ? 'SUPER COMBO!' : (combo === 4 ? 'GREAT CHAIN!' : (combo === 3 ? 'CHAIN UP!' : 'COMBO')));
     const useImg = !brokenComboImgs[imgIndex];
 
@@ -5180,7 +5240,7 @@
         'images/ico_sword.png', 'images/ico_flame.png', 'images/ico_target.png',
         'images/ico_ticket.png', 'images/ico_stone.png', 'images/ico_crown.png',
         'images/orb_fire.png', 'images/orb_ice.png', 'images/orb_leaf.png', 'images/orb_bolt.png', 'images/orb_dark.png',
-        'images/combo_2.png', 'images/combo_3.png', 'images/combo_4.png', 'images/combo_5.png', 'images/combo_6.png', 'images/combo_7.png', 'images/fever_banner.png',
+        'images/combo_2.png', 'images/combo_3.png', 'images/combo_4.png', 'images/combo_5.png', 'images/combo_6.png', 'images/combo_7.png', 'images/combo_8.png', 'images/combo_9.png', 'images/combo_10.png', 'images/fever_banner.png',
         'images/map_ch1.png?v=38', 'images/map_ch2.png?v=38', 'images/map_ch3.png?v=38',
         'images/map_ch4.png?v=38', 'images/map_ch5.png?v=38'
       ];
