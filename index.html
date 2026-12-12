@@ -105,12 +105,12 @@
     position: absolute; inset: 0; pointer-events: none; z-index: 1;
     background:
       linear-gradient(180deg, rgba(8, 10, 18, 0.22) 0%, rgba(8, 10, 18, 0.05) 55%, rgba(8, 10, 18, 0.72) 100%),
-      url('images/arena_bg.png') center 62% / cover no-repeat;
+      url('images/ui/arena_bg.webp') center 62% / cover no-repeat;
   }
   #battleScreen .temple-stage-bg {
     background:
       linear-gradient(180deg, rgba(8, 10, 18, 0.30) 0%, rgba(8, 10, 18, 0.08) 55%, rgba(8, 10, 18, 0.62) 100%),
-      url('images/arena_bg.png') center 68% / cover no-repeat !important;
+      url('images/ui/arena_bg.webp') center 68% / cover no-repeat !important;
     opacity: 1 !important;
   }
   .temple-pedestal-disc {
@@ -559,7 +559,7 @@
   /* ================= GACHA SYSTEM WITH CALIBRATED ORB GLOW (41%) ================= */
   .hatcher-stage {
     background: linear-gradient(180deg, rgba(15, 18, 36, 0.55) 0%, rgba(12, 14, 28, 0.92) 100%),
-                url('images/gacha_altar.png') center 38% / cover no-repeat;
+                url('images/ui/gacha_altar.webp') center 38% / cover no-repeat;
     border: 2px solid #facc15; border-radius: 20px; padding: 18px 14px; text-align: center;
     margin-bottom: 12px; position: relative; overflow: hidden;
     box-shadow: 0 10px 28px rgba(0,0,0,0.85);
@@ -660,7 +660,7 @@
 
   /* Sealed Card Back Tiers */
   .gacha-face-back {
-    background: #12152b url('images/card_back.png') center/cover no-repeat;
+    background: #12152b url('images/ui/card_back.webp') center/cover no-repeat;
     border: 2px solid #64748b;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
     padding: 10px 6px;
@@ -784,27 +784,27 @@
   .gacha-card-art-bg.bg-fire {
     background:
       radial-gradient(circle at 50% 42%, rgba(254, 240, 138, 0.38) 0%, rgba(239, 68, 68, 0.45) 45%, rgba(69, 10, 10, 0.85) 100%),
-      url('images/map_ch4.png?v=38') center/cover no-repeat;
+      url('images/ui/map_ch4.webp?v=38') center/cover no-repeat;
   }
   .gacha-card-art-bg.bg-ice {
     background:
       radial-gradient(circle at 50% 42%, rgba(224, 242, 254, 0.42) 0%, rgba(14, 165, 233, 0.45) 45%, rgba(8, 47, 73, 0.88) 100%),
-      url('images/map_ch2.png?v=38') center/cover no-repeat;
+      url('images/ui/map_ch2.webp?v=38') center/cover no-repeat;
   }
   .gacha-card-art-bg.bg-leaf {
     background:
       radial-gradient(circle at 50% 42%, rgba(220, 252, 231, 0.38) 0%, rgba(22, 163, 74, 0.45) 45%, rgba(5, 46, 22, 0.88) 100%),
-      url('images/map_ch1.png?v=38') center/cover no-repeat;
+      url('images/ui/map_ch1.webp?v=38') center/cover no-repeat;
   }
   .gacha-card-art-bg.bg-bolt {
     background:
       radial-gradient(circle at 50% 42%, rgba(254, 249, 195, 0.46) 0%, rgba(234, 179, 8, 0.42) 45%, rgba(30, 27, 75, 0.88) 100%),
-      url('images/map_ch5.png?v=38') center/cover no-repeat;
+      url('images/ui/map_ch5.webp?v=38') center/cover no-repeat;
   }
   .gacha-card-art-bg.bg-dark {
     background:
       radial-gradient(circle at 50% 42%, rgba(226, 232, 240, 0.25) 0%, rgba(71, 85, 105, 0.42) 45%, rgba(9, 11, 16, 0.92) 100%),
-      url('images/map_ch3.png?v=38') center/cover no-repeat;
+      url('images/ui/map_ch3.webp?v=38') center/cover no-repeat;
   }
   /* Rotating Divine Sunburst Rays & Magic Pedestal Ring inside Gacha Card */
   .gacha-card-godrays {
@@ -861,7 +861,7 @@
 
   #gachaAnimOverlay {
     position: absolute; inset: 0;
-    background: url('images/gacha_altar.png') 50% 48% / cover no-repeat;
+    background: url('images/ui/gacha_altar.webp') 50% 48% / cover no-repeat;
     z-index: 48; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
     padding: 46px 16px 52px 16px; text-align: center; overflow: hidden;
   }
@@ -1509,8 +1509,8 @@
     position: absolute; inset: 0; z-index: 90;
     background:
       radial-gradient(ellipse at 50% 42%, rgba(250, 204, 21, 0.22) 0%, rgba(10, 14, 28, 0.58) 58%, #04060c 100%),
-      url('images/title_bg.png') center center / cover no-repeat,
-      url('images/gacha_altar.png') center 38% / cover no-repeat;
+      url('images/ui/title_bg.webp') center center / cover no-repeat,
+      url('images/ui/gacha_altar.webp') center 38% / cover no-repeat;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
     padding: 42px 18px 36px 18px; text-align: center;
     transition: opacity 0.48s ease, transform 0.48s ease;
@@ -1693,11 +1693,11 @@
     background-size: cover;
     background-position: center;
   }
-  .map-theme-0 { background-image: url('images/map_ch1.png?v=38'); background-color: #0b2918; }
-  .map-theme-1 { background-image: url('images/map_ch2.png?v=38'); background-color: #102147; }
-  .map-theme-2 { background-image: url('images/map_ch3.png?v=38'); background-color: #26103d; }
-  .map-theme-3 { background-image: url('images/map_ch4.png?v=38'); background-color: #3b160c; }
-  .map-theme-4 { background-image: url('images/map_ch5.png?v=38'); background-color: #3b2508; }
+  .map-theme-0 { background-image: url('images/ui/map_ch1.webp?v=38'); background-color: #0b2918; }
+  .map-theme-1 { background-image: url('images/ui/map_ch2.webp?v=38'); background-color: #102147; }
+  .map-theme-2 { background-image: url('images/ui/map_ch3.webp?v=38'); background-color: #26103d; }
+  .map-theme-3 { background-image: url('images/ui/map_ch4.webp?v=38'); background-color: #3b160c; }
+  .map-theme-4 { background-image: url('images/ui/map_ch5.webp?v=38'); background-color: #3b2508; }
 
   .map-bg-svg-layer {
     position: absolute;
@@ -3358,7 +3358,7 @@
   .temple-stage-bg {
     background:
       radial-gradient(circle at 50% 35%, rgba(244, 114, 182, 0.22) 0%, rgba(139, 92, 246, 0.16) 45%, rgba(17, 12, 41, 0.78) 100%),
-      url('images/arena_bg.png') center 62% / cover no-repeat !important;
+      url('images/ui/arena_bg.webp') center 62% / cover no-repeat !important;
   }
   .temple-pedestal-disc {
     background: radial-gradient(ellipse at 50% 50%, rgba(244, 114, 182, 0.42) 0%, rgba(192, 132, 252, 0.18) 52%, transparent 78%) !important;
@@ -3561,8 +3561,8 @@
   #titleSplashScreen {
     background:
       radial-gradient(ellipse at 50% 42%, rgba(244, 114, 182, 0.28) 0%, rgba(24, 16, 56, 0.58) 58%, #090617 100%),
-      url('images/title_bg.png') center center / cover no-repeat,
-      url('images/gacha_altar.png') center 38% / cover no-repeat !important;
+      url('images/ui/title_bg.webp') center center / cover no-repeat,
+      url('images/ui/gacha_altar.webp') center 38% / cover no-repeat !important;
   }
   .splash-sub-badge {
     background: rgba(31, 20, 66, 0.90) !important;
@@ -4481,13 +4481,13 @@
   .ms-top-bar {
     background:
       linear-gradient(180deg, rgba(11, 15, 25, 0.84) 0%, rgba(16, 22, 36, 0.90) 100%),
-      url('images/btn_plate_hud.png') center / 100% 100% no-repeat !important;
+      url('images/ui/btn_plate_hud.webp') center / 100% 100% no-repeat !important;
     border-bottom: 2px solid #ca8a04 !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.88) !important;
   }
   .ms-stam-box,
   .ms-orb-pill {
-    background: url('images/btn_plate_chip.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_chip.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 6px !important;
     padding: 4px 10px !important;
@@ -4496,7 +4496,7 @@
   }
   .ms-ingame-back-btn,
   .ms-floating-back-btn {
-    background: url('images/btn_plate_indigo.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 8px !important;
     color: #fef08a !important;
@@ -4511,7 +4511,7 @@
   .advent-badge-btn {
     width: 64px !important;
     height: 64px !important;
-    background: url('images/btn_plate_badge_sq.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_badge_sq.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 12px !important;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.82) !important;
@@ -4519,7 +4519,7 @@
   .ms-deck-dock {
     background:
       linear-gradient(180deg, rgba(16, 20, 34, 0.86) 0%, rgba(10, 13, 24, 0.92) 100%),
-      url('images/btn_plate_hud.png') center / 100% 100% no-repeat !important;
+      url('images/ui/btn_plate_hud.webp') center / 100% 100% no-repeat !important;
     border: 1.5px solid #eab308 !important;
     border-radius: 14px !important;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88) !important;
@@ -4527,7 +4527,7 @@
 
   /* 3) Center Hero Nameplate Banner */
   .ms-title-plate {
-    background: url('images/btn_plate_nameplate.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_nameplate.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 8px !important;
     padding: 9px 26px !important;
@@ -4552,14 +4552,14 @@
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85) !important;
   }
   .ms-quest-btn.single {
-    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
   }
   .ms-quest-btn.single:active {
     transform: translateY(3px) scale(0.98) !important;
     filter: brightness(1.1);
   }
   .ms-quest-btn.multi {
-    background: url('images/btn_plate_arena.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_arena.webp') center / 100% 100% no-repeat !important;
   }
   .ms-quest-btn.multi:active {
     transform: translateY(3px) scale(0.98) !important;
@@ -4567,7 +4567,7 @@
   }
 
   .ms-nav-btn {
-    background: url('images/btn_plate_slate.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 8px !important;
     min-height: 48px !important;
@@ -4577,7 +4577,7 @@
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.82) !important;
   }
   .ms-nav-btn.gacha {
-    background: url('images/btn_plate_purple.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     color: #fef08a !important;
     text-shadow: 0 2px 3px #1e0836 !important;
@@ -4590,7 +4590,7 @@
 
   /* 5) Gacha Summon Buttons (1x Blue & 10x Crimson Golden Wings) & Theme Tabs */
   .s-btn {
-    background: url('images/btn_plate_blue.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_blue.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 8px !important;
     min-height: 54px !important;
@@ -4600,7 +4600,7 @@
     box-shadow: 0 7px 18px rgba(0, 0, 0, 0.85) !important;
   }
   .s-btn.x5 {
-    background: url('images/btn_plate_crimson_wings.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_crimson_wings.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     min-height: 58px !important;
     padding: 11px 18px !important;
@@ -4608,13 +4608,13 @@
     text-shadow: 0 2px 4px #2e0310 !important;
   }
   #btnJoinMulti {
-    background: url('images/btn_plate_emerald.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_emerald.webp') center / 100% 100% no-repeat !important;
     border: none !important;
   }
 
   /* 6) Navigation, Modal, Auth & Utility Buttons */
   .back-btn {
-    background: url('images/btn_plate_indigo.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 7px !important;
     padding: 7px 15px !important;
@@ -4623,7 +4623,7 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8) !important;
   }
   #btnGoogleLogin {
-    background: url('images/btn_plate_ivory.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_ivory.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     color: #1c1917 !important;
     font-weight: 900 !important;
@@ -4631,7 +4631,7 @@
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) !important;
   }
   #btnResetGuestData {
-    background: url('images/btn_plate_red.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_red.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     color: #fef2f2 !important;
     min-height: 44px !important;
@@ -4640,7 +4640,7 @@
 
   /* 7) Generic Action Buttons (.c-btn), Filter Chips (.f-chip), Gacha Tabs & Splash Button */
   .c-btn {
-    background: url('images/btn_plate_blue.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_blue.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 7px !important;
     padding: 9px 10px !important;
@@ -4649,13 +4649,13 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75) !important;
   }
   .c-btn.deck {
-    background: url('images/btn_plate_emerald.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_emerald.webp') center / 100% 100% no-repeat !important;
   }
   .c-btn.awaken {
-    background: url('images/btn_plate_purple.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important;
   }
   .c-btn.subslot {
-    background: url('images/btn_plate_indigo.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
   }
   .c-btn:disabled {
     opacity: 0.42 !important;
@@ -4663,7 +4663,7 @@
   }
 
   .f-chip {
-    background: url('images/btn_plate_chip.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_chip.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 7px !important;
     padding: 6px 13px !important;
@@ -4671,31 +4671,31 @@
     text-shadow: 0 1px 2px #000 !important;
   }
   .f-chip.active {
-    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
     color: #fffbeb !important;
     text-shadow: 0 1.5px 2px #451a03 !important;
   }
 
   .gacha-tab-btn {
-    background: url('images/btn_plate_slate.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 8px !important;
     padding: 9px 8px !important;
     color: #cbd5e1 !important;
   }
   .gacha-tab-btn.active.olympus {
-    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
     color: #fffbeb !important;
   }
   .gacha-tab-btn.active.archangel {
-    background: url('images/btn_plate_purple.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important;
     color: #fef08a !important;
   }
   .gacha-rate-btn,
   .btn-reveal-all,
   .gacha-skip-btn,
   .ms-voice-btn {
-    background: url('images/btn_plate_indigo.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 7px !important;
     padding: 6px 12px !important;
@@ -4705,7 +4705,7 @@
 
   /* 8) Battle Fever & Strike Shot Gauge Cards */
   .tactical-gauge-card {
-    background: url('images/btn_plate_gauge.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_gauge.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 9px !important;
     height: 50px !important;
@@ -4714,16 +4714,16 @@
   }
   .tactical-gauge-card.fever-card.is-ready,
   .tactical-gauge-card.fever-card.is-active {
-    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
   }
   .tactical-gauge-card.ult-card.is-ready {
-    background: url('images/btn_plate_crimson_wings.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_crimson_wings.webp') center / 100% 100% no-repeat !important;
   }
 
   /* 9) Title Splash Start Button */
   .splash-touch-start,
   .splash-touch-start.ready-pulse {
-    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 10px !important;
     min-height: 52px !important;
@@ -4759,7 +4759,7 @@
     <div class="splash-hero-showcase" id="splashShowcaseArea">
       <div class="splash-magic-ring"></div>
       <div class="splash-magic-ring-inner"></div>
-      <img id="splashDeityImg" class="splash-deity-img silhouette" src="images/uriel_sprite.png" onerror="this.style.display='none'" alt="" />
+      <img id="splashDeityImg" class="splash-deity-img silhouette" src="images/characters/uriel_sprite.webp" onerror="this.style.display='none'" alt="" />
       <div id="splashCutinWrap" class="splash-cutin-banner hidden">
         <img id="splashCutinImg" src="" alt="" />
       </div>
@@ -4786,7 +4786,7 @@
       <div id="txtSplashDetail" style="font-size:0.74rem; color:#cbd5e1; font-weight:800;">
         화면을 터치하여 시작하세요
       </div>
-      <button id="btnSplashStart" class="splash-touch-start ready-pulse"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 아무 곳이나 터치하세요</button>
+      <button id="btnSplashStart" class="splash-touch-start ready-pulse"><img src="images/icons/ico_flame.webp" class="rpg-ico" alt="" /> 아무 곳이나 터치하세요</button>
     </div>
   </div>
 
@@ -4797,20 +4797,20 @@
       <div class="ms-rank-wrap">
         <div class="ms-rank-top">
           <span class="ms-rank-gem" id="txtAccountRank">LV.1</span>
-          <span class="ms-power-txt" id="txtTierMini"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 브론즈</span>
+          <span class="ms-power-txt" id="txtTierMini"><img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" /> 브론즈</span>
         </div>
         <div class="ms-exp-track"><div class="ms-exp-fill" id="barAccountExp" style="width:0%"></div></div>
       </div>
     </div>
 
     <div class="ms-stam-box" onclick="openStaminaRefillModal()" title="터치 시 스태미나 회복">
-      <div class="ms-stam-row"><img src="images/ico_stam.png" class="rpg-ico" alt="" /> <span id="txtStamina">30/30</span> <span style="font-size:0.60rem; color:#fde047;">[+]</span></div>
+      <div class="ms-stam-row"><img src="images/icons/ico_stam.webp" class="rpg-ico" alt="" /> <span id="txtStamina">30/30</span> <span style="font-size:0.60rem; color:#fde047;">[+]</span></div>
       <div class="ms-stam-timer" id="txtStamTimer">MAX</div>
     </div>
 
     <div class="ms-curr-row">
-      <div class="ms-orb-pill"><img src="images/ico_gold.png" class="rpg-ico" alt="" /> <span id="txtGold">1,600</span></div>
-      <div class="ms-orb-pill"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> <span id="txtGems">800</span></div>
+      <div class="ms-orb-pill"><img src="images/icons/ico_gold.webp" class="rpg-ico" alt="" /> <span id="txtGold">1,600</span></div>
+      <div class="ms-orb-pill"><img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> <span id="txtGems">800</span></div>
       <div class="ms-orb-pill" id="btnOpenOptionModal" onclick="openOptionModal()" style="cursor:pointer; border-color:#38bdf8; padding:3px 7px;" title="게임 옵션 설정 (효과음/배경음/진동)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> <span style="font-size:0.64rem; color:#bae6fd;">옵션</span></div>
       <div class="ms-orb-pill" onclick="toggleImmersiveFullscreen()" style="cursor:pointer; border-color:#fde047; padding:3px 6px;" title="전체화면 전환 (하단바 숨김)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
     </div>
@@ -4849,17 +4849,17 @@
 
     <div class="lobby-left-badges">
       <div class="account-badge-btn guest" id="btnAccountBadge" onclick="openAccountModal()">
-        <strong><img src="images/ico_crown.png" class="rpg-ico" alt="" /><span id="txtAccountStatus">게스트</span></strong>
+        <strong><img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" /><span id="txtAccountStatus">게스트</span></strong>
         <span id="txtAccountSub" class="hidden"></span>
       </div>
 
       <div class="mission-badge-btn" onclick="openMissionModal()">
         <div class="mission-red-dot hidden" id="missionRedDot"></div>
-        <strong><img src="images/ico_target.png" class="rpg-ico" alt="" /> 미션</strong>
+        <strong><img src="images/icons/ico_target.webp" class="rpg-ico" alt="" /> 미션</strong>
       </div>
 
       <div class="advent-badge-btn" onclick="openSubScreen('adventScreen')">
-        <strong><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 강림</strong>
+        <strong><img src="images/icons/ico_flame.webp" class="rpg-ico" alt="" /> 강림</strong>
       </div>
     </div>
 
@@ -4883,11 +4883,11 @@
     <div class="lobby-dock">
       <div class="quest-btn-grid">
         <button class="ms-quest-btn single" onclick="openSubScreen('campaignScreen')">
-          <strong><img src="images/ico_sword.png" class="rpg-ico" alt="" /> PLAY · 퀘스트</strong>
+          <strong><img src="images/icons/ico_sword.webp" class="rpg-ico" alt="" /> PLAY · 퀘스트</strong>
           <span id="txtStageProgress" style="font-size:0.68rem; opacity:0.88;">1 / 50</span>
         </button>
         <button class="ms-quest-btn multi" id="btnOpenMulti">
-          <strong><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 1:1 아레나</strong>
+          <strong><img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" /> 1:1 아레나</strong>
           <span id="txtLobbyTierBadge" style="font-size:0.68rem; opacity:0.88;">브론즈 · 1000 RP</span>
         </button>
       </div>
@@ -4896,7 +4896,7 @@
           <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg> 캐릭터 (<span id="txtOwnedCount">5/28</span>)
         </button>
         <button class="ms-nav-btn gacha" onclick="openSubScreen('shopScreen')">
-          <img src="images/ico_gem.png" class="rpg-ico" alt="" /> 영웅 소환
+          <img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 영웅 소환
         </button>
       </div>
     </div>
@@ -4906,7 +4906,7 @@
   <div id="campaignScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#fde047;"><img src="images/ico_sword.png" class="rpg-ico" alt="" /> 차원 신화 퀘스트 (행동력 5)</strong>
+      <strong style="font-size:0.88rem; color:#fde047;"><img src="images/icons/ico_sword.webp" class="rpg-ico" alt="" /> 차원 신화 퀘스트 (행동력 5)</strong>
       <span style="font-size:0.70rem; color:#4ade80;" id="txtClearBadge">0/50</span>
     </div>
     <div class="scroll-area">
@@ -4926,7 +4926,7 @@
   <div id="adventScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#f472b6;"><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 강림 조각 던전</strong>
+      <strong style="font-size:0.88rem; color:#f472b6;"><img src="images/icons/ico_flame.webp" class="rpg-ico" alt="" /> 강림 조각 던전</strong>
       <span style="font-size:0.68rem; color:#fde047;">첫클 +10</span>
     </div>
     <div id="adventShowcaseBody" style="flex:1; position:relative; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; padding:10px;">
@@ -4961,7 +4961,7 @@
   <div id="shopScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#e879f9;"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화 테마 소환</strong>
+      <strong style="font-size:0.88rem; color:#e879f9;"><img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 신화 테마 소환</strong>
       <button class="c-btn" style="flex:none; padding:4px 9px; font-size:0.68rem; background:linear-gradient(135deg,#7e22ce,#4c1d95); border-color:#e879f9;" onclick="openGachaHistoryModal()">소환 이력</button>
     </div>
     <div class="scroll-area">
@@ -4977,7 +4977,7 @@
       </div>
 
       <div class="gacha-banner-hero-card" id="gachaBannerCard">
-        <img id="imgGachaThemeBanner" src="images/banner_olympus.png" alt="" />
+        <img id="imgGachaThemeBanner" src="images/banners/banner_olympus.webp" alt="" />
         <div class="gacha-banner-overlay-top">
           <span class="gacha-banner-pill" id="txtGachaThemeBadge">PICK UP · 올림푸스 신격</span>
           <button type="button" class="gacha-rate-btn" onclick="openGachaRatesModal()">📊 상세 확률표</button>
@@ -4990,10 +4990,10 @@
 
       <div style="margin-bottom:9px; display:flex; justify-content:center; gap:8px;">
         <span id="txtSummonTicketBar" style="background:rgba(15,23,42,0.9); border:1.5px solid #38bdf8; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:900; color:#7dd3fc;">
-          <img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 소환권 20장
+          <img src="images/icons/ico_ticket.webp" class="rpg-ico" alt="" /> 소환권 20장
         </span>
         <span id="txtSummonGemBar" style="background:rgba(15,23,42,0.9); border:1.5px solid #f472b6; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:900; color:#f9a8d4;">
-          <img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화석 300개
+          <img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 신화석 300개
         </span>
       </div>
 
@@ -5202,7 +5202,7 @@
   <!-- REALTIME GLOBAL LEADERBOARD MODAL -->
   <div id="leaderboardModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
-      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 실시간 전체 유저 TOP 50 랭킹</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;"><img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" /> 실시간 전체 유저 TOP 50 랭킹</div>
 
       <div id="leaderboardList" style="flex:1; overflow-y:auto; max-height:54dvh; padding-right:2px; margin-bottom:10px;">
         <div style="padding:20px; color:#94a3b8; font-size:0.78rem;">랭킹 데이터를 불러오는 중...</div>
@@ -5214,7 +5214,7 @@
   <!-- GACHA SUMMON HISTORY MODAL -->
   <div id="gachaHistoryModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
-      <div style="font-size:1.12rem; font-weight:900; color:#e879f9; margin-bottom:4px;"><img src="images/ico_ticket.png" class="rpg-ico" alt="" /> 신화 소환 기록 (최근 100회)</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#e879f9; margin-bottom:4px;"><img src="images/icons/ico_ticket.webp" class="rpg-ico" alt="" /> 신화 소환 기록 (최근 100회)</div>
       <div id="gachaHistorySummary" style="font-size:0.68rem; color:#cbd5e1; background:#0b0e17; border:1px solid #334155; border-radius:9px; padding:6px 8px; margin-bottom:8px;">
         누적 소환: 0회 · SSR 0 · SR 0 · R 0 · N 0
       </div>
@@ -5238,7 +5238,7 @@
   <!-- DAILY & ACHIEVEMENT MISSIONS MODAL -->
   <div id="missionModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
-      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;"><img src="images/ico_target.png" class="rpg-ico" alt="" /> 신화 미션 &amp; 소환석 수급처</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;"><img src="images/icons/ico_target.webp" class="rpg-ico" alt="" /> 신화 미션 &amp; 소환석 수급처</div>
 
       <div id="missionList" style="flex:1; overflow-y:auto; max-height:54dvh; padding-right:2px; margin-bottom:10px;"></div>
       <button class="back-btn" style="width:100%; padding:9px;" onclick="document.getElementById('missionModal').classList.add('hidden')">닫기</button>
@@ -5248,10 +5248,10 @@
   <!-- STAMINA REFILL MODAL -->
   <div id="staminaModal" class="modal-overlay hidden">
     <div class="modal-box">
-      <div style="font-size:1.12rem; font-weight:900; color:#4ade80; margin-bottom:6px;"><img src="images/ico_stam.png" class="rpg-ico" alt="" /> 스태미나 충전</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#4ade80; margin-bottom:6px;"><img src="images/icons/ico_stam.webp" class="rpg-ico" alt="" /> 스태미나 충전</div>
       <div id="stamModalInfo" style="font-size:0.78rem; color:#cbd5e1; line-height:1.5; margin-bottom:14px;"></div>
       <div style="display:flex; gap:8px;">
-        <button class="s-btn x5" id="btnRefillStamGems"><img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화석 20개로 풀충전</button>
+        <button class="s-btn x5" id="btnRefillStamGems"><img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 신화석 20개로 풀충전</button>
         <button class="back-btn" style="padding:10px 14px;" onclick="closeModals()">닫기</button>
       </div>
     </div>
@@ -5261,15 +5261,15 @@
   <div id="multiModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:92dvh; overflow-y:auto; padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <strong style="font-size:1.06rem; color:#38bdf8;"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 차원 1:1 아레나</strong>
-        <button class="c-btn" style="flex:none; padding:5px 10px; background:linear-gradient(135deg,#eab308,#b45309); border-color:#fef08a;" onclick="openLeaderboardModal()"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 전체 랭킹</button>
+        <strong style="font-size:1.06rem; color:#38bdf8;"><img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" /> 차원 1:1 아레나</strong>
+        <button class="c-btn" style="flex:none; padding:5px 10px; background:linear-gradient(135deg,#eab308,#b45309); border-color:#fef08a;" onclick="openLeaderboardModal()"><img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" /> 전체 랭킹</button>
       </div>
 
       <div class="arena-tier-card" id="arenaTierSummary" style="margin-bottom:8px;"></div>
 
       <!-- QUICK JOIN BUTTON (Finds open room closest to my RP, or offers rival battle if none) -->
       <button class="s-btn x5" id="btnQuickJoinRoom" style="width:100%; margin-bottom:9px; padding:12px 10px;">
-        <img src="images/ico_sword.png" class="rpg-ico" alt="" /> 빠른 입장 (비슷한 랭크 대기방 즉시 참여)
+        <img src="images/icons/ico_sword.webp" class="rpg-ico" alt="" /> 빠른 입장 (비슷한 랭크 대기방 즉시 참여)
 
       </button>
 
@@ -5346,12 +5346,12 @@
       <div class="dice-arena">
         <div>
           <div style="font-size:0.74rem; color:#4ade80; font-weight:900; margin-bottom:6px;">나 (MY)</div>
-          <div class="dice-art-box dice-rolling" id="myDiceEl"><img src="images/rune_dice.png" style="width:74px;height:74px;object-fit:contain;" alt="" /></div>
+          <div class="dice-art-box dice-rolling" id="myDiceEl"><img src="images/icons/rune_dice.webp" style="width:74px;height:74px;object-fit:contain;" alt="" /></div>
         </div>
         <div style="font-size:1.2rem; font-weight:900; color:#94a3b8; font-family:'Cinzel',serif;">VS</div>
         <div>
           <div style="font-size:0.74rem; color:#fb923c; font-weight:900; margin-bottom:6px;">상대 (ENEMY)</div>
-          <div class="dice-art-box dice-rolling" id="enemyDiceEl"><img src="images/rune_dice.png" style="width:74px;height:74px;object-fit:contain;" alt="" /></div>
+          <div class="dice-art-box dice-rolling" id="enemyDiceEl"><img src="images/icons/rune_dice.webp" style="width:74px;height:74px;object-fit:contain;" alt="" /></div>
         </div>
       </div>
       <div id="diceResultMsg" style="font-size:0.92rem; font-weight:900; color:#38bdf8;">마법 룬 주사위를 굴리는 중...</div>
@@ -5361,7 +5361,7 @@
   <!-- BATTLE END MODAL -->
   <div id="endModal" class="modal-overlay hidden">
     <div class="modal-box">
-      <img id="endCrestImg" src="images/victory_crest.png" class="victory-crest-banner" alt="" />
+      <img id="endCrestImg" src="images/banners/victory_crest.webp" class="victory-crest-banner" alt="" />
       <div class="ms-gold-banner-text" id="endTitle" style="margin-bottom:6px;">퀘스트 클리어!</div>
       <div id="endDesc" style="font-size:0.86rem; color:#e2e8f0; line-height:1.6; margin-bottom:16px;"></div>
       <button class="s-btn x5" style="width:100%;" onclick="finishBattleToHome()">계속하기</button>
@@ -5428,16 +5428,16 @@
   // 0-D. MYTHIC VECTOR ICONS, STAR PIPS & CUSTOM CONFIRM HELPER
   // =========================================================================
   const ICO = {
-    gold:   `<img src="images/ico_gold.png" class="rpg-ico" alt="" />`,
-    gem:    `<img src="images/ico_gem.png" class="rpg-ico" alt="" />`,
-    stam:   `<img src="images/ico_stam.png" class="rpg-ico" alt="" />`,
-    sword:  `<img src="images/ico_sword.png" class="rpg-ico" alt="" />`,
-    flame:  `<img src="images/ico_flame.png" class="rpg-ico" alt="" />`,
-    target: `<img src="images/ico_target.png" class="rpg-ico" alt="" />`,
-    ticket: `<img src="images/ico_ticket.png" class="rpg-ico" alt="" />`,
-    stone:  `<img src="images/ico_stone.png" class="rpg-ico" alt="" />`,
-    crown:  `<img src="images/ico_crown.png" class="rpg-ico" alt="" />`,
-    dice:   `<img src="images/rune_dice.png" style="width:74px;height:74px;object-fit:contain;" alt="" />`,
+    gold:   `<img src="images/icons/ico_gold.webp" class="rpg-ico" alt="" />`,
+    gem:    `<img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" />`,
+    stam:   `<img src="images/icons/ico_stam.webp" class="rpg-ico" alt="" />`,
+    sword:  `<img src="images/icons/ico_sword.webp" class="rpg-ico" alt="" />`,
+    flame:  `<img src="images/icons/ico_flame.webp" class="rpg-ico" alt="" />`,
+    target: `<img src="images/icons/ico_target.webp" class="rpg-ico" alt="" />`,
+    ticket: `<img src="images/icons/ico_ticket.webp" class="rpg-ico" alt="" />`,
+    stone:  `<img src="images/icons/ico_stone.webp" class="rpg-ico" alt="" />`,
+    crown:  `<img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" />`,
+    dice:   `<img src="images/icons/rune_dice.webp" style="width:74px;height:74px;object-fit:contain;" alt="" />`,
     check:  `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
     lock:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
     link:   `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
@@ -5528,7 +5528,7 @@
   const preloadedComboImgs = {};
   const brokenComboImgs = {};
   for (let ci = 2; ci <= 10; ci++) {
-    const p = ci >= 10 ? 'images/combo_fantastic.png?v=205' : `images/combo_${ci}.png?v=205`;
+    const p = ci >= 10 ? 'images/ui/combo_fantastic.webp?v=205' : `images/ui/combo_${ci}.webp?v=205`;
     const im = new Image();
     im.decoding = 'async';
     im.onerror = () => { brokenComboImgs[ci] = true; };
@@ -5882,28 +5882,28 @@
 
     // Rich showcase sequence alternating full-body hero awakening & dramatic strike-shot cut-in art
     const showcaseSlides = [
-      { type: 'sprite', id: 'uriel',    src: 'images/uriel_sprite.png',    title: 'SSR · 심판의 대천사 우리엘' },
-      { type: 'cutin',  id: 'uriel',    src: 'images/uriel_cutin_2.png',   title: 'STRIKE SHOT · 태양의 심판검' },
-      { type: 'sprite', id: 'zeus',     src: 'images/zeus_sprite.png',     title: 'SSR · 천공의 패왕 제우스' },
-      { type: 'cutin',  id: 'zeus',     src: 'images/zeus_cutin_2.png',    title: 'STRIKE SHOT · 케라우노스 천벌' },
-      { type: 'sprite', id: 'athena',   src: 'images/athena_sprite.png',   title: 'SSR · 전쟁의 여신 아테나' },
-      { type: 'cutin',  id: 'athena',   src: 'images/athena_cutin_2.png',  title: 'STRIKE SHOT · 이지스의 성광' },
-      { type: 'sprite', id: 'hades',    src: 'images/hades_sprite.png',    title: 'SSR · 명계의 지배자 하데스' },
-      { type: 'cutin',  id: 'hades',    src: 'images/hades_cutin_2.png',   title: 'STRIKE SHOT · 타르타로스 심연' },
-      { type: 'sprite', id: 'poseidon', src: 'images/poseidon_sprite.png', title: 'SSR · 대해의 지배자 포세이돈' },
-      { type: 'cutin',  id: 'poseidon', src: 'images/poseidon_cutin_2.png',title: 'STRIKE SHOT · 트라이던트 대격류' },
-      { type: 'sprite', id: 'apollo',   src: 'images/apollo_sprite.png',   title: 'SR · 태양의 신 아폴론' },
-      { type: 'cutin',  id: 'apollo',   src: 'images/apollo_cutin.png',    title: 'STRIKE SHOT · 헬리오스 플레어' },
-      { type: 'sprite', id: 'artemis',  src: 'images/artemis_sprite.png',  title: 'SR · 달빛 사냥꾼 아르테미스' },
-      { type: 'cutin',  id: 'artemis',  src: 'images/artemis_cutin.png',   title: 'STRIKE SHOT · 은빛 유성우' },
-      { type: 'sprite', id: 'lucifer',  src: 'images/lucifer_sprite.png',  title: 'SSR · 타락한 새벽별 루시퍼' },
-      { type: 'cutin',  id: 'lucifer',  src: 'images/lucifer_cutin_2.png', title: 'STRIKE SHOT · 타락의 종언' },
-      { type: 'sprite', id: 'michael',  src: 'images/michael_sprite.png',  title: 'SSR · 천상의 대천사 미카엘' },
-      { type: 'cutin',  id: 'michael',  src: 'images/michael_cutin_2.png', title: 'STRIKE SHOT · 천상의 성창 심판' },
-      { type: 'sprite', id: 'raphael',  src: 'images/raphael_sprite.png',  title: 'SR · 치유의 대천사 라파엘' },
-      { type: 'cutin',  id: 'raphael',  src: 'images/raphael_cutin_2.png', title: 'STRIKE SHOT · 생명의 수룡 파동' },
-      { type: 'sprite', id: 'medusa',   src: 'images/medusa_sprite.png',   title: 'SR · 저주받은 고르곤 메두사' },
-      { type: 'cutin',  id: 'medusa',   src: 'images/medusa_cutin.png',    title: 'STRIKE SHOT · 석화의 마안' }
+      { type: 'sprite', id: 'uriel',    src: 'images/characters/uriel_sprite.webp',    title: 'SSR · 심판의 대천사 우리엘' },
+      { type: 'cutin',  id: 'uriel',    src: 'images/cutins/uriel_cutin_2.webp',   title: 'STRIKE SHOT · 태양의 심판검' },
+      { type: 'sprite', id: 'zeus',     src: 'images/characters/zeus_sprite.webp',     title: 'SSR · 천공의 패왕 제우스' },
+      { type: 'cutin',  id: 'zeus',     src: 'images/cutins/zeus_cutin_2.webp',    title: 'STRIKE SHOT · 케라우노스 천벌' },
+      { type: 'sprite', id: 'athena',   src: 'images/characters/athena_sprite.webp',   title: 'SSR · 전쟁의 여신 아테나' },
+      { type: 'cutin',  id: 'athena',   src: 'images/cutins/athena_cutin_2.webp',  title: 'STRIKE SHOT · 이지스의 성광' },
+      { type: 'sprite', id: 'hades',    src: 'images/characters/hades_sprite.webp',    title: 'SSR · 명계의 지배자 하데스' },
+      { type: 'cutin',  id: 'hades',    src: 'images/cutins/hades_cutin_2.webp',   title: 'STRIKE SHOT · 타르타로스 심연' },
+      { type: 'sprite', id: 'poseidon', src: 'images/characters/poseidon_sprite.webp', title: 'SSR · 대해의 지배자 포세이돈' },
+      { type: 'cutin',  id: 'poseidon', src: 'images/cutins/poseidon_cutin_2.webp',title: 'STRIKE SHOT · 트라이던트 대격류' },
+      { type: 'sprite', id: 'apollo',   src: 'images/characters/apollo_sprite.webp',   title: 'SR · 태양의 신 아폴론' },
+      { type: 'cutin',  id: 'apollo',   src: 'images/cutins/apollo_cutin.webp',    title: 'STRIKE SHOT · 헬리오스 플레어' },
+      { type: 'sprite', id: 'artemis',  src: 'images/characters/artemis_sprite.webp',  title: 'SR · 달빛 사냥꾼 아르테미스' },
+      { type: 'cutin',  id: 'artemis',  src: 'images/cutins/artemis_cutin.webp',   title: 'STRIKE SHOT · 은빛 유성우' },
+      { type: 'sprite', id: 'lucifer',  src: 'images/characters/lucifer_sprite.webp',  title: 'SSR · 타락한 새벽별 루시퍼' },
+      { type: 'cutin',  id: 'lucifer',  src: 'images/cutins/lucifer_cutin_2.webp', title: 'STRIKE SHOT · 타락의 종언' },
+      { type: 'sprite', id: 'michael',  src: 'images/characters/michael_sprite.webp',  title: 'SSR · 천상의 대천사 미카엘' },
+      { type: 'cutin',  id: 'michael',  src: 'images/cutins/michael_cutin_2.webp', title: 'STRIKE SHOT · 천상의 성창 심판' },
+      { type: 'sprite', id: 'raphael',  src: 'images/characters/raphael_sprite.webp',  title: 'SR · 치유의 대천사 라파엘' },
+      { type: 'cutin',  id: 'raphael',  src: 'images/cutins/raphael_cutin_2.webp', title: 'STRIKE SHOT · 생명의 수룡 파동' },
+      { type: 'sprite', id: 'medusa',   src: 'images/characters/medusa_sprite.webp',   title: 'SR · 저주받은 고르곤 메두사' },
+      { type: 'cutin',  id: 'medusa',   src: 'images/cutins/medusa_cutin.webp',    title: 'STRIKE SHOT · 석화의 마안' }
     ];
 
     let loadingStarted = false;
@@ -5938,7 +5938,7 @@
           }
         } else {
           if (deityImg) {
-            deityImg.src = `images/${slide.id}_sprite.png`;
+            deityImg.src = `images/characters/${slide.id}_sprite.webp`;
             deityImg.classList.remove('silhouette');
           }
           if (cutinWrap && cutinImg) {
@@ -6013,29 +6013,27 @@
       }
 
       const uiImages = [
-        'images/arena_bg.png', 'images/gacha_altar.png', 'images/card_back.png',
-        'images/victory_crest.png', 'images/rune_dice.png',
-        'images/ico_gold.png', 'images/ico_gem.png', 'images/ico_stam.png',
-        'images/ico_sword.png', 'images/ico_flame.png', 'images/ico_target.png',
-        'images/ico_ticket.png', 'images/ico_stone.png', 'images/ico_crown.png',
-        'images/orb_fire.png', 'images/orb_ice.png', 'images/orb_leaf.png', 'images/orb_bolt.png', 'images/orb_dark.png',
-        'images/combo_2.png', 'images/combo_3.png', 'images/combo_4.png', 'images/combo_5.png', 'images/combo_6.png', 'images/combo_7.png', 'images/combo_8.png', 'images/combo_9.png', 'images/combo_fantastic.png', 'images/fever_banner.png',
-        'images/map_ch1.png?v=38', 'images/map_ch2.png?v=38', 'images/map_ch3.png?v=38',
-        'images/map_ch4.png?v=38', 'images/map_ch5.png?v=38',
-        'images/banner_olympus.png', 'images/banner_archangel.png?v=216'
+        'images/ui/arena_bg.webp', 'images/ui/gacha_altar.webp', 'images/ui/card_back.webp',
+        'images/banners/victory_crest.webp', 'images/icons/rune_dice.webp',
+        'images/icons/ico_gold.webp', 'images/icons/ico_gem.webp', 'images/icons/ico_stam.webp',
+        'images/icons/ico_sword.webp', 'images/icons/ico_flame.webp', 'images/icons/ico_target.webp',
+        'images/icons/ico_ticket.webp', 'images/icons/ico_stone.webp', 'images/icons/ico_crown.webp',
+        'images/icons/orb_fire.webp', 'images/icons/orb_ice.webp', 'images/icons/orb_leaf.webp', 'images/icons/orb_bolt.webp', 'images/icons/orb_dark.webp',
+        'images/ui/combo_2.webp', 'images/ui/combo_3.webp', 'images/ui/combo_4.webp', 'images/ui/combo_5.webp', 'images/ui/combo_6.webp', 'images/ui/combo_7.webp', 'images/ui/combo_8.webp', 'images/ui/combo_9.webp', 'images/ui/combo_fantastic.webp', 'images/banners/fever_banner.webp',
+        'images/ui/map_ch1.webp?v=38', 'images/ui/map_ch2.webp?v=38', 'images/ui/map_ch3.webp?v=38',
+        'images/ui/map_ch4.webp?v=38', 'images/ui/map_ch5.webp?v=38',
+        'images/banners/banner_olympus.webp', 'images/banners/banner_archangel.webp?v=216'
       ];
 
       const heroImageTasks = [];
       HEROES.forEach(h => {
-        heroImageTasks.push({ label: `일러스트: ${h.name}`, src: `images/${h.id}_sprite.png` });
-        if (h.rarity === 'SSR') {
-          heroImageTasks.push({ label: `USR 초월 일러스트: ${h.name}`, src: `images/${h.id}_transcend.png` });
-        }
+        heroImageTasks.push({ label: `일러스트: ${h.name}`, src: `images/characters/${h.id}_sprite.webp` });
+        // _transcend.webp 별도 파일 미사용 시 _sprite.webp 공유
         if (h.cutinFrames === 2) {
-          heroImageTasks.push({ label: `필살기 컷인 1: ${h.name}`, src: `images/${h.id}_cutin_1.png` });
-          heroImageTasks.push({ label: `필살기 컷인 2: ${h.name}`, src: `images/${h.id}_cutin_2.png` });
+          heroImageTasks.push({ label: `필살기 컷인 1: ${h.name}`, src: `images/cutins/${h.id}_cutin_1.webp` });
+          heroImageTasks.push({ label: `필살기 컷인 2: ${h.name}`, src: `images/cutins/${h.id}_cutin_2.webp` });
         } else if (h.cutinFrames === 1) {
-          heroImageTasks.push({ label: `필살기 컷인: ${h.name}`, src: `images/${h.id}_cutin.png` });
+          heroImageTasks.push({ label: `필살기 컷인: ${h.name}`, src: `images/cutins/${h.id}_cutin.webp` });
         }
       });
 
@@ -6132,7 +6130,7 @@
       }
 
       if (startBtn) {
-        startBtn.innerHTML = `<img src="images/ico_sword.png" class="rpg-ico" alt="" /> TOUCH TO START (로비 입장)`;
+        startBtn.innerHTML = `<img src="images/icons/ico_sword.webp" class="rpg-ico" alt="" /> TOUCH TO START (로비 입장)`;
         startBtn.classList.remove('hidden', 'connect-mode');
         startBtn.classList.add('ready-pulse');
         startBtn.style.display = 'block';
@@ -6990,27 +6988,27 @@
 
   const HERO_ELEM_BACKDROPS = {
     fire: {
-      img: 'images/map_ch4.png?v=38',
+      img: 'images/ui/map_ch4.webp?v=38',
       grad: 'radial-gradient(circle at 50% 42%, rgba(254, 240, 138, 0.42) 0%, rgba(239, 68, 68, 0.48) 48%, rgba(69, 10, 10, 0.90) 100%)',
       stageOverlay: 'linear-gradient(180deg, rgba(239, 68, 68, 0.22) 0%, rgba(245, 158, 11, 0.16) 55%, rgba(28, 8, 8, 0.88) 100%)'
     },
     ice: {
-      img: 'images/map_ch2.png?v=38',
+      img: 'images/ui/map_ch2.webp?v=38',
       grad: 'radial-gradient(circle at 50% 42%, rgba(224, 242, 254, 0.44) 0%, rgba(14, 165, 233, 0.48) 48%, rgba(8, 47, 73, 0.92) 100%)',
       stageOverlay: 'linear-gradient(180deg, rgba(14, 165, 233, 0.22) 0%, rgba(56, 189, 248, 0.16) 55%, rgba(8, 30, 54, 0.88) 100%)'
     },
     leaf: {
-      img: 'images/map_ch1.png?v=38',
+      img: 'images/ui/map_ch1.webp?v=38',
       grad: 'radial-gradient(circle at 50% 42%, rgba(220, 252, 231, 0.42) 0%, rgba(22, 163, 74, 0.48) 48%, rgba(5, 46, 22, 0.92) 100%)',
       stageOverlay: 'linear-gradient(180deg, rgba(22, 163, 74, 0.22) 0%, rgba(74, 222, 128, 0.16) 55%, rgba(5, 36, 18, 0.88) 100%)'
     },
     bolt: {
-      img: 'images/map_ch5.png?v=38',
+      img: 'images/ui/map_ch5.webp?v=38',
       grad: 'radial-gradient(circle at 50% 42%, rgba(254, 249, 195, 0.48) 0%, rgba(234, 179, 8, 0.46) 48%, rgba(30, 27, 75, 0.92) 100%)',
       stageOverlay: 'linear-gradient(180deg, rgba(250, 204, 21, 0.22) 0%, rgba(99, 102, 241, 0.18) 55%, rgba(18, 16, 48, 0.88) 100%)'
     },
     dark: {
-      img: 'images/map_ch3.png?v=38',
+      img: 'images/ui/map_ch3.webp?v=38',
       grad: 'radial-gradient(circle at 50% 42%, rgba(216, 180, 254, 0.34) 0%, rgba(88, 28, 135, 0.52) 48%, rgba(9, 11, 16, 0.94) 100%)',
       stageOverlay: 'linear-gradient(180deg, rgba(147, 51, 234, 0.24) 0%, rgba(76, 29, 149, 0.20) 55%, rgba(9, 11, 18, 0.90) 100%)'
     }
@@ -7036,7 +7034,7 @@
       : (isTr
         ? 'drop-shadow(0 0 14px #fde047) drop-shadow(0 0 26px #f472b6) drop-shadow(0 10px 16px rgba(0,0,0,0.9))'
         : 'drop-shadow(0 10px 16px rgba(0,0,0,0.88))');
-    const primarySrc = isTr ? `images/${h.id}_transcend.png` : `images/${h.id}_sprite.png`;
+    const primarySrc = isTr ? `images/characters/${h.id}_transcend.webp` : `images/characters/${h.id}_sprite.webp`;
     const fallbackSvg = encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="52" fill="${h.sub}" stroke="${h.trim}" stroke-width="5"/>
@@ -7044,14 +7042,14 @@
       </svg>`
     );
     const onErr = isTr
-      ? `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/${h.id}_sprite.png';`
+      ? `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';`
       : `this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';`;
     return `<img src="${primarySrc}" onerror="${onErr}" decoding="async" style="height: ${adjHeightPx}px; width: auto; max-width: 96vw; object-fit: contain; filter: ${auraFilter}; ${flipStyle}" alt="" />`;
   }
 
   function renderMSBoxPortraitSVG(h, locked = false) {
     const isTr = !!h.transcended;
-    const primarySrc = isTr ? `images/${h.id}_transcend.png` : `images/${h.id}_sprite.png`;
+    const primarySrc = isTr ? `images/characters/${h.id}_transcend.webp` : `images/characters/${h.id}_sprite.webp`;
     const fallbackSvg = encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
         <rect width="100" height="100" fill="${h.sub}"/>
@@ -7059,7 +7057,7 @@
       </svg>`
     );
     const onErr = isTr
-      ? `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/${h.id}_sprite.png';`
+      ? `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';`
       : `this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';`;
     const tb = getHeroThemeBackdrop(h);
     const bgStyle = locked
@@ -7097,7 +7095,7 @@
         <ellipse cx="22" cy="18" rx="8" ry="4.5" transform="rotate(-28 22 18)" fill="#fff" opacity="0.72"/>
       </svg>`
     );
-    return `<img src="images/orb_${t}.png" class="orb-tile-img" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';" alt="" />`;
+    return `<img src="images/icons/orb_${t}.webp" class="orb-tile-img" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';" alt="" />`;
   }
 
   const CHAPTER_META = [
@@ -7155,11 +7153,11 @@
   ];
 
   const ARENA_TIERS = [
-    { id: 'bronze',  name: '브론즈',   icon: '<img src="images/ico_crown.png" class="rpg-ico" alt="" />', minRp: 0,    promoGems: 0 },
-    { id: 'silver',  name: '실버',     icon: '<img src="images/ico_crown.png" class="rpg-ico" alt="" />', minRp: 1200, promoGems: 150 },
-    { id: 'gold',    name: '골드',     icon: '<img src="images/ico_crown.png" class="rpg-ico" alt="" />', minRp: 1500, promoGems: 300 },
-    { id: 'diamond', name: '다이아',   icon: '<img src="images/ico_stone.png" class="rpg-ico" alt="" />', minRp: 1900, promoGems: 500 },
-    { id: 'olympus', name: '미식(MYTHIC)', icon: '<img src="images/ico_crown.png" class="rpg-ico" alt="" />', minRp: 2400, promoGems: 1000 }
+    { id: 'bronze',  name: '브론즈',   icon: '<img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" />', minRp: 0,    promoGems: 0 },
+    { id: 'silver',  name: '실버',     icon: '<img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" />', minRp: 1200, promoGems: 150 },
+    { id: 'gold',    name: '골드',     icon: '<img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" />', minRp: 1500, promoGems: 300 },
+    { id: 'diamond', name: '다이아',   icon: '<img src="images/icons/ico_stone.webp" class="rpg-ico" alt="" />', minRp: 1900, promoGems: 500 },
+    { id: 'olympus', name: '미식(MYTHIC)', icon: '<img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" />', minRp: 2400, promoGems: 1000 }
   ];
 
   const ASYNC_RIVAL_NAMES = [
@@ -8696,7 +8694,7 @@
       key: 'olympus',
       name: '올림푸스 신전 소환',
       badge: 'PICK UP · 올림푸스 주신',
-      bannerImg: 'images/banner_olympus.png',
+      bannerImg: 'images/banners/banner_olympus.webp',
       title: '올림푸스 주신 격돌 소환',
       desc: '5성 SSR 제우스·아테나·하데스·포세이돈 & 4성 올림푸스 영웅 확률 UP!',
       ssrPickupIds: ['zeus', 'athena', 'hades', 'poseidon'],
@@ -8708,7 +8706,7 @@
       key: 'archangel',
       name: '천상의 대천사 & 타락천사',
       badge: 'PICK UP · 대천사 강림',
-      bannerImg: 'images/banner_archangel.png?v=216',
+      bannerImg: 'images/banners/banner_archangel.webp?v=216',
       title: '천계와 심연의 대천사 소환',
       desc: '5성 SSR 루시퍼·미카엘·우리엘(각 1%) & 4성 대천사 라파엘(4%) 확률 UP!',
       ssrPickupIds: ['lucifer', 'michael', 'uriel'],
@@ -10469,7 +10467,7 @@
       const ov = document.createElement('div');
       ov.className = 'fever-banner-overlay';
       ov.innerHTML = `
-        <img src="images/fever_banner.png?v=171" alt="FEVER!" />
+        <img src="images/banners/fever_banner.webp?v=171" alt="FEVER!" />
         <div style="
           margin-top: 2px;
           display: inline-block;
@@ -10573,7 +10571,7 @@
           if (tileEl.className !== nextCls) tileEl.className = nextCls;
           tileEl.style.pointerEvents = 'none';
           const img = tileEl.querySelector('img');
-          const targetSrc = `images/orb_${t}.png`;
+          const targetSrc = `images/icons/orb_${t}.webp`;
           if (img) {
             if (img.getAttribute('src') !== targetSrc) img.src = targetSrc;
           } else {
@@ -12222,20 +12220,20 @@
     if (h.cutinFrames === 2) {
       stripBox.classList.add('ssr-tier');
       document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR MYTHIC STRIKE!!';
-      bannerContent.innerHTML = `<img src="images/${h.id}_cutin_1.png" class="cutin-strip-img" alt="" />`;
+      bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin_1.webp" class="cutin-strip-img" alt="" />`;
       cutin.classList.remove('hidden');
 
       await sleep(520);
 
       bannerContent.innerHTML = `
-        <img src="images/${h.id}_cutin_2.png" class="cutin-strip-img frame2-burst" alt="" />
+        <img src="images/cutins/${h.id}_cutin_2.webp" class="cutin-strip-img frame2-burst" alt="" />
         <div class="cutin-flash-bang"></div>
       `;
       await sleep(680);
     } else {
       stripBox.classList.remove('ssr-tier');
       document.getElementById('cutinTierTag').textContent = 'STRIKE SHOT!!';
-      bannerContent.innerHTML = `<img src="images/${h.id}_cutin.png" class="cutin-strip-img" alt="" />`;
+      bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin.webp" class="cutin-strip-img" alt="" />`;
       cutin.classList.remove('hidden');
 
       await sleep(1050);
