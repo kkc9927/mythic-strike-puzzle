@@ -4041,7 +4041,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.02 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.03 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -8813,6 +8813,9 @@
       const lb = snap.val();
       if (!lb || lb.senderSid === sessionPlayerId) return;
       if (inBattle && isMulti && !isMyTurn) {
+        if (typeof lb.feverCharge === 'number') enemyFeverCharge = lb.feverCharge;
+        if (typeof lb.isFever === 'boolean') isEnemyFeverActive = lb.isFever;
+        updateFeverHUD();
         renderEnemySpectatorBoard(lb.boardStr, lb.popKeys || [], lb.combo || 1, lb.scoreDmg || 0);
       }
     });
@@ -9087,6 +9090,8 @@
   let turnComboTriggered = false;
   let feverChainCharge = 0;
   let isFeverActive = false;
+  let enemyFeverCharge = 0;
+  let isEnemyFeverActive = false;
 
 
   // =========================================================================
@@ -9424,18 +9429,26 @@
     const auraFrame = document.getElementById('screenFeverAuraFrame');
     if (!wrap) return;
 
-    if (isFeverActive) {
+    const viewingMyTurn = isMyTurn || !inBattle;
+    const activeFlag = viewingMyTurn ? isFeverActive : isEnemyFeverActive;
+    const chargeVal = viewingMyTurn ? feverChainCharge : enemyFeverCharge;
+    const ownerTag = viewingMyTurn ? 'MY FEVER' : '상대 FEVER';
+
+    if (activeFlag) {
       wrap.classList.add('is-fever');
-      if (lbl) lbl.textContent = 'MYTHIC FEVER ACTIVE!!';
+      if (lbl) lbl.textContent = viewingMyTurn ? 'MYTHIC FEVER ACTIVE!!' : '상대 MYTHIC FEVER!!';
       if (fill) fill.style.width = '100%';
       if (multEl) multEl.textContent = 'x3 FEVER!';
       if (gridEl) gridEl.classList.add('fever-board-active');
-      if (auraFrame) auraFrame.classList.remove('hidden');
+      if (auraFrame) {
+        if (viewingMyTurn) auraFrame.classList.remove('hidden');
+        else auraFrame.classList.add('hidden');
+      }
     } else {
       wrap.classList.remove('is-fever');
       const FEVER_MAX = 16;
-      const capped = Math.min(FEVER_MAX, feverChainCharge);
-      if (lbl) lbl.textContent = `FEVER (${capped}/${FEVER_MAX})`;
+      const capped = Math.min(FEVER_MAX, chargeVal);
+      if (lbl) lbl.textContent = `${ownerTag} (${capped}/${FEVER_MAX})`;
       if (fill) fill.style.width = `${Math.round((capped / FEVER_MAX) * 100)}%`;
       if (multEl) multEl.textContent = capped >= 12 ? '피버 임박!' : 'NORMAL';
       if (gridEl) gridEl.classList.remove('fever-board-active');
@@ -9547,6 +9560,8 @@
       popKeys: popKeys.slice(0, 36),
       combo,
       scoreDmg,
+      feverCharge: feverChainCharge,
+      isFever: isFeverActive,
       senderSid: sessionPlayerId,
       ts: now
     }).catch(() => {});
@@ -10193,6 +10208,8 @@
     const build = getSquadBuild();
     feverChainCharge = 0;
     isFeverActive = false;
+    enemyFeverCharge = 0;
+    isEnemyFeverActive = false;
     updateFeverHUD();
     const isPvpMatch = (ctx.mode === 'multi' || ctx.mode === 'async_pvp');
     const pvpHpScale = isPvpMatch ? 2.55 : 1.0;
@@ -10428,6 +10445,13 @@
     await animateStrike(true, finalDmg, maxTurnChain >= 3 ? `최고 ${maxTurnChain}연쇄 -${finalDmg}` : `-${finalDmg}`);
     enemy.hp = Math.max(0, enemy.hp - finalDmg);
 
+    // Consume MY active fever at the end of my attack turn (never leaks to opponent's turn!)
+    if (isFeverActive) {
+      isFeverActive = false;
+      feverChainCharge = 0;
+      updateFeverHUD();
+    }
+
     // Fire 2-turn Burn DoT application on enemy
     if (turnDotType === 'burn' && enemy.hp > 0) {
       const bInfo = applyCharDot(enemy, 'burn', ally.atk, 2);
@@ -10509,6 +10533,7 @@
     let simDmg = 0;
     let aiPoisonTriggered = false;
     let aiShockDrainedSec = 0;
+    updateFeverHUD();
     renderEnemySpectatorBoard(simBoard.join(''), [], 0, 0, simDebuffs);
     processTurnTickEffects(false);
     if (enemy.hp <= 0) {
@@ -10561,7 +10586,14 @@
           popKeys.push(`${rr},${cc}`);
           simBoard[fIdx] = chars[Math.floor(Math.random() * chars.length)];
         }
-        simDmg += Math.round(enemy.atk * (0.24 + simCombo * 0.11) * hinderFactor);
+        const aiGain = simCombo >= 2 ? 2 : 1;
+        enemyFeverCharge = Math.min(16, enemyFeverCharge + aiGain);
+        if (enemyFeverCharge >= 16 && !isEnemyFeverActive) {
+          isEnemyFeverActive = true;
+        }
+        updateFeverHUD();
+        const aiFeverMult = isEnemyFeverActive ? 1.55 : 1.0;
+        simDmg += Math.round(enemy.atk * (0.24 + simCombo * 0.11) * hinderFactor * aiFeverMult);
         SFX.match(Math.min(4, simCombo));
         updateBattleBars();
         renderEnemySpectatorBoard(simBoard.join(''), popKeys, simCombo, simDmg, simDebuffs);
@@ -10673,6 +10705,10 @@
     if (!inBattle) return;
     clearInterval(turnInterval);
     clearEnemySpectatorState();
+    if (isEnemyFeverActive) {
+      isEnemyFeverActive = false;
+      enemyFeverCharge = 0;
+    }
     renderPuzzleBoard();
 
     document.getElementById('boardLockMask').classList.remove('hidden');
