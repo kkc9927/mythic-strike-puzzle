@@ -4285,6 +4285,453 @@
   .tactical-gauge-card.ult-card.is-ready .tg-pct {
     color: #fef08a;
   }
+
+  /* =========================================================================
+     VER 2.10: REFINED ARCADE ORNATE BUTTONS & SHARP TYPOGRAPHY (NON-GAUDY)
+     ========================================================================= */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap');
+
+  body, button, input {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    letter-spacing: -0.2px;
+  }
+
+  /* Cohesive Arcane-Arcade Button Chassis (Sharp metallic double-bevel + subtle corner rivets, no rainbow clutter) */
+  .ms-quest-btn,
+  .ms-nav-btn,
+  .s-btn,
+  .back-btn,
+  .c-btn {
+    position: relative !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.3px !important;
+    transition: transform 0.09s ease, filter 0.15s ease, box-shadow 0.09s ease !important;
+  }
+
+  /* Inner engraved hairline border for an authentic arcade cabinet / mythic plaque feel */
+  .ms-quest-btn::before,
+  .ms-nav-btn::before,
+  .s-btn::before,
+  .back-btn::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Subtle top specular sheen */
+  .ms-quest-btn::after,
+  .ms-nav-btn::after,
+  .s-btn::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 46% !important;
+    border-radius: 0 !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+  }
+
+  /* 1) PLAY · 퀘스트 (Burnished Imperial Gold Plaque) */
+  .ms-quest-btn.single {
+    background: linear-gradient(180deg, #eab308 0%, #b45309 58%, #78350f 100%) !important;
+    border: 2px solid #fde047 !important;
+    box-shadow: 0 4px 0 #451a03, 0 8px 18px rgba(0, 0, 0, 0.85), inset 0 1px 0 #fef9c3 !important;
+  }
+  .ms-quest-btn.single::before {
+    border-color: rgba(254, 249, 195, 0.55) !important;
+  }
+  .ms-quest-btn.single strong {
+    font-family: 'Cinzel', 'Noto Serif KR', serif !important;
+    font-size: 1.06rem !important;
+    font-weight: 900 !important;
+    color: #fffbeb !important;
+    text-shadow: 0 2px 0 #451a03, 0 0 8px rgba(0, 0, 0, 0.75) !important;
+    letter-spacing: 0.8px !important;
+  }
+  .ms-quest-btn.single span {
+    display: inline-block !important;
+    margin-top: 3px !important;
+    padding: 1px 10px !important;
+    border-radius: 4px !important;
+    background: rgba(28, 15, 4, 0.55) !important;
+    border: 1px solid rgba(253, 224, 71, 0.45) !important;
+    color: #fde68a !important;
+    font-size: 0.66rem !important;
+    font-weight: 900 !important;
+  }
+
+  /* 2) 1:1 아레나 (Deep Cobalt Steel Plaque) */
+  .ms-quest-btn.multi {
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 56%, #172554 100%) !important;
+    border: 2px solid #93c5fd !important;
+    box-shadow: 0 4px 0 #0f172a, 0 8px 18px rgba(0, 0, 0, 0.85), inset 0 1px 0 #dbeafe !important;
+  }
+  .ms-quest-btn.multi::before {
+    border-color: rgba(191, 219, 254, 0.45) !important;
+  }
+  .ms-quest-btn.multi strong {
+    font-family: 'Cinzel', 'Noto Serif KR', serif !important;
+    font-size: 0.96rem !important;
+    font-weight: 900 !important;
+    color: #f8fafc !important;
+    text-shadow: 0 2px 0 #0f172a !important;
+  }
+  .ms-quest-btn.multi span {
+    display: inline-block !important;
+    margin-top: 3px !important;
+    padding: 1px 8px !important;
+    border-radius: 4px !important;
+    background: rgba(9, 14, 32, 0.58) !important;
+    border: 1px solid rgba(147, 197, 253, 0.4) !important;
+    color: #bae6fd !important;
+    font-size: 0.64rem !important;
+  }
+
+  /* 3) 캐릭터 보관함 (Obsidian Iron Plate) */
+  .ms-nav-btn {
+    background: linear-gradient(180deg, #334155 0%, #1e293b 58%, #0f172a 100%) !important;
+    border: 1.5px solid #94a3b8 !important;
+    color: #f1f5f9 !important;
+    font-size: 0.86rem !important;
+    text-shadow: 0 1.5px 0 #090d16 !important;
+    box-shadow: 0 4px 0 #06080f, 0 6px 14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  }
+
+  /* 4) 영웅 소환 (Royal Amethyst Crest) */
+  .ms-nav-btn.gacha {
+    background: linear-gradient(180deg, #7e22ce 0%, #581c87 58%, #3b0764 100%) !important;
+    border: 1.5px solid #e9d5ff !important;
+    color: #fef08a !important;
+    font-size: 0.86rem !important;
+    text-shadow: 0 1.5px 0 #2e1065 !important;
+    box-shadow: 0 4px 0 #1e0836, 0 6px 14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 232, 255, 0.32) !important;
+  }
+
+  /* 5) Gacha 1x & 10x Buttons (Azure Crystal & Crimson-Gold Crest) */
+  .s-btn {
+    background: linear-gradient(180deg, #0284c7 0%, #1e40af 60%, #172554 100%) !important;
+    border: 2px solid #7dd3fc !important;
+    box-shadow: 0 4px 0 #0c1938, 0 6px 15px rgba(0, 0, 0, 0.8), inset 0 1px 0 #e0f2fe !important;
+  }
+  .s-btn.x5 {
+    background: linear-gradient(180deg, #be185d 0%, #881337 58%, #4c0519 100%) !important;
+    border: 2px solid #fde047 !important;
+    box-shadow: 0 4px 0 #2e0310, 0 6px 16px rgba(0, 0, 0, 0.85), inset 0 1px 0 #fbcfe8 !important;
+  }
+  .s-btn > div:first-child {
+    font-family: 'Noto Serif KR', 'Pretendard', serif !important;
+    letter-spacing: 0.6px !important;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  /* 6) Header Back Button ('◀ 홈', '◀') */
+  .back-btn {
+    background: linear-gradient(180deg, #4c1d95 0%, #2e1065 100%) !important;
+    border: 1.5px solid #c4b5fd !important;
+    color: #f5f3ff !important;
+    padding: 5px 12px !important;
+    font-size: 0.76rem !important;
+    text-shadow: 0 1.5px 0 #1e0836 !important;
+    box-shadow: 0 3px 0 #18062b, 0 4px 10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  }
+  .back-btn:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 1px 0 #18062b !important;
+  }
+
+  /* 7) Center Hero Nameplate in Lobby */
+  .ms-title-plate {
+    border-radius: 10px !important;
+    border: 2px solid #eab308 !important;
+    background: linear-gradient(180deg, rgba(23, 28, 43, 0.96) 0%, rgba(10, 13, 22, 0.98) 100%) !important;
+    box-shadow: 0 4px 0 #422006, 0 8px 20px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(253, 224, 71, 0.25) !important;
+  }
+  .ms-title-plate strong {
+    font-family: 'Noto Serif KR', 'Pretendard', serif !important;
+    letter-spacing: 0.4px !important;
+  }
+
+
+  /* =========================================================================
+     VER 2.15: COMPLETE ARCADE IMAGE PLATE SKINNING (ALL MENUS, BUTTONS, HUD & GAUGES)
+     ========================================================================= */
+  /* Reset pseudo-element hairline borders so custom PNG plates shine cleanly */
+  .ms-quest-btn::before,
+  .ms-nav-btn::before,
+  .s-btn::before,
+  .back-btn::before,
+  .c-btn::before,
+  .ms-quest-btn::after,
+  .ms-nav-btn::after,
+  .s-btn::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* 1) Top System HUD & Status Pills */
+  .ms-top-bar {
+    background:
+      linear-gradient(180deg, rgba(11, 15, 25, 0.84) 0%, rgba(16, 22, 36, 0.90) 100%),
+      url('images/btn_plate_hud.png') center / 100% 100% no-repeat !important;
+    border-bottom: 2px solid #ca8a04 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.88) !important;
+  }
+  .ms-stam-box,
+  .ms-orb-pill {
+    background: url('images/btn_plate_chip.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 4px 10px !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.78) !important;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85));
+  }
+  .ms-ingame-back-btn,
+  .ms-floating-back-btn {
+    background: url('images/btn_plate_indigo.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 8px !important;
+    color: #fef08a !important;
+    text-shadow: 0 1.5px 2px #000 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  /* 2) Left Lobby Squircle Badges (Account, Mission, Advent) & Right Squad Dock */
+  .account-badge-btn,
+  .account-badge-btn.guest,
+  .mission-badge-btn,
+  .advent-badge-btn {
+    width: 64px !important;
+    height: 64px !important;
+    background: url('images/btn_plate_badge_sq.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.82) !important;
+  }
+  .ms-deck-dock {
+    background:
+      linear-gradient(180deg, rgba(16, 20, 34, 0.86) 0%, rgba(10, 13, 24, 0.92) 100%),
+      url('images/btn_plate_hud.png') center / 100% 100% no-repeat !important;
+    border: 1.5px solid #eab308 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88) !important;
+  }
+
+  /* 3) Center Hero Nameplate Banner */
+  .ms-title-plate {
+    background: url('images/btn_plate_nameplate.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 9px 26px !important;
+    min-width: 240px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85) !important;
+  }
+  .ms-title-plate strong {
+    color: #fffbeb !important;
+    text-shadow: 0 2px 3px #000, 0 0 8px rgba(250, 204, 21, 0.55) !important;
+  }
+
+  /* 4) Main Lobby Bottom 4 Menu Buttons */
+  .ms-quest-btn {
+    border: none !important;
+    border-radius: 8px !important;
+    min-height: 68px !important;
+    padding: 12px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85) !important;
+  }
+  .ms-quest-btn.single {
+    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+  }
+  .ms-quest-btn.single:active {
+    transform: translateY(3px) scale(0.98) !important;
+    filter: brightness(1.1);
+  }
+  .ms-quest-btn.multi {
+    background: url('images/btn_plate_arena.png') center / 100% 100% no-repeat !important;
+  }
+  .ms-quest-btn.multi:active {
+    transform: translateY(3px) scale(0.98) !important;
+    filter: brightness(1.1);
+  }
+
+  .ms-nav-btn {
+    background: url('images/btn_plate_slate.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 8px !important;
+    min-height: 48px !important;
+    padding: 11px 12px !important;
+    color: #f8fafc !important;
+    text-shadow: 0 2px 3px #000 !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.82) !important;
+  }
+  .ms-nav-btn.gacha {
+    background: url('images/btn_plate_purple.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    color: #fef08a !important;
+    text-shadow: 0 2px 3px #1e0836 !important;
+  }
+  .ms-nav-btn:active,
+  .ms-nav-btn.gacha:active {
+    transform: translateY(3px) scale(0.98) !important;
+    filter: brightness(1.12);
+  }
+
+  /* 5) Gacha Summon Buttons (1x Blue & 10x Crimson Golden Wings) & Theme Tabs */
+  .s-btn {
+    background: url('images/btn_plate_blue.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 8px !important;
+    min-height: 54px !important;
+    padding: 11px 12px !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 3px #000 !important;
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.85) !important;
+  }
+  .s-btn.x5 {
+    background: url('images/btn_plate_crimson_wings.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    min-height: 58px !important;
+    padding: 11px 18px !important;
+    color: #fffbeb !important;
+    text-shadow: 0 2px 4px #2e0310 !important;
+  }
+  #btnJoinMulti {
+    background: url('images/btn_plate_emerald.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+  }
+
+  /* 6) Navigation, Modal, Auth & Utility Buttons */
+  .back-btn {
+    background: url('images/btn_plate_indigo.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 7px !important;
+    padding: 7px 15px !important;
+    color: #f8fafc !important;
+    text-shadow: 0 1.5px 2px #000 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8) !important;
+  }
+  #btnGoogleLogin {
+    background: url('images/btn_plate_ivory.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    color: #1c1917 !important;
+    font-weight: 900 !important;
+    min-height: 44px !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  }
+  #btnResetGuestData {
+    background: url('images/btn_plate_red.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    color: #fef2f2 !important;
+    min-height: 44px !important;
+    text-shadow: 0 1.5px 2px #000 !important;
+  }
+
+  /* 7) Generic Action Buttons (.c-btn), Filter Chips (.f-chip), Gacha Tabs & Splash Button */
+  .c-btn {
+    background: url('images/btn_plate_blue.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 7px !important;
+    padding: 9px 10px !important;
+    color: #f8fafc !important;
+    text-shadow: 0 1.5px 2px #000 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75) !important;
+  }
+  .c-btn.deck {
+    background: url('images/btn_plate_emerald.png') center / 100% 100% no-repeat !important;
+  }
+  .c-btn.awaken {
+    background: url('images/btn_plate_purple.png') center / 100% 100% no-repeat !important;
+  }
+  .c-btn.subslot {
+    background: url('images/btn_plate_indigo.png') center / 100% 100% no-repeat !important;
+  }
+  .c-btn:disabled {
+    opacity: 0.42 !important;
+    filter: grayscale(0.75) !important;
+  }
+
+  .f-chip {
+    background: url('images/btn_plate_chip.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 7px !important;
+    padding: 6px 13px !important;
+    color: #cbd5e1 !important;
+    text-shadow: 0 1px 2px #000 !important;
+  }
+  .f-chip.active {
+    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+    color: #fffbeb !important;
+    text-shadow: 0 1.5px 2px #451a03 !important;
+  }
+
+  .gacha-tab-btn {
+    background: url('images/btn_plate_slate.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 9px 8px !important;
+    color: #cbd5e1 !important;
+  }
+  .gacha-tab-btn.active.olympus {
+    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+    color: #fffbeb !important;
+  }
+  .gacha-tab-btn.active.archangel {
+    background: url('images/btn_plate_purple.png') center / 100% 100% no-repeat !important;
+    color: #fef08a !important;
+  }
+  .gacha-rate-btn,
+  .btn-reveal-all,
+  .gacha-skip-btn,
+  .ms-voice-btn {
+    background: url('images/btn_plate_indigo.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 7px !important;
+    padding: 6px 12px !important;
+    color: #fef08a !important;
+    text-shadow: 0 1px 2px #000 !important;
+  }
+
+  /* 8) Battle Fever & Strike Shot Gauge Cards */
+  .tactical-gauge-card {
+    background: url('images/btn_plate_gauge.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 9px !important;
+    height: 50px !important;
+    padding: 6px 12px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8) !important;
+  }
+  .tactical-gauge-card.fever-card.is-ready,
+  .tactical-gauge-card.fever-card.is-active {
+    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+  }
+  .tactical-gauge-card.ult-card.is-ready {
+    background: url('images/btn_plate_crimson_wings.png') center / 100% 100% no-repeat !important;
+  }
+
+  /* 9) Title Splash Start Button */
+  .splash-touch-start,
+  .splash-touch-start.ready-pulse {
+    background: url('images/btn_plate_gold.png') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 10px !important;
+    min-height: 52px !important;
+    padding: 13px 18px !important;
+    color: #fffbeb !important;
+    text-shadow: 0 2px 3px #451a03 !important;
+  }
+
 </style>
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
@@ -5466,11 +5913,22 @@
     function startLoopingShowcaseAnimation() {
       if (showcaseLoopTimer) return;
       let idx = 0;
+      let cutinHideTimeout = null;
       const showNextSlide = () => {
+        if (cutinHideTimeout) {
+          clearTimeout(cutinHideTimeout);
+          cutinHideTimeout = null;
+        }
         const slide = showcaseSlides[idx % showcaseSlides.length];
         idx++;
         if (slide.type === 'sprite') {
-          if (cutinWrap) cutinWrap.classList.add('hidden');
+          if (cutinWrap) {
+            cutinWrap.classList.add('hidden');
+            cutinWrap.style.animation = 'none';
+          }
+          if (cutinImg) {
+            cutinImg.removeAttribute('src');
+          }
           if (deityImg) {
             deityImg.style.display = 'block';
             deityImg.src = slide.src;
@@ -5484,11 +5942,23 @@
             deityImg.classList.remove('silhouette');
           }
           if (cutinWrap && cutinImg) {
-            cutinImg.src = slide.src;
-            cutinWrap.classList.remove('hidden');
+            cutinWrap.classList.add('hidden');
             cutinWrap.style.animation = 'none';
-            void cutinWrap.offsetWidth;
-            cutinWrap.style.animation = '';
+            cutinImg.src = slide.src;
+            const revealCutin = () => {
+              if (!cutinWrap || cutinImg.getAttribute('src') !== slide.src) return;
+              cutinWrap.classList.remove('hidden');
+              void cutinWrap.offsetWidth;
+              cutinWrap.style.animation = 'splashCutinWhip 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+              cutinHideTimeout = setTimeout(() => {
+                if (cutinWrap) cutinWrap.classList.add('hidden');
+              }, 1680);
+            };
+            if (cutinImg.complete) {
+              revealCutin();
+            } else {
+              cutinImg.onload = revealCutin;
+            }
           }
         }
         if (deityCap) {
@@ -5496,7 +5966,7 @@
         }
       };
       showNextSlide();
-      showcaseLoopTimer = setInterval(showNextSlide, 1750);
+      showcaseLoopTimer = setInterval(showNextSlide, 2100);
     }
 
     function enterLobby() {
@@ -5552,7 +6022,7 @@
         'images/combo_2.png', 'images/combo_3.png', 'images/combo_4.png', 'images/combo_5.png', 'images/combo_6.png', 'images/combo_7.png', 'images/combo_8.png', 'images/combo_9.png', 'images/combo_fantastic.png', 'images/fever_banner.png',
         'images/map_ch1.png?v=38', 'images/map_ch2.png?v=38', 'images/map_ch3.png?v=38',
         'images/map_ch4.png?v=38', 'images/map_ch5.png?v=38',
-        'images/banner_olympus.png', 'images/banner_archangel.png'
+        'images/banner_olympus.png', 'images/banner_archangel.png?v=216'
       ];
 
       const heroImageTasks = [];
@@ -6438,11 +6908,11 @@
       transcendDesc: '불굴의 영웅 각성: 팀 최종 공격력 +22% & 최대 HP +12%', transcendMod: { atkMult: 0.22, hpMult: 0.12 },
       subDesc: '팀 최종 공격력 +10% 추가 증폭', subMod: { atkMult: 0.10 } },
 
-    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 암속·공격약화석화형', rarity: 'SR', theme: '그리스', starsDisp: '4성', elem: 'dark', baseHp: 1120, baseAtk: 120,
-      sub: '#15803d', trim: '#a855f7', hasUlt: true, cutinFrames: 1,
-      ult: '석화의 마안', ultDesc: '암흑 광선 + 다음 턴 적 공격력 저하 + 전기 정화 + 블라인드 & 석화 (각성 시 계수·약화·디버프 증가)',
-      transcendDesc: '석화의 여왕 각성: 암속 데미지 +28% & 3콤보 시 블라인드 +1칸', transcendMod: { elemBonus: { dark: 0.28 }, extraDebuff: 1 },
-      subDesc: '암속 데미지 +14% & 3콤보 시 전기 블록 1칸 정화', subMod: { elemBonus: { dark: 0.14 }, purifyOnCombo: 'shock' } },
+    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 목속·맹독석화형', rarity: 'SR', theme: '그리스', starsDisp: '4성', elem: 'leaf', baseHp: 1120, baseAtk: 120,
+      sub: '#15803d', trim: '#4ade80', hasUlt: true, cutinFrames: 1,
+      ult: '석화의 마안', ultDesc: '맹독 사안 일격 + 빙결 정화 + 상대 독 블록 & 석화 부여 (각성 시 계수·독블록·석화 증가)',
+      transcendDesc: '석화의 여왕 각성: 목속 데미지 +28% & 3콤보 시 독 블록 +1칸', transcendMod: { elemBonus: { leaf: 0.28 }, extraDebuff: 1 },
+      subDesc: '목속 데미지 +14% & 3콤보 시 내 빙결 블록 1칸 정화', subMod: { elemBonus: { leaf: 0.14 }, purifyOnCombo: 'frozen' } },
 
     // ==================== R 2성 (7 Heroes) ====================
     { id: 'centaur', no: 'No.015', name: '숲의 현자 켄타우로스', cat: '수인 / 목속·독포자정화형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 1010, baseAtk: 102,
@@ -8238,7 +8708,7 @@
       key: 'archangel',
       name: '천상의 대천사 & 타락천사',
       badge: 'PICK UP · 대천사 강림',
-      bannerImg: 'images/banner_archangel.png',
+      bannerImg: 'images/banner_archangel.png?v=216',
       title: '천계와 심연의 대천사 소환',
       desc: '5성 SSR 루시퍼·미카엘·우리엘(각 1%) & 4성 대천사 라파엘(4%) 확률 UP!',
       ssrPickupIds: ['lucifer', 'michael', 'uriel'],
@@ -11341,7 +11811,7 @@
     zeus:       { baseMult: 2.70, stepMult: 0.22, blastMode: 'cross', baseHealPct: 0.11, stepHealPct: 0.02, purifyKind: 'blind', debuffType: 'shock', baseDebuff: 3, stepDebuff: 0.5 },
     hermes:     { baseMult: 2.10, stepMult: 0.20, baseHealPct: 0.10, stepHealPct: 0.018, refundUlt: 15, stepRefund: 2, purifyKind: 'blind', debuffType: 'shock', baseDebuff: 2, stepDebuff: 0.6 },
     hades:      { baseMult: 2.60, stepMult: 0.22, baseAtkDown: 0.18, stepAtkDown: 0.025, purifyKind: 'shock', debuffType: 'blind', baseDebuff: 3, stepDebuff: 0.5 },
-    medusa:     { baseMult: 2.10, stepMult: 0.20, baseAtkDown: 0.14, stepAtkDown: 0.02, purifyKind: 'shock', debuffType: 'blind', baseDebuff: 2, stepDebuff: 0.6, petrifyExtra: 2 }
+    medusa:     { baseMult: 2.15, stepMult: 0.20, purifyKind: 'frozen', debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.6, petrifyExtra: 2 }
   };
 
   function getScaledUltSpec(h) {
