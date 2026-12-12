@@ -12,6 +12,9 @@
 <meta name="theme-color" content="#090b10" />
 <meta name="msapplication-navbutton-color" content="#090b10" />
 <meta name="color-scheme" content="dark" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -3628,6 +3631,260 @@
     background-color: #090b10 !important;
   }
 
+
+  /* =========================================================================
+     VER 1.95: TRUE MOBILE ARCADE GAME UI (BOLD STROKE + 3D EXTRUDED BUTTONS + ARCADE DOCK)
+     ========================================================================= */
+  /* 1) Top Arcade HUD Bar: Thick Dark Outline + Chunky Glossy Resource Counters */
+  .ms-top-bar {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+    border-bottom: 3px solid #020617 !important;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.65) !important;
+    padding: 7px 10px !important;
+  }
+  .ms-rank-gem {
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%) !important;
+    color: #090d16 !important;
+    border: 2px solid #090d16 !important;
+    border-radius: 8px !important;
+    font-size: 0.72rem !important;
+    padding: 2px 7px !important;
+    box-shadow: 0 2px 0 #78350f !important;
+  }
+  .ms-power-txt {
+    color: #ffffff !important;
+    font-size: 0.76rem !important;
+    -webkit-text-stroke: 0.5px #000;
+  }
+  .ms-exp-track {
+    height: 7px !important;
+    background: #020617 !important;
+    border: 1.5px solid #475569 !important;
+  }
+  .ms-exp-fill {
+    background: linear-gradient(90deg, #38bdf8, #facc15) !important;
+  }
+  .ms-stam-box {
+    background: #090d16 !important;
+    border: 2px solid #22c55e !important;
+    border-radius: 10px !important;
+    padding: 3px 9px !important;
+    box-shadow: 0 2px 0 #052e16 !important;
+  }
+  .ms-orb-pill {
+    background: #090d16 !important;
+    border: 2px solid #64748b !important;
+    border-radius: 10px !important;
+    padding: 3px 8px !important;
+    box-shadow: 0 2px 0 #020617 !important;
+  }
+
+  /* 2) Left Side: Crisp Circular/Squircle Arcade Icon Buttons (No Long Text Banners!) */
+  .lobby-left-badges {
+    top: 14px !important;
+    left: 12px !important;
+    gap: 10px !important;
+  }
+  .account-badge-btn,
+  .account-badge-btn.guest,
+  .mission-badge-btn,
+  .advent-badge-btn {
+    width: 64px !important;
+    height: 64px !important;
+    padding: 4px !important;
+    border-radius: 18px !important;
+    border: 2.5px solid #090d16 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    animation: none !important;
+    position: relative !important;
+    transition: transform 0.08s ease, box-shadow 0.08s ease !important;
+  }
+  .account-badge-btn,
+  .account-badge-btn.guest {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%) !important;
+    box-shadow: 0 5px 0 #064e3b, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.45) !important;
+  }
+  .mission-badge-btn {
+    background: linear-gradient(180deg, #fde047 0%, #eab308 100%) !important;
+    box-shadow: 0 5px 0 #854d0e, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.55) !important;
+  }
+  .advent-badge-btn {
+    background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%) !important;
+    box-shadow: 0 5px 0 #881337, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.45) !important;
+  }
+  .account-badge-btn:active,
+  .mission-badge-btn:active,
+  .advent-badge-btn:active {
+    transform: translateY(4px) !important;
+    box-shadow: 0 1px 0 #090d16 !important;
+  }
+  .account-badge-btn strong,
+  .mission-badge-btn strong,
+  .advent-badge-btn strong {
+    font-size: 0.72rem !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
+    text-shadow: 0 1.5px 0 #090d16, 0 -1px 0 #090d16, 1px 0 0 #090d16, -1px 0 0 #090d16 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2px !important;
+    line-height: 1.1 !important;
+  }
+  .mission-badge-btn strong {
+    color: #1c1917 !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  }
+  .account-badge-btn strong .rpg-ico,
+  .mission-badge-btn strong .rpg-ico,
+  .advent-badge-btn strong .rpg-ico {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  /* 3) Right Side: Chunky Arcade Squad Dock */
+  .ms-deck-dock {
+    top: 14px !important;
+    right: 12px !important;
+    background: linear-gradient(180deg, #334155 0%, #0f172a 100%) !important;
+    border: 2.5px solid #090d16 !important;
+    border-radius: 18px !important;
+    padding: 6px !important;
+    box-shadow: 0 5px 0 #020617, 0 8px 18px rgba(0, 0, 0, 0.75), inset 0 2px 0 rgba(255, 255, 255, 0.25) !important;
+  }
+  .ms-thumb-mini {
+    border-radius: 12px !important;
+    border-width: 2.5px !important;
+  }
+
+  /* 4) Center Hero Nameplate: Bold Tilted Arcade Ribbon */
+  .ms-title-plate {
+    background: linear-gradient(180deg, #1e293b 0%, #090d16 100%) !important;
+    border: 2.5px solid #facc15 !important;
+    border-radius: 14px !important;
+    padding: 7px 22px !important;
+    transform: skewX(-6deg) !important;
+    box-shadow: 0 5px 0 #78350f, 0 10px 22px rgba(0, 0, 0, 0.85) !important;
+  }
+  .ms-title-plate strong {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    transform: skewX(6deg) !important;
+    font-size: 0.96rem !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 0 #000 !important;
+  }
+
+  /* 5) Bottom Arcade Action Deck: Asymmetric Hero "PLAY" Button + 3-Button Arcade Dock */
+  .lobby-dock {
+    background: linear-gradient(180deg, transparent 0%, rgba(9, 13, 22, 0.94) 22%, #060911 100%) !important;
+    padding: 6px 12px 16px 12px !important;
+  }
+  .quest-btn-grid {
+    display: grid !important;
+    grid-template-columns: 1.45fr 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  .ms-quest-btn {
+    border-radius: 18px !important;
+    padding: 14px 10px 12px 10px !important;
+    text-align: center !important;
+    position: relative !important;
+    border: 3px solid #090d16 !important;
+    transition: transform 0.08s ease, box-shadow 0.08s ease !important;
+  }
+  .ms-quest-btn::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    top: 3px !important;
+    left: 10px !important;
+    right: 10px !important;
+    height: 36% !important;
+    border-radius: 99px !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%) !important;
+    pointer-events: none !important;
+  }
+  /* Giant Golden-Amber Arcade PLAY Button */
+  .ms-quest-btn.single {
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%) !important;
+    box-shadow: 0 6px 0 #78350f, 0 10px 20px rgba(0, 0, 0, 0.8), inset 0 2px 0 #fef9c3 !important;
+  }
+  .ms-quest-btn.single:active {
+    transform: translateY(5px) !important;
+    box-shadow: 0 1px 0 #78350f !important;
+  }
+  .ms-quest-btn.single strong {
+    color: #1c1917 !important;
+    font-size: 1.08rem !important;
+    letter-spacing: 0.5px !important;
+    text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.7) !important;
+  }
+  .ms-quest-btn.single span {
+    color: #451a03 !important;
+    font-size: 0.72rem !important;
+    font-weight: 900 !important;
+  }
+
+  /* Sky-Blue Arcade VS ARENA Button */
+  .ms-quest-btn.multi {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%) !important;
+    box-shadow: 0 6px 0 #0c4a6e, 0 10px 20px rgba(0, 0, 0, 0.8), inset 0 2px 0 #bae6fd !important;
+  }
+  .ms-quest-btn.multi:active {
+    transform: translateY(5px) !important;
+    box-shadow: 0 1px 0 #0c4a6e !important;
+  }
+  .ms-quest-btn.multi strong {
+    color: #ffffff !important;
+    font-size: 0.96rem !important;
+    text-shadow: 0 2px 0 #0c4a6e !important;
+  }
+  .ms-quest-btn.multi span {
+    color: #e0f2fe !important;
+    font-size: 0.68rem !important;
+    font-weight: 900 !important;
+  }
+
+  /* Bottom 2 Chunky Arcade Sub-Menu Buttons */
+  .ms-nav-grid {
+    gap: 10px !important;
+  }
+  .ms-nav-btn,
+  .ms-nav-btn.gacha {
+    border-radius: 16px !important;
+    padding: 12px 10px !important;
+    font-size: 0.88rem !important;
+    font-weight: 900 !important;
+    border: 2.5px solid #090d16 !important;
+    transition: transform 0.08s ease, box-shadow 0.08s ease !important;
+  }
+  .ms-nav-btn {
+    background: linear-gradient(180deg, #475569 0%, #1e293b 100%) !important;
+    color: #ffffff !important;
+    text-shadow: 0 1.5px 0 #090d16 !important;
+    box-shadow: 0 5px 0 #090d16, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+  .ms-nav-btn:active {
+    transform: translateY(4px) !important;
+    box-shadow: 0 1px 0 #090d16 !important;
+  }
+  .ms-nav-btn.gacha {
+    background: linear-gradient(180deg, #c084fc 0%, #9333ea 55%, #6b21a8 100%) !important;
+    color: #fef08a !important;
+    text-shadow: 0 1.5px 0 #3b0764 !important;
+    box-shadow: 0 5px 0 #3b0764, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+  .ms-nav-btn.gacha:active {
+    transform: translateY(4px) !important;
+    box-shadow: 0 1px 0 #3b0764 !important;
+  }
 </style>
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
@@ -3649,7 +3906,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.92 · 별빛 아케이드 & 차원 신화 1:1 턴제 대전</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.95 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -3745,24 +4002,17 @@
 
     <div class="lobby-left-badges">
       <div class="account-badge-btn guest" id="btnAccountBadge" onclick="openAccountModal()">
-        <strong style="font-size:0.70rem; color:#fde047; display:block;" id="txtAccountStatus">게스트 (클라우드 미연동)</strong>
-        <span style="font-size:0.57rem; color:#cbd5e1; font-weight:800;" id="txtAccountSub">터치하여 로그인/영구저장</span>
+        <strong><img src="images/ico_crown.png" class="rpg-ico" alt="" /><span id="txtAccountStatus">게스트</span></strong>
+        <span id="txtAccountSub" class="hidden"></span>
       </div>
 
       <div class="mission-badge-btn" onclick="openMissionModal()">
         <div class="mission-red-dot hidden" id="missionRedDot"></div>
-        <strong><img src="images/ico_target.png" class="rpg-ico" alt="" /> 일일/업적 미션</strong>
-        <span>신화석 &amp; 소환권</span>
+        <strong><img src="images/ico_target.png" class="rpg-ico" alt="" /> 미션</strong>
       </div>
 
       <div class="advent-badge-btn" onclick="openSubScreen('adventScreen')">
-        <strong><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 강림 퀘스트</strong>
-        <span>한정 조각 파밍</span>
-      </div>
-
-      <div class="tier-badge-btn" onclick="openMultiArenaModal()">
-        <strong style="font-size:0.70rem; color:#7dd3fc; display:block;" id="txtLobbyTierBadge"><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 브론즈 (1000 RP)</strong>
-        <span style="font-size:0.58rem; color:#cbd5e1; font-weight:800;" id="txtLobbyPower">전투력 1,420</span>
+        <strong><img src="images/ico_flame.png" class="rpg-ico" alt="" /> 강림</strong>
       </div>
     </div>
 
@@ -3785,20 +4035,20 @@
     <div class="lobby-dock">
       <div class="quest-btn-grid">
         <button class="ms-quest-btn single" onclick="openSubScreen('campaignScreen')">
-          <strong><img src="images/ico_sword.png" class="rpg-ico" alt="" /> 싱글 퀘스트</strong>
-          <span id="txtStageProgress">도전: 1 / 50 (행동력 5)</span>
+          <strong><img src="images/ico_sword.png" class="rpg-ico" alt="" /> PLAY · 퀘스트</strong>
+          <span id="txtStageProgress" style="font-size:0.68rem; opacity:0.88;">1 / 50</span>
         </button>
         <button class="ms-quest-btn multi" id="btnOpenMulti">
-          <strong><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 멀티 1:1 아레나</strong>
-          <span>랭킹전 · 실시간 대전</span>
+          <strong><img src="images/ico_crown.png" class="rpg-ico" alt="" /> 1:1 아레나</strong>
+          <span id="txtLobbyTierBadge" style="font-size:0.68rem; opacity:0.88;">브론즈 · 1000 RP</span>
         </button>
       </div>
       <div class="ms-nav-grid">
         <button class="ms-nav-btn" onclick="openSubScreen('rosterScreen')">
-          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg> 내 캐릭터 (<span id="txtOwnedCount">5/21</span>)
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg> 캐릭터 (<span id="txtOwnedCount">5/21</span>)
         </button>
         <button class="ms-nav-btn gacha" onclick="openSubScreen('shopScreen')">
-          <img src="images/ico_gem.png" class="rpg-ico" alt="" /> 신화 소환 (즉시강림)
+          <img src="images/ico_gem.png" class="rpg-ico" alt="" /> 영웅 소환
         </button>
       </div>
     </div>
@@ -5985,12 +6235,10 @@
     if (!badge) return;
     if (currentUser) {
       badge.classList.remove('guest');
-      stTxt.textContent = `${save.nickname || '신화도전자'}`;
-      subTxt.textContent = `클라우드 영구저장 ON`;
+      stTxt.textContent = `${(save.nickname || '유저').slice(0, 5)}`;
     } else {
       badge.classList.add('guest');
-      stTxt.textContent = `게스트 (클라우드 미연동)`;
-      subTxt.textContent = `터치하여 로그인/영구저장`;
+      stTxt.textContent = `계정`;
     }
   }
 
@@ -6492,16 +6740,14 @@
 
     const nextSt = Math.min(50, save.maxClearedStage + 1);
     document.getElementById('txtStageProgress').textContent = save.maxClearedStage >= 50
-      ? `전 50스테이지 정복 완료!`
-      : `도전: ${nextSt} / 50 (행동력 5)`;
+      ? `ALL CLEAR`
+      : `STAGE ${nextSt} / 50`;
     document.getElementById('txtClearBadge').textContent = `${save.maxClearedStage}/50`;
 
     const build = getSquadBuild();
     const power = build.totalHp + build.totalAtk * 5;
     const tb = document.getElementById('txtLobbyTierBadge');
-    const lp = document.getElementById('txtLobbyPower');
-    if (tb) tb.innerHTML = `${tier.icon} ${tier.name} (${save.arenaRp} RP)`;
-    if (lp) lp.textContent = `전투력 ${power.toLocaleString()}`;
+    if (tb) tb.textContent = `${tier.name} · ${save.arenaRp} RP`;
 
     const tBar = document.getElementById('txtSummonTicketBar');
     const gBar = document.getElementById('txtSummonGemBar');
@@ -6612,8 +6858,7 @@
     const leader = build.main;
     document.getElementById('lobbyMainIllust').innerHTML = renderCharacterArtSVG(leader, 355, false);
     document.getElementById('lobbyLeaderBanner').innerHTML = `
-      <strong>${leader.starsVisual} ${leader.name} (Lv.${leader.lv})</strong>
-      <span>팀 HP ${build.totalHp.toLocaleString()} · 팀 ATK ${build.totalAtk.toLocaleString()}</span>
+      <strong>${leader.starsVisual} ${leader.name} <span style="color:#fde68a; font-size:0.78rem;">Lv.${leader.lv}</span></strong>
     `;
     const roleLabels = ['메인', '서브1', '서브2'];
     for (let i = 0; i < 3; i++) {
