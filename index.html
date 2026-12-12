@@ -9651,13 +9651,6 @@
         if (viewingMyTurn) auraFrame.classList.remove('hidden');
         else auraFrame.classList.add('hidden');
       }
-    } else if (viewingMyTurn && capped >= FEVER_MAX) {
-      btn.classList.add('is-ready');
-      if (lbl) lbl.textContent = '터치하여 피버 발동!';
-      if (fill) fill.style.width = '100%';
-      if (pctEl) pctEl.textContent = 'READY!';
-      if (gridEl) gridEl.classList.remove('fever-board-active');
-      if (auraFrame) auraFrame.classList.add('hidden');
     } else {
       if (lbl) lbl.textContent = viewingMyTurn ? `연쇄 충전 (${capped}/${FEVER_MAX})` : `상대 충전 (${capped}/${FEVER_MAX})`;
       if (fill) fill.style.width = `${pct}%`;
@@ -9668,16 +9661,12 @@
   }
 
   window.activateManualFever = function() {
-    if (!inBattle || !isMyTurn || resolving) return;
+    if (!inBattle) return;
     if (isFeverActive) {
-      toast('이미 MYTHIC FEVER가 발동 중입니다!');
+      toast('현재 MYTHIC FEVER 폭주 중입니다! (연쇄 데미지 x1.65 & 시간 +3초)');
       return;
     }
-    if (feverChainCharge < 16) {
-      toast(`피버 게이지가 부족합니다! (${feverChainCharge}/16)`);
-      return;
-    }
-    triggerMythicFeverMode();
+    toast(`연쇄 콤보로 피버 게이지 100% 도달 시 즉시 발동! (${feverChainCharge}/16)`);
   };
 
   function triggerMythicFeverMode() {
@@ -10294,16 +10283,16 @@
 
       const FEVER_TARGET = 16;
       if (!isFeverActive) {
-        const wasReady = feverChainCharge >= FEVER_TARGET;
         const feverStepGain = swipeChainCount >= 2 ? 2 : 1;
         feverChainCharge = Math.min(FEVER_TARGET, feverChainCharge + feverStepGain);
-        if (!wasReady && feverChainCharge >= FEVER_TARGET) {
-          SFX.ult();
-          triggerHaptic([40, 20, 60]);
-          toast('🔥 FEVER 100% 충전 완료! 원하는 타이밍에 [MYTHIC FEVER] 버튼을 터치하세요!');
+        if (feverChainCharge >= FEVER_TARGET) {
+          triggerMythicFeverMode();
+        } else {
+          updateFeverHUD();
         }
+      } else {
+        updateFeverHUD();
       }
-      updateFeverHUD();
 
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
@@ -10558,7 +10547,6 @@
       isFeverActive = false;
       feverChainCharge = 0;
     }
-    updateFeverHUD();
     const totalSec = +(BASE_TURN_SEC + (ally.links.extraTime || 0)).toFixed(1);
     turnTimeLeft = totalSec;
 
@@ -10570,6 +10558,7 @@
     document.getElementById('enemyTurnBadge').textContent = '대기 중';
     renderPuzzleBoard();
     ensurePlayableBoard(false);
+    updateFeverHUD();
     updateTurnHUD();
     processTurnTickEffects(true);
 
@@ -10582,8 +10571,9 @@
       lastTickMs = nowMs;
 
       turnTimeLeft = Math.max(0, turnTimeLeft - dtSec);
+      const maxBarSec = Math.max(totalSec, turnTimeLeft);
       document.getElementById('txtTurnClock').textContent = `${turnTimeLeft.toFixed(1)}s`;
-      document.getElementById('barTurnTimer').style.width = `${(turnTimeLeft / totalSec) * 100}%`;
+      document.getElementById('barTurnTimer').style.width = `${Math.min(100, (turnTimeLeft / maxBarSec) * 100)}%`;
 
       if (turnTimeLeft <= 0) {
         clearInterval(turnInterval);
