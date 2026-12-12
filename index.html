@@ -4041,7 +4041,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.01 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.02 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -4725,9 +4725,57 @@
 
   // Cute Puyo-style Combo Voice Announcer (3+ combos, escalating pitch & urgency)
   const comboVoiceBlobCache = {};
+  const comboVoiceMissing = {};
+
+  // Preload Audio/combo_3.mp3 ~ Audio/combo_10.mp3 into blob URLs so web & mobile play immediately without network lag
+  for (let cIdx = 3; cIdx <= 10; cIdx++) {
+    const cPath = `Audio/combo_${cIdx}.mp3`;
+    fetch(cPath)
+      .then(r => r.ok ? r.blob() : null)
+      .then(blob => {
+        if (blob && blob.size > 100) {
+          comboVoiceBlobCache[cIdx] = URL.createObjectURL(blob);
+        } else {
+          comboVoiceMissing[cIdx] = true;
+        }
+      })
+      .catch(() => { comboVoiceMissing[cIdx] = true; });
+  }
 
   let cachedKoFemaleVoice = null;
-  let activeComboSpeechTimer = null;
+  let speechUnlockedOnWeb = false;
+  function loadPreferredKoVoice() {
+    try {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (voices.length > 0) {
+        cachedKoFemaleVoice =
+          voices.find(v => v.lang && v.lang.toLowerCase().includes('ko') && (v.name.includes('SunHi') || v.name.includes('Yuna') || v.name.includes('Heami') || v.name.includes('Female') || v.name.includes('여성') || v.name.includes('Google 한국의'))) ||
+          voices.find(v => v.lang && v.lang.toLowerCase().includes('ko')) ||
+          null;
+      }
+    } catch (_) {}
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    loadPreferredKoVoice();
+    window.speechSynthesis.onvoiceschanged = loadPreferredKoVoice;
+  }
+
+  function unlockWebComboSpeech() {
+    if (speechUnlockedOnWeb) return;
+    try {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        loadPreferredKoVoice();
+        const u = new SpeechSynthesisUtterance(' ');
+        u.lang = 'ko-KR';
+        u.volume = 0.01;
+        u.rate = 2.0;
+        window.speechSynthesis.speak(u);
+        speechUnlockedOnWeb = true;
+      }
+    } catch (_) {}
+  }
+
   const preloadedComboImgs = {};
   const brokenComboImgs = {};
   for (let ci = 2; ci <= 7; ci++) {
@@ -4750,44 +4798,44 @@
       try {
         const a = new Audio(cachedUrl);
         a.volume = 1.0;
-        a.playbackRate = Math.min(1.25, 1.0 + (combo - 3) * 0.035);
+        a.playbackRate = Math.min(1.22, 1.0 + (combo - 3) * 0.03);
         a.play().catch(() => {});
         return;
       } catch (_) {}
     }
 
-    // 2) Every combo step (3, 4, 5, 6...) speaks without skipping,
-    //    using a 40ms micro-debounce so rapid simultaneous bursts play cleanly without blocking the UI thread!
-    clearTimeout(activeComboSpeechTimer);
-    activeComboSpeechTimer = setTimeout(() => {
-      try {
-        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const phrases = {
-            3: '쓰리 콤보!',
-            4: '포 콤보!',
-            5: '파이브 콤보!!',
-            6: '식스 콤보!!',
-            7: '세븐 콤보!!',
-            8: '에잇 콤보!!',
-            9: '나인 콤보!!',
-            10: '텐 콤보!!'
-          };
-          const text = phrases[combo] || `${combo} 콤보!!`;
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'ko-KR';
-          utter.pitch = Math.min(1.95, 1.48 + (combo - 3) * 0.07);
-          utter.rate  = Math.min(1.68, 1.24 + (combo - 3) * 0.06);
-          utter.volume = 1.0;
-          if (!cachedKoFemaleVoice) {
-            const voices = window.speechSynthesis.getVoices();
-            cachedKoFemaleVoice = voices.find(v => v.lang && v.lang.includes('ko') && (v.name.includes('Female') || v.name.includes('여성') || v.name.includes('Heami') || v.name.includes('SunHi') || v.name.includes('Yuna'))) || null;
-          }
-          if (cachedKoFemaleVoice) utter.voice = cachedKoFemaleVoice;
-          window.speechSynthesis.speak(utter);
+    // 2) Web Speech API (Chrome / Safari / Edge / Samsung Internet)
+    try {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        loadPreferredKoVoice();
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
         }
-      } catch (_) {}
-    }, 40);
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        const phrases = {
+          3: '쓰리 콤보!',
+          4: '포 콤보!',
+          5: '파이브 콤보!',
+          6: '식스 콤보!',
+          7: '세븐 콤보!',
+          8: '에잇 콤보!',
+          9: '나인 콤보!',
+          10: '텐 콤보!'
+        };
+        const text = phrases[combo] || `${combo} 콤보!`;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ko-KR';
+        utter.pitch = Math.min(1.85, 1.42 + (combo - 3) * 0.06);
+        utter.rate  = Math.min(1.55, 1.20 + (combo - 3) * 0.05);
+        utter.volume = 1.0;
+        if (cachedKoFemaleVoice) utter.voice = cachedKoFemaleVoice;
+        // Keep reference on window so mobile GC doesn't drop utterance mid-speech
+        window._activeComboUtter = utter;
+        window.speechSynthesis.speak(utter);
+      }
+    } catch (_) {}
   }
 
   let comboPopupHideTimer = null;
@@ -5678,6 +5726,7 @@
       unlock() {
         ensureCtx();
         updateMuteIcon();
+        if (typeof unlockWebComboSpeech === 'function') unlockWebComboSpeech();
         if (bgmUnlockedOnce && activeBgmEl && !activeBgmEl.paused) return;
         const splashEl = document.getElementById('titleSplashScreen');
         const isSplashVisible = splashEl && !splashEl.classList.contains('hidden');
@@ -5977,9 +6026,9 @@
 
     { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 암속·암흑흡혈형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'dark', baseHp: 1440, baseAtk: 142,
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
-      ult: '타르타로스 심연', ultDesc: '295% 암흑 피해 + 1턴간 준 데미지 18% 흡혈(최대 HP 14% 한도) + 전기 블록 정화 + 블라인드 5칸',
-      transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 3콤보 시 블라인드 +1칸 & 흡혈 활성화', transcendMod: { elemBonus: { dark: 0.30 }, extraDebuff: 1, lifestealOnCombo: 0.12 },
-      subDesc: '암속 데미지 +15% & 3콤보 시 전기 블록 1칸 정화 + 흡혈 8%', subMod: { elemBonus: { dark: 0.15 }, purifyOnCombo: 'shock', lifestealOnCombo: 0.08 } },
+      ult: '타르타로스 심연', ultDesc: '295% 암흑 피해 + 필살기 발동 턴 흡혈 10%(최대 HP 8% 한도) + 전기 정화 + 블라인드 5칸',
+      transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 3콤보 시 블라인드 +1칸', transcendMod: { elemBonus: { dark: 0.30 }, extraDebuff: 1 },
+      subDesc: '암속 데미지 +15% & 3콤보 달성 시 전기 블록 1칸 정화', subMod: { elemBonus: { dark: 0.15 }, purifyOnCombo: 'shock' } },
 
     { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 수속·빙결제어형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
@@ -6020,7 +6069,7 @@
 
     { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 암속·암흑석화형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'dark', baseHp: 1120, baseAtk: 120,
       sub: '#15803d', trim: '#a855f7', hasUlt: true, cutinFrames: 1,
-      ult: '석화의 마안', ultDesc: '235% 암흑 광선 + 1턴간 준 데미지 15% 흡혈(최대 HP 12% 한도) + 전기 정화 + 블라인드 4칸 & 석화 2칸',
+      ult: '석화의 마안', ultDesc: '235% 암흑 광선 + 필살기 발동 턴 흡혈 8%(최대 HP 6% 한도) + 전기 정화 + 블라인드 4칸 & 석화 2칸',
       transcendDesc: '석화의 여왕 각성: 암속 데미지 +28% & 3콤보 시 블라인드 +1칸', transcendMod: { elemBonus: { dark: 0.28 }, extraDebuff: 1 },
       subDesc: '암속 데미지 +14% & 3콤보 시 전기 블록 1칸 정화', subMod: { elemBonus: { dark: 0.14 }, purifyOnCombo: 'shock' } },
 
@@ -7661,7 +7710,7 @@
               (h.elem === 'ice' ? '❄ 빙결 + 도트힐(2턴) + 화상 해제' :
               (h.elem === 'leaf' ? '☠ 독 블록(폭발 시 3턴 독) + 빙결 정화' :
               (h.elem === 'bolt' ? '⚡ 전기 블록(-0.5초) + HP 회복 + 블라인드 정화' :
-              '🌑 블라인드 + 1턴 흡혈 + 전기 정화')))
+              '🌑 블라인드 + 전기 정화 (필살기 턴 흡혈)')))
             }
           </div>
         </div>
@@ -10385,15 +10434,17 @@
       if (bInfo) toast(`🔥 화상 부여! (2턴간 매 턴 -${bInfo.dmg})`);
     }
 
-    // Dark 1-turn Lifesteal on damage dealt
+    // Dark Lifesteal ONLY active during the turn Strike Shot was cast
     if (ally.lifestealTurns > 0 && ally.lifestealRatio > 0) {
-      const drainCap = Math.round(ally.maxHp * 0.09);
-      const drainHp = Math.min(drainCap, Math.max(15, Math.round(finalDmg * ally.lifestealRatio)));
+      const capPct = ally.lifestealCapPct || 0.06;
+      const drainCap = Math.round(ally.maxHp * capPct);
+      const drainHp = Math.min(drainCap, Math.max(12, Math.round(finalDmg * ally.lifestealRatio)));
       ally.hp = Math.min(ally.maxHp, ally.hp + drainHp);
-      ally.lifestealTurns = Math.max(0, ally.lifestealTurns - 1);
-      if (ally.lifestealTurns === 0) ally.lifestealRatio = 0;
+      ally.lifestealTurns = 0;
+      ally.lifestealRatio = 0;
+      ally.lifestealCapPct = 0;
       spawnHealFloat(drainHp);
-      toast(`🦇 암흑 흡혈! 준 피해의 ${Math.round(drainHp)} HP 흡수!`);
+      toast(`🦇 필살기 암흑 흡혈! +${Math.round(drainHp)} HP 흡수`);
     }
 
     if (ally.links.regenPct > 0 && ally.hp < ally.maxHp) {
@@ -10688,9 +10739,9 @@
     zeus:       { mult: 3.10, blastMode: 'cross', healPct: 0.18, purifyKind: 'blind', debuffType: 'shock', debuffCount: 5 },
     hermes:     { mult: 2.40, healPct: 0.15, refundUlt: 20, purifyKind: 'blind', debuffType: 'shock', debuffCount: 4 },
 
-    // DARK: Blind 3 tiles + 1-turn Lifesteal + Purify Electric tiles (No DoT)
-    hades:      { mult: 2.95, lifestealRatio: 0.18, purifyKind: 'shock', debuffType: 'blind', debuffCount: 5 },
-    medusa:     { mult: 2.35, lifestealRatio: 0.15, purifyKind: 'shock', debuffType: 'blind', debuffCount: 4, petrifyExtra: 2 }
+    // DARK: Blind tiles + Strike-Shot-Turn-Only Lifesteal (Nerfed ratio & cap) + Purify Electric tiles
+    hades:      { mult: 2.95, lifestealRatio: 0.10, lifestealCapPct: 0.08, purifyKind: 'shock', debuffType: 'blind', debuffCount: 5 },
+    medusa:     { mult: 2.35, lifestealRatio: 0.08, lifestealCapPct: 0.06, purifyKind: 'shock', debuffType: 'blind', debuffCount: 4, petrifyExtra: 2 }
   };
 
   const ELEM_DEFAULT_DEBUFF = {
@@ -11132,12 +11183,14 @@
       applyCharHot(ally, hotPerTurn, 2);
     }
 
-    // Dark Strike Shot -> 1-turn Lifesteal (heals immediately on Strike Shot hit + remains active for normal turn attack!)
+    // Dark Strike Shot -> Lifesteal ONLY on the turn Strike Shot is cast (nerfed ratio & cap)
     if (spec.lifestealRatio && spec.lifestealRatio > 0) {
+      const capPct = spec.lifestealCapPct || 0.07;
       ally.lifestealTurns = 1;
       ally.lifestealRatio = spec.lifestealRatio;
-      const ultDrainCap = Math.round(ally.maxHp * 0.14);
-      const ultDrain = Math.min(ultDrainCap, Math.max(30, Math.round(ultBonus * spec.lifestealRatio)));
+      ally.lifestealCapPct = capPct;
+      const ultDrainCap = Math.round(ally.maxHp * capPct);
+      const ultDrain = Math.min(ultDrainCap, Math.max(20, Math.round(ultBonus * spec.lifestealRatio)));
       ally.hp = Math.min(ally.maxHp, ally.hp + ultDrain);
       spawnHealFloat(ultDrain);
     }
@@ -11591,13 +11644,11 @@
       spawnHealFloat(healNow);
       notes.push(`HP +${healNow} & 전기 블록 ${turnFreezeSend}칸`);
     } else if (elem === 'dark') {
-      // 암속: 적 블라인드 2~3개 + 1턴간 준 데미지 흡혈 + 전기 블록 정화
+      // 암속: 적 블라인드 부여 + 전기 블록 정화 (흡혈은 필살기 발동 턴에만 적용)
       turnDebuffType = 'blind';
       turnFreezeSend = Math.max(turnFreezeSend, 2 + bonusTiles);
       if (purifySpecificDebuff('shock', 2)) notes.push('전기블록 정화');
-      ally.lifestealTurns = 1;
-      ally.lifestealRatio = Math.max(ally.lifestealRatio || 0, 0.10);
-      notes.push(`흡혈 10% & 블라인드 ${turnFreezeSend}칸`);
+      notes.push(`블라인드 ${turnFreezeSend}칸`);
     }
 
     // Apply Sub-Slot passive purifies & heals on 3+ combo
@@ -11615,10 +11666,7 @@
       spawnHealFloat(subHeal);
       notes.push(`서브:HP+${subHeal}`);
     }
-    if (ally.links && ally.links.lifestealOnCombo > 0) {
-      ally.lifestealTurns = 1;
-      ally.lifestealRatio = Math.max(ally.lifestealRatio || 0, ally.links.lifestealOnCombo);
-    }
+
 
     updateBattleBars();
     if (notes.length > 0) {
