@@ -160,9 +160,9 @@
     align-items: center;
     justify-content: flex-end;
     transform-origin: bottom center;
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, filter 0.32s ease;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.44s ease, filter 0.44s ease;
     cursor: pointer;
-    will-change: transform, opacity;
+    will-change: transform, opacity, filter;
   }
   .lobby-carousel-item.is-dragging {
     transition: none !important;
@@ -188,7 +188,7 @@
     z-index: 4;
     filter: brightness(0.76) saturate(0.9);
   }
-  .lobby-carousel-item.voice-bounce {
+  .carousel-talk-inner.voice-bounce {
     animation: lobbyHeroTalkBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .carousel-role-chip {
@@ -4000,7 +4000,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.98 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.99 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -6922,12 +6922,13 @@
   let lobbyCarouselIdx = 0; // 0 = 메인(squad[0]), 1 = 서브1(squad[1]), 2 = 서브2(squad[2])
   let lobbyCarouselBound = false;
 
-  function speakLobbyFocusHero(heroObj, domEl) {
+  function speakLobbyFocusHero(heroObj, slotIdx) {
     SFX.unlock();
-    if (domEl) {
-      domEl.classList.remove('voice-bounce');
-      void domEl.offsetWidth;
-      domEl.classList.add('voice-bounce');
+    const talkEl = document.getElementById(`lobbyCarouselTalk_${slotIdx}`);
+    if (talkEl) {
+      talkEl.classList.remove('voice-bounce');
+      void talkEl.offsetWidth;
+      talkEl.classList.add('voice-bounce');
     }
     if (VOICED_HERO_IDS.has(heroObj.id)) {
       GameVoice.playLobby(heroObj.id, null);
@@ -6949,7 +6950,7 @@
   window.rotateLobbyCarouselTo = function(targetIdx, playSound = true) {
     lobbyCarouselIdx = ((targetIdx % 3) + 3) % 3;
     if (playSound) SFX.swap();
-    updateLobbyCarouselPositions();
+    updateLobbyCarouselPositions(0);
   };
 
   window.onLobbyCarouselSlotTap = function(slotIdx) {
@@ -6958,10 +6959,10 @@
       return;
     }
     const heroObj = getHeroStats(save.squad[slotIdx]);
-    const itemEl = document.getElementById(`lobbyCarouselItem_${slotIdx}`);
-    speakLobbyFocusHero(heroObj, itemEl);
+    speakLobbyFocusHero(heroObj, slotIdx);
   };
 
+  // Continuous 3D-like Elliptical Turntable Interpolation (smoothly interpolates X, Y, Scale, Opacity, Brightness & Z-index)
   function updateLobbyCarouselPositions(dragDeltaX = 0) {
     const squadHeroes = [
       getHeroStats(save.squad[0]),
@@ -6971,24 +6972,44 @@
     const roleTags = ['메인 리더', '서브 1', '서브 2'];
     const focusHero = squadHeroes[lobbyCarouselIdx] || squadHeroes[0];
 
+    // Normalized turn progress (-1 to +1): dragging left (dragDeltaX < 0) moves phase forward (+1)
+    const turnPhase = Math.max(-1.15, Math.min(1.15, -dragDeltaX / 155));
+    const twoPiThird = (Math.PI * 2) / 3;
+
     for (let i = 0; i < 3; i++) {
       const itemEl = document.getElementById(`lobbyCarouselItem_${i}`);
       if (!itemEl) continue;
-      // Relative position: 0 = center, 1 = right, 2 = left
-      const rel = (i - lobbyCarouselIdx + 3) % 3;
-      itemEl.classList.remove('pos-center', 'pos-left', 'pos-right');
-      if (dragDeltaX !== 0) {
-        itemEl.classList.add('is-dragging');
-        const baseX = rel === 0 ? 0 : (rel === 1 ? 116 : -116);
-        const baseY = rel === 0 ? 0 : -14;
-        const baseS = rel === 0 ? 1.0 : 0.66;
-        itemEl.style.transform = `translateX(calc(-50% + ${baseX + dragDeltaX * 0.65}px)) translateY(${baseY}px) scale(${baseS})`;
-      } else {
+
+      if (Math.abs(dragDeltaX) < 0.5) {
         itemEl.classList.remove('is-dragging');
         itemEl.style.transform = '';
+        itemEl.style.opacity = '';
+        itemEl.style.filter = '';
+        itemEl.style.zIndex = '';
+        const rel = (i - lobbyCarouselIdx + 3) % 3;
+        itemEl.classList.remove('pos-center', 'pos-left', 'pos-right');
         if (rel === 0) itemEl.classList.add('pos-center');
         else if (rel === 1) itemEl.classList.add('pos-right');
         else itemEl.classList.add('pos-left');
+      } else {
+        itemEl.classList.add('is-dragging');
+        itemEl.classList.remove('pos-center', 'pos-left', 'pos-right');
+        const rel = (i - lobbyCarouselIdx + 3) % 3;
+        // Angle 0 = front center, +2pi/3 = back-right, -2pi/3 = back-left
+        const baseAngle = rel === 0 ? 0 : (rel === 1 ? twoPiThird : -twoPiThird);
+        const theta = baseAngle - turnPhase * twoPiThird;
+
+        const depth = (Math.cos(theta) + 1) * 0.5; // 1.0 at front center, 0.0 at back
+        const x = Math.sin(theta) * 134;          // 0 at center, +/-116 at +/-120deg
+        const y = -14 * (1 - depth);              // 0 at front, -14px at back
+        const scale = 0.66 + 0.34 * depth;        // 1.0 at front, 0.66 at back
+        const opacity = 0.78 + 0.22 * depth;      // 1.0 at front, 0.78 at back
+        const bright = 0.76 + 0.27 * depth;       // 1.03 at front, 0.76 at back
+
+        itemEl.style.transform = `translateX(calc(-50% + ${x.toFixed(1)}px)) translateY(${y.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        itemEl.style.opacity = opacity.toFixed(3);
+        itemEl.style.filter = `brightness(${bright.toFixed(3)}) saturate(${(0.9 + 0.1 * depth).toFixed(2)})`;
+        itemEl.style.zIndex = String(Math.round(4 + depth * 4));
       }
     }
 
@@ -7017,49 +7038,56 @@
     lobbyCarouselBound = true;
 
     let startX = 0;
+    let startY = 0;
     let currentX = 0;
     let isPointerDown = false;
     let didDrag = false;
+    let pressedSlot = null;
 
     stage.addEventListener('pointerdown', (e) => {
       isPointerDown = true;
       didDrag = false;
       startX = e.clientX;
+      startY = e.clientY;
       currentX = e.clientX;
+      const item = e.target.closest('.lobby-carousel-item');
+      pressedSlot = (item && item.dataset.slot !== undefined) ? parseInt(item.dataset.slot, 10) : null;
     });
 
     window.addEventListener('pointermove', (e) => {
       if (!isPointerDown) return;
       currentX = e.clientX;
       const dx = currentX - startX;
-      if (Math.abs(dx) > 8) didDrag = true;
+      const dy = e.clientY - startY;
+      // Require deliberate horizontal movement (> 18px) so finger taps never accidentally rotate
+      if (!didDrag && Math.abs(dx) > 18 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        didDrag = true;
+      }
       if (didDrag) {
-        updateLobbyCarouselPositions(Math.max(-130, Math.min(130, dx)));
+        updateLobbyCarouselPositions(Math.max(-165, Math.min(165, dx)));
       }
     });
 
     const finishSwipe = (e) => {
       if (!isPointerDown) return;
       isPointerDown = false;
-      const dx = (e && typeof e.clientX === 'number' ? e.clientX : currentX) - startX;
-      if (didDrag && Math.abs(dx) >= 36) {
+      const endX = (e && typeof e.clientX === 'number') ? e.clientX : currentX;
+      const dx = endX - startX;
+
+      if (didDrag && Math.abs(dx) >= 44) {
         if (dx < 0) {
-          // Swipe left -> bring right character to center
           rotateLobbyCarouselTo(lobbyCarouselIdx + 1, true);
         } else {
-          // Swipe right -> bring left character to center
           rotateLobbyCarouselTo(lobbyCarouselIdx - 1, true);
         }
       } else {
         updateLobbyCarouselPositions(0);
-        if (!didDrag && e && e.target) {
-          const item = e.target.closest('.lobby-carousel-item');
-          if (item && item.dataset.slot !== undefined) {
-            onLobbyCarouselSlotTap(parseInt(item.dataset.slot, 10));
-          }
+        if (!didDrag && pressedSlot !== null) {
+          onLobbyCarouselSlotTap(pressedSlot);
         }
       }
       didDrag = false;
+      pressedSlot = null;
     };
 
     window.addEventListener('pointerup', finishSwipe);
@@ -7077,8 +7105,10 @@
         const isMain = i === 0;
         return `
           <div class="lobby-carousel-item" id="lobbyCarouselItem_${i}" data-slot="${i}">
-            <div class="carousel-breath-inner">
-              ${renderCharacterArtSVG(heroObj, 345, false)}
+            <div class="carousel-talk-inner" id="lobbyCarouselTalk_${i}">
+              <div class="carousel-breath-inner">
+                ${renderCharacterArtSVG(heroObj, 345, false)}
+              </div>
             </div>
             <div class="carousel-role-chip ${isMain ? 'is-main' : ''}">${roleFull[i]}</div>
           </div>
