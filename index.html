@@ -3633,67 +3633,69 @@
 
 
   /* =========================================================================
-     VER 1.95: TRUE MOBILE ARCADE GAME UI (BOLD STROKE + 3D EXTRUDED BUTTONS + ARCADE DOCK)
+     VER 1.96: UNIFIED OBSIDIAN & ROYAL GOLD ARCADE UI (COHESIVE PALETTE + LIFESTEAL BALANCE)
      ========================================================================= */
-  /* 1) Top Arcade HUD Bar: Thick Dark Outline + Chunky Glossy Resource Counters */
+  /* Unified Top HUD: Sleek Obsidian & Champagne Gold */
   .ms-top-bar {
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
-    border-bottom: 3px solid #020617 !important;
-    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.65) !important;
+    background: linear-gradient(180deg, #181c28 0%, #0d1018 100%) !important;
+    border-bottom: 2px solid #334155 !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.75) !important;
     padding: 7px 10px !important;
   }
   .ms-rank-gem {
-    background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%) !important;
+    background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%) !important;
     color: #090d16 !important;
-    border: 2px solid #090d16 !important;
-    border-radius: 8px !important;
-    font-size: 0.72rem !important;
+    border: 1.5px solid #090d16 !important;
+    border-radius: 7px !important;
+    font-size: 0.70rem !important;
     padding: 2px 7px !important;
-    box-shadow: 0 2px 0 #78350f !important;
+    box-shadow: 0 2px 0 #422006 !important;
   }
   .ms-power-txt {
-    color: #ffffff !important;
-    font-size: 0.76rem !important;
-    -webkit-text-stroke: 0.5px #000;
+    color: #e2e8f0 !important;
+    font-size: 0.75rem !important;
+    -webkit-text-stroke: 0 !important;
   }
   .ms-exp-track {
-    height: 7px !important;
-    background: #020617 !important;
-    border: 1.5px solid #475569 !important;
+    height: 6px !important;
+    background: #090b10 !important;
+    border: 1px solid #334155 !important;
   }
   .ms-exp-fill {
-    background: linear-gradient(90deg, #38bdf8, #facc15) !important;
+    background: linear-gradient(90deg, #eab308, #fde047) !important;
   }
   .ms-stam-box {
-    background: #090d16 !important;
-    border: 2px solid #22c55e !important;
+    background: #0b0e16 !important;
+    border: 1.5px solid #475569 !important;
     border-radius: 10px !important;
     padding: 3px 9px !important;
-    box-shadow: 0 2px 0 #052e16 !important;
+    box-shadow: none !important;
   }
   .ms-orb-pill {
-    background: #090d16 !important;
-    border: 2px solid #64748b !important;
+    background: #0b0e16 !important;
+    border: 1.5px solid #334155 !important;
     border-radius: 10px !important;
     padding: 3px 8px !important;
-    box-shadow: 0 2px 0 #020617 !important;
+    box-shadow: none !important;
   }
 
-  /* 2) Left Side: Crisp Circular/Squircle Arcade Icon Buttons (No Long Text Banners!) */
+  /* Cohesive Left Arcade Squircle Buttons (Unified Dark Slate & Gold Rim, no clashing neon green/yellow/pink!) */
   .lobby-left-badges {
     top: 14px !important;
     left: 12px !important;
-    gap: 10px !important;
+    gap: 9px !important;
   }
   .account-badge-btn,
   .account-badge-btn.guest,
   .mission-badge-btn,
   .advent-badge-btn {
-    width: 64px !important;
-    height: 64px !important;
+    width: 60px !important;
+    height: 60px !important;
     padding: 4px !important;
-    border-radius: 18px !important;
-    border: 2.5px solid #090d16 !important;
+    border-radius: 16px !important;
+    background: linear-gradient(180deg, rgba(30, 36, 54, 0.94) 0%, rgba(15, 19, 30, 0.96) 100%) !important;
+    border: 2px solid #475569 !important;
+    box-shadow: 0 4px 0 #06080f, 0 6px 14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -3703,187 +3705,185 @@
     position: relative !important;
     transition: transform 0.08s ease, box-shadow 0.08s ease !important;
   }
-  .account-badge-btn,
-  .account-badge-btn.guest {
-    background: linear-gradient(180deg, #34d399 0%, #059669 100%) !important;
-    box-shadow: 0 5px 0 #064e3b, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.45) !important;
-  }
-  .mission-badge-btn {
-    background: linear-gradient(180deg, #fde047 0%, #eab308 100%) !important;
-    box-shadow: 0 5px 0 #854d0e, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.55) !important;
-  }
   .advent-badge-btn {
-    background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%) !important;
-    box-shadow: 0 5px 0 #881337, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.45) !important;
+    border-color: #d97706 !important;
   }
   .account-badge-btn:active,
   .mission-badge-btn:active,
   .advent-badge-btn:active {
-    transform: translateY(4px) !important;
-    box-shadow: 0 1px 0 #090d16 !important;
+    transform: translateY(3px) !important;
+    box-shadow: 0 1px 0 #06080f !important;
   }
   .account-badge-btn strong,
   .mission-badge-btn strong,
   .advent-badge-btn strong {
-    font-size: 0.72rem !important;
+    font-size: 0.70rem !important;
     font-weight: 900 !important;
-    color: #ffffff !important;
-    text-shadow: 0 1.5px 0 #090d16, 0 -1px 0 #090d16, 1px 0 0 #090d16, -1px 0 0 #090d16 !important;
+    color: #f8fafc !important;
+    text-shadow: 0 1.5px 2px #000 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     gap: 2px !important;
     line-height: 1.1 !important;
   }
-  .mission-badge-btn strong {
-    color: #1c1917 !important;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  .advent-badge-btn strong {
+    color: #fde68a !important;
   }
   .account-badge-btn strong .rpg-ico,
   .mission-badge-btn strong .rpg-ico,
   .advent-badge-btn strong .rpg-ico {
-    width: 24px !important;
-    height: 24px !important;
+    width: 22px !important;
+    height: 22px !important;
   }
 
-  /* 3) Right Side: Chunky Arcade Squad Dock */
+  /* Right Squad Dock: Matching Dark Slate & Champagne Gold */
   .ms-deck-dock {
     top: 14px !important;
     right: 12px !important;
-    background: linear-gradient(180deg, #334155 0%, #0f172a 100%) !important;
-    border: 2.5px solid #090d16 !important;
-    border-radius: 18px !important;
+    background: linear-gradient(180deg, rgba(30, 36, 54, 0.94) 0%, rgba(15, 19, 30, 0.96) 100%) !important;
+    border: 2px solid #475569 !important;
+    border-radius: 16px !important;
     padding: 6px !important;
-    box-shadow: 0 5px 0 #020617, 0 8px 18px rgba(0, 0, 0, 0.75), inset 0 2px 0 rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 4px 0 #06080f, 0 6px 16px rgba(0, 0, 0, 0.75) !important;
   }
   .ms-thumb-mini {
-    border-radius: 12px !important;
-    border-width: 2.5px !important;
+    border-radius: 11px !important;
+    border-width: 2px !important;
   }
 
-  /* 4) Center Hero Nameplate: Bold Tilted Arcade Ribbon */
+  /* Center Hero Nameplate: Clean Dark Slate & Gold Border */
   .ms-title-plate {
-    background: linear-gradient(180deg, #1e293b 0%, #090d16 100%) !important;
-    border: 2.5px solid #facc15 !important;
-    border-radius: 14px !important;
-    padding: 7px 22px !important;
-    transform: skewX(-6deg) !important;
-    box-shadow: 0 5px 0 #78350f, 0 10px 22px rgba(0, 0, 0, 0.85) !important;
+    background: linear-gradient(180deg, rgba(24, 29, 44, 0.95) 0%, rgba(11, 14, 22, 0.98) 100%) !important;
+    border: 2px solid #eab308 !important;
+    border-radius: 12px !important;
+    padding: 6px 20px !important;
+    transform: none !important;
+    box-shadow: 0 4px 0 #422006, 0 8px 20px rgba(0, 0, 0, 0.85) !important;
   }
   .ms-title-plate strong {
     display: inline-flex !important;
     align-items: center !important;
     gap: 6px !important;
-    transform: skewX(6deg) !important;
-    font-size: 0.96rem !important;
-    color: #ffffff !important;
-    text-shadow: 0 2px 0 #000 !important;
+    transform: none !important;
+    font-size: 0.94rem !important;
+    color: #fef08a !important;
+    text-shadow: 0 2px 2px #000 !important;
   }
 
-  /* 5) Bottom Arcade Action Deck: Asymmetric Hero "PLAY" Button + 3-Button Arcade Dock */
+  /* Tone down excess rainbow beams/sparkles in lobby */
+  .arcade-aurora-beams {
+    opacity: 0.28 !important;
+  }
+  .temple-pedestal-disc {
+    background: radial-gradient(ellipse at 50% 50%, rgba(250, 204, 21, 0.26) 0%, rgba(148, 163, 184, 0.10) 55%, transparent 78%) !important;
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.25) !important;
+    border-color: rgba(250, 204, 21, 0.35) !important;
+  }
+
+  /* Bottom Arcade Action Deck: Restrained, High-Contrast 2-Tone Palette (Gold Primary + Deep Steel Secondary) */
   .lobby-dock {
-    background: linear-gradient(180deg, transparent 0%, rgba(9, 13, 22, 0.94) 22%, #060911 100%) !important;
-    padding: 6px 12px 16px 12px !important;
+    background: linear-gradient(180deg, transparent 0%, rgba(9, 11, 18, 0.95) 22%, #07090f 100%) !important;
+    padding: 6px 12px 15px 12px !important;
   }
   .quest-btn-grid {
     display: grid !important;
-    grid-template-columns: 1.45fr 1fr !important;
-    gap: 10px !important;
-    margin-bottom: 10px !important;
+    grid-template-columns: 1.4fr 1fr !important;
+    gap: 9px !important;
+    margin-bottom: 9px !important;
   }
   .ms-quest-btn {
-    border-radius: 18px !important;
-    padding: 14px 10px 12px 10px !important;
+    border-radius: 15px !important;
+    padding: 13px 10px 11px 10px !important;
     text-align: center !important;
     position: relative !important;
-    border: 3px solid #090d16 !important;
+    border: 2px solid #090d16 !important;
     transition: transform 0.08s ease, box-shadow 0.08s ease !important;
   }
   .ms-quest-btn::after {
     content: '' !important;
     display: block !important;
     position: absolute !important;
-    top: 3px !important;
+    top: 2px !important;
     left: 10px !important;
     right: 10px !important;
-    height: 36% !important;
+    height: 30% !important;
     border-radius: 99px !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 100%) !important;
     pointer-events: none !important;
   }
-  /* Giant Golden-Amber Arcade PLAY Button */
+  /* Primary CTA: Warm Champagne Gold */
   .ms-quest-btn.single {
-    background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%) !important;
-    box-shadow: 0 6px 0 #78350f, 0 10px 20px rgba(0, 0, 0, 0.8), inset 0 2px 0 #fef9c3 !important;
+    background: linear-gradient(180deg, #facc15 0%, #d97706 100%) !important;
+    box-shadow: 0 5px 0 #78350f, 0 8px 18px rgba(0, 0, 0, 0.75), inset 0 1.5px 0 #fef08a !important;
   }
   .ms-quest-btn.single:active {
-    transform: translateY(5px) !important;
+    transform: translateY(4px) !important;
     box-shadow: 0 1px 0 #78350f !important;
   }
   .ms-quest-btn.single strong {
     color: #1c1917 !important;
-    font-size: 1.08rem !important;
-    letter-spacing: 0.5px !important;
-    text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.7) !important;
+    font-size: 1.04rem !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) !important;
   }
   .ms-quest-btn.single span {
     color: #451a03 !important;
-    font-size: 0.72rem !important;
+    font-size: 0.70rem !important;
     font-weight: 900 !important;
   }
 
-  /* Sky-Blue Arcade VS ARENA Button */
+  /* Secondary CTA: Deep Royal Sapphire-Steel */
   .ms-quest-btn.multi {
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%) !important;
-    box-shadow: 0 6px 0 #0c4a6e, 0 10px 20px rgba(0, 0, 0, 0.8), inset 0 2px 0 #bae6fd !important;
+    background: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%) !important;
+    box-shadow: 0 5px 0 #172554, 0 8px 18px rgba(0, 0, 0, 0.75), inset 0 1.5px 0 #93c5fd !important;
   }
   .ms-quest-btn.multi:active {
-    transform: translateY(5px) !important;
-    box-shadow: 0 1px 0 #0c4a6e !important;
+    transform: translateY(4px) !important;
+    box-shadow: 0 1px 0 #172554 !important;
   }
   .ms-quest-btn.multi strong {
-    color: #ffffff !important;
-    font-size: 0.96rem !important;
-    text-shadow: 0 2px 0 #0c4a6e !important;
+    color: #f8fafc !important;
+    font-size: 0.94rem !important;
+    text-shadow: 0 1.5px 0 #0f172a !important;
   }
   .ms-quest-btn.multi span {
-    color: #e0f2fe !important;
+    color: #bfdbfe !important;
     font-size: 0.68rem !important;
-    font-weight: 900 !important;
+    font-weight: 800 !important;
   }
 
-  /* Bottom 2 Chunky Arcade Sub-Menu Buttons */
+  /* Bottom 2 Sub-Menu Buttons: Sleek Obsidian Slate + Royal Plum */
   .ms-nav-grid {
-    gap: 10px !important;
+    gap: 9px !important;
   }
   .ms-nav-btn,
   .ms-nav-btn.gacha {
-    border-radius: 16px !important;
-    padding: 12px 10px !important;
-    font-size: 0.88rem !important;
+    border-radius: 14px !important;
+    padding: 11px 10px !important;
+    font-size: 0.85rem !important;
     font-weight: 900 !important;
-    border: 2.5px solid #090d16 !important;
+    border: 2px solid #090d16 !important;
     transition: transform 0.08s ease, box-shadow 0.08s ease !important;
   }
   .ms-nav-btn {
-    background: linear-gradient(180deg, #475569 0%, #1e293b 100%) !important;
-    color: #ffffff !important;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%) !important;
+    color: #f1f5f9 !important;
     text-shadow: 0 1.5px 0 #090d16 !important;
-    box-shadow: 0 5px 0 #090d16, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 4px 0 #090d16, 0 6px 14px rgba(0, 0, 0, 0.7), inset 0 1.5px 0 rgba(255, 255, 255, 0.18) !important;
   }
   .ms-nav-btn:active {
-    transform: translateY(4px) !important;
+    transform: translateY(3px) !important;
     box-shadow: 0 1px 0 #090d16 !important;
   }
   .ms-nav-btn.gacha {
-    background: linear-gradient(180deg, #c084fc 0%, #9333ea 55%, #6b21a8 100%) !important;
+    background: linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%) !important;
     color: #fef08a !important;
-    text-shadow: 0 1.5px 0 #3b0764 !important;
-    box-shadow: 0 5px 0 #3b0764, 0 8px 16px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.4) !important;
+    text-shadow: 0 1.5px 0 #2e1065 !important;
+    box-shadow: 0 4px 0 #2e1065, 0 6px 14px rgba(0, 0, 0, 0.7), inset 0 1.5px 0 rgba(216, 180, 254, 0.28) !important;
   }
   .ms-nav-btn.gacha:active {
-    transform: translateY(4px) !important;
-    box-shadow: 0 1px 0 #3b0764 !important;
+    transform: translateY(3px) !important;
+    box-shadow: 0 1px 0 #2e1065 !important;
   }
 </style>
 </head>
@@ -3906,7 +3906,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.95 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.96 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -5841,9 +5841,9 @@
 
     { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 암속·암흑흡혈형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'dark', baseHp: 1440, baseAtk: 142,
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
-      ult: '타르타로스 심연', ultDesc: '295% 암흑 피해 + 1턴간 준 데미지 35% 흡혈 + 전기 블록 정화 + 블라인드 3칸',
-      transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 3콤보 시 블라인드 +1칸 & 흡혈 활성화', transcendMod: { elemBonus: { dark: 0.30 }, extraDebuff: 1, lifestealOnCombo: 0.20 },
-      subDesc: '암속 데미지 +15% & 3콤보 시 전기 블록 1칸 정화 + 흡혈 15%', subMod: { elemBonus: { dark: 0.15 }, purifyOnCombo: 'shock', lifestealOnCombo: 0.15 } },
+      ult: '타르타로스 심연', ultDesc: '295% 암흑 피해 + 1턴간 준 데미지 18% 흡혈(최대 HP 14% 한도) + 전기 블록 정화 + 블라인드 3칸',
+      transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 3콤보 시 블라인드 +1칸 & 흡혈 활성화', transcendMod: { elemBonus: { dark: 0.30 }, extraDebuff: 1, lifestealOnCombo: 0.12 },
+      subDesc: '암속 데미지 +15% & 3콤보 시 전기 블록 1칸 정화 + 흡혈 8%', subMod: { elemBonus: { dark: 0.15 }, purifyOnCombo: 'shock', lifestealOnCombo: 0.08 } },
 
     { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 수속·빙결제어형', rarity: 'SSR', theme: '그리스', starsDisp: '4성', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
@@ -5884,7 +5884,7 @@
 
     { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 암속·암흑석화형', rarity: 'SR', theme: '그리스', starsDisp: '3성', elem: 'dark', baseHp: 1120, baseAtk: 120,
       sub: '#15803d', trim: '#a855f7', hasUlt: true, cutinFrames: 1,
-      ult: '석화의 마안', ultDesc: '235% 암흑 광선 + 1턴간 준 데미지 30% 흡혈 + 전기 정화 + 블라인드 2칸 & 석화 1칸',
+      ult: '석화의 마안', ultDesc: '235% 암흑 광선 + 1턴간 준 데미지 15% 흡혈(최대 HP 12% 한도) + 전기 정화 + 블라인드 2칸 & 석화 1칸',
       transcendDesc: '석화의 여왕 각성: 암속 데미지 +28% & 3콤보 시 블라인드 +1칸', transcendMod: { elemBonus: { dark: 0.28 }, extraDebuff: 1 },
       subDesc: '암속 데미지 +14% & 3콤보 시 전기 블록 1칸 정화', subMod: { elemBonus: { dark: 0.14 }, purifyOnCombo: 'shock' } },
 
@@ -10068,7 +10068,8 @@
 
     // Dark 1-turn Lifesteal on damage dealt
     if (ally.lifestealTurns > 0 && ally.lifestealRatio > 0) {
-      const drainHp = Math.max(20, Math.round(finalDmg * ally.lifestealRatio));
+      const drainCap = Math.round(ally.maxHp * 0.09);
+      const drainHp = Math.min(drainCap, Math.max(15, Math.round(finalDmg * ally.lifestealRatio)));
       ally.hp = Math.min(ally.maxHp, ally.hp + drainHp);
       ally.lifestealTurns = Math.max(0, ally.lifestealTurns - 1);
       if (ally.lifestealTurns === 0) ally.lifestealRatio = 0;
@@ -10369,8 +10370,8 @@
     hermes:     { mult: 2.40, healPct: 0.15, refundUlt: 20, purifyKind: 'blind', debuffType: 'shock', debuffCount: 2 },
 
     // DARK: Blind 3 tiles + 1-turn Lifesteal + Purify Electric tiles (No DoT)
-    hades:      { mult: 2.95, lifestealRatio: 0.35, purifyKind: 'shock', debuffType: 'blind', debuffCount: 3 },
-    medusa:     { mult: 2.35, lifestealRatio: 0.30, purifyKind: 'shock', debuffType: 'blind', debuffCount: 2, petrifyExtra: 1 }
+    hades:      { mult: 2.95, lifestealRatio: 0.18, purifyKind: 'shock', debuffType: 'blind', debuffCount: 3 },
+    medusa:     { mult: 2.35, lifestealRatio: 0.15, purifyKind: 'shock', debuffType: 'blind', debuffCount: 2, petrifyExtra: 1 }
   };
 
   const ELEM_DEFAULT_DEBUFF = {
@@ -10816,7 +10817,8 @@
     if (spec.lifestealRatio && spec.lifestealRatio > 0) {
       ally.lifestealTurns = 1;
       ally.lifestealRatio = spec.lifestealRatio;
-      const ultDrain = Math.max(40, Math.round(ultBonus * spec.lifestealRatio));
+      const ultDrainCap = Math.round(ally.maxHp * 0.14);
+      const ultDrain = Math.min(ultDrainCap, Math.max(30, Math.round(ultBonus * spec.lifestealRatio)));
       ally.hp = Math.min(ally.maxHp, ally.hp + ultDrain);
       spawnHealFloat(ultDrain);
     }
@@ -11275,8 +11277,8 @@
       turnFreezeSend = Math.max(turnFreezeSend, 2 + bonusTiles);
       if (purifySpecificDebuff('shock', 2)) notes.push('전기블록 정화');
       ally.lifestealTurns = 1;
-      ally.lifestealRatio = Math.max(ally.lifestealRatio || 0, 0.25);
-      notes.push(`흡혈 25% & 블라인드 ${turnFreezeSend}칸`);
+      ally.lifestealRatio = Math.max(ally.lifestealRatio || 0, 0.10);
+      notes.push(`흡혈 10% & 블라인드 ${turnFreezeSend}칸`);
     }
 
     // Apply Sub-Slot passive purifies & heals on 3+ combo
