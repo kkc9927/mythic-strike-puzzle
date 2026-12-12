@@ -3956,11 +3956,11 @@
     padding: 6px 12px 15px 12px !important;
   }
   .quest-btn-grid {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 8px !important;
-  margin-bottom: 8px !important;
-}
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 9px !important;
+    margin-bottom: 9px !important;
+  }
   .ms-quest-btn {
     border-radius: 15px !important;
     padding: 13px 10px 11px 10px !important;
@@ -4705,7 +4705,7 @@
 
   /* 8) Battle Fever & Strike Shot Gauge Cards */
   .tactical-gauge-card {
-    background: url('images/ui/btn_plate_gauge.webp') center / 100% 100% no-repeat !important;
+    background: url('images/ui/btn_plate_gauge.webp', 'images/ui/btn_plate_fever.webp', 'images/ui/btn_plate_pink.webp', 'images/ui/btn_plate_teal.webp', 'images/ui/btn_plate_danger.webp', 'images/ui/board_frame_arcade.webp') center / 100% 100% no-repeat !important;
     border: none !important;
     border-radius: 9px !important;
     height: 50px !important;
@@ -4732,7 +4732,284 @@
     text-shadow: 0 2px 3px #451a03 !important;
   }
 
+
+  /* =========================================================================
+     VER 4.00: MONSTER STRIKE-INSPIRED ROUNDED ARCADE UI & JUA/FREDOKA FONT
+     ========================================================================= */
+  .splash-main-logo,
+  .ms-gold-banner-text,
+  .ms-quest-btn strong,
+  .ms-nav-btn,
+  .s-btn > div:first-child,
+  .ms-title-plate strong,
+  .sub-header strong,
+  .back-btn,
+  .ms-floating-back-btn,
+  .tg-badge,
+  .tg-main-lbl,
+  .tg-pct,
+  .ms-rank-gem,
+  .fever-lbl,
+  .combo-puyo-art,
+  .waiting-countdown-num,
+  .f-chip,
+  .c-btn,
+  .gacha-tab-btn,
+  .btn-reveal-all,
+  .gacha-skip-btn,
+  .ms-voice-btn {
+    font-family: 'Fredoka', 'Jua', 'Pretendard', sans-serif !important;
+    letter-spacing: 0.4px !important;
+    font-weight: 700 !important;
+  }
+
+  /* Main Lobby 2x2 Equal Grid & Rounded Arcade Plates */
+  .quest-btn-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+  }
+  .ms-quest-btn {
+    border: none !important;
+    border-radius: 22px !important;
+    min-height: 68px !important;
+    padding: 10px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.72) !important;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease !important;
+  }
+  .ms-quest-btn.single {
+    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
+  }
+  .ms-quest-btn.single strong {
+    color: #fffbeb !important;
+    font-size: 1.12rem !important;
+    text-shadow: 0 2px 0 #78350f, 0 0 8px rgba(0, 0, 0, 0.75) !important;
+  }
+  .ms-quest-btn.single span {
+    background: rgba(69, 26, 3, 0.65) !important;
+    color: #fef08a !important;
+    border: 1px solid rgba(254, 240, 138, 0.55) !important;
+    border-radius: 99px !important;
+    padding: 1px 10px !important;
+    font-size: 0.66rem !important;
+    margin-top: 2px !important;
+  }
+  .ms-quest-btn.multi {
+    background: url('images/ui/btn_plate_arena.webp') center / 100% 100% no-repeat !important;
+  }
+  .ms-quest-btn.multi strong {
+    color: #ffffff !important;
+    font-size: 1.08rem !important;
+    text-shadow: 0 2px 0 #0c4a6e, 0 0 8px rgba(0, 0, 0, 0.75) !important;
+  }
+  .ms-quest-btn.multi span {
+    background: rgba(8, 47, 73, 0.65) !important;
+    color: #bae6fd !important;
+    border: 1px solid rgba(186, 230, 253, 0.55) !important;
+    border-radius: 99px !important;
+    padding: 1px 10px !important;
+    font-size: 0.66rem !important;
+    margin-top: 2px !important;
+  }
+  .ms-quest-btn:active {
+    transform: translateY(3px) scale(0.96) !important;
+    filter: brightness(1.08);
+  }
+
+  .ms-nav-btn {
+    background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 20px !important;
+    min-height: 50px !important;
+    font-size: 0.94rem !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 3px #1e1b4b !important;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.7) !important;
+  }
+  .ms-nav-btn.gacha {
+    background: url('images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important;
+    color: #fef9c3 !important;
+    text-shadow: 0 2px 3px #4c1d95 !important;
+  }
+
+  /* Special Modes, Gacha Summon & Action Buttons */
+  .s-btn {
+    background: url('images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 99px !important;
+    min-height: 52px !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 3px #064e3b !important;
+  }
+  .s-btn.x5 {
+    background: url('images/ui/btn_plate_crimson_wings.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    min-height: 56px !important;
+    color: #fffbeb !important;
+    text-shadow: 0 2px 4px #4c0519 !important;
+  }
+  .c-btn {
+    background: url('images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 99px !important;
+    color: #ffffff !important;
+  }
+  .c-btn.deck {
+    background: url('images/ui/btn_plate_emerald.webp') center / 100% 100% no-repeat !important;
+  }
+  .c-btn.awaken {
+    background: url('images/ui/btn_plate_pink.webp') center / 100% 100% no-repeat !important;
+  }
+  .c-btn.subslot {
+    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
+  }
+  #btnSurrender, #btnResetGuestData, #btnMythicConfirmCancel {
+    background: url('images/ui/btn_plate_danger.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 99px !important;
+    color: #fff !important;
+  }
+
+  /* Header, Nameplate, Badges & Utility Pills */
+  .ms-top-bar {
+    background: url('images/ui/btn_plate_hud.webp') center / 100% 100% no-repeat !important;
+    border-bottom: none !important;
+    padding: 7px 10px 9px 10px !important;
+  }
+  .ms-stam-box,
+  .ms-orb-pill {
+    background: url('images/ui/btn_plate_chip.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 99px !important;
+    padding: 4px 11px !important;
+  }
+  .ms-rank-gem {
+    border-radius: 99px !important;
+    padding: 2px 8px !important;
+    font-size: 0.72rem !important;
+  }
+  .ms-title-plate {
+    background: url('images/ui/btn_plate_nameplate.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 99px !important;
+    padding: 9px 28px !important;
+  }
+  .ms-title-plate strong {
+    font-size: 1.02rem !important;
+  }
+  .account-badge-btn,
+  .account-badge-btn.guest,
+  .mission-badge-btn,
+  .advent-badge-btn {
+    background: url('images/ui/btn_plate_badge_sq.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 18px !important;
+  }
+  .back-btn,
+  .ms-floating-back-btn {
+    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 99px !important;
+    padding: 7px 16px !important;
+    font-size: 0.84rem !important;
+    color: #fef9c3 !important;
+  }
+
+  /* Battle Screen: 2-Tier Stacked Cute Fever Bar & Strike Shot Gauge */
+  .action-cards-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    width: 100% !important;
+  }
+  .tactical-gauge-card {
+    background: url('images/ui/btn_plate_fever.webp') center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 99px !important;
+    padding: 0 18px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7) !important;
+  }
+  .tactical-gauge-card.fever-card {
+    height: 30px !important;
+  }
+  .tactical-gauge-card.fever-card .tg-content {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .tactical-gauge-card.fever-card .tg-top-row { width: auto !important; gap: 6px !important; }
+  .tactical-gauge-card.fever-card .tg-badge { font-size: 0.72rem !important; color: #1e1b4b !important; text-shadow: 0 1px 0 rgba(255,255,255,0.75) !important; }
+  .tactical-gauge-card.fever-card .tg-pct { font-size: 0.74rem !important; color: #831843 !important; text-shadow: 0 1px 0 rgba(255,255,255,0.75) !important; }
+  .tactical-gauge-card.fever-card .tg-main-lbl { font-size: 0.74rem !important; color: #311042 !important; text-shadow: 0 1px 0 rgba(255,255,255,0.75) !important; }
+  .tg-fill-bg.fever-bg {
+    background: linear-gradient(90deg, rgba(56,189,248,0.45), rgba(244,114,182,0.45), rgba(253,224,71,0.55)) !important;
+    opacity: 0.85 !important;
+    border-radius: 99px !important;
+  }
+
+  .tactical-gauge-card.ult-card {
+    height: 40px !important;
+    background: url('images/ui/btn_plate_gauge.webp') center / 100% 100% no-repeat !important;
+  }
+  .tactical-gauge-card.ult-card .tg-content {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .tactical-gauge-card.ult-card .tg-top-row {
+    width: auto !important;
+    gap: 6px !important;
+    background: rgba(15, 8, 36, 0.55) !important;
+    padding: 2px 10px !important;
+    border-radius: 99px !important;
+  }
+  .tactical-gauge-card.ult-card .tg-badge { font-size: 0.72rem !important; color: #fef08a !important; }
+  .tactical-gauge-card.ult-card .tg-pct { font-size: 0.78rem !important; color: #ffffff !important; }
+  .tactical-gauge-card.ult-card .tg-main-lbl {
+    font-size: 0.84rem !important;
+    color: #ffffff !important;
+    flex: 1 !important;
+    text-align: right !important;
+  }
+  .tg-fill-bg.ult-bg {
+    background: linear-gradient(90deg, rgba(244,63,94,0.35), rgba(250,204,21,0.45)) !important;
+    opacity: 0.75 !important;
+    border-radius: 99px !important;
+  }
+
+  /* Ornate Rounded Arcade Puzzle Board Frame */
+  .puzzle-board-ornament-wrap {
+    background: url('images/ui/board_frame_arcade.webp') center / 100% 100% no-repeat !important;
+    padding: 15px !important;
+    border-radius: 30px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85) !important;
+  }
+  .board-corner-jewel {
+    display: none !important;
+  }
+  .puzzle-grid {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 5px !important;
+    gap: 5px !important;
+    box-shadow: none !important;
+  }
+  .puzzle-grid .tile {
+    border-radius: 15px !important;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.18) 0%, rgba(26, 16, 68, 0.55) 100%) !important;
+    border: 1.5px solid rgba(196, 181, 253, 0.35) !important;
+  }
+
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
 <div class="top-status-curtain" aria-hidden="true"></div>
@@ -4792,7 +5069,8 @@
 
   <!-- ================= TOP HUD ================= -->
   <div class="ms-top-bar">
-    <div style="display:flex; align-items:center; gap:5px;">      
+    <div style="display:flex; align-items:center; gap:5px;">
+      
       <div class="ms-rank-wrap">
         <div class="ms-rank-top">
           <span class="ms-rank-gem" id="txtAccountRank">LV.1</span>
