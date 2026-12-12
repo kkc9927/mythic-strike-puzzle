@@ -139,6 +139,100 @@
     display: flex; align-items: flex-end; justify-content: center;
     margin-bottom: -14px;
   }
+  .lobby-carousel-stage {
+    position: relative;
+    width: 100%;
+    height: 355px;
+    margin-bottom: -16px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    touch-action: pan-y;
+    user-select: none;
+    z-index: 5;
+  }
+  .lobby-carousel-item {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transform-origin: bottom center;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, filter 0.32s ease;
+    cursor: pointer;
+    will-change: transform, opacity;
+  }
+  .lobby-carousel-item.is-dragging {
+    transition: none !important;
+  }
+  .lobby-carousel-item.pos-center {
+    transform: translateX(-50%) translateY(0px) scale(1.0);
+    opacity: 1;
+    z-index: 7;
+    filter: brightness(1.03);
+  }
+  .lobby-carousel-item.pos-center .carousel-breath-inner {
+    animation: msHeroBreath 3.0s ease-in-out infinite;
+  }
+  .lobby-carousel-item.pos-left {
+    transform: translateX(calc(-50% - 116px)) translateY(-14px) scale(0.66);
+    opacity: 0.78;
+    z-index: 4;
+    filter: brightness(0.76) saturate(0.9);
+  }
+  .lobby-carousel-item.pos-right {
+    transform: translateX(calc(-50% + 116px)) translateY(-14px) scale(0.66);
+    opacity: 0.78;
+    z-index: 4;
+    filter: brightness(0.76) saturate(0.9);
+  }
+  .lobby-carousel-item.voice-bounce {
+    animation: lobbyHeroTalkBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .carousel-role-chip {
+    position: absolute;
+    bottom: 16px;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-size: 0.60rem;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    background: rgba(9, 13, 24, 0.88);
+    border: 1.5px solid #38bdf8;
+    color: #bae6fd;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .carousel-role-chip.is-main {
+    border-color: #fde047;
+    color: #fde047;
+  }
+  .lobby-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    z-index: 7;
+  }
+  .lobby-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+  .lobby-dot.active {
+    width: 20px;
+    background: linear-gradient(90deg, #fde047, #f59e0b);
+    border-color: #fff;
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
+  }
   @keyframes msHeroBreath {
     0%, 100% { transform: translateY(0) scale(1); }
     50% { transform: translateY(-6px) scale(1.015); }
@@ -3906,7 +4000,7 @@
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.97 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 1.98 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -4025,7 +4119,8 @@
 
     <div class="lobby-stage">
       <div id="lobbySpeechBubble" class="lobby-speech-bubble hidden"></div>
-      <div class="hero-float-box" id="lobbyMainIllust" onclick="onLobbyHeroTap()"></div>
+      <div class="lobby-carousel-stage" id="lobbyMainIllust"></div>
+      <div class="lobby-carousel-dots" id="lobbyCarouselDots"></div>
       <div class="ms-title-plate" id="lobbyLeaderBanner">
         <strong>심판의 대천사 우리엘</strong>
         <span>팀 HP 2,420 · 팀 ATK 235</span>
@@ -6824,26 +6919,24 @@
   };
 
   let lobbyBubbleTimer = null;
-  window.onLobbyHeroTap = function() {
-    SFX.unlock();
-    const build = getSquadBuild();
-    const leader = build.main;
-    const box = document.getElementById('lobbyMainIllust');
-    if (box) {
-      box.classList.remove('voice-bounce');
-      void box.offsetWidth;
-      box.classList.add('voice-bounce');
-    }
+  let lobbyCarouselIdx = 0; // 0 = 메인(squad[0]), 1 = 서브1(squad[1]), 2 = 서브2(squad[2])
+  let lobbyCarouselBound = false;
 
-    if (VOICED_HERO_IDS.has(leader.id)) {
-      GameVoice.playLobby(leader.id, null);
+  function speakLobbyFocusHero(heroObj, domEl) {
+    SFX.unlock();
+    if (domEl) {
+      domEl.classList.remove('voice-bounce');
+      void domEl.offsetWidth;
+      domEl.classList.add('voice-bounce');
+    }
+    if (VOICED_HERO_IDS.has(heroObj.id)) {
+      GameVoice.playLobby(heroObj.id, null);
     } else {
       SFX.click();
     }
-
     const bubble = document.getElementById('lobbySpeechBubble');
     if (bubble) {
-      const quote = HERO_LOBBY_QUOTES[leader.id] || `${leader.name}: 출격 준비 완료!`;
+      const quote = HERO_LOBBY_QUOTES[heroObj.id] || `${heroObj.name}: 출격 준비 완료!`;
       bubble.textContent = `“${quote}”`;
       bubble.classList.remove('hidden');
       clearTimeout(lobbyBubbleTimer);
@@ -6851,16 +6944,150 @@
         bubble.classList.add('hidden');
       }, 2800);
     }
+  }
+
+  window.rotateLobbyCarouselTo = function(targetIdx, playSound = true) {
+    lobbyCarouselIdx = ((targetIdx % 3) + 3) % 3;
+    if (playSound) SFX.swap();
+    updateLobbyCarouselPositions();
   };
 
+  window.onLobbyCarouselSlotTap = function(slotIdx) {
+    if (slotIdx !== lobbyCarouselIdx) {
+      rotateLobbyCarouselTo(slotIdx, true);
+      return;
+    }
+    const heroObj = getHeroStats(save.squad[slotIdx]);
+    const itemEl = document.getElementById(`lobbyCarouselItem_${slotIdx}`);
+    speakLobbyFocusHero(heroObj, itemEl);
+  };
+
+  function updateLobbyCarouselPositions(dragDeltaX = 0) {
+    const squadHeroes = [
+      getHeroStats(save.squad[0]),
+      getHeroStats(save.squad[1]),
+      getHeroStats(save.squad[2])
+    ];
+    const roleTags = ['메인 리더', '서브 1', '서브 2'];
+    const focusHero = squadHeroes[lobbyCarouselIdx] || squadHeroes[0];
+
+    for (let i = 0; i < 3; i++) {
+      const itemEl = document.getElementById(`lobbyCarouselItem_${i}`);
+      if (!itemEl) continue;
+      // Relative position: 0 = center, 1 = right, 2 = left
+      const rel = (i - lobbyCarouselIdx + 3) % 3;
+      itemEl.classList.remove('pos-center', 'pos-left', 'pos-right');
+      if (dragDeltaX !== 0) {
+        itemEl.classList.add('is-dragging');
+        const baseX = rel === 0 ? 0 : (rel === 1 ? 116 : -116);
+        const baseY = rel === 0 ? 0 : -14;
+        const baseS = rel === 0 ? 1.0 : 0.66;
+        itemEl.style.transform = `translateX(calc(-50% + ${baseX + dragDeltaX * 0.65}px)) translateY(${baseY}px) scale(${baseS})`;
+      } else {
+        itemEl.classList.remove('is-dragging');
+        itemEl.style.transform = '';
+        if (rel === 0) itemEl.classList.add('pos-center');
+        else if (rel === 1) itemEl.classList.add('pos-right');
+        else itemEl.classList.add('pos-left');
+      }
+    }
+
+    const bannerEl = document.getElementById('lobbyLeaderBanner');
+    if (bannerEl) {
+      const roleBadge = lobbyCarouselIdx === 0
+        ? `<span style="background:#eab308; color:#1c1917; font-size:0.60rem; padding:1px 6px; border-radius:5px; font-weight:900;">메인</span>`
+        : `<span style="background:#0284c7; color:#fff; font-size:0.60rem; padding:1px 6px; border-radius:5px; font-weight:900;">${roleTags[lobbyCarouselIdx]}</span>`;
+      bannerEl.innerHTML = `
+        <strong>${roleBadge} ${focusHero.starsVisual} ${focusHero.name} <span style="color:#fde68a; font-size:0.78rem;">Lv.${focusHero.lv}</span></strong>
+      `;
+    }
+
+    const dotsEl = document.getElementById('lobbyCarouselDots');
+    if (dotsEl) {
+      dotsEl.innerHTML = [0, 1, 2].map(i =>
+        `<span class="lobby-dot ${i === lobbyCarouselIdx ? 'active' : ''}" onclick="rotateLobbyCarouselTo(${i}, true)"></span>`
+      ).join('');
+    }
+  }
+
+  function bindLobbyCarouselSwipe() {
+    if (lobbyCarouselBound) return;
+    const stage = document.getElementById('lobbyMainIllust');
+    if (!stage) return;
+    lobbyCarouselBound = true;
+
+    let startX = 0;
+    let currentX = 0;
+    let isPointerDown = false;
+    let didDrag = false;
+
+    stage.addEventListener('pointerdown', (e) => {
+      isPointerDown = true;
+      didDrag = false;
+      startX = e.clientX;
+      currentX = e.clientX;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isPointerDown) return;
+      currentX = e.clientX;
+      const dx = currentX - startX;
+      if (Math.abs(dx) > 8) didDrag = true;
+      if (didDrag) {
+        updateLobbyCarouselPositions(Math.max(-130, Math.min(130, dx)));
+      }
+    });
+
+    const finishSwipe = (e) => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      const dx = (e && typeof e.clientX === 'number' ? e.clientX : currentX) - startX;
+      if (didDrag && Math.abs(dx) >= 36) {
+        if (dx < 0) {
+          // Swipe left -> bring right character to center
+          rotateLobbyCarouselTo(lobbyCarouselIdx + 1, true);
+        } else {
+          // Swipe right -> bring left character to center
+          rotateLobbyCarouselTo(lobbyCarouselIdx - 1, true);
+        }
+      } else {
+        updateLobbyCarouselPositions(0);
+        if (!didDrag && e && e.target) {
+          const item = e.target.closest('.lobby-carousel-item');
+          if (item && item.dataset.slot !== undefined) {
+            onLobbyCarouselSlotTap(parseInt(item.dataset.slot, 10));
+          }
+        }
+      }
+      didDrag = false;
+    };
+
+    window.addEventListener('pointerup', finishSwipe);
+    window.addEventListener('pointercancel', finishSwipe);
+  }
+
   function renderHomeLobby() {
-    const build = getSquadBuild();
-    const leader = build.main;
-    document.getElementById('lobbyMainIllust').innerHTML = renderCharacterArtSVG(leader, 355, false);
-    document.getElementById('lobbyLeaderBanner').innerHTML = `
-      <strong>${leader.starsVisual} ${leader.name} <span style="color:#fde68a; font-size:0.78rem;">Lv.${leader.lv}</span></strong>
-    `;
+    const stageEl = document.getElementById('lobbyMainIllust');
     const roleLabels = ['메인', '서브1', '서브2'];
+    const roleFull = ['메인 리더', '서브 1', '서브 2'];
+
+    if (stageEl) {
+      stageEl.innerHTML = [0, 1, 2].map(i => {
+        const heroObj = getHeroStats(save.squad[i]);
+        const isMain = i === 0;
+        return `
+          <div class="lobby-carousel-item" id="lobbyCarouselItem_${i}" data-slot="${i}">
+            <div class="carousel-breath-inner">
+              ${renderCharacterArtSVG(heroObj, 345, false)}
+            </div>
+            <div class="carousel-role-chip ${isMain ? 'is-main' : ''}">${roleFull[i]}</div>
+          </div>
+        `;
+      }).join('');
+      bindLobbyCarouselSwipe();
+      updateLobbyCarouselPositions(0);
+    }
+
     for (let i = 0; i < 3; i++) {
       const sub = getHeroStats(save.squad[i]);
       const em = ELEM_META[sub.elem] || ELEM_META.fire;
