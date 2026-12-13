@@ -5707,6 +5707,82 @@
     100% { opacity: 0; transform: translate(-50%, -18px) scale(0.92); }
   }
 
+
+  /* =========================================================================
+     VER 4.70: VISUAL BATTLE REWARD CARDS & SHARD EXCHANGE UI
+     ========================================================================= */
+  .end-reward-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 8px;
+    margin: 8px 0 10px 0;
+  }
+  .reward-item-card {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border: 2px solid #475569;
+    border-radius: 14px;
+    padding: 9px 6px 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    animation: rewardCardPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  @keyframes rewardCardPop {
+    0%   { opacity: 0; transform: translateY(16px) scale(0.78); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .reward-item-card.tier-gold {
+    border-color: #facc15;
+    background: linear-gradient(180deg, #422006 0%, #1c1917 100%);
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+  }
+  .reward-item-card.tier-prism {
+    border-color: #f472b6;
+    background: linear-gradient(180deg, #581c87 0%, #1e1b4b 100%);
+    box-shadow: 0 0 20px rgba(244, 114, 182, 0.72), 0 0 32px rgba(56, 189, 248, 0.45);
+  }
+  .reward-item-tag {
+    position: absolute;
+    top: -8px;
+    background: linear-gradient(90deg, #ea580c, #db2777);
+    color: #fff;
+    font-size: 0.54rem;
+    font-weight: 900;
+    padding: 1px 7px;
+    border-radius: 99px;
+    border: 1px solid #fef08a;
+    white-space: nowrap;
+  }
+  .reward-item-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 0;
+  }
+  .reward-item-icon img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.85));
+  }
+  .reward-item-name {
+    font-size: 0.66rem;
+    font-weight: 800;
+    color: #cbd5e1;
+    line-height: 1.15;
+  }
+  .reward-item-val {
+    font-size: 0.84rem;
+    font-weight: 900;
+    color: #fde047;
+    margin-top: 2px;
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -6220,9 +6296,20 @@
   <!-- DAILY & ACHIEVEMENT MISSIONS MODAL -->
   <div id="missionModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
-      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:4px;"><img src="images/icons/ico_target.webp" class="rpg-ico" alt="" /> 신화 미션 &amp; 소환석 수급처</div>
-
-      <div id="missionList" style="flex:1; overflow-y:auto; max-height:54dvh; padding-right:2px; margin-bottom:10px;"></div>
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:6px;"><img src="images/icons/ico_target.webp" class="rpg-ico" alt="" /> 신화 미션 &amp; 업적 보상</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+        <button id="tabMissionDaily" type="button" class="f-chip active" style="padding:7px 8px; font-size:0.78rem; position:relative;" onclick="switchMissionTab('daily')">
+          📅 일일 미션 <span id="badgeDailyCnt" style="background:#ef4444; color:#fff; border-radius:99px; padding:0 5px; font-size:0.62rem; margin-left:3px;">0</span>
+        </button>
+        <button id="tabMissionAch" type="button" class="f-chip" style="padding:7px 8px; font-size:0.78rem; position:relative;" onclick="switchMissionTab('ach')">
+          🏆 업적 보상 <span id="badgeAchCnt" style="background:#ef4444; color:#fff; border-radius:99px; padding:0 5px; font-size:0.62rem; margin-left:3px;">0</span>
+        </button>
+      </div>
+      <div id="missionTabHeader" style="display:flex; justify-content:space-between; align-items:center; background:#0b0e17; border:1px solid #334155; border-radius:9px; padding:6px 10px; margin-bottom:8px; font-size:0.68rem; color:#bae6fd;">
+        <span id="txtMissionTabDesc">매일 자정 초기화되는 일일 임무입니다.</span>
+        <button id="btnClaimAllMissions" type="button" class="c-btn deck" style="flex:none; padding:4px 10px; font-size:0.66rem;" onclick="claimAllCurrentTabMissions()">일괄 수령</button>
+      </div>
+      <div id="missionList" style="flex:1; overflow-y:auto; max-height:50dvh; padding-right:2px; margin-bottom:10px;"></div>
       <button class="back-btn" style="width:100%; padding:9px;" onclick="document.getElementById('missionModal').classList.add('hidden')">닫기</button>
     </div>
   </div>
@@ -6340,13 +6427,16 @@
     </div>
   </div>
 
-  <!-- BATTLE END MODAL -->
-  <div id="endModal" class="modal-overlay hidden">
-    <div class="modal-box">
+  <!-- BATTLE END VISUAL REWARD PAGE -->
+  <div id="endModal" class="modal-overlay hidden" style="z-index:58; background:radial-gradient(circle at 50% 30%, rgba(30,27,75,0.96), rgba(4,6,14,0.98));">
+    <div class="modal-box" style="max-width:420px; width:94%; max-height:90dvh; overflow-y:auto; padding:18px 14px; border:2px solid #fde047;">
       <img id="endCrestImg" src="images/banners/victory_crest.webp" class="victory-crest-banner" alt="" />
-      <div class="ms-gold-banner-text" id="endTitle" style="margin-bottom:6px;">퀘스트 클리어!</div>
-      <div id="endDesc" style="font-size:0.86rem; color:#e2e8f0; line-height:1.6; margin-bottom:16px;"></div>
-      <button class="s-btn x5" style="width:100%;" onclick="finishBattleToHome()">계속하기</button>
+      <div class="ms-gold-banner-text" id="endTitle" style="margin-bottom:4px;">퀘스트 클리어!</div>
+      <div id="endSubtitle" style="font-size:0.76rem; color:#bae6fd; font-weight:800; margin-bottom:12px;">전투 전리품 및 획득 보상 내역</div>
+      <div id="endRewardGrid" class="end-reward-grid"></div>
+      <div id="endExtraBanner" style="margin-top:8px; margin-bottom:12px;"></div>
+      <div id="endDesc" style="font-size:0.78rem; color:#cbd5e1; line-height:1.5; margin-bottom:14px;"></div>
+      <button class="s-btn x5" style="width:100%; padding:12px; font-size:0.94rem;" onclick="finishBattleToHome()">확인 및 계속하기</button>
     </div>
   </div>
 
@@ -8284,12 +8374,33 @@
     return `<img src="images/icons/orb_${t}.webp" class="orb-tile-img" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';" alt="" />`;
   }
 
+  // Chapters 1~5: Regular stages feature <=3-star (N/R) enemies; Boss stages (every 5th) feature 4-star (SR) bosses!
   const CHAPTER_META = [
-    { title: '1장 · 잊혀진 숲의 입구', desc: '하급 몬스터들이 출몰하는 입문 지역', pool: ['slime', 'goblin', 'wolf', 'kobold', 'harpy', 'skeleton', 'golem'] },
-    { title: '2장 · 고대 미궁의 심연', desc: '정예 괴수들이 지키는 미궁 통로', pool: ['orc', 'ghoul', 'centaur', 'griffin', 'minotaur'] },
-    { title: '3장 · 저주받은 신전', desc: '지옥의 파수견과 고르곤이 도사리는 신전', pool: ['minotaur', 'hydra', 'cerberus', 'medusa'] },
-    { title: '4장 · 차원 교차의 성벽', desc: '차원 경계의 영웅들과 신격들이 시험하는 관문', pool: ['hephaestus', 'hermes', 'artemis', 'apollo', 'heracles'] },
-    { title: '5장 · 신들의 왕좌 (최종장)', desc: '최상위 신격들과 대천사들의 총력전', pool: ['raphael', 'poseidon', 'athena', 'hades', 'zeus', 'uriel', 'michael', 'lucifer'] }
+    {
+      title: '1장 · 잊혀진 숲의 입구', desc: '일반: 1~2성 몬스터 · 보스: 4성 영웅 조각 드랍',
+      pool: ['slime', 'goblin', 'wolf', 'kobold', 'harpy', 'skeleton', 'golem'],
+      bossPool: ['apollo', 'artemis']
+    },
+    {
+      title: '2장 · 고대 미궁의 심연', desc: '일반: 2성 정예 괴수 · 보스: 4성 영웅 조각 드랍',
+      pool: ['orc', 'ghoul', 'centaur', 'griffin', 'minotaur'],
+      bossPool: ['hermes', 'hephaestus']
+    },
+    {
+      title: '3장 · 저주받은 신전', desc: '일반: 2성 마수 군단 · 보스: 4성 고르곤/영웅 조각 드랍',
+      pool: ['minotaur', 'hydra', 'cerberus', 'griffin', 'ghoul'],
+      bossPool: ['medusa', 'heracles']
+    },
+    {
+      title: '4장 · 차원 교차의 성벽', desc: '일반: 2성 차원 수호병 · 보스: 4성 대천사/신격 조각 드랍',
+      pool: ['centaur', 'cerberus', 'hydra', 'orc', 'minotaur'],
+      bossPool: ['raphael', 'apollo']
+    },
+    {
+      title: '5장 · 신들의 왕좌 (최종장)', desc: '일반: 2성 왕좌 친위대 · 보스: 4성 최정예 영웅 조각 드랍',
+      pool: ['cerberus', 'hydra', 'minotaur', 'centaur', 'griffin'],
+      bossPool: ['raphael', 'heracles']
+    }
   ];
 
   const ALL_STAGES = [];
@@ -8297,44 +8408,50 @@
     const chIdx = Math.floor((i - 1) / 10);
     const ch = CHAPTER_META[chIdx];
     const isBoss = i % 5 === 0;
-    const bossId = ch.pool[(i - 1) % ch.pool.length];
+    const bossIndexInCh = Math.floor((i - 1) / 5) % ch.bossPool.length;
+    const bossId = isBoss
+      ? ch.bossPool[bossIndexInCh]
+      : ch.pool[(i - 1) % ch.pool.length];
     const heroRef = HEROES.find(h => h.id === bossId) || HEROES[0];
-    const hp = Math.round((1650 + i * 210 + Math.pow(i, 1.55) * 32) * 2.15 * (isBoss ? 1.35 : 1.0));
-    const atk = Math.round((135 + i * 9.5) * 1.72 * (isBoss ? 1.22 : 1.0));
+    const hp = Math.round((1550 + i * 195 + Math.pow(i, 1.52) * 30) * 2.05 * (isBoss ? 1.38 : 1.0));
+    // ATK scales steeply per stage & chapter so higher stages hit hard!
+    const atk = Math.round((145 + i * 14.5 + Math.pow(i, 1.48) * 3.8) * 1.85 * (isBoss ? 1.32 : 1.0));
+    const shardChance = isBoss ? 0.24 : 0.14;
     const gems = 5;
-    const gold = isBoss ? (320 + i * 24) : (130 + i * 14);
-    const exp = isBoss ? (65 + i * 6) : (30 + i * 4);
+    const gold = isBoss ? (350 + i * 26) : (140 + i * 15);
+    const exp = isBoss ? (70 + i * 6) : (32 + i * 4);
     ALL_STAGES.push({
-      stageNo: i, chIdx, isBoss, bossId,
+      stageNo: i, chIdx, isBoss, bossId, shardChance,
       name: `${isBoss ? '[BOSS] ' : ''}${heroRef.name}`,
       hp, atk, gems, gold, exp, stamCost: 5
     });
   }
 
+  // Advent Dungeons drop 5-star (SSR) hero shards & feature lethal boss ATK/patterns!
   const ADVENT_DIFFS = {
-    easy:   { key: 'easy',   label: 'EASY',   hpMult: 0.68, atkMult: 0.65, shardChance: 0.12, freezeBonus: 0, firstClearGems: 10, goldMult: 0.7 },
-    normal: { key: 'normal', label: 'NORMAL', hpMult: 1.00, atkMult: 1.00, shardChance: 0.22, freezeBonus: 0, firstClearGems: 10, goldMult: 1.0 },
-    hard:   { key: 'hard',   label: 'HARD',   hpMult: 1.48, atkMult: 1.32, shardChance: 0.40, freezeBonus: 1, firstClearGems: 10, goldMult: 1.5 }
+    easy:   { key: 'easy',   label: 'EASY',   hpMult: 0.72, atkMult: 0.85, shardChance: 0.15, freezeBonus: 0, firstClearGems: 10, goldMult: 0.8 },
+    normal: { key: 'normal', label: 'NORMAL', hpMult: 1.00, atkMult: 1.25, shardChance: 0.26, freezeBonus: 1, firstClearGems: 10, goldMult: 1.0 },
+    hard:   { key: 'hard',   label: 'HARD',   hpMult: 1.38, atkMult: 1.65, shardChance: 0.45, freezeBonus: 2, firstClearGems: 10, goldMult: 1.6 }
   };
 
   const ADVENT_RAIDS = [
     {
-      id: 'adv_medusa', heroId: 'medusa', title: '석화의 여왕 메두사',
-      epithet: '저주받은 고르곤 · 조각 전용 강림',
-      baseHp: 18200, baseAtk: 660, shardChance: 0.22, needShards: 3, gold: 520, exp: 110, stamCost: 8,
-      gimmick: '매 턴 보드 2칸 석화(1턴간 깨지지 않는 방해블록) 부여'
+      id: 'adv_athena', heroId: 'athena', title: '전쟁의 여신 아테나',
+      epithet: '5성 SSR 성광 강림 · 아테나 조각 던전',
+      baseHp: 17500, baseAtk: 980, shardChance: 0.26, needShards: 5, gold: 650, exp: 130, stamCost: 8,
+      gimmick: '강력한 성광 창격 + 매 턴 빙결 2칸 봉인'
     },
     {
-      id: 'adv_heracles', heroId: 'heracles', title: '불굴의 반신 헤라클레스',
-      epithet: '네메아의 파괴자 · 조각 전용 강림',
-      baseHp: 25500, baseAtk: 860, shardChance: 0.22, needShards: 3, gold: 780, exp: 150, stamCost: 8,
-      gimmick: '중후한 일격 & 보드 1~2칸 빙결'
+      id: 'adv_zeus', heroId: 'zeus', title: '천공의 패왕 제우스',
+      epithet: '5성 SSR 뇌격 강림 · 제우스 조각 던전',
+      baseHp: 23500, baseAtk: 1240, shardChance: 0.26, needShards: 5, gold: 950, exp: 170, stamCost: 8,
+      gimmick: '초고화력 뇌격 강타 + 전기 블록 시간 압박'
     },
     {
       id: 'adv_hades', heroId: 'hades', title: '명계왕 하데스',
-      epithet: '타르타로스의 지배자 · 조각 전용 강림',
-      baseHp: 36500, baseAtk: 1080, shardChance: 0.22, needShards: 4, gold: 1350, exp: 210, stamCost: 8,
-      gimmick: '매 턴 암흑 은폐 & 필살기 피격 시 다중 암흑·빙결 투하'
+      epithet: '5성 SSR 심연 강림 · 하데스 조각 던전',
+      baseHp: 31000, baseAtk: 1480, shardChance: 0.26, needShards: 5, gold: 1500, exp: 230, stamCost: 8,
+      gimmick: '치명적 암흑 참격 + 다중 암흑/빙결 봉인'
     }
   ];
 
@@ -8873,60 +8990,121 @@
     return { main, sub1, sub2, totalHp, totalAtk, links };
   }
 
-  function getMissionList() {
+  let activeMissionTab = 'daily';
+
+  function getDailyMissionList() {
     checkDailyReset();
-    const ownedCount = Object.keys(save.owned).length;
+    const dailyCompleteCount = ['daily_login', 'daily_win3', 'daily_gacha1', 'daily_pvp1']
+      .filter(id => !!save.claimedMissions[id]).length;
     return [
       {
         id: 'daily_login',
-        title: '[일일] 신화 제단 출석 체크',
-        desc: '오늘 게임에 접속하기',
+        cat: 'daily',
+        title: '신화 제단 일일 출석',
+        desc: '오늘 신화 제단에 접속하기',
         cur: 1, max: 1,
-        rewardGems: 50, rewardTickets: 1
+        rewardGems: 50, rewardTickets: 1, rewardGold: 300
       },
       {
         id: 'daily_win3',
-        title: '[일일] 전투 3회 승리 달성',
-        desc: '싱글·강림·아레나 어떤 모드든 3승 달성',
+        cat: 'daily',
+        title: '오늘의 전투 3회 승리',
+        desc: '퀘스트·강림·아레나 어떤 전투든 3승 달성',
         cur: save.dailyBattleWins || 0, max: 3,
-        rewardGems: 80, rewardTickets: 1
+        rewardGems: 80, rewardTickets: 1, rewardGold: 600
       },
       {
         id: 'daily_gacha1',
-        title: '[일일] 영웅 소환 1회 진행',
-        desc: '신화 소환 제단에서 카드 소환하기',
+        cat: 'daily',
+        title: '영웅 소환 1회 진행',
+        desc: '소환 제단에서 영웅/몬스터 소환하기',
         cur: save.dailyGachaCount || 0, max: 1,
-        rewardGems: 40, rewardTickets: 0
+        rewardGems: 40, rewardTickets: 0, rewardGold: 400
       },
       {
+        id: 'daily_pvp1',
+        cat: 'daily',
+        title: '1:1 아레나 1회 출전',
+        desc: '차원 1:1 아레나 대전 1회 참여하기',
+        cur: save.dailyPvpCount || 0, max: 1,
+        rewardGems: 50, rewardTickets: 0, rewardGold: 500
+      },
+      {
+        id: 'daily_all_bonus',
+        cat: 'daily',
+        title: '★ 일일 미션 올클리어 보너스',
+        desc: '위 일일 미션 4종 보상 모두 수령하기',
+        cur: dailyCompleteCount, max: 4,
+        rewardGems: 120, rewardTickets: 2, rewardGold: 1000
+      }
+    ];
+  }
+
+  function getAchievementList() {
+    const ownedCount = Object.keys(save.owned).length;
+    const totalAwakenStars = Object.keys(save.owned).reduce((acc, k) => acc + (save.owned[k].awakenLv || 0), 0);
+    return [
+      {
         id: 'ach_stage10',
-        title: '[업적] 1장 잊혀진 숲 정복',
+        cat: 'ach',
+        title: '1장 · 잊혀진 숲 정복',
         desc: '싱글 퀘스트 STAGE 10 클리어',
         cur: save.maxClearedStage, max: 10,
-        rewardGems: 200, rewardTickets: 3
+        rewardGems: 200, rewardTickets: 3, rewardGold: 1500
       },
       {
         id: 'ach_stage25',
-        title: '[업적] 차원 개척자 (STAGE 25)',
+        cat: 'ach',
+        title: '차원 개척자 (STAGE 25)',
         desc: '싱글 퀘스트 STAGE 25 클리어',
         cur: save.maxClearedStage, max: 25,
-        rewardGems: 350, rewardTickets: 5
+        rewardGems: 350, rewardTickets: 5, rewardGold: 3000
+      },
+      {
+        id: 'ach_stage50',
+        title: '신들의 왕좌 정복자 (STAGE 50)',
+        cat: 'ach',
+        desc: '싱글 퀘스트 최종 STAGE 50 클리어',
+        cur: save.maxClearedStage, max: 50,
+        rewardGems: 800, rewardTickets: 10, rewardGold: 8000
       },
       {
         id: 'ach_collect10',
-        title: '[업적] 신화 도감 수집가 (10종)',
+        cat: 'ach',
+        title: '신화 도감 수집가 (10종)',
         desc: '서로 다른 영웅/몬스터 10종 보유',
         cur: ownedCount, max: 10,
-        rewardGems: 250, rewardTickets: 3
+        rewardGems: 250, rewardTickets: 3, rewardGold: 2000
       },
       {
-        id: 'ach_collect18',
-        title: '[업적] 대영웅 컬렉터 (18종)',
-        desc: '서로 다른 영웅/몬스터 18종 보유',
-        cur: ownedCount, max: 18,
-        rewardGems: 500, rewardTickets: 5
+        id: 'ach_collect20',
+        cat: 'ach',
+        title: '대영웅 컬렉터 (20종)',
+        desc: '서로 다른 영웅/몬스터 20종 보유',
+        cur: ownedCount, max: 20,
+        rewardGems: 500, rewardTickets: 5, rewardGold: 4000
+      },
+      {
+        id: 'ach_awaken10',
+        cat: 'ach',
+        title: '별의 계승자 (누적 각성 10성)',
+        desc: '보유 캐릭터들의 별 각성 합계 10성 달성',
+        cur: totalAwakenStars, max: 10,
+        rewardGems: 300, rewardTickets: 3, rewardGold: 2500
+      },
+      {
+        id: 'ach_arena_silver',
+        cat: 'ach',
+        title: '아레나 실버 티어 승급',
+        desc: '1:1 아레나 레이팅 1,200 RP 달성',
+        cur: save.arenaRp || 1000, max: 1200,
+        rewardGems: 250, rewardTickets: 3, rewardGold: 2000
       }
     ];
+  }
+
+  function getMissionList() {
+    return [...getDailyMissionList(), ...getAchievementList()];
   }
 
   function updateMissionRedDot() {
@@ -8936,21 +9114,64 @@
     dot.classList.toggle('hidden', !hasClaimable);
   }
 
+  window.switchMissionTab = function(tabKey) {
+    activeMissionTab = (tabKey === 'ach') ? 'ach' : 'daily';
+    SFX.click();
+    openMissionModal();
+  };
+
   window.openMissionModal = function() {
-    const list = getMissionList();
+    const dailyList = getDailyMissionList();
+    const achList = getAchievementList();
+    const dailyReady = dailyList.filter(m => !save.claimedMissions[m.id] && m.cur >= m.max).length;
+    const achReady = achList.filter(m => !save.claimedMissions[m.id] && m.cur >= m.max).length;
+
+    const tabD = document.getElementById('tabMissionDaily');
+    const tabA = document.getElementById('tabMissionAch');
+    const bD = document.getElementById('badgeDailyCnt');
+    const bA = document.getElementById('badgeAchCnt');
+    const descEl = document.getElementById('txtMissionTabDesc');
+    const claimAllBtn = document.getElementById('btnClaimAllMissions');
+
+    if (tabD) tabD.classList.toggle('active', activeMissionTab === 'daily');
+    if (tabA) tabA.classList.toggle('active', activeMissionTab === 'ach');
+    if (bD) {
+      bD.textContent = dailyReady;
+      bD.style.display = dailyReady > 0 ? 'inline-block' : 'none';
+    }
+    if (bA) {
+      bA.textContent = achReady;
+      bA.style.display = achReady > 0 ? 'inline-block' : 'none';
+    }
+    if (descEl) {
+      descEl.textContent = activeMissionTab === 'daily'
+        ? '매일 자정 초기화되는 일일 미션 보상'
+        : '계정 누적 달성도에 따른 영구 업적 보상';
+    }
+
+    const list = activeMissionTab === 'daily' ? dailyList : achList;
+    const curReadyCount = list.filter(m => !save.claimedMissions[m.id] && m.cur >= m.max).length;
+    if (claimAllBtn) {
+      claimAllBtn.disabled = curReadyCount === 0;
+      claimAllBtn.textContent = curReadyCount > 0 ? `일괄 수령 (${curReadyCount})` : '수령 가능 없음';
+    }
+
     const box = document.getElementById('missionList');
     box.innerHTML = list.map(m => {
       const done = !!save.claimedMissions[m.id];
       const canClaim = !done && m.cur >= m.max;
       const pct = Math.min(100, Math.round((Math.min(m.cur, m.max) / m.max) * 100));
-      const rewTxt = `${ICO.gem} +${m.rewardGems}${m.rewardTickets > 0 ? ` · ${ICO.ticket} +${m.rewardTickets}장` : ''}`;
+      const rewParts = [];
+      if (m.rewardGems > 0) rewParts.push(`${ICO.gem} +${m.rewardGems}`);
+      if (m.rewardTickets > 0) rewParts.push(`${ICO.ticket} +${m.rewardTickets}장`);
+      if (m.rewardGold > 0) rewParts.push(`${ICO.gold} +${m.rewardGold.toLocaleString()}`);
       return `
         <div class="mission-row-card ${canClaim ? 'claimable' : ''} ${done ? 'done' : ''}">
           <div style="flex:1;">
             <div style="font-size:0.78rem; font-weight:900; color:${canClaim ? '#fde047' : '#fff'};">${m.title}</div>
             <div style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">${m.desc} (${Math.min(m.cur, m.max)}/${m.max})</div>
-            <div class="shard-bar" style="margin-top:5px;"><div class="shard-fill" style="width:${pct}%; background:linear-gradient(90deg,#f59e0b,#fde047);"></div></div>
-            <div style="font-size:0.66rem; color:#38bdf8; font-weight:900; margin-top:3px;">보상: ${rewTxt}</div>
+            <div class="shard-bar" style="margin-top:5px;"><div class="shard-fill" style="width:${pct}%; background:linear-gradient(90deg,${activeMissionTab === 'daily' ? '#38bdf8,#818cf8' : '#f59e0b,#fde047'});"></div></div>
+            <div style="font-size:0.66rem; color:#38bdf8; font-weight:900; margin-top:3px;">보상: ${rewParts.join(' · ')}</div>
           </div>
           <div>
             ${done
@@ -8969,12 +9190,36 @@
     const m = getMissionList().find(x => x.id === missionId);
     if (!m || save.claimedMissions[missionId] || m.cur < m.max) return;
     save.claimedMissions[missionId] = true;
-    save.gems += m.rewardGems;
-    save.summonTickets = (save.summonTickets || 0) + m.rewardTickets;
+    save.gems += (m.rewardGems || 0);
+    save.summonTickets = (save.summonTickets || 0) + (m.rewardTickets || 0);
+    save.gold += (m.rewardGold || 0);
     SFX.victory();
     persist();
     openMissionModal();
-    toast(`미션 보상 획득! +${m.rewardGems}${m.rewardTickets > 0 ? ` · +${m.rewardTickets}장` : ''}`);
+    toast(`[${m.title}] 보상 수령 완료!`);
+  };
+
+  window.claimAllCurrentTabMissions = function() {
+    const list = activeMissionTab === 'daily' ? getDailyMissionList() : getAchievementList();
+    let count = 0;
+    let gSum = 0, tSum = 0, goldSum = 0;
+    list.forEach(m => {
+      if (!save.claimedMissions[m.id] && m.cur >= m.max) {
+        save.claimedMissions[m.id] = true;
+        save.gems += (m.rewardGems || 0);
+        save.summonTickets = (save.summonTickets || 0) + (m.rewardTickets || 0);
+        save.gold += (m.rewardGold || 0);
+        gSum += (m.rewardGems || 0);
+        tSum += (m.rewardTickets || 0);
+        goldSum += (m.rewardGold || 0);
+        count++;
+      }
+    });
+    if (count === 0) return;
+    SFX.victory();
+    persist();
+    openMissionModal();
+    toast(`${count}개 보상 일괄 수령! (신화석 +${gSum}, 골드 +${goldSum.toLocaleString()})`);
   };
 
   function persist(triggerCloud = true) {
@@ -9779,6 +10024,27 @@
                 ? `<button class="c-btn awaken" onclick="doAwaken('${id}')" ${h.shards < shNeed ? 'disabled' : ''}>각성 (${shNeed}조각 → ${h.stars + 1}/${h.maxStars}성)</button>`
                 : `<button class="c-btn awaken" disabled>${h.maxStars}성 각성 완료</button>`)}
         </div>
+        ${owned && isMaxStar ? `
+          <div style="background:rgba(15,23,42,0.88); border:1.5px solid #f59e0b; border-radius:10px; padding:7px 9px; margin-top:3px; text-align:left;">
+            <div style="font-size:0.68rem; font-weight:900; color:#fde047; margin-bottom:4px;">
+              ♻ 잉여 조각 연성소 (현재 보유: ${h.shards}개)
+            </div>
+            <div style="display:flex; gap:5px;">
+              ${h.baseRarity === 'N' ? `
+                <button class="c-btn deck" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'up_R')" ${h.shards < 5 ? 'disabled' : ''}>5조각 → 2성(R) 조각 +2</button>
+                <button class="c-btn" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'gold')" ${h.shards < 3 ? 'disabled' : ''}>3조각 → 800 골드</button>
+              ` : (h.baseRarity === 'R' ? `
+                <button class="c-btn deck" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'up_SR')" ${h.shards < 4 ? 'disabled' : ''}>4조각 → 4성(SR) 조각 +1</button>
+                <button class="c-btn" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'gold')" ${h.shards < 2 ? 'disabled' : ''}>2조각 → 1,200 골드</button>
+              ` : (h.baseRarity === 'SR' ? `
+                <button class="c-btn awaken" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'stone')" ${h.shards < 3 ? 'disabled' : ''}>3조각 → 초월석 +1</button>
+                <button class="c-btn deck" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'ticket')" ${h.shards < 3 ? 'disabled' : ''}>3조각 → 소환권 +1장</button>
+              ` : `
+                <button class="c-btn awaken" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'stone_ssr')" ${h.shards < 2 ? 'disabled' : ''}>2조각 → 초월석 +2</button>
+              `))}
+            </div>
+          </div>
+        ` : ''}
         <div style="display:flex; gap:5px; margin-top:2px;">
           <button class="c-btn deck" onclick="assignSquadSlot('${id}', 0)" ${!owned || sqIdx === 0 ? 'disabled' : ''}>
             ${sqIdx === 0 ? '메인 출격중' : '메인으로 지정'}
@@ -9808,6 +10074,72 @@
     openHeroDetail(id);
     SFX.upgrade();
     toast(`강화 성공! LV ${st.lv}`);
+  };
+
+
+  window.exchangeSurplusShards = function(id, mode) {
+    const st = save.owned[id];
+    if (!st) return;
+    const h = getHeroStats(id);
+    if (h.stars < h.maxStars) {
+      toast('먼저 해당 영웅의 별 각성을 모두 완료해 주세요!');
+      return;
+    }
+    if (mode === 'up_R') {
+      if ((st.shards || 0) < 5) return;
+      st.shards -= 5;
+      const rPool = HEROES.filter(x => x.rarity === 'R');
+      const pick = rPool[Math.floor(Math.random() * rPool.length)];
+      addSpecialDungeonShards(pick.id, 2);
+      SFX.upgrade();
+      persist();
+      openHeroDetail(id);
+      toast(`연성 성공! [2성] ${pick.name} 조각 +2개 획득!`);
+    } else if (mode === 'up_SR') {
+      if ((st.shards || 0) < 4) return;
+      st.shards -= 4;
+      const srPool = HEROES.filter(x => x.rarity === 'SR');
+      const pick = srPool[Math.floor(Math.random() * srPool.length)];
+      addSpecialDungeonShards(pick.id, 1);
+      SFX.upgrade();
+      persist();
+      openHeroDetail(id);
+      toast(`상위 연성 성공! [4성] ${pick.name} 조각 +1개 획득!`);
+    } else if (mode === 'gold') {
+      const cost = h.baseRarity === 'N' ? 3 : 2;
+      const gain = h.baseRarity === 'N' ? 800 : 1200;
+      if ((st.shards || 0) < cost) return;
+      st.shards -= cost;
+      save.gold += gain;
+      SFX.upgrade();
+      persist();
+      openHeroDetail(id);
+      toast(`잉여 조각 교환 완료! 골드 +${gain.toLocaleString()}G`);
+    } else if (mode === 'stone') {
+      if ((st.shards || 0) < 3) return;
+      st.shards -= 3;
+      save.transcendStones = (save.transcendStones || 0) + 1;
+      SFX.transcend();
+      persist();
+      openHeroDetail(id);
+      toast('초월석 +1개 연성 완료!');
+    } else if (mode === 'ticket') {
+      if ((st.shards || 0) < 3) return;
+      st.shards -= 3;
+      save.summonTickets = (save.summonTickets || 0) + 1;
+      SFX.victory();
+      persist();
+      openHeroDetail(id);
+      toast('영웅 소환권 +1장 교환 완료!');
+    } else if (mode === 'stone_ssr') {
+      if ((st.shards || 0) < 2) return;
+      st.shards -= 2;
+      save.transcendStones = (save.transcendStones || 0) + 2;
+      SFX.transcend();
+      persist();
+      openHeroDetail(id);
+      toast('SSR 조각 연성! 초월석 +2개 획득!');
+    }
   };
 
   window.doAwaken = function(id) {
@@ -12996,9 +13328,12 @@
         const advDiffBonus = (activeBattleContext.mode === 'advent' && ADVENT_DIFFS[activeBattleContext.diffKey])
           ? ADVENT_DIFFS[activeBattleContext.diffKey].freezeBonus : 0;
 
-        if (activeBattleContext.adventId === 'adv_medusa') {
+        if (activeBattleContext.adventId === 'adv_athena') {
           debuffCnt = (isUlt ? 4 : 2) + advDiffBonus;
-          enemyDebuffType = 'petrified';
+          enemyDebuffType = 'frozen';
+        } else if (activeBattleContext.adventId === 'adv_zeus') {
+          debuffCnt = (isUlt ? 4 : 2) + advDiffBonus;
+          enemyDebuffType = 'shock';
         } else if (activeBattleContext.adventId === 'adv_hades') {
           debuffCnt = (isUlt ? 5 : 2) + advDiffBonus;
           enemyDebuffType = 'blind';
@@ -14234,6 +14569,17 @@
     document.getElementById('txtUltPct').textContent = isFull ? 'OK! 100%' : `${pct}%`;
   }
 
+  function renderRewardItemCard(iconHtml, label, valueText, tierCls = '', tagText = '', delayIdx = 0) {
+    return `
+      <div class="reward-item-card ${tierCls}" style="animation-delay:${delayIdx * 0.08}s;">
+        ${tagText ? `<div class="reward-item-tag">${tagText}</div>` : ''}
+        <div class="reward-item-icon">${iconHtml}</div>
+        <div class="reward-item-name">${label}</div>
+        <div class="reward-item-val">${valueText}</div>
+      </div>
+    `;
+  }
+
   function finishBattle(victory) {
     if (!inBattle) return;
     inBattle = false;
@@ -14244,7 +14590,12 @@
 
     const goldMult = 1 + (ally.links.goldBonus || 0);
     const title = document.getElementById('endTitle');
+    const subEl = document.getElementById('endSubtitle');
+    const gridEl = document.getElementById('endRewardGrid');
+    const extraEl = document.getElementById('endExtraBanner');
     const desc = document.getElementById('endDesc');
+    const rewardCards = [];
+    let extraHtml = '';
     const isPvpMode = activeBattleContext.mode === 'multi' || activeBattleContext.mode === 'async_pvp';
 
     if (isPvpMode) {
@@ -14264,19 +14615,28 @@
 
         const newTier = getTierByRp(save.arenaRp);
         const newTierIdx = ARENA_TIERS.findIndex(t => t.id === newTier.id);
-        let promoMsg = '';
+
+        title.textContent = '1:1 아레나 승리!';
+        if (subEl) subEl.textContent = `${activeBattleContext.mode === 'multi' ? '실시간 유저 대전' : '랭커 라이벌 대전'} · ${save.arenaStreak}연승 달성!`;
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_crown.webp" alt="" />`, '레이팅 점수', `+${rpGain} RP`, 'tier-gold', `${save.arenaRp} RP`, 0));
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '신화석', `+${rGems}개`, 'tier-prism', '승리 보상', 1));
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '골드', `+${rGold.toLocaleString()}`, '', '', 2));
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+110 EXP`, '', `LV.${save.accountLv}`, 3));
+
         if (newTierIdx > save.highestTierIdx) {
           save.highestTierIdx = newTierIdx;
           save.gems += newTier.promoGems;
           persist();
-          promoMsg = `<br/><span style="color:#fde047; font-weight:900;">[${newTier.icon} ${newTier.name}] 최초 승급! 보너스 ${ICO.gem}+${newTier.promoGems}!</span>`;
+          extraHtml += `<div style="background:linear-gradient(90deg,rgba(180,83,9,0.85),rgba(190,24,93,0.85)); border:1.5px solid #fde047; border-radius:12px; padding:8px; font-size:0.78rem; font-weight:900; color:#fef08a;">
+            🎉 [${newTier.icon} ${newTier.name}] 최초 승급 보너스! 신화석 +${newTier.promoGems}개 지급!
+          </div>`;
         }
-
-        title.textContent = '1:1 아레나 승리!';
-        desc.innerHTML = `${activeBattleContext.mode === 'multi' ? '실시간 유저' : '랭커 라이벌'}를 제압했습니다! (${save.arenaStreak}연승)<br/>
-          <b>보상: ${ICO.crown} +${rpGain} RP (${save.arenaRp}) · ${ICO.gem} +${rGems} · ${ICO.gold} +${rGold}</b>
-          ${promoMsg}
-          ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
+        if (rankedUp) {
+          extraHtml += `<div style="margin-top:6px; background:rgba(6,78,59,0.85); border:1.5px solid #4ade80; border-radius:10px; padding:6px; font-size:0.74rem; font-weight:900; color:#86efac;">
+            ⬆ 계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!
+          </div>`;
+        }
+        desc.innerHTML = '';
       } else {
         save.arenaStreak = 0;
         const rpLoss = 14;
@@ -14284,8 +14644,11 @@
         save.gold += 180;
         grantAccountExp(35);
         title.textContent = '아레나 석패...';
-        desc.innerHTML = `아쉽게 패배했습니다. (참가 보상 지급)<br/>
-          <b>결과: ${ICO.crown} -${rpLoss} RP (${save.arenaRp}) · ${ICO.gold} +180 · EXP +35</b>`;
+        if (subEl) subEl.textContent = '아쉽게 패배했습니다 · 참가 위로 보상 지급';
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_crown.webp" alt="" />`, '레이팅 변동', `-${rpLoss} RP`, '', `${save.arenaRp} RP`, 0));
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '참가 골드', `+180G`, '', '', 1));
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '경험치', `+35 EXP`, '', '', 2));
+        desc.innerHTML = '영웅을 강화하거나 서포트 덱 조합을 변경해 다시 도전해 보세요!';
       }
       cleanupMultiplayerRoom(true);
     } else if (victory) {
@@ -14308,15 +14671,34 @@
         }
         save.gold += rGold;
         const rankedUp = grantAccountExp(adv.exp);
-        title.textContent = `${dObj.label} 강림 클리어!`;
-        desc.innerHTML = `[${h.name}] (${dObj.label}) 토벌 성공!<br/>
-          <b>보상: ${bonusGems > 0 ? `${ICO.gem} +${bonusGems} (첫클) · ` : ''}${ICO.gold} +${rGold} · EXP +${adv.exp}</b><br/>
-          ${gotShard
-            ? `<span style="color:#f472b6; font-weight:900;">[${Math.round(dropRate * 100)}% 확률 당첨!] ${h.name} 조각 +1개 획득!</span>`
-            : `<span style="color:#94a3b8;">조각 미획득 (난이도 드랍률 ${Math.round(dropRate * 100)}%)</span>`}
-          ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
+        title.textContent = `${dObj.label} 강림 토벌 성공!`;
+        if (subEl) subEl.textContent = `[${h.name}] (${dObj.label}) 강림 던전 전리품`;
+
+        if (bonusGems > 0) {
+          rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '첫 클리어 보너스', `+${bonusGems}개`, 'tier-gold', 'FIRST CLEAR', 0));
+        }
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '획득 골드', `+${rGold.toLocaleString()}`, '', '', 1));
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+${adv.exp} EXP`, '', `LV.${save.accountLv}`, 2));
+        if (gotShard) {
+          const portraitHtml = `<div style="width:46px; height:46px; border-radius:10px; overflow:hidden; border:2px solid #f472b6;">${renderMSBoxPortraitSVG(h)}</div>`;
+          rewardCards.push(renderRewardItemCard(portraitHtml, `${h.name.split(' ').pop()} 조각`, `+1개`, 'tier-prism', `5★ SSR 드랍!`, 3));
+        }
+        extraHtml = gotShard
+          ? `<div style="background:linear-gradient(90deg,rgba(131,24,67,0.9),rgba(76,29,149,0.9)); border:1.5px solid #f472b6; border-radius:12px; padding:7px; font-size:0.74rem; font-weight:900; color:#fbcfe8;">
+              ✨ [${Math.round(dropRate * 100)}% 확률 당첨] 5성 ${h.name} 조각을 획득했습니다!
+             </div>`
+          : `<div style="background:rgba(15,23,42,0.85); border:1px solid #334155; border-radius:10px; padding:6px; font-size:0.70rem; color:#94a3b8;">
+              이번 전투에서는 영웅 조각이 드랍되지 않았습니다 (드랍 확률 ${Math.round(dropRate * 100)}%)
+             </div>`;
+        if (rankedUp) {
+          extraHtml += `<div style="margin-top:6px; background:rgba(6,78,59,0.85); border:1.5px solid #4ade80; border-radius:10px; padding:6px; font-size:0.74rem; font-weight:900; color:#86efac;">
+            ⬆ 계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!
+          </div>`;
+        }
+        desc.innerHTML = '';
       } else {
         const st = ALL_STAGES[activeBattleContext.stageNo - 1] || ALL_STAGES[0];
+        const enemyHero = HEROES.find(x => x.id === st.bossId) || HEROES[0];
         const firstClear = st.stageNo > save.maxClearedStage;
         if (firstClear) save.maxClearedStage = st.stageNo;
         const rGems = firstClear ? st.gems : 0;
@@ -14324,17 +14706,63 @@
         save.gems += rGems;
         save.gold += rGold;
         const rankedUp = grantAccountExp(st.exp);
+
+        // Low-chance hero shard drop from stage enemy (14% regular <=3★, 24% boss 4★ SR)
+        const dropRate = st.shardChance || (st.isBoss ? 0.24 : 0.14);
+        const gotShard = Math.random() < dropRate;
+        if (gotShard) {
+          addSpecialDungeonShards(enemyHero.id, 1);
+        }
+
         title.textContent = `STAGE ${st.stageNo} 클리어!`;
-        desc.innerHTML = `${firstClear ? '최초 클리어 보상 지급!' : '반복 클리어 보상 지급!'}<br/>
-          <b>보상: ${ICO.gem} +${rGems} · ${ICO.gold} +${rGold} · EXP +${st.exp}</b>
-          ${rankedUp ? `<br/><span style="color:#4ade80; font-weight:900;">계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!</span>` : ''}`;
+        if (subEl) subEl.textContent = firstClear ? '최초 클리어 전리품 획득!' : '스테이지 반복 토벌 전리품';
+
+        if (rGems > 0) {
+          rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '첫클 신화석', `+${rGems}개`, 'tier-gold', 'FIRST CLEAR', 0));
+        }
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '전투 골드', `+${rGold.toLocaleString()}`, '', '', 1));
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+${st.exp} EXP`, '', `LV.${save.accountLv}`, 2));
+
+        if (gotShard) {
+          const isSr = enemyHero.rarity === 'SR';
+          const portraitHtml = `<div style="width:46px; height:46px; border-radius:10px; overflow:hidden; border:2px solid ${isSr ? '#facc15' : '#38bdf8'};">${renderMSBoxPortraitSVG(enemyHero)}</div>`;
+          rewardCards.push(renderRewardItemCard(
+            portraitHtml,
+            `${enemyHero.name.split(' ').pop()} 조각`,
+            `+1개`,
+            isSr ? 'tier-prism' : 'tier-gold',
+            `${enemyHero.starsDisp} 조각 드랍!`,
+            3
+          ));
+          extraHtml = `<div style="background:linear-gradient(90deg,rgba(30,58,138,0.9),rgba(88,28,135,0.9)); border:1.5px solid #fde047; border-radius:12px; padding:7px; font-size:0.74rem; font-weight:900; color:#fef08a;">
+            🎁 적 처치 전리품! [${enemyHero.starsDisp}] ${enemyHero.name} 조각 +1개 획득!
+          </div>`;
+        } else {
+          extraHtml = `<div style="background:rgba(15,23,42,0.82); border:1px solid #334155; border-radius:10px; padding:6px; font-size:0.68rem; color:#94a3b8;">
+            출현 적 [${enemyHero.starsDisp} ${enemyHero.name.split(' ').pop()}] 조각 드랍 확률: ${Math.round(dropRate * 100)}%
+          </div>`;
+        }
+
+        if (rankedUp) {
+          extraHtml += `<div style="margin-top:6px; background:rgba(6,78,59,0.85); border:1.5px solid #4ade80; border-radius:10px; padding:6px; font-size:0.74rem; font-weight:900; color:#86efac;">
+            ⬆ 계정 LV.${save.accountLv} 달성! 스태미나 가득 충전!
+          </div>`;
+        }
+        desc.innerHTML = '';
       }
     } else {
       save.gold += 100;
       grantAccountExp(15);
       title.textContent = '퀘스트 실패...';
-      desc.innerHTML = `내 캐릭터에서 영웅을 강화하거나 서포트 덱을 재편성해 보세요!<br/>참가 보상: ${ICO.gold} 골드 +100 · EXP +15`;
+      if (subEl) subEl.textContent = '전투 패배 · 최소 참가 보상 지급';
+      rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '위로 골드', `+100G`, '', '', 0));
+      rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '경험치', `+15 EXP`, '', '', 1));
+      desc.innerHTML = `내 캐릭터에서 영웅을 강화하거나 서포트 덱을 재편성해 보세요!`;
     }
+
+    if (gridEl) gridEl.innerHTML = rewardCards.join('');
+    if (extraEl) extraEl.innerHTML = extraHtml;
+
     const crestEl = document.getElementById('endCrestImg');
     if (crestEl) crestEl.classList.toggle('hidden', !victory);
     if (victory) { save.dailyBattleWins = (save.dailyBattleWins || 0) + 1; persist(); SFX.victory(); } else { SFX.defeat(); }
