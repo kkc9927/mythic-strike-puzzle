@@ -9205,9 +9205,9 @@
       ? ch.bossPool[bossIndexInCh]
       : ch.pool[(i - 1) % ch.pool.length];
     const heroRef = HEROES.find(h => h.id === bossId) || HEROES[0];
-    const hp = Math.round((1550 + i * 195 + Math.pow(i, 1.52) * 30) * 2.05 * (isBoss ? 1.38 : 1.0));
-    // ATK scales steeply per stage & chapter so higher stages hit hard!
-    const atk = Math.round((145 + i * 14.5 + Math.pow(i, 1.48) * 3.8) * 1.85 * (isBoss ? 1.32 : 1.0));
+    const hp = Math.round((2100 + i * 290 + Math.pow(i, 1.58) * 48) * 2.45 * (isBoss ? 1.45 : 1.0));
+    // ATK scales aggressively across all 50 stages to match upgraded player HP & collection power!
+    const atk = Math.round((220 + i * 24.0 + Math.pow(i, 1.55) * 6.8) * 2.35 * (isBoss ? 1.38 : 1.0));
     const shardChance = isBoss ? 0.24 : 0.14;
     const gems = 5;
     const gold = isBoss ? (350 + i * 26) : (140 + i * 15);
@@ -9219,31 +9219,31 @@
     });
   }
 
-  // Advent Dungeons drop 5-star (SSR) hero shards & feature lethal endgame raid boss ATK/patterns!
+  // Advent Dungeons drop 5-star (SSR) hero shards — equal 5-star tier baseline across Athena, Zeus, and Hades!
   const ADVENT_DIFFS = {
-    easy:   { key: 'easy',   label: 'EASY',   hpMult: 0.65, atkMult: 0.78, shardChance: 0.20, freezeBonus: 1, firstClearGems: 15, goldMult: 0.85 },
-    normal: { key: 'normal', label: 'NORMAL', hpMult: 1.00, atkMult: 1.15, shardChance: 0.35, freezeBonus: 2, firstClearGems: 25, goldMult: 1.2 },
-    hard:   { key: 'hard',   label: 'HARD',   hpMult: 1.65, atkMult: 1.62, shardChance: 0.60, freezeBonus: 3, firstClearGems: 40, goldMult: 2.0 }
+    easy:   { key: 'easy',   label: 'EASY',   hpMult: 0.65, atkMult: 0.78, shardChance: 0.25, freezeBonus: 1, firstClearGems: 20, goldMult: 0.9 },
+    normal: { key: 'normal', label: 'NORMAL', hpMult: 1.00, atkMult: 1.15, shardChance: 0.40, freezeBonus: 2, firstClearGems: 30, goldMult: 1.3 },
+    hard:   { key: 'hard',   label: 'HARD',   hpMult: 1.65, atkMult: 1.62, shardChance: 0.65, freezeBonus: 3, firstClearGems: 50, goldMult: 2.0 }
   };
 
   const ADVENT_RAIDS = [
     {
       id: 'adv_athena', heroId: 'athena', title: '전쟁의 여신 아테나',
-      epithet: '5성 SSR 극한 성광 강림 · 아테나 조각 던전',
-      baseHp: 46000, baseAtk: 2150, dmgReduce: 0.25, shardChance: 0.35, needShards: 5, gold: 1100, exp: 210, stamCost: 8,
-      gimmick: '이지스의 절대방어(피해 25% 경감) + 매 턴 빙결·석화 봉인'
+      epithet: '5성 SSR 동급 신격 강림 · 아테나 조각 던전',
+      baseHp: 78000, baseAtk: 3250, dmgReduce: 0.25, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      gimmick: '성광 결계(피해 25% 경감) + 매 턴 빙결·석화 봉인'
     },
     {
       id: 'adv_zeus', heroId: 'zeus', title: '천공의 패왕 제우스',
-      epithet: '5성 SSR 극한 뇌격 강림 · 제우스 조각 던전',
-      baseHp: 64000, baseAtk: 2750, dmgReduce: 0.20, shardChance: 0.35, needShards: 5, gold: 1650, exp: 280, stamCost: 8,
-      gimmick: '뇌신의 위압(피해 20% 경감) + 초고화력 뇌격·전기/석화 압박'
+      epithet: '5성 SSR 동급 신격 강림 · 제우스 조각 던전',
+      baseHp: 78000, baseAtk: 3250, dmgReduce: 0.25, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      gimmick: '천공 결계(피해 25% 경감) + 매 턴 전기·석화 압박'
     },
     {
       id: 'adv_hades', heroId: 'hades', title: '명계왕 하데스',
-      epithet: '5성 SSR 초극한 심연 강림 · 하데스 조각 던전',
-      baseHp: 88000, baseAtk: 3450, dmgReduce: 0.30, shardChance: 0.35, needShards: 5, gold: 2500, exp: 380, stamCost: 8,
-      gimmick: '명계의 절대장막(피해 30% 경감) + 아군 공격력 약화·암흑/석화 봉인'
+      epithet: '5성 SSR 동급 신격 강림 · 하데스 조각 던전',
+      baseHp: 78000, baseAtk: 3250, dmgReduce: 0.25, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      gimmick: '명계 결계(피해 25% 경감) + 매 턴 암흑·석화 봉인'
     }
   ];
 
@@ -9882,7 +9882,7 @@
       maxStars: maxStars,
       shards: st ? (st.shards || 0) : (save.unownedShards[id] || 0),
       starsVisual: formatStarBar(filledStars, maxStars),
-      hp: Math.round(base.baseHp * mult),
+      hp: Math.round(base.baseHp * mult * 1.35),
       atk: Math.round(base.baseAtk * mult)
     };
   }
@@ -14900,9 +14900,8 @@
           enemyDebuffType = 'shock';
           if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
         } else if (activeBattleContext.adventId === 'adv_hades') {
-          debuffCnt = (isUlt ? 6 : 3) + advDiffBonus;
+          debuffCnt = (isUlt ? 5 : 2) + advDiffBonus;
           enemyDebuffType = 'blind';
-          enemyAtkDown = isUlt ? 0.30 : (isHardAdvent ? 0.20 : 0.12);
           if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
         } else if (eElem === 'fire') {
           debuffCnt = 0;
