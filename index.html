@@ -5531,6 +5531,182 @@
     100% { transform: scale(1.024); box-shadow: 0 0 26px #ffffff, 0 0 44px #facc15, 0 0 60px #ec4899; }
   }
 
+
+  /* =========================================================================
+     VER 4.60: DARK-VEIL UNMASKING GAUGES + SPECTACULAR STRIKE SHOT READY FX
+     ========================================================================= */
+  .tactical-gauge-card {
+    position: relative !important;
+    overflow: hidden !important;
+    background: #070912 !important;
+    border: 2px solid #334155 !important;
+    border-radius: 99px !important;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95), 0 4px 12px rgba(0, 0, 0, 0.78) !important;
+  }
+
+  /* 1) Full-width Vivid Artwork Layer underneath (revealed from left to right as dark veil shrinks!) */
+  .tg-vivid-art {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .tg-vivid-art.fever-art {
+    background:
+      linear-gradient(90deg, #0284c7 0%, #38bdf8 34%, #e879f9 68%, #facc15 100%),
+      url('images/ui/btn_plate_fever.webp') center / 100% 100% no-repeat;
+    background-blend-mode: overlay, normal;
+    filter: saturate(1.35) brightness(1.12);
+  }
+  .tg-vivid-art.ult-art {
+    background:
+      linear-gradient(90deg, #dc2626 0%, #f97316 42%, #facc15 78%, #fef08a 100%),
+      url('images/ui/btn_plate_gauge.webp') center / 100% 100% no-repeat;
+    background-blend-mode: overlay, normal;
+    filter: saturate(1.4) brightness(1.15);
+  }
+
+  /* 2) Right-Anchored Dark Veil Mask: starts at width:100% (completely dark/dim) and shrinks to 0% as gauge fills! */
+  .tg-dark-veil {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(8, 10, 20, 0.90) 0%, rgba(4, 6, 14, 0.95) 100%);
+    backdrop-filter: grayscale(1) brightness(0.32);
+    -webkit-backdrop-filter: grayscale(1) brightness(0.32);
+    border-left: 2.5px solid #ffffff;
+    box-shadow: -4px 0 14px rgba(255, 255, 255, 0.85), -8px 0 22px rgba(250, 204, 21, 0.65);
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .tactical-gauge-card.is-charged-100 .tg-dark-veil,
+  .tactical-gauge-card.is-active .tg-dark-veil {
+    border-left: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Subtle internal energy pulse overlay on the uncovered portion */
+  .tg-fill-bg {
+    z-index: 2 !important;
+    opacity: 0.32 !important;
+    box-shadow: none !important;
+  }
+  .tg-fill-bg::after {
+    display: none !important;
+  }
+
+  .tg-content {
+    z-index: 5 !important;
+  }
+
+  /* 3) Spectacular Strike Shot 100% READY / OK! Visuals */
+  .tactical-gauge-card.ult-card.is-charged-100 {
+    border: 2.5px solid #fde047 !important;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.85), 0 0 34px rgba(249, 115, 22, 0.72) !important;
+  }
+  .tactical-gauge-card.ult-card.is-ready {
+    overflow: visible !important;
+    border: 3px solid #ffffff !important;
+    box-shadow:
+      0 0 22px #fde047,
+      0 0 42px #f97316,
+      0 0 64px #ec4899,
+      inset 0 0 18px rgba(255, 255, 255, 0.85) !important;
+    animation: ultReadyHeroBounce 0.58s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate !important;
+  }
+  .tactical-gauge-card.ult-card.ready-pop-bang {
+    animation: ultReadyInitialSnap 0.48s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  @keyframes ultReadyInitialSnap {
+    0%   { transform: scale(0.86); filter: brightness(2.6); }
+    45%  { transform: scale(1.07); filter: brightness(1.7); }
+    100% { transform: scale(1.0);  filter: brightness(1.15); }
+  }
+  @keyframes ultReadyHeroBounce {
+    0%   { transform: scale(1.0);   filter: brightness(1.08); }
+    100% { transform: scale(1.028); filter: brightness(1.34); }
+  }
+
+  /* Expanding twin shockwave rings around Strike Shot button when ready */
+  .tactical-gauge-card.ult-card.is-ready .tg-ready-aura {
+    position: absolute;
+    inset: -4px;
+    border-radius: 99px;
+    border: 2.5px solid #fef08a;
+    pointer-events: none;
+    z-index: 4;
+    animation: ultAuraRingExpand 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes ultAuraRingExpand {
+    0%   { transform: scale(0.98, 0.92); opacity: 0.95; border-color: #ffffff; }
+    100% { transform: scale(1.07, 1.38); opacity: 0;    border-color: #f97316; }
+  }
+
+  /* Diagonal blazing light sweep across Strike Shot bar */
+  .tactical-gauge-card.ult-card.is-ready::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.88) 48%, rgba(254, 240, 138, 0.9) 52%, transparent 80%);
+    background-size: 220% 100%;
+    z-index: 4;
+    pointer-events: none;
+    animation: ultDiagonalBlaze 1.1s linear infinite;
+  }
+  @keyframes ultDiagonalBlaze {
+    0%   { background-position: 180% 0; }
+    100% { background-position: -80% 0; }
+  }
+
+  /* Arena Callout Banner when Strike Shot hits 100% */
+  .ss-ready-callout {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 26;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: ssCalloutPop 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .ss-ready-pill {
+    background: linear-gradient(90deg, #991b1b 0%, #d97706 50%, #991b1b 100%);
+    border: 2px solid #fef08a;
+    border-radius: 99px;
+    padding: 5px 18px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #ffffff;
+    white-space: nowrap;
+    text-shadow: 0 2px 4px #000, 0 0 10px #fde047;
+    box-shadow: 0 0 22px #facc15, 0 0 42px #ef4444, 0 6px 16px rgba(0, 0, 0, 0.9);
+  }
+  .ss-ready-ring {
+    position: absolute;
+    width: 140px;
+    height: 44px;
+    border-radius: 99px;
+    border: 3px solid #ffffff;
+    animation: ssCalloutRing 0.65s ease-out forwards;
+  }
+  @keyframes ssCalloutRing {
+    0%   { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.85, 2.2); opacity: 0; }
+  }
+  @keyframes ssCalloutPop {
+    0%   { opacity: 0; transform: translate(-50%, 14px) scale(0.45); }
+    16%  { opacity: 1; transform: translate(-50%, 0px) scale(1.14); }
+    28%  { opacity: 1; transform: translate(-50%, 0px) scale(1.0); }
+    80%  { opacity: 1; transform: translate(-50%, -4px) scale(1.0); }
+    100% { opacity: 0; transform: translate(-50%, -18px) scale(0.92); }
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -5864,6 +6040,8 @@
       <div class="timer-track"><div class="timer-fill" id="barTurnTimer"></div></div>
       <div class="action-cards-grid">
         <button type="button" class="tactical-gauge-card fever-card" id="btnCastFever" onclick="activateManualFever()">
+          <div class="tg-vivid-art fever-art"></div>
+          <div class="tg-dark-veil" id="veilFeverMask" style="width:100%"></div>
           <div class="tg-fill-bg fever-bg" id="barFeverFill" style="width:0%"></div>
           <div class="tg-content">
             <div class="tg-top-row">
@@ -5874,7 +6052,10 @@
           </div>
         </button>
         <button type="button" class="tactical-gauge-card ult-card" id="btnCastUlt">
+          <div class="tg-vivid-art ult-art"></div>
+          <div class="tg-dark-veil" id="veilUltMask" style="width:100%"></div>
           <div class="tg-fill-bg ult-bg" id="barUltFill" style="width:0%"></div>
+          <div class="tg-ready-aura" id="ultReadyAura"></div>
           <div class="tg-content">
             <div class="tg-top-row">
               <span class="tg-badge">⚡ STRIKE SHOT</span>
@@ -11576,6 +11757,8 @@
 
     if (activeFlag) {
       btn.classList.add('is-active');
+      const veilEl = document.getElementById('veilFeverMask');
+      if (veilEl) veilEl.style.width = '0%';
       if (lbl) lbl.textContent = viewingMyTurn ? '피버 폭주 중! (x1.65)' : '상대 피버 폭주 중!';
       if (fill) fill.style.width = '100%';
       if (pctEl) pctEl.textContent = 'ACTIVE';
@@ -11585,6 +11768,8 @@
         else auraFrame.classList.add('hidden');
       }
     } else {
+      const veilEl = document.getElementById('veilFeverMask');
+      if (veilEl) veilEl.style.width = `${Math.max(0, 100 - pct)}%`;
       if (lbl) lbl.textContent = viewingMyTurn ? `연쇄 충전 (${capped}/${FEVER_MAX})` : `상대 충전 (${capped}/${FEVER_MAX})`;
       if (fill) fill.style.width = `${pct}%`;
       if (pctEl) pctEl.textContent = `${pct}%`;
@@ -13992,14 +14177,38 @@
     updateBattleBars();
   }
 
+  function triggerStrikeShotReadyImpact(heroObj) {
+    const arenaEl = document.getElementById('arenaTop');
+    const ultBtn = document.getElementById('btnCastUlt');
+    if (ultBtn) {
+      ultBtn.classList.remove('ready-pop-bang');
+      void ultBtn.offsetWidth;
+      ultBtn.classList.add('ready-pop-bang');
+    }
+    if (arenaEl) {
+      const oldCallout = arenaEl.querySelector('.ss-ready-callout');
+      if (oldCallout) oldCallout.remove();
+      const callout = document.createElement('div');
+      callout.className = 'ss-ready-callout';
+      callout.innerHTML = `
+        <div class="ss-ready-ring"></div>
+        <div class="ss-ready-pill">⚡ STRIKE SHOT READY! · ${heroObj ? heroObj.ult : '필살기 충전 완료'}</div>
+      `;
+      arenaEl.appendChild(callout);
+      setTimeout(() => { if (callout.parentNode) callout.remove(); }, 1350);
+    }
+  }
+
   function updateTurnHUD() {
     const btn = document.getElementById('btnCastUlt');
     const fillEl = document.getElementById('barUltFill');
+    const veilEl = document.getElementById('veilUltMask');
     document.getElementById('txtTurnCharge').textContent = `누적 공격: ${turnScoreDmg.toLocaleString()}`;
     if (!ally.hero.hasUlt) {
-      btn.classList.remove('is-ready');
+      btn.classList.remove('is-ready', 'is-charged-100');
       btn.classList.add('no-skill');
       if (fillEl) fillEl.style.width = '0%';
+      if (veilEl) veilEl.style.width = '100%';
       document.getElementById('txtUltTitle').textContent = `필살기 미보유 (${ally.hero.rarity})`;
       document.getElementById('txtUltPct').textContent = `-`;
       return;
@@ -14007,18 +14216,22 @@
 
     btn.classList.remove('no-skill');
     const pct = Math.min(100, Math.floor(ally.ult));
-    const ready = pct >= 100 && isMyTurn;
-    const wasReady = btn.classList.contains('is-ready');
+    const isFull = pct >= 100;
+    const ready = isFull && isMyTurn;
+    const wasFull = btn.classList.contains('is-charged-100');
+    btn.classList.toggle('is-charged-100', isFull);
     btn.classList.toggle('is-ready', ready);
-    if (ready && !wasReady) {
-      SFX.select();
-      triggerHaptic([35, 25, 55]);
+    if (isFull && !wasFull) {
+      SFX.gachaSrOrb ? SFX.gachaSrOrb() : SFX.select();
+      triggerHaptic([45, 30, 85]);
+      triggerStrikeShotReadyImpact(ally.hero);
     }
+    if (veilEl) veilEl.style.width = `${Math.max(0, 100 - pct)}%`;
     if (fillEl) fillEl.style.width = `${pct}%`;
     document.getElementById('txtUltTitle').textContent = ready
-      ? `⚡ 터치하여 [${ally.hero.ult}] 발동!`
-      : `${ally.hero.ult}`;
-    document.getElementById('txtUltPct').textContent = ready ? 'MAX READY!' : `${pct}%`;
+      ? `🔥 터치하여 [${ally.hero.ult}] 발동!`
+      : (isFull ? `⚡ [${ally.hero.ult}] 충전 완료! (내 턴 발동)` : `${ally.hero.ult}`);
+    document.getElementById('txtUltPct').textContent = isFull ? 'OK! 100%' : `${pct}%`;
   }
 
   function finishBattle(victory) {
