@@ -5134,6 +5134,103 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
+
+  /* =========================================================================
+     VER 4.20: RARITY-BASED GACHA CARD BACKGROUNDS, BORDERS & GLOW EFFECTS
+     (N: Slate/Stone, R: Azure Crystal, SR: Royal Gold, SSR: Rainbow Prism)
+     ========================================================================= */
+
+  /* 1) N Tier: Clean Slate / Stone Pedestal */
+  .gacha-card-art-bg.tier-bg-N {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(203, 213, 225, 0.22) 0%, rgba(51, 65, 85, 0.62) 52%, rgba(15, 23, 42, 0.94) 100%),
+      url('images/ui/map_ch2.webp?v=38') center/cover no-repeat !important;
+    filter: saturate(0.45) brightness(0.88);
+  }
+  .gacha-full-card.card-N,
+  .gacha-mini-card.card-N {
+    border: 1.5px solid #64748b !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.78) !important;
+  }
+
+  /* 2) R Tier: Luminous Sapphire / Azure Blue */
+  .gacha-card-art-bg.tier-bg-R {
+    background:
+      radial-gradient(circle at 50% 40%, rgba(186, 230, 253, 0.44) 0%, rgba(2, 132, 199, 0.56) 48%, rgba(12, 74, 110, 0.94) 100%),
+      url('images/ui/map_ch2.webp?v=38') center/cover no-repeat !important;
+  }
+  .gacha-full-card.card-R,
+  .gacha-mini-card.card-R {
+    border: 2px solid #38bdf8 !important;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.55), inset 0 0 14px rgba(125, 211, 252, 0.25) !important;
+  }
+  .card-R .gacha-card-godrays {
+    background: radial-gradient(circle at 50% 42%, rgba(125, 211, 252, 0.30) 0%, rgba(14, 165, 233, 0.12) 55%, transparent 76%) !important;
+  }
+
+  /* 3) SR Tier: Radiant Imperial Gold & Sunburst */
+  .gacha-card-art-bg.tier-bg-SR {
+    background:
+      radial-gradient(circle at 50% 38%, rgba(254, 249, 195, 0.58) 0%, rgba(245, 158, 11, 0.58) 46%, rgba(120, 53, 15, 0.94) 100%),
+      url('images/ui/map_ch5.webp?v=38') center/cover no-repeat !important;
+  }
+  .gacha-full-card.card-SR,
+  .gacha-mini-card.card-SR {
+    border: 2.5px solid #fde047 !important;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.78), inset 0 0 18px rgba(254, 240, 138, 0.32) !important;
+  }
+  .card-SR .gacha-card-godrays {
+    background: radial-gradient(circle at 50% 42%, rgba(254, 249, 195, 0.52) 0%, rgba(245, 158, 11, 0.22) 52%, transparent 78%) !important;
+  }
+
+  /* 4) SSR Tier: Celestial Rainbow Prism Aurora + Rotating Godrays + Shimmering Border */
+  .gacha-card-art-bg.tier-bg-SSR {
+    background:
+      radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.68) 0%, rgba(244, 114, 182, 0.55) 36%, rgba(139, 92, 246, 0.56) 64%, rgba(14, 116, 144, 0.94) 100%),
+      url('images/ui/arena_bg.webp') center/cover no-repeat !important;
+  }
+  .gacha-full-card.card-SSR,
+  .gacha-mini-card.card-SSR {
+    border: 2.5px solid #ffffff !important;
+    box-shadow:
+      0 0 22px rgba(244, 114, 182, 0.95),
+      0 0 36px rgba(250, 204, 21, 0.85),
+      0 0 50px rgba(56, 189, 248, 0.65),
+      inset 0 0 22px rgba(255, 255, 255, 0.42) !important;
+    animation: ssrCardAuroraPulse 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes ssrCardAuroraPulse {
+    0% {
+      border-color: #fef08a;
+      box-shadow: 0 0 18px rgba(244, 114, 182, 0.88), 0 0 32px rgba(250, 204, 21, 0.78), inset 0 0 16px rgba(255, 255, 255, 0.35);
+    }
+    50% {
+      border-color: #ffffff;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.95), 0 0 42px rgba(244, 114, 182, 0.88), inset 0 0 24px rgba(254, 240, 138, 0.45);
+    }
+    100% {
+      border-color: #f9a8d4;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.95), 0 0 44px rgba(192, 132, 252, 0.88), inset 0 0 20px rgba(255, 255, 255, 0.42);
+    }
+  }
+  .card-SSR .gacha-card-godrays {
+    background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.55) 0%, rgba(244, 114, 182, 0.30) 46%, rgba(56, 189, 248, 0.16) 66%, transparent 82%) !important;
+  }
+  .card-SSR::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(244, 114, 182, 0.16) 28%,
+      rgba(250, 204, 21, 0.18) 54%,
+      rgba(56, 189, 248, 0.22) 80%,
+      rgba(255, 255, 255, 0.28) 100%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 2;
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -9638,10 +9735,11 @@
 
     const { h, statusText, isNew } = card;
     const em = ELEM_META[h.elem] || ELEM_META.fire;
-    const tierCls = h.rarity === 'SSR' ? 'card-SSR' : (h.rarity === 'SR' ? 'card-SR' : '');
-    const backCls = h.rarity === 'SSR' ? 'back-SSR' : (h.rarity === 'SR' ? 'back-SR' : (h.rarity === 'R' ? 'back-R' : 'back-N'));
-    const sealLabel = h.rarity === 'SSR' ? 'PRISM SEAL' : (h.rarity === 'SR' ? 'GOLDEN SEAL' : '터치하여 개봉');
-    const showRing = (h.rarity === 'SSR' || h.rarity === 'SR') ? '<div class="seal-crest-ring"></div>' : '';
+    const rarKey = (h.rarity === 'SSR' || h.rarity === 'SR' || h.rarity === 'R') ? h.rarity : 'N';
+    const tierCls = `card-${rarKey}`;
+    const backCls = `back-${rarKey}`;
+    const sealLabel = rarKey === 'SSR' ? 'PRISM SEAL' : (rarKey === 'SR' ? 'GOLDEN SEAL' : '터치하여 개봉');
+    const showRing = (rarKey === 'SSR' || rarKey === 'SR') ? '<div class="seal-crest-ring"></div>' : '';
     const newBadge = isNew ? '<div class="gacha-new-ribbon">NEW</div>' : '';
 
     holder.innerHTML = `
@@ -9653,7 +9751,7 @@
           </div>
           <div class="gacha-face-front">
             <div class="gacha-full-card ${tierCls}" style="padding:12px 10px;">
-              <div class="gacha-card-art-bg bg-${h.elem || 'fire'}"></div>
+              <div class="gacha-card-art-bg tier-bg-${rarKey}"></div>
               <div class="gacha-card-godrays"></div>
               <div class="gacha-card-rune-halo"></div>
               <div class="gacha-card-pedestal"></div>
@@ -9795,8 +9893,9 @@
     batchArea.innerHTML = currentGachaDeck.map((card, idx) => {
       const { h, isNew, revealed } = card;
       const em = ELEM_META[h.elem] || ELEM_META.fire;
-      const tierCls = h.rarity === 'SSR' ? 'card-SSR' : (h.rarity === 'SR' ? 'card-SR' : '');
-      const backCls = h.rarity === 'SSR' ? 'back-SSR' : (h.rarity === 'SR' ? 'back-SR' : (h.rarity === 'R' ? 'back-R' : 'back-N'));
+      const rarKey = (h.rarity === 'SSR' || h.rarity === 'SR' || h.rarity === 'R') ? h.rarity : 'N';
+      const tierCls = `card-${rarKey}`;
+      const backCls = `back-${rarKey}`;
       const newBadge = isNew ? `<div style="position:absolute; top:3px; left:3px; background:#16a34a; color:#fff; font-size:0.46rem; font-weight:900; padding:1px 4px; border-radius:4px; z-index:4;">NEW</div>` : '';
       return `
         <div class="gacha-mini-slot ${revealed ? 'is-flipped' : ''}" id="miniGachaSlot_${idx}" onclick="openHeroDetail('${h.id}')">
@@ -9806,7 +9905,7 @@
             </div>
             <div class="gacha-face-front" style="border-radius:10px;">
               <div class="gacha-mini-card ${tierCls}">
-                <div class="gacha-card-art-bg bg-${h.elem || 'fire'}"></div>
+                <div class="gacha-card-art-bg tier-bg-${rarKey}"></div>
                 <div class="gacha-card-godrays"></div>
                 ${newBadge}
                 <div style="position:relative; z-index:3; width:100%; display:flex; justify-content:space-between; align-items:center; padding:0 2px;">
