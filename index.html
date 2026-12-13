@@ -6299,6 +6299,192 @@
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
   }
 
+
+  /* =========================================================================
+     VER 5.30: LORE COLLECTION GROUPS, BOTTOM-TO-TOP STAGE MAP, 6★ TRANSCEND OVERHAUL & AWAKEN DOT
+     ========================================================================= */
+  /* 5) Roster Awakenable Red Dot at bottom-right */
+  .ms-tile-awaken-dot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fca5a5 0%, #ef4444 60%, #991b1b 100%);
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 0 8px #ef4444, 0 1px 3px #000;
+    z-index: 9;
+    pointer-events: none;
+    animation: awakenDotPulse 1.15s ease-in-out infinite alternate;
+  }
+  @keyframes awakenDotPulse {
+    0%   { transform: scale(0.92); box-shadow: 0 0 6px #ef4444; }
+    100% { transform: scale(1.16); box-shadow: 0 0 13px #fde047, 0 0 18px #ef4444; }
+  }
+  /* Shift LV label slightly left when red dot is visible so they never overlap */
+  .ms-icon-tile.has-awaken-dot .ms-tile-lv {
+    right: 15px !important;
+  }
+
+  /* 4) 6-Star Transcendent Radiant Visual Aura & Rainbow Prism Frame */
+  .ms-icon-tile.is-transcended-tile {
+    border: 2.5px solid #fde047 !important;
+    box-shadow:
+      0 0 12px rgba(250, 204, 21, 0.85),
+      0 0 22px rgba(244, 114, 182, 0.72),
+      inset 0 0 12px rgba(255, 255, 255, 0.45) !important;
+  }
+  .transcend-art-stage-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .transcend-art-stage-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -8%;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(253, 224, 71, 0.42),
+      rgba(244, 114, 182, 0.36),
+      rgba(56, 189, 248, 0.42),
+      rgba(192, 132, 252, 0.36),
+      rgba(253, 224, 71, 0.42)
+    );
+    filter: blur(12px);
+    animation: spinOrb 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .transcend-art-stage-wrap img {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 1) Lore Collection Group Cards */
+  .lore-group-card {
+    background: linear-gradient(155deg, rgba(24, 29, 48, 0.94), rgba(11, 14, 24, 0.96));
+    border: 1.5px solid #475569;
+    border-radius: 14px;
+    padding: 10px 11px;
+    margin-bottom: 9px;
+    text-align: left;
+  }
+  .lore-group-card.is-complete {
+    border-color: #fde047;
+    background: linear-gradient(155deg, rgba(66, 32, 6, 0.55), rgba(15, 23, 42, 0.96));
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.25);
+  }
+  .lore-member-row {
+    display: flex;
+    gap: 7px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .lore-member-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 54px;
+    cursor: pointer;
+  }
+  .lore-member-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid #475569;
+  }
+  .lore-member-thumb.owned {
+    border-color: #38bdf8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+  }
+  .lore-member-thumb.tr {
+    border-color: #fde047;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.75);
+  }
+
+  /* 2) Bottom-to-top stage map current stage highlight */
+  .map-node-btn.current .map-stage-pill {
+    background: linear-gradient(90deg, #f59e0b, #ea580c) !important;
+    border-color: #fff !important;
+    color: #fff !important;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.9) !important;
+  }
+
+
+  /* =========================================================================
+     VER 5.40: SYMMETRIC BATTLE ARENA ANCHORS & VISUAL CENTER-OF-MASS ALIGNMENT
+     ========================================================================= */
+  .sd-fighters-row {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin-top: -12px !important;
+    display: block !important;
+  }
+  .sd-unit {
+    position: absolute !important;
+    bottom: 2px !important;
+    width: 185px !important;
+    margin-left: -92.5px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    transform-origin: bottom center !important;
+  }
+  /* Default: Ally on Left (24%), Enemy on Right (76%) */
+  .sd-fighters-row:not(.is-guest-flip) #allySdUnit {
+    left: 24% !important;
+  }
+  .sd-fighters-row:not(.is-guest-flip) #enemySdUnit {
+    left: 76% !important;
+  }
+  /* Guest 2P PvP: Ally on Right (76%), Enemy on Left (24%) */
+  .sd-fighters-row.is-guest-flip #allySdUnit {
+    left: 76% !important;
+  }
+  .sd-fighters-row.is-guest-flip #enemySdUnit {
+    left: 24% !important;
+  }
+
+  #allySdSprite, #enemySdSprite {
+    width: 185px !important;
+    height: 176px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+  #allySdSprite img, #enemySdSprite img {
+    max-height: 176px !important;
+    max-width: 195px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: bottom center !important;
+    transform-origin: bottom center !important;
+  }
+  #allyTurnBadge, #enemyTurnBadge {
+    position: relative !important;
+    z-index: 6 !important;
+    margin-top: -6px !important;
+    font-size: 0.62rem !important;
+    padding: 1px 8px !important;
+    border-radius: 99px !important;
+    background: rgba(9, 13, 24, 0.80) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    white-space: nowrap !important;
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -8849,6 +9035,56 @@
     return HERO_ELEM_BACKDROPS[h && h.elem] || HERO_ELEM_BACKDROPS.fire;
   }
 
+  const spriteCenterOffsetCache = {};
+
+  window.calibrateSpriteCenter = function(imgEl, heroId, flipX) {
+    if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+    const cacheKey = `${heroId}_${imgEl.src}`;
+    let normShiftPct = spriteCenterOffsetCache[cacheKey];
+
+    if (typeof normShiftPct !== 'number') {
+      try {
+        const w = Math.min(160, imgEl.naturalWidth);
+        const h = Math.min(160, imgEl.naturalHeight);
+        const cvs = document.createElement('canvas');
+        cvs.width = w;
+        cvs.height = h;
+        const c2d = cvs.getContext('2d', { willReadFrequently: true });
+        c2d.drawImage(imgEl, 0, 0, w, h);
+        const data = c2d.getImageData(0, 0, w, h).data;
+        let minX = w, maxX = 0, found = false;
+        // Focus on lower/middle 75% (body & stance) so wide upper wing-tips don't skew center of gravity
+        const yStart = Math.floor(h * 0.22);
+        for (let y = yStart; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const alpha = data[(y * w + x) * 4 + 3];
+            if (alpha > 28) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              found = true;
+            }
+          }
+        }
+        if (found && maxX >= minX) {
+          const visualMid = (minX + maxX) / 2;
+          const imgMid = w / 2;
+          // Shift needed to bring visualMid to imgMid (clamped to +-14% so characters stay natural)
+          const rawPct = ((imgMid - visualMid) / w) * 100;
+          normShiftPct = Math.max(-14, Math.min(14, +rawPct.toFixed(2)));
+        } else {
+          normShiftPct = 0;
+        }
+      } catch (e) {
+        normShiftPct = 0;
+      }
+      spriteCenterOffsetCache[cacheKey] = normShiftPct;
+    }
+
+    const signedShift = flipX ? -normShiftPct : normShiftPct;
+    imgEl.style.transform = `${flipX ? 'scaleX(-1) ' : ''}translateX(${normShiftPct}%)`;
+    imgEl.dataset.centerShift = String(signedShift);
+  };
+
   const HERO_ART_SCALE = {
     michael: 1.24,
     lucifer: 1.22,
@@ -8863,7 +9099,7 @@
     const auraFilter = silhouette
       ? 'brightness(0) contrast(1.2) drop-shadow(0 0 8px rgba(148,163,184,0.45))'
       : (isTr
-        ? 'drop-shadow(0 0 14px #fde047) drop-shadow(0 0 26px #f472b6) drop-shadow(0 10px 16px rgba(0,0,0,0.9))'
+        ? 'brightness(1.08) saturate(1.18) drop-shadow(0 0 12px #ffffff) drop-shadow(0 0 22px #fde047) drop-shadow(0 0 34px #f472b6) drop-shadow(0 10px 16px rgba(0,0,0,0.92))'
         : 'drop-shadow(0 10px 16px rgba(0,0,0,0.88))');
     const primarySrc = isTr ? `images/characters/${h.id}_transcend.webp` : `images/characters/${h.id}_sprite.webp`;
     const fallbackSvg = encodeURIComponent(
@@ -8875,7 +9111,8 @@
     const onErr = isTr
       ? `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';`
       : `this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';`;
-    return `<img src="${primarySrc}" onerror="${onErr}" decoding="async" style="height: ${adjHeightPx}px; width: auto; max-width: 96vw; object-fit: contain; filter: ${auraFilter}; ${flipStyle}" alt="" />`;
+    const imgTag = `<img src="${primarySrc}" onload="calibrateSpriteCenter(this, '${h.id}', ${!!flipX})" onerror="${onErr}" decoding="async" style="height: ${adjHeightPx}px; width: auto; max-width: 96vw; object-fit: contain; filter: ${auraFilter}; ${flipStyle}" alt="" />`;
+    return (isTr && !silhouette) ? `<span class="transcend-art-stage-wrap">${imgTag}</span>` : imgTag;
   }
 
   function renderMSBoxPortraitSVG(h, locked = false) {
@@ -8982,31 +9219,31 @@
     });
   }
 
-  // Advent Dungeons drop 5-star (SSR) hero shards & feature lethal boss ATK/patterns!
+  // Advent Dungeons drop 5-star (SSR) hero shards & feature lethal endgame raid boss ATK/patterns!
   const ADVENT_DIFFS = {
-    easy:   { key: 'easy',   label: 'EASY',   hpMult: 0.72, atkMult: 0.85, shardChance: 0.15, freezeBonus: 0, firstClearGems: 10, goldMult: 0.8 },
-    normal: { key: 'normal', label: 'NORMAL', hpMult: 1.00, atkMult: 1.25, shardChance: 0.26, freezeBonus: 1, firstClearGems: 10, goldMult: 1.0 },
-    hard:   { key: 'hard',   label: 'HARD',   hpMult: 1.38, atkMult: 1.65, shardChance: 0.45, freezeBonus: 2, firstClearGems: 10, goldMult: 1.6 }
+    easy:   { key: 'easy',   label: 'EASY',   hpMult: 0.65, atkMult: 0.78, shardChance: 0.20, freezeBonus: 1, firstClearGems: 15, goldMult: 0.85 },
+    normal: { key: 'normal', label: 'NORMAL', hpMult: 1.00, atkMult: 1.15, shardChance: 0.35, freezeBonus: 2, firstClearGems: 25, goldMult: 1.2 },
+    hard:   { key: 'hard',   label: 'HARD',   hpMult: 1.65, atkMult: 1.62, shardChance: 0.60, freezeBonus: 3, firstClearGems: 40, goldMult: 2.0 }
   };
 
   const ADVENT_RAIDS = [
     {
       id: 'adv_athena', heroId: 'athena', title: '전쟁의 여신 아테나',
-      epithet: '5성 SSR 성광 강림 · 아테나 조각 던전',
-      baseHp: 17500, baseAtk: 980, shardChance: 0.26, needShards: 5, gold: 650, exp: 130, stamCost: 8,
-      gimmick: '강력한 성광 창격 + 매 턴 빙결 2칸 봉인'
+      epithet: '5성 SSR 극한 성광 강림 · 아테나 조각 던전',
+      baseHp: 46000, baseAtk: 2150, dmgReduce: 0.25, shardChance: 0.35, needShards: 5, gold: 1100, exp: 210, stamCost: 8,
+      gimmick: '이지스의 절대방어(피해 25% 경감) + 매 턴 빙결·석화 봉인'
     },
     {
       id: 'adv_zeus', heroId: 'zeus', title: '천공의 패왕 제우스',
-      epithet: '5성 SSR 뇌격 강림 · 제우스 조각 던전',
-      baseHp: 23500, baseAtk: 1240, shardChance: 0.26, needShards: 5, gold: 950, exp: 170, stamCost: 8,
-      gimmick: '초고화력 뇌격 강타 + 전기 블록 시간 압박'
+      epithet: '5성 SSR 극한 뇌격 강림 · 제우스 조각 던전',
+      baseHp: 64000, baseAtk: 2750, dmgReduce: 0.20, shardChance: 0.35, needShards: 5, gold: 1650, exp: 280, stamCost: 8,
+      gimmick: '뇌신의 위압(피해 20% 경감) + 초고화력 뇌격·전기/석화 압박'
     },
     {
       id: 'adv_hades', heroId: 'hades', title: '명계왕 하데스',
-      epithet: '5성 SSR 심연 강림 · 하데스 조각 던전',
-      baseHp: 31000, baseAtk: 1480, shardChance: 0.26, needShards: 5, gold: 1500, exp: 230, stamCost: 8,
-      gimmick: '치명적 암흑 참격 + 다중 암흑/빙결 봉인'
+      epithet: '5성 SSR 초극한 심연 강림 · 하데스 조각 던전',
+      baseHp: 88000, baseAtk: 3450, dmgReduce: 0.30, shardChance: 0.35, needShards: 5, gold: 2500, exp: 380, stamCost: 8,
+      gimmick: '명계의 절대장막(피해 30% 경감) + 아군 공격력 약화·암흑/석화 봉인'
     }
   ];
 
@@ -9469,6 +9706,111 @@
     { id: 'col_28', needOwned: 28, gems: 1200, title: '신화 완전체 컬렉터 (28종 전체 달성)' }
   ];
 
+  const LORE_COLLECTIONS = [
+    {
+      id: 'lore_archangels',
+      title: '천상의 삼대천사 서약',
+      story: '태초의 빛에서 태어난 세 대천사 미카엘·우리엘·라파엘이 천계의 질서를 수호하기 위해 맺은 불멸의 결속입니다.',
+      members: ['michael', 'uriel', 'raphael'],
+      bonusLabel: '팀 HP +6% · 팀 ATK +6%',
+      bonus: { hpPct: 0.06, atkPct: 0.06 },
+      rewardGems: 200
+    },
+    {
+      id: 'lore_dawn_fall',
+      title: '새벽별의 타락과 숙명',
+      story: '한때 가장 빛나던 새벽별 루시퍼와 그를 막아선 형제 미카엘·우리엘. 천계 대전쟁의 비극적 숙명이 공명합니다.',
+      members: ['lucifer', 'michael', 'uriel'],
+      bonusLabel: '암속·화염 데미지 +8%',
+      bonus: { atkPct: 0.07, comboPct: 0.03 },
+      rewardGems: 250
+    },
+    {
+      id: 'lore_olympus_big3',
+      title: '올림푸스 3주신 패권',
+      story: '천공의 제우스, 대해의 포세이돈, 명계의 하데스. 세계를 삼분한 올림푸스 최고신들의 절대 권능입니다.',
+      members: ['zeus', 'poseidon', 'hades'],
+      bonusLabel: '팀 ATK +8% · 시작 게이지 +8%',
+      bonus: { atkPct: 0.08, initUlt: 8 },
+      rewardGems: 300
+    },
+    {
+      id: 'lore_twin_sun_moon',
+      title: '태양과 달의 쌍둥이 신격',
+      story: '황금빛 태양 마차의 아폴론과 은빛 사냥의 여신 아르테미스. 낮과 밤을 관장하는 쌍둥이 남매의 조화입니다.',
+      members: ['apollo', 'artemis'],
+      bonusLabel: '콤보 배율 +5% · 팀 HP +4%',
+      bonus: { hpPct: 0.04, comboPct: 0.05 },
+      rewardGems: 120
+    },
+    {
+      id: 'lore_olympus_vanguard',
+      title: '아테나와 영웅들의 전선',
+      story: '지혜의 전쟁여신 아테나의 인도 아래 헤라클레스와 전령신 헤르메스가 신화 시대의 시련을 돌파합니다.',
+      members: ['athena', 'heracles', 'hermes'],
+      bonusLabel: '팀 HP +7% · 팀 ATK +5%',
+      bonus: { hpPct: 0.07, atkPct: 0.05 },
+      rewardGems: 180
+    },
+    {
+      id: 'lore_underworld_terror',
+      title: '타르타로스 심연의 파수꾼',
+      story: '명계왕 하데스의 부름을 받은 지옥견 케르베로스와 저주받은 고르곤 메두사, 불사의 히드라가 적을 공포에 빠뜨립니다.',
+      members: ['hades', 'cerberus', 'medusa', 'hydra'],
+      bonusLabel: '팀 ATK +7% · 콤보 배율 +4%',
+      bonus: { atkPct: 0.07, comboPct: 0.04 },
+      rewardGems: 180
+    },
+    {
+      id: 'lore_forge_and_labyrinth',
+      title: '대장간과 미궁의 전설',
+      story: '신들의 무기를 벼려내는 헤파이스토스와 미궁의 괴수 미노타우로스, 바위 골렘이 강철 같은 방벽을 이룹니다.',
+      members: ['hephaestus', 'minotaur', 'golem'],
+      bonusLabel: '팀 HP +8%',
+      bonus: { hpPct: 0.08 },
+      rewardGems: 120
+    },
+    {
+      id: 'lore_wild_beasts',
+      title: '잊혀진 숲의 야수와 환수',
+      story: '숲의 현자 켄타우로스와 폭풍의 그리폰, 초원 몬스터들이 자연의 생명력을 일깨웁니다.',
+      members: ['centaur', 'griffin', 'wolf', 'slime', 'goblin'],
+      bonusLabel: '팀 HP +5% · 팀 ATK +5%',
+      bonus: { hpPct: 0.05, atkPct: 0.05 },
+      rewardGems: 100
+    }
+  ];
+
+  function getLoreCollectionBonus() {
+    let hpPct = 0, atkPct = 0, comboPct = 0, initUlt = 0, completedCount = 0;
+    LORE_COLLECTIONS.forEach(lc => {
+      const done = lc.members.every(mid => !!save.owned[mid]);
+      if (done) {
+        completedCount++;
+        if (lc.bonus.hpPct) hpPct += lc.bonus.hpPct;
+        if (lc.bonus.atkPct) atkPct += lc.bonus.atkPct;
+        if (lc.bonus.comboPct) comboPct += lc.bonus.comboPct;
+        if (lc.bonus.initUlt) initUlt += lc.bonus.initUlt;
+      }
+    });
+    return { hpPct, atkPct, comboPct, initUlt, completedCount, totalGroups: LORE_COLLECTIONS.length };
+  }
+
+  window.claimLoreCollectionReward = function(loreId) {
+    const lc = LORE_COLLECTIONS.find(x => x.id === loreId);
+    if (!lc) return;
+    if (!save.claimedMilestones) save.claimedMilestones = {};
+    if (save.claimedMilestones[loreId]) return;
+    const done = lc.members.every(mid => !!save.owned[mid]);
+    if (!done) { toast('아직 모든 인연 영웅을 수집하지 못했습니다!'); return; }
+    save.claimedMilestones[loreId] = true;
+    save.gems += lc.rewardGems;
+    SFX.victory();
+    persist();
+    renderCollectionScreen();
+    toast(`📖 [${lc.title}] 인연 완성 보상! 신화석 +${lc.rewardGems}개 획득!`);
+  };
+
   function getCollectionResonanceStats() {
     const ownedIds = Object.keys(save.owned || {});
     const ownedCount = ownedIds.length;
@@ -9479,15 +9821,18 @@
       if (h.stars >= h.maxStars) fullAwakenedCount++;
       if (h.transcended) transcendedCount++;
     });
-    // Every owned hero grants +1.5% HP/ATK; every full-awakened hero grants +2.5% HP/ATK; every 6★ transcendence grants +4% HP/ATK & +2% combo
-    const hpBonusPct = +(ownedCount * 0.015 + fullAwakenedCount * 0.025 + transcendedCount * 0.04).toFixed(4);
-    const atkBonusPct = +(ownedCount * 0.015 + fullAwakenedCount * 0.025 + transcendedCount * 0.04).toFixed(4);
-    const comboBonusPct = +(Math.floor(fullAwakenedCount / 2) * 0.02 + transcendedCount * 0.02).toFixed(4);
+    const loreBonus = getLoreCollectionBonus();
+    const hpBonusPct = +(ownedCount * 0.012 + fullAwakenedCount * 0.02 + transcendedCount * 0.035 + loreBonus.hpPct).toFixed(4);
+    const atkBonusPct = +(ownedCount * 0.012 + fullAwakenedCount * 0.02 + transcendedCount * 0.035 + loreBonus.atkPct).toFixed(4);
+    const comboBonusPct = +(Math.floor(fullAwakenedCount / 2) * 0.015 + transcendedCount * 0.02 + loreBonus.comboPct).toFixed(4);
     return {
       ownedCount,
       totalCount: HEROES.length,
       fullAwakenedCount,
       transcendedCount,
+      loreCompleted: loreBonus.completedCount,
+      loreTotal: loreBonus.totalGroups,
+      loreInitUlt: loreBonus.initUlt,
       hpBonusPct,
       atkBonusPct,
       comboBonusPct
@@ -9521,13 +9866,17 @@
         filledStars = isTranscended ? maxStars : 0;
       }
     }
-    const trMult = isTranscended ? 1.28 : 1.0;
+    const trKit = isTranscended ? TRANSCEND_OVERHAUL_KIT[id] : null;
+    const trMult = isTranscended ? 1.62 : 1.0;
     const mult = (1 + (st ? st.lv - 1 : 0) * 0.14) * (1 + filledStars * 0.22) * trMult;
     return {
       ...base,
       rarity: effRarity,
       baseRarity: base.rarity,
       transcended: isTranscended,
+      ult: trKit ? trKit.ultTitle : base.ult,
+      transcendDesc: trKit ? `${trKit.transcendName}: ${trKit.transcendSummary}` : base.transcendDesc,
+      transcendMod: trKit ? trKit.mod : base.transcendMod,
       lv: st ? st.lv : 1,
       stars: filledStars,
       maxStars: maxStars,
@@ -9594,6 +9943,7 @@
 
     const colRes = getCollectionResonanceStats();
     links.comboBonus += colRes.comboBonusPct;
+    links.initUlt += (colRes.loreInitUlt || 0);
     const totalHp = Math.round(rawHp * (1 + links.hpMult + colRes.hpBonusPct));
     const totalAtk = Math.round(rawAtk * (1 + links.atkMult + colRes.atkBonusPct));
     return { main, sub1, sub2, totalHp, totalAtk, links, colRes };
@@ -10287,9 +10637,13 @@
       { bg1: '#a16207', bg2: '#422006', road: '#fde047', deco: '' }
     ][selectedChapter] || { bg1: '#14532d', bg2: '#052e16', road: '#d6b88d', deco: '' };
 
-    const pts = stList.map((_, idx) => {
-      const cx = xOffsets[idx % xOffsets.length] + 13;
-      const cy = 5 + idx * 9.8;
+    // Bottom-to-Top Progression: render Stage 10 (Boss) at the top down to Stage 1 at the bottom!
+    const reversedStList = [...stList].reverse();
+    const pts = reversedStList.map((st) => {
+      const origIdx = (st.stageNo - 1) % 10;
+      const revIdx = 9 - origIdx;
+      const cx = xOffsets[origIdx % xOffsets.length] + 13;
+      const cy = 5 + revIdx * 9.8;
       return `${cx},${cy}`;
     });
     const roadPathD = pts.reduce((acc, pt, idx) => {
@@ -10307,25 +10661,27 @@
       </svg>
     `;
 
-    const nodesHtml = stList.map((st, idx) => {
+    const nodesHtml = reversedStList.map((st) => {
+      const origIdx = (st.stageNo - 1) % 10;
+      const chStageNum = origIdx + 1;
       const cleared = st.stageNo <= save.maxClearedStage;
-      const isCurrent = st.stageNo === save.maxClearedStage + 1;
+      const isCurrent = st.stageNo === Math.min(50, save.maxClearedStage + 1);
       const unlocked = st.stageNo <= save.maxClearedStage + 1;
       const bossHero = HEROES.find(h => h.id === st.bossId) || HEROES[0];
-      const leftPct = xOffsets[idx % xOffsets.length];
+      const leftPct = xOffsets[origIdx % xOffsets.length];
 
       return `
-        <div class="map-node-row" style="justify-content:flex-start; padding-left:${leftPct}%;">
+        <div class="map-node-row" ${isCurrent ? 'id="activeCampaignStageNode"' : ''} style="justify-content:flex-start; padding-left:${leftPct}%;">
           <div class="map-node-btn ${cleared ? 'cleared' : ''} ${isCurrent ? 'current' : ''} ${st.isBoss ? 'boss' : ''} ${!unlocked ? 'locked' : ''}"
             onclick="${unlocked ? `startSingleStage(${st.stageNo})` : `toast('이전 스테이지를 먼저 클리어하세요!')`}">
             ${!cleared ? `<div class="map-first-gem-tag">${ICO.gem} 첫클 +${st.gems}</div>` : ''}
-            ${st.isBoss ? `<div class="map-boss-crown" style="${!cleared ? 'top:-24px;' : ''}">${ICO.crown} BOSS</div>` : (isCurrent ? `<div class="map-here-tag" style="${!cleared ? 'top:-24px;' : ''}">${ICO.sword} 도전</div>` : '')}
+            ${st.isBoss ? `<div class="map-boss-crown" style="${!cleared ? 'top:-24px;' : ''}">${ICO.crown} BOSS</div>` : (isCurrent ? `<div class="map-here-tag" style="${!cleared ? 'top:-24px;' : ''}">${ICO.sword} 현재 도전</div>` : '')}
             <div class="map-circle">
               ${renderCharacterArtSVG(bossHero, st.isBoss ? 66 : 52, true)}
               ${cleared ? `<div class="map-cleared-stamp">CLEAR</div>` : ''}
             </div>
             <div class="map-stage-pill">
-              ${cleared ? ICO.check + ' ' : (!unlocked ? ICO.lock + ' ' : '')}ST.${st.stageNo}
+              ${cleared ? ICO.check + ' ' : (!unlocked ? ICO.lock + ' ' : '')}${selectedChapter + 1}-${chStageNum} (ST.${st.stageNo})
             </div>
             <div style="font-size:0.58rem; color:${cleared ? '#6ee7b7' : '#fde047'}; font-weight:800; margin-top:2px; background:rgba(9,11,16,0.82); padding:1px 6px; border-radius:5px; border:1px solid ${cleared ? 'rgba(16,185,129,0.4)' : 'rgba(250,204,21,0.45)'};">
               ${cleared ? '보상 수령완료' : `미수령 · 행동력 ${st.stamCost}`}
@@ -10336,6 +10692,19 @@
     }).join('');
 
     grid.innerHTML = `${mapBgSvg}<div class="map-path-list">${nodesHtml}</div>`;
+
+    // Center the active/current stage in the viewport
+    requestAnimationFrame(() => {
+      const scrollWrap = document.querySelector('#campaignScreen .scroll-area');
+      const curNode = document.getElementById('activeCampaignStageNode');
+      if (scrollWrap && curNode) {
+        const targetTop = curNode.offsetTop - (scrollWrap.clientHeight / 2) + (curNode.offsetHeight / 2);
+        scrollWrap.scrollTop = Math.max(0, targetTop);
+      } else if (scrollWrap) {
+        // Default to bottom (start of chapter) if current stage isn't in this chapter
+        scrollWrap.scrollTop = scrollWrap.scrollHeight;
+      }
+    });
   }
 
   let selectedAdventIdx = 0;
@@ -10583,12 +10952,14 @@
       const sqIdx = save.squad.indexOf(base.id);
       const isPickCand = (isEditing && !!owned && sqIdx !== rosterTargetSlot);
 
+      const canAwaken = !!owned && (h.stars < h.maxStars) && ((h.shards || 0) >= SHARDS_PER_STAR);
       let ribbonHTML = '';
       if (sqIdx === 0) ribbonHTML = `<div class="ms-tile-ribbon rib-main">메인중</div>`;
       else if (sqIdx > 0) ribbonHTML = `<div class="ms-tile-ribbon rib-sub">서브${sqIdx}</div>`;
+      else if (h.transcended) ribbonHTML = `<div class="ms-tile-ribbon rib-main">6성초월</div>`;
       else if (owned && owned.isNew) ribbonHTML = `<div class="ms-tile-ribbon rib-new">NEW</div>`;
 
-      return `<div class="ms-icon-tile ${em.frame} ${isPickCand ? 'pick-candidate' : ''}" style="opacity:${owned ? 1 : (isEditing ? 0.32 : 0.72)}" onclick="onRosterTileClick('${base.id}')">
+      return `<div class="ms-icon-tile ${em.frame} ${h.transcended ? 'is-transcended-tile' : ''} ${canAwaken ? 'has-awaken-dot' : ''} ${isPickCand ? 'pick-candidate' : ''}" style="opacity:${owned ? 1 : (isEditing ? 0.32 : 0.72)}" onclick="onRosterTileClick('${base.id}')">
         <div class="ms-tile-elem" style="background:${em.bg};">${em.icon}</div>
         ${ribbonHTML}
         ${renderMSBoxPortraitSVG(h, !owned)}
@@ -10596,6 +10967,7 @@
         <div class="ms-tile-lv">
           ${owned ? ('LV' + h.lv) : '미해금'}
         </div>
+        ${canAwaken ? `<div class="ms-tile-awaken-dot" title="별 각성 가능!"></div>` : ''}
       </div>`;
     }).join('');
   }
@@ -11095,12 +11467,20 @@
           <div id="txtTranscendRitualStatus" style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:2px;">
             ${selHero.transcended ? '★ 이미 6성 신화 초월을 완료한 영웅입니다!' : selHero.transcendDesc}
           </div>
-          ${!selHero.transcended ? `
-            <div style="display:flex; justify-content:center; gap:12px; font-size:0.66rem; color:#86efac; font-weight:900; margin-top:4px;">
-              <span>HP ${selHero.hp.toLocaleString()} → ${nextHp.toLocaleString()}</span>
-              <span>ATK ${selHero.atk.toLocaleString()} → ${nextAtk.toLocaleString()}</span>
-            </div>
-          ` : ''}
+          ${!selHero.transcended ? (() => {
+            const kit = TRANSCEND_OVERHAUL_KIT[selHero.id];
+            const realNextHp = Math.round(selHero.hp * 1.62);
+            const realNextAtk = Math.round(selHero.atk * 1.62);
+            return `
+              <div style="display:flex; justify-content:center; gap:12px; font-size:0.68rem; color:#86efac; font-weight:900; margin-top:4px;">
+                <span>HP ${selHero.hp.toLocaleString()} → ${realNextHp.toLocaleString()} (+62%)</span>
+                <span>ATK ${selHero.atk.toLocaleString()} → ${realNextAtk.toLocaleString()} (+62%)</span>
+              </div>
+              ${kit ? `<div style="margin-top:4px; font-size:0.63rem; color:#fde047; font-weight:800;">
+                ⚡ 6성 필살기 진화: <b>[${kit.ultTitle}]</b> (${Math.round(kit.ultMult * 100)}% 위력 + 광역/특수효과 강화)
+              </div>` : ''}
+            `;
+          })() : ''}
         </div>
       </div>
 
@@ -11289,7 +11669,55 @@
         </div>
       </div>
 
-      <div style="font-size:0.78rem; font-weight:900; color:#fde047; text-align:left; margin:6px 0;">💎 컬렉션 수집 신화석 보상</div>
+      <div style="font-size:0.80rem; font-weight:900; color:#f472b6; text-align:left; margin:8px 0 6px 0;">
+        📖 신화 오리지널 인연 스토리 (${stats.loreCompleted}/${stats.loreTotal} 완성)
+      </div>
+      ${LORE_COLLECTIONS.map(lc => {
+        const ownedCnt = lc.members.filter(mid => !!save.owned[mid]).length;
+        const isDone = ownedCnt === lc.members.length;
+        const claimed = !!(save.claimedMilestones && save.claimedMilestones[lc.id]);
+        const thumbs = lc.members.map(mid => {
+          const mOwned = !!save.owned[mid];
+          const mh = getHeroStats(mid);
+          return `
+            <div class="lore-member-chip" onclick="openHeroDetail('${mid}')">
+              <div class="lore-member-thumb ${mOwned ? (mh.transcended ? 'tr' : 'owned') : ''}" style="opacity:${mOwned ? 1 : 0.42};">
+                ${renderMSBoxPortraitSVG(mh, !mOwned)}
+              </div>
+              <span style="font-size:0.56rem; font-weight:800; color:${mOwned ? '#e2e8f0' : '#64748b'}; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:54px;">
+                ${mh.name.split(' ').pop()}
+              </span>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="lore-group-card ${isDone ? 'is-complete' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+              <div>
+                <div style="font-size:0.80rem; font-weight:900; color:${isDone ? '#fde047' : '#fff'};">
+                  ${isDone ? '✨ ' : ''}${lc.title} <span style="font-size:0.66rem; color:#38bdf8;">(${ownedCnt}/${lc.members.length})</span>
+                </div>
+                <div style="font-size:0.64rem; color:#cbd5e1; line-height:1.38; margin-top:2px;">${lc.story}</div>
+              </div>
+              <div style="flex-shrink:0;">
+                ${claimed
+                  ? `<span style="font-size:0.62rem; font-weight:900; color:#4ade80;">${ICO.check} 수령완료</span>`
+                  : (isDone
+                      ? `<button class="c-btn deck" style="padding:5px 10px; font-size:0.66rem;" onclick="claimLoreCollectionReward('${lc.id}')">${ICO.gem}+${lc.rewardGems}</button>`
+                      : `<span style="font-size:0.62rem; font-weight:800; color:#94a3b8;">보상 ${ICO.gem}${lc.rewardGems}</span>`)}
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:6px; margin-top:4px;">
+              <div class="lore-member-row">${thumbs}</div>
+              <span style="font-size:0.64rem; font-weight:900; color:${isDone ? '#4ade80' : '#64748b'}; background:rgba(15,23,42,0.85); border:1px solid ${isDone ? '#4ade80' : '#334155'}; padding:2px 8px; border-radius:99px;">
+                ${isDone ? '✔ 활성: ' : '완성 효과: '}${lc.bonusLabel}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('')}
+
+      <div style="font-size:0.78rem; font-weight:900; color:#fde047; text-align:left; margin:10px 0 6px 0;">💎 컬렉션 누적 수집 신화석 보상</div>
       ${msHtml}
       ${codexHtml}
     `;
@@ -14057,14 +14485,15 @@
     const enemyUnitEl = document.getElementById('enemySdUnit');
 
     const isGuest2P = !!(ctx.mode === 'multi' && ctx.isGuestSlot);
-    if (fightersRow && allyUnitEl && enemyUnitEl) {
-      fightersRow.style.flexDirection = isGuest2P ? 'row-reverse' : 'row';
+    if (fightersRow) {
+      fightersRow.classList.toggle('is-guest-flip', isGuest2P);
+      fightersRow.style.flexDirection = '';
     }
     if (hudsRow && allyHudCard && enemyHudCard) {
       hudsRow.style.flexDirection = isGuest2P ? 'row-reverse' : 'row';
     }
-    document.getElementById('allySdSprite').innerHTML = renderCharacterArtSVG(ally.hero, 188, isGuest2P);
-    document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 188, !isGuest2P);
+    document.getElementById('allySdSprite').innerHTML = renderCharacterArtSVG(ally.hero, 174, isGuest2P);
+    document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 174, !isGuest2P);
     fillEntireBoardClean();
     renderPuzzleBoard();
 
@@ -14241,7 +14670,10 @@
       if (ally.atkDownTurns <= 0) ally.atkDownPct = 0;
       updateBattleBars();
     }
-    const finalDmg = Math.max(Math.round(ally.atk * 0.35 * myAtkDownMult), Math.round(turnScoreDmg * myAtkDownMult));
+    const advBossObj = (activeBattleContext.mode === 'advent') ? ADVENT_RAIDS.find(a => a.id === activeBattleContext.adventId) : null;
+    const advReduce = advBossObj ? (advBossObj.dmgReduce || 0) : 0;
+    const rawFinalDmg = Math.max(Math.round(ally.atk * 0.35 * myAtkDownMult), Math.round(turnScoreDmg * myAtkDownMult));
+    const finalDmg = Math.max(10, Math.round(rawFinalDmg * (1 - advReduce)));
     document.getElementById('txtTurnOwner').textContent = `퍼즐 종료! 공격 준비 중... (${finalDmg.toLocaleString()} DMG)`;
     document.getElementById('txtTurnOwner').style.color = '#fde047';
     document.getElementById('boardLockMask').textContent = `퍼즐 종료! 누적 공격력 ${finalDmg.toLocaleString()} 집중 중...`;
@@ -14432,44 +14864,53 @@
           enemy.boardDebuffs.petrified = 0;
         }
         updateBattleBars();
-        if (enemy.hero.hasUlt) enemy.ult = Math.min(100, enemy.ult + 34);
+        const isAdventBoss = (activeBattleContext.mode === 'advent');
+        const isHardAdvent = isAdventBoss && activeBattleContext.diffKey === 'hard';
+        if (enemy.hero.hasUlt) enemy.ult = Math.min(100, enemy.ult + (isAdventBoss ? (isHardAdvent ? 50 : 42) : 34));
         const isUlt = enemy.hero.hasUlt && enemy.ult >= 100;
         if (isUlt) enemy.ult = 0;
         if (enemy.hp <= 0) {
           finishBattle(true);
           return;
         }
-        const debuffPenalty = Math.max(0.55, 1 - totalEnemyDebuffTiles * 0.06);
-        const atkDownMult = (enemy.atkDownTurns > 0 && enemy.atkDownPct > 0) ? Math.max(0.45, 1 - enemy.atkDownPct) : 1.0;
+        const debuffPenalty = Math.max(isAdventBoss ? 0.72 : 0.55, 1 - totalEnemyDebuffTiles * 0.05);
+        const atkDownMult = (enemy.atkDownTurns > 0 && enemy.atkDownPct > 0) ? Math.max(0.55, 1 - enemy.atkDownPct) : 1.0;
         if (enemy.atkDownTurns > 0) {
           enemy.atkDownTurns -= 1;
           if (enemy.atkDownTurns <= 0) enemy.atkDownPct = 0;
         }
-        const rawEnemyDmg = Math.round(enemy.atk * (isUlt ? 1.85 : (0.9 + Math.random() * 0.45)) * debuffPenalty * atkDownMult);
+        const ultCoef = isAdventBoss ? 2.15 : 1.85;
+        const normCoef = isAdventBoss ? (1.08 + Math.random() * 0.42) : (0.9 + Math.random() * 0.45);
+        const rawEnemyDmg = Math.round(enemy.atk * (isUlt ? ultCoef : normCoef) * debuffPenalty * atkDownMult);
         const dmg = Math.max(10, Math.round(rawEnemyDmg * (1 - Math.min(0.4, ally.links.dmgReduce || 0))));
         let debuffCnt = 0;
         let enemyDotType = null;
+        let enemyAtkDown = 0;
         const eElem = enemy.hero?.elem || 'fire';
         let enemyDebuffType = ELEM_DEFAULT_DEBUFF[eElem] || null;
-        const advDiffBonus = (activeBattleContext.mode === 'advent' && ADVENT_DIFFS[activeBattleContext.diffKey])
+        const advDiffBonus = (isAdventBoss && ADVENT_DIFFS[activeBattleContext.diffKey])
           ? ADVENT_DIFFS[activeBattleContext.diffKey].freezeBonus : 0;
 
         if (activeBattleContext.adventId === 'adv_athena') {
-          debuffCnt = (isUlt ? 4 : 2) + advDiffBonus;
-          enemyDebuffType = 'frozen';
-        } else if (activeBattleContext.adventId === 'adv_zeus') {
-          debuffCnt = (isUlt ? 4 : 2) + advDiffBonus;
-          enemyDebuffType = 'shock';
-        } else if (activeBattleContext.adventId === 'adv_hades') {
           debuffCnt = (isUlt ? 5 : 2) + advDiffBonus;
+          enemyDebuffType = 'frozen';
+          if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
+        } else if (activeBattleContext.adventId === 'adv_zeus') {
+          debuffCnt = (isUlt ? 5 : 2) + advDiffBonus;
+          enemyDebuffType = 'shock';
+          if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
+        } else if (activeBattleContext.adventId === 'adv_hades') {
+          debuffCnt = (isUlt ? 6 : 3) + advDiffBonus;
           enemyDebuffType = 'blind';
+          enemyAtkDown = isUlt ? 0.30 : (isHardAdvent ? 0.20 : 0.12);
+          if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
         } else if (eElem === 'fire') {
           debuffCnt = 0;
           if (isUlt || Math.random() < 0.45) enemyDotType = 'burn';
         } else {
           debuffCnt = isUlt ? 4 : (Math.random() < 0.48 ? 1 : 0);
         }
-        onEnemyTurnComplete(dmg, debuffCnt, isUlt, enemy.hero.ult, enemyDebuffType, enemyDotType);
+        onEnemyTurnComplete(dmg, debuffCnt, isUlt, enemy.hero.ult, enemyDebuffType, enemyDotType, enemyAtkDown);
       }
     }, 100);
   }
@@ -14600,6 +15041,91 @@
   // 9. TIER-DIFFERENTIATED SKILL CUT-IN & ELEMENTAL FULL-SCREEN STRIKE SHOT ENGINE
   // =========================================================================
   // Base (0-awakening) Strike Shot specs: intentionally lowered at 0★, scaling up with every awakening star!
+  const TRANSCEND_OVERHAUL_KIT = {
+    lucifer: {
+      ultTitle: '신멸 · 새벽별의 종언',
+      ultMult: 4.55,
+      lifestealRatio: 0.24,
+      lifestealCapPct: 0.16,
+      atkDownPct: 0.35,
+      debuffType: 'blind',
+      debuffCount: 5,
+      blastMode: 'cross',
+      transcendName: '패왕 각성: 새벽별의 절대지배',
+      transcendSummary: '암속 피해 +45% · 시작 게이지 +25% · 3콤보 시 암흑 +2칸 & 흡혈 8% 상시 발동',
+      mod: { elemBonus: { dark: 0.45 }, initUlt: 25, extraDebuff: 2, lifestealOnCombo: 0.08 }
+    },
+    michael: {
+      ultTitle: '천상심판 · 세라핌 노바',
+      ultMult: 4.65,
+      debuffType: 'burn',
+      debuffCount: 5,
+      blastMode: 'cross',
+      healPct: 0.14,
+      transcendName: '군주 각성: 천상의 성광 심판자',
+      transcendSummary: '화염 피해 +45% · 팀 공격력 +18% · 3콤보 시 적 화염폭탄 +2칸 & 독 완전 정화',
+      mod: { elemBonus: { fire: 0.45 }, atkMult: 0.18, extraDebuff: 2, purifyOnCombo: 'poison' }
+    },
+    uriel: {
+      ultTitle: '태양신격 · 아마테라스 심판검',
+      ultMult: 4.60,
+      dotType: 'burn',
+      debuffType: 'burn',
+      debuffCount: 3,
+      blastMode: 'row',
+      healPct: 0.15,
+      transcendName: '대천사 각성: 불멸의 태양 화염',
+      transcendSummary: '화염 피해 +45% · 팀 공격력 +15% · 3콤보 시 화상(2턴) + 화염폭탄 +2칸 부여',
+      mod: { elemBonus: { fire: 0.45 }, atkMult: 0.15, extraDebuff: 2, purifyOnCombo: 'poison' }
+    },
+    zeus: {
+      ultTitle: '신왕뇌격 · 케라우노스 오버드라이브',
+      ultMult: 4.50,
+      blastMode: 'cross',
+      healPct: 0.22,
+      debuffType: 'shock',
+      debuffCount: 5,
+      refundUlt: 25,
+      transcendName: '신왕 각성: 천공의 절대뇌제',
+      transcendSummary: '빛속 피해 +45% · 시작 게이지 +30% · 턴 시간 +1.5초 · 3콤보 시 전기 +2칸',
+      mod: { elemBonus: { bolt: 0.45 }, initUlt: 30, extraTime: 1.5, extraDebuff: 2 }
+    },
+    athena: {
+      ultTitle: '성전여신 · 이지스 불멸성광',
+      ultMult: 4.10,
+      hotPct: 0.16,
+      healPct: 0.15,
+      debuffType: 'frozen',
+      debuffCount: 5,
+      blastMode: 'row',
+      transcendName: '여신 각성: 난공불락의 이지스',
+      transcendSummary: '팀 최대 HP +32% · 받는 피해 -15% · 3콤보 시 도트힐(6%/2턴) & 빙결 +2칸',
+      mod: { hpMult: 0.32, dmgReduce: 0.15, hotOnComboPct: 0.06, extraDebuff: 2 }
+    },
+    hades: {
+      ultTitle: '명계지배 · 타르타로스 이클립스',
+      ultMult: 4.45,
+      atkDownPct: 0.38,
+      debuffType: 'blind',
+      debuffCount: 5,
+      blastMode: 'random5',
+      transcendName: '명왕 각성: 심연의 절대군주',
+      transcendSummary: '암속 피해 +42% · 팀 공격력 +15% · 3콤보 시 블라인드 +2칸 & 전기 정화',
+      mod: { elemBonus: { dark: 0.42 }, atkMult: 0.15, extraDebuff: 2, purifyOnCombo: 'shock' }
+    },
+    poseidon: {
+      ultTitle: '대해격류 · 어비스 마엘스트롬',
+      ultMult: 4.35,
+      hotPct: 0.14,
+      debuffType: 'frozen',
+      debuffCount: 5,
+      blastMode: 'cross',
+      transcendName: '해신 각성: 심해의 지배자',
+      transcendSummary: '수속 피해 +45% · 받는 피해 -18% · 3콤보 시 빙결 +2칸 & 화상 즉시 해제',
+      mod: { elemBonus: { ice: 0.45 }, dmgReduce: 0.18, extraDebuff: 2, purifyOnCombo: 'burn' }
+    }
+  };
+
   const HERO_ULT_SPEC = {
     lucifer:    { baseMult: 2.75, stepMult: 0.22, baseLifesteal: 0.08, stepLifesteal: 0.02, baseCapPct: 0.06, stepCapPct: 0.012, baseAtkDown: 0.15, stepAtkDown: 0.02, purifyKind: 'shock', debuffType: 'blind', baseDebuff: 3, stepDebuff: 0.5 },
     michael:    { baseMult: 2.85, stepMult: 0.22, purifyKind: 'poison', debuffType: 'burn', baseDebuff: 2, stepDebuff: 0.6 },
@@ -14621,6 +15147,25 @@
   function getScaledUltSpec(h) {
     const raw = HERO_ULT_SPEC[h.id] || { baseMult: (h.rarity === 'SSR' || h.rarity === 'USR' ? 2.55 : 2.10), stepMult: 0.20, baseDebuff: 2, stepDebuff: 0.5 };
     const st = save.owned[h.id];
+    const isTr = !!(h.transcended || (st && st.transcended));
+    const trKit = isTr ? TRANSCEND_OVERHAUL_KIT[h.id] : null;
+    if (trKit) {
+      return {
+        ...raw,
+        stars: 6,
+        mult: trKit.ultMult,
+        debuffType: trKit.debuffType !== undefined ? trKit.debuffType : raw.debuffType,
+        debuffCount: trKit.debuffCount !== undefined ? trKit.debuffCount : 4,
+        blastMode: trKit.blastMode || raw.blastMode,
+        dotType: trKit.dotType || raw.dotType,
+        healPct: trKit.healPct || 0,
+        hotPct: trKit.hotPct || 0,
+        lifestealRatio: trKit.lifestealRatio || 0,
+        lifestealCapPct: trKit.lifestealCapPct || 0,
+        atkDownPct: trKit.atkDownPct || 0,
+        refundUlt: trKit.refundUlt || 0
+      };
+    }
     const stars = st ? (typeof st.awakenLv === 'number' ? st.awakenLv : (st.transcended ? 6 : 0)) : 0;
     const mult = +(raw.baseMult + stars * (raw.stepMult || 0.20)).toFixed(2);
     const debuffCount = raw.debuffCount === 0 ? 0 : Math.min(7, Math.floor((raw.baseDebuff || 2) + stars * (raw.stepDebuff || 0.5)));
@@ -15061,9 +15606,11 @@
       blastCount = await triggerUltBoardBlast(spec.blastMode);
     }
 
+    const advUltBoss = (activeBattleContext.mode === 'advent') ? ADVENT_RAIDS.find(a => a.id === activeBattleContext.adventId) : null;
+    const advUltReduce = advUltBoss ? (advUltBoss.dmgReduce || 0) : 0;
     const trBonus = h.transcended ? 1.12 : 1.0;
     const blastBonusDmg = blastCount > 0 ? Math.round(ally.atk * 0.08 * blastCount) : 0;
-    const ultBonus = Math.round(ally.atk * spec.mult * trBonus) + blastBonusDmg;
+    const ultBonus = Math.max(50, Math.round((Math.round(ally.atk * spec.mult * trBonus) + blastBonusDmg) * (1 - advUltReduce)));
 
     await animateStrike(true, ultBonus, `${h.ult} -${ultBonus.toLocaleString()}`, true, h.elem);
 
@@ -15235,7 +15782,7 @@
 
     const isGuest2P_tx = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
     const targetOnRight = isGuest2P_tx ? !isAllyAttacking : isAllyAttacking;
-    const targetX = targetOnRight ? '75%' : '25%';
+    const targetX = targetOnRight ? '76%' : '24%';
 
     if (isUltMotion) {
       const lbTop = document.createElement('div');
@@ -15579,7 +16126,7 @@
     const unitEl = document.getElementById(isAllyUnit ? 'allySdUnit' : 'enemySdUnit');
     const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
     const onLeft = isGuest2P ? !isAllyUnit : isAllyUnit;
-    const xPct = onLeft ? '25%' : '75%';
+    const xPct = onLeft ? '24%' : '76%';
 
     if (unitEl) {
       const animCls = kind === 'hot' ? 'hot-tick-heal' : (kind === 'poison' ? 'dot-tick-poison' : 'dot-tick-burn');
