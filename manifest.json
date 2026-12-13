@@ -1,19 +1,16 @@
 {
   "name": "MYTHIC STRIKE PUZZLE",
-  "short_name": "MYTHIC PUZZLE",
-  "description": "차원 신화 & 몬스터 1:1 턴제 퍼즐 RPG",
+  "short_name": "MythicStrike",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#090b10",
   "theme_color": "#090b10",
   "icons": [
     {
-      "src": "images/uriel_sprite.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "images/icons/ico_crown.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
     }
   ]
 }

@@ -5909,11 +5909,242 @@
     margin-top: 7px;
   }
 
+
+  /* =========================================================================
+     VER 4.90: DIRECT ONE-TAP SQUAD & SUB-SLOT FORMATION UX IN ROSTER
+     ========================================================================= */
+  .sq-slot-pill {
+    position: relative;
+    transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .sq-slot-pill.is-picking {
+    border: 2.5px solid #fde047 !important;
+    background: linear-gradient(145deg, rgba(250, 204, 21, 0.28), rgba(30, 27, 75, 0.95)) !important;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.75) !important;
+    transform: scale(1.03);
+  }
+  .sq-slot-edit-tag {
+    position: absolute;
+    top: -7px;
+    right: 4px;
+    font-size: 0.52rem;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: #0284c7;
+    color: #fff;
+    border: 1px solid #bae6fd;
+  }
+  .sq-slot-pill.is-picking .sq-slot-edit-tag {
+    background: #eab308;
+    color: #1c1917;
+    border-color: #fff;
+  }
+  .roster-pick-banner {
+    margin-top: 7px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(180, 83, 9, 0.88), rgba(30, 58, 138, 0.9));
+    border: 1.5px solid #fde047;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.70rem;
+    font-weight: 900;
+    color: #fef08a;
+  }
+  .ms-icon-tile.pick-candidate {
+    box-shadow: 0 0 0 2.5px #fde047, 0 0 14px rgba(250, 204, 21, 0.65) !important;
+    animation: tilePickPulse 1.1s ease-in-out infinite alternate;
+  }
+  @keyframes tilePickPulse {
+    0%   { transform: scale(0.98); }
+    100% { transform: scale(1.02); }
+  }
+  .tile-quick-slot-btn {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    z-index: 6;
+    background: rgba(9, 13, 24, 0.88);
+    border: 1px solid #38bdf8;
+    color: #7dd3fc;
+    font-size: 0.52rem;
+    font-weight: 900;
+    padding: 1px 4px;
+    border-radius: 5px;
+    line-height: 1.15;
+  }
+
+
+  /* =========================================================================
+     VER 5.00: BATTLE POLISH, 6+ COMBO PACING, ENEMY TURN DMG, ZERO-LAG SPECTATOR & MOBILE EDGE FIT
+     ========================================================================= */
+  /* Item 6: Eliminate white top status line & Android bottom nav overlap on all phones */
+  html, body {
+    background: #090b10 !important;
+    background-color: #090b10 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: -webkit-fill-available !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .top-status-curtain {
+    position: fixed !important;
+    top: -120px !important;
+    left: -40px !important;
+    right: -40px !important;
+    height: calc(120px + env(safe-area-inset-top, 0px)) !important;
+    background: #090b10 !important;
+    z-index: 999999 !important;
+    pointer-events: none !important;
+  }
+  .bottom-nav-curtain {
+    position: fixed !important;
+    bottom: -120px !important;
+    left: -40px !important;
+    right: -40px !important;
+    height: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #090b10 !important;
+    z-index: 999999 !important;
+    pointer-events: none !important;
+  }
+  #app {
+    position: fixed !important;
+    inset: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    height: 100dvh !important;
+    min-height: -webkit-fill-available !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  /* Item 1 & Item 7: Sleek compact HP HUD + Larger in-game battle sprites + Clean single-line name truncation */
+  .arena-top {
+    height: 33.5dvh !important;
+    min-height: 196px !important;
+    max-height: 258px !important;
+    padding: 4px 8px 4px 8px !important;
+  }
+  .battle-huds {
+    gap: 5px !important;
+    align-items: center !important;
+  }
+  .b-hud-card {
+    padding: 3px 7px !important;
+    border-radius: 9px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .b-hud-row {
+    gap: 4px !important;
+    margin-bottom: 2px !important;
+    font-size: 0.65rem !important;
+    align-items: center !important;
+  }
+  #bAllyName, #bEnemyName {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+  #bAllyHpTxt, #bEnemyHpTxt {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 0.62rem !important;
+  }
+  .hp-track {
+    height: 6px !important;
+  }
+  #bAllyStatusRow, #bEnemyStatusRow {
+    height: 13px !important;
+    min-height: 13px !important;
+    max-height: 13px !important;
+    margin-top: 2px !important;
+  }
+  .sd-fighters-row {
+    padding: 0 4px 2px 4px !important;
+    margin-top: -14px !important;
+  }
+  #allySdSprite img, #enemySdSprite img {
+    max-height: 184px !important;
+    transform-origin: bottom center !important;
+  }
+  #allyTurnBadge, #enemyTurnBadge {
+    margin-top: -8px !important;
+    font-size: 0.62rem !important;
+    padding: 1px 7px !important;
+    border-radius: 99px !important;
+    background: rgba(9, 13, 24, 0.72) !important;
+  }
+
+  /* Item 5: Prevent 1px horizontal overflow on Fever & Strike Shot gauge cards across all screen widths */
+  .turn-control-bar {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 5px 10px !important;
+    overflow: hidden !important;
+  }
+  .action-cards-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 1px !important;
+  }
+  .tactical-gauge-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+  }
+  .tactical-gauge-card.ult-card.is-ready {
+    overflow: hidden !important;
+    transform: none !important;
+    animation: ultReadySafeGlow 0.65s ease-in-out infinite alternate !important;
+  }
+  @keyframes ultReadySafeGlow {
+    0%   { filter: brightness(1.06); box-shadow: inset 0 0 12px #fde047, 0 0 12px #f97316 !important; }
+    100% { filter: brightness(1.32); box-shadow: inset 0 0 18px #ffffff, 0 0 18px #fde047 !important; }
+  }
+  .tactical-gauge-card.fever-card.is-active {
+    transform: none !important;
+  }
+
+  /* Item 4: Zero-lag GPU-friendly Spectator Board styling */
+  .puzzle-grid.spectator-enemy-board .tile {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+    will-change: auto !important;
+  }
+  .puzzle-grid.spectator-enemy-board .tile::after {
+    display: none !important;
+  }
+  .puzzle-grid.spectator-enemy-board .tile.pop {
+    animation: specPopFast 0.24s ease-out forwards !important;
+  }
+  @keyframes specPopFast {
+    0%   { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.35); opacity: 0.15; }
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
 <div class="top-status-curtain" aria-hidden="true"></div>
+<div class="bottom-nav-curtain" aria-hidden="true"></div>
 <div id="portraitGuard">
   <svg style="width:52px;height:52px;margin-bottom:10px;" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><circle cx="12" cy="18" r="1" fill="#fde047"/></svg>
   <div>이 게임은 세로 모드 전용입니다.<br/>스마트폰을 세로로 회전해 주세요!</div>
@@ -5989,8 +6220,7 @@
     <div class="ms-curr-row">
       <div class="ms-orb-pill"><img src="images/icons/ico_gold.webp" class="rpg-ico" alt="" /> <span id="txtGold">1,600</span></div>
       <div class="ms-orb-pill"><img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> <span id="txtGems">800</span></div>
-      <div class="ms-orb-pill" id="btnOpenOptionModal" onclick="openOptionModal()" style="cursor:pointer; border-color:#38bdf8; padding:3px 7px;" title="게임 옵션 설정 (효과음/배경음/진동)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> <span style="font-size:0.64rem; color:#bae6fd;">옵션</span></div>
-      <div class="ms-orb-pill" onclick="toggleImmersiveFullscreen()" style="cursor:pointer; border-color:#fde047; padding:3px 6px;" title="전체화면 전환 (하단바 숨김)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
+      <div class="ms-orb-pill" id="btnOpenOptionModal" onclick="openOptionModal()" style="cursor:pointer; border-color:#38bdf8; padding:4px 7px; display:inline-flex; align-items:center; justify-content:center;" title="게임 옵션 설정"><svg class="svg-ico" style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
     </div>
   </div>
 
@@ -6041,12 +6271,7 @@
       </div>
     </div>
 
-    <div class="ms-deck-dock" onclick="openSubScreen('rosterScreen')" title="출전 및 서포트 덱 편성">
-      <div style="font-size:0.56rem; color:#fde047; font-weight:900; text-align:center;">파티편성</div>
-      <div class="ms-thumb-mini" id="sideSlot0"></div>
-      <div class="ms-thumb-mini" id="sideSlot1"></div>
-      <div class="ms-thumb-mini" id="sideSlot2"></div>
-    </div>
+
 
     <div class="lobby-stage">
       <div id="lobbySpeechBubble" class="lobby-speech-bubble hidden"></div>
@@ -6871,11 +7096,11 @@
     if (typeof SFX !== 'undefined' && SFX.isMuted && SFX.isMuted()) return;
 
     const nowMs = Date.now();
-    const dedupKey = `${combo}`;
-    if (lastComboSpokenKey === dedupKey && (nowMs - lastComboSpokenAt) < 180) {
+    const minGapMs = combo >= 6 ? 340 : 210;
+    if ((nowMs - lastComboSpokenAt) < minGapMs && combo < 10) {
       return;
     }
-    lastComboSpokenKey = dedupKey;
+    lastComboSpokenKey = `${combo}`;
     lastComboSpokenAt = nowMs;
 
     playTaikoFestivalPercussion(combo);
@@ -9731,9 +9956,10 @@
     }
 
     for (let i = 0; i < 3; i++) {
+      const el = document.getElementById('sideSlot' + i);
+      if (!el) continue;
       const sub = getHeroStats(save.squad[i]);
       const em = ELEM_META[sub.elem] || ELEM_META.fire;
-      const el = document.getElementById('sideSlot' + i);
       el.className = `ms-thumb-mini ${em.frame}`;
       el.innerHTML = `${renderMSBoxPortraitSVG(sub)}<div class="ms-thumb-role ${i > 0 ? 'sub' : ''}">${roleLabels[i]}</div>`;
     }
@@ -9816,7 +10042,7 @@
       renderCampaignScreen();
     }
     if (id === 'adventScreen') renderAdventList();
-    if (id === 'rosterScreen') renderRosterGrid();
+    if (id === 'rosterScreen') { rosterTargetSlot = null; renderRosterGrid(); }
     if (id === 'alchemyScreen') renderAlchemyScreen();
     if (id === 'collectionScreen') renderCollectionScreen();
     if (id === 'shopScreen') renderGachaThemeUI();
@@ -10050,30 +10276,93 @@
     });
   });
 
+  let rosterTargetSlot = null; // null = normal detail view, 0 = main, 1 = sub1, 2 = sub2
+
+  window.selectRosterTargetSlot = function(slotIdx) {
+    SFX.click();
+    rosterTargetSlot = (rosterTargetSlot === slotIdx) ? null : slotIdx;
+    renderRosterGrid();
+  };
+
+  window.onRosterTileClick = function(heroId) {
+    if (rosterTargetSlot !== null) {
+      if (!save.owned[heroId]) {
+        toast('미보유 캐릭터는 편성할 수 없습니다!');
+        return;
+      }
+      const target = rosterTargetSlot;
+      const existingIdx = save.squad.indexOf(heroId);
+      if (existingIdx !== -1) {
+        const temp = save.squad[target];
+        save.squad[target] = heroId;
+        save.squad[existingIdx] = temp;
+      } else {
+        save.squad[target] = heroId;
+      }
+      const slotNames = ['메인 출격', '서브 1 서포트', '서브 2 서포트'];
+      const hObj = getHeroStats(heroId);
+      rosterTargetSlot = null;
+      SFX.upgrade();
+      persist();
+      renderRosterGrid();
+      renderHomeLobby();
+      toast(`[${slotNames[target]}]에 [${hObj.name.split(' ').pop()}] 편성 완료!`);
+      return;
+    }
+    openHeroDetail(heroId);
+  };
+
+  window.quickCycleAssignSub = function(ev, heroId) {
+    if (ev) ev.stopPropagation();
+    if (!save.owned[heroId]) return;
+    const curIdx = save.squad.indexOf(heroId);
+    // Cycle: not in squad -> Sub1 (1) -> Sub2 (2) -> Main (0)
+    const nextSlot = (curIdx === -1) ? 1 : (curIdx === 1 ? 2 : (curIdx === 2 ? 0 : 1));
+    const existingIdx = save.squad.indexOf(heroId);
+    if (existingIdx !== -1) {
+      const temp = save.squad[nextSlot];
+      save.squad[nextSlot] = heroId;
+      save.squad[existingIdx] = temp;
+    } else {
+      save.squad[nextSlot] = heroId;
+    }
+    const slotNames = ['메인 출격', '서브 1', '서브 2'];
+    const hObj = getHeroStats(heroId);
+    SFX.swap();
+    persist();
+    renderRosterGrid();
+    renderHomeLobby();
+    toast(`[${hObj.name.split(' ').pop()}] → [${slotNames[nextSlot]}] 슬롯 배치!`);
+  };
+
   function renderRosterGrid() {
     const build = getSquadBuild();
     const sqBox = document.getElementById('squadOverviewBox');
+    const slotNames = ['메인 출격', '서브 1', '서브 2'];
     sqBox.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; font-weight:900;">
-        <span style="color:#fde047;">${ICO.sword} 현재 출전 &amp; 서포트 편성 (스탯 35% 합산)</span>
+        <span style="color:#fde047;">${ICO.sword} 파티 편성 (슬롯 터치 후 아래 영웅 선택)</span>
         <span style="color:#4ade80;">HP ${build.totalHp.toLocaleString()} · ATK ${build.totalAtk.toLocaleString()}</span>
       </div>
       <div class="squad-slots-row">
-        <div class="sq-slot-pill main" onclick="openHeroDetail('${build.main.id}')">
+        <div class="sq-slot-pill main ${rosterTargetSlot === 0 ? 'is-picking' : ''}" onclick="selectRosterTargetSlot(0)">
+          <span class="sq-slot-edit-tag">${rosterTargetSlot === 0 ? '선택중' : '변경'}</span>
           <div style="width:32px; height:32px; border-radius:7px; overflow:hidden; flex-shrink:0;">${renderMSBoxPortraitSVG(build.main)}</div>
           <div style="overflow:hidden;">
             <div style="font-size:0.60rem; color:#fde047; font-weight:900;">${ICO.crown} 메인 출격</div>
             <div style="font-size:0.68rem; color:#fff; font-weight:900; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${build.main.name.split(' ').pop()}</div>
           </div>
         </div>
-        <div class="sq-slot-pill sub" onclick="openHeroDetail('${build.sub1.id}')">
+        <div class="sq-slot-pill sub ${rosterTargetSlot === 1 ? 'is-picking' : ''}" onclick="selectRosterTargetSlot(1)">
+          <span class="sq-slot-edit-tag">${rosterTargetSlot === 1 ? '선택중' : '변경'}</span>
           <div style="width:32px; height:32px; border-radius:7px; overflow:hidden; flex-shrink:0;">${renderMSBoxPortraitSVG(build.sub1)}</div>
           <div style="overflow:hidden;">
             <div style="font-size:0.60rem; color:#38bdf8; font-weight:900;">${ICO.link} 서브 1</div>
             <div style="font-size:0.68rem; color:#fff; font-weight:900; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${build.sub1.name.split(' ').pop()}</div>
           </div>
         </div>
-        <div class="sq-slot-pill sub" onclick="openHeroDetail('${build.sub2.id}')">
+        <div class="sq-slot-pill sub ${rosterTargetSlot === 2 ? 'is-picking' : ''}" onclick="selectRosterTargetSlot(2)">
+          <span class="sq-slot-edit-tag">${rosterTargetSlot === 2 ? '선택중' : '변경'}</span>
           <div style="width:32px; height:32px; border-radius:7px; overflow:hidden; flex-shrink:0;">${renderMSBoxPortraitSVG(build.sub2)}</div>
           <div style="overflow:hidden;">
             <div style="font-size:0.60rem; color:#38bdf8; font-weight:900;">${ICO.link} 서브 2</div>
@@ -10081,7 +10370,16 @@
           </div>
         </div>
       </div>
-
+      ${rosterTargetSlot !== null ? `
+        <div class="roster-pick-banner">
+          <span>✨ [${slotNames[rosterTargetSlot]}] 자리에 넣을 보유 캐릭터를 아래에서 터치하세요!</span>
+          <button type="button" class="c-btn" style="flex:none; padding:3px 9px; font-size:0.64rem;" onclick="selectRosterTargetSlot(${rosterTargetSlot})">취소</button>
+        </div>
+      ` : `
+        <div style="margin-top:6px; font-size:0.64rem; color:#93c5fd; text-align:left;">
+          💡 위 <b>메인/서브1/서브2</b> 슬롯을 누른 뒤 캐릭터를 터치하거나, 카드 좌하단 <b>[편성]</b> 버튼으로 즉시 배치!
+        </div>
+      `}
     `;
 
     const grid = document.getElementById('rosterGrid');
@@ -10091,17 +10389,18 @@
       const h = getHeroStats(base.id);
       const em = ELEM_META[base.elem] || ELEM_META.fire;
       const sqIdx = save.squad.indexOf(base.id);
+      const isPickCand = (rosterTargetSlot !== null && !!owned && sqIdx !== rosterTargetSlot);
 
       let ribbonHTML = '';
       if (sqIdx === 0) ribbonHTML = `<div class="ms-tile-ribbon rib-main">메인중</div>`;
       else if (sqIdx > 0) ribbonHTML = `<div class="ms-tile-ribbon rib-sub">서브${sqIdx}</div>`;
       else if (owned && owned.isNew) ribbonHTML = `<div class="ms-tile-ribbon rib-new">NEW</div>`;
 
-      return `<div class="ms-icon-tile ${em.frame}" style="opacity:${owned ? 1 : 0.72}" onclick="openHeroDetail('${base.id}')">
+      return `<div class="ms-icon-tile ${em.frame} ${isPickCand ? 'pick-candidate' : ''}" style="opacity:${owned ? 1 : (rosterTargetSlot !== null ? 0.35 : 0.72)}" onclick="onRosterTileClick('${base.id}')">
         <div class="ms-tile-elem" style="background:${em.bg};">${em.icon}</div>
         ${ribbonHTML}
         ${renderMSBoxPortraitSVG(h, !owned)}
-        ${owned ? `<div class="ms-tile-luck" style="width:auto; padding:0 3px; border-radius:4px;">${h.stars}/${h.maxStars}성</div>` : ''}
+        ${owned ? `<button type="button" class="tile-quick-slot-btn" onclick="quickCycleAssignSub(event, '${base.id}')">${sqIdx === -1 ? '+서브' : (sqIdx === 1 ? '서브2' : (sqIdx === 2 ? '메인' : '서브1'))}</button>` : ''}
         <div class="ms-tile-lv">
           ${owned ? ('LV' + h.lv) : '미해금'}
         </div>
@@ -12243,6 +12542,7 @@
   let resolving = false;
 
   let turnScoreDmg = 0;
+  let enemyTurnScoreDmg = 0;
   let swipeChainCount = 0;
   let maxTurnChain = 0;
   let turnFreezeSend = 0;
@@ -12724,52 +13024,64 @@
     }).catch(() => {});
   }
 
+  let lastSpectatorRenderMs = 0;
   function renderEnemySpectatorBoard(boardStr, popKeys = [], combo = 1, estDmg = 0, enemyDebuffList = []) {
     if (!inBattle || isMyTurn) return;
+    enemyTurnScoreDmg = Math.max(0, Math.round(estDmg || 0));
+    const chargeEl = document.getElementById('txtTurnCharge');
+    if (chargeEl) {
+      chargeEl.style.color = '#fb923c';
+      chargeEl.textContent = `상대 누적 공격: ${enemyTurnScoreDmg.toLocaleString()}`;
+    }
+
+    const nowMs = performance.now();
+    if (popKeys.length > 0 && (nowMs - lastSpectatorRenderMs) < 140) {
+      return;
+    }
+    lastSpectatorRenderMs = nowMs;
+
     const gridEl = document.getElementById('puzzleGrid');
     const containerEl = document.getElementById('boardContainer');
     if (!gridEl || !containerEl) return;
 
-    gridEl.classList.add('spectator-enemy-board');
-    const popSet = new Set(popKeys);
+    if (!gridEl.classList.contains('spectator-enemy-board')) {
+      gridEl.classList.add('spectator-enemy-board');
+    }
+    const popSet = popKeys.length ? new Set(popKeys) : null;
     const existingTiles = gridEl.children;
 
     if (existingTiles.length === ROWS * COLS) {
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const flatIdx = r * COLS + c;
-          const tileEl = existingTiles[flatIdx];
-          const ch = (boardStr && boardStr[flatIdx]) || 'F';
-          const t = CHAR_TO_TYPE[ch] || 'fire';
-          const isPop = popSet.has(`${r},${c}`);
-          const dbKind = enemyDebuffList[flatIdx] || '';
-          const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
-          const nextCls = `tile ${isPop ? 'pop' : ''} ${dbCls}`;
-          if (tileEl.className !== nextCls) tileEl.className = nextCls;
-          tileEl.style.pointerEvents = 'none';
-          const img = tileEl.querySelector('img');
-          const targetSrc = `images/icons/orb_${t}.webp`;
-          if (img) {
-            if (img.getAttribute('src') !== targetSrc) img.src = targetSrc;
-          } else {
-            tileEl.innerHTML = renderCuteBlockSVG(t);
+      for (let flatIdx = 0; flatIdx < ROWS * COLS; flatIdx++) {
+        const tileEl = existingTiles[flatIdx];
+        const ch = (boardStr && boardStr[flatIdx]) || 'F';
+        const t = CHAR_TO_TYPE[ch] || 'fire';
+        const r = (flatIdx / COLS) | 0;
+        const c = flatIdx % COLS;
+        const isPop = popSet ? popSet.has(`${r},${c}`) : false;
+        const dbKind = enemyDebuffList[flatIdx] || '';
+        const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
+        const nextCls = isPop ? `tile pop ${dbCls}` : (dbCls ? `tile ${dbCls}` : 'tile');
+        if (tileEl.className !== nextCls) tileEl.className = nextCls;
+        const img = tileEl.firstElementChild;
+        if (img && img.tagName === 'IMG') {
+          if (img.dataset.orbType !== t) {
+            img.dataset.orbType = t;
+            img.src = `images/icons/orb_${t}.webp`;
           }
+        } else {
+          tileEl.innerHTML = renderCuteBlockSVG(t);
         }
       }
     } else {
-      let html = '';
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const flatIdx = r * COLS + c;
-          const ch = (boardStr && boardStr[flatIdx]) || 'F';
-          const t = CHAR_TO_TYPE[ch] || 'fire';
-          const isPop = popSet.has(`${r},${c}`);
-          const dbKind = enemyDebuffList[flatIdx] || '';
-          const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
-          html += `<div class="tile ${isPop ? 'pop' : ''} ${dbCls}" style="pointer-events:none;">${renderCuteBlockSVG(t)}</div>`;
-        }
+      let buf = '';
+      for (let flatIdx = 0; flatIdx < ROWS * COLS; flatIdx++) {
+        const ch = (boardStr && boardStr[flatIdx]) || 'F';
+        const t = CHAR_TO_TYPE[ch] || 'fire';
+        const dbKind = enemyDebuffList[flatIdx] || '';
+        const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
+        buf += `<div class="tile ${dbCls}" style="pointer-events:none;">${renderCuteBlockSVG(t)}</div>`;
       }
-      gridEl.innerHTML = html;
+      gridEl.innerHTML = buf;
     }
 
     let badge = containerEl.querySelector('.spectator-live-hud');
@@ -12778,7 +13090,8 @@
       badge.className = 'spectator-live-hud';
       containerEl.appendChild(badge);
     }
-    badge.innerHTML = `<span class="spectator-live-dot"></span> LIVE 관전 · ${enemy.name} ${combo >= 2 ? `(${combo} COMBO!)` : ''} · 누적 ${estDmg.toLocaleString()}`;
+    const shortEnemyName = (enemy.name || '').replace(/^ST\.\d+\s*/, '');
+    badge.innerHTML = `<span class="spectator-live-dot"></span> LIVE 관전 · ${shortEnemyName} ${combo >= 2 ? `(${combo} COMBO!)` : ''} · 피해 ${enemyTurnScoreDmg.toLocaleString()}`;
   }
 
   function clearEnemySpectatorState() {
@@ -13285,7 +13598,7 @@
       if (isMulti) {
         broadcastMyBoardSnapshot(Array.from(res.matched), swipeChainCount, turnScoreDmg);
       }
-      await sleep(350);
+      await sleep(swipeChainCount >= 6 ? 480 : 350);
 
       let thawedCount = 0;
       let poppedPoisonCount = 0;
@@ -13425,7 +13738,8 @@
     } else {
       const st = ALL_STAGES[ctx.stageNo - 1] || ALL_STAGES[0];
       const eh = HEROES.find(x => x.id === st.bossId) || HEROES[0];
-      enemy = { hero: eh, name: `ST.${st.stageNo} ${eh.name.split(' ').pop()}`, hp: st.hp, maxHp: st.hp, atk: st.atk, ult: 0, dots: [], hots: [], lifestealTurns: 0, lifestealRatio: 0, boardDebuffs: {} };
+      const cleanShortName = eh.name.split(' ').pop();
+      enemy = { hero: eh, name: `ST.${st.stageNo} ${cleanShortName}`, hp: st.hp, maxHp: st.hp, atk: st.atk, ult: 0, dots: [], hots: [], lifestealTurns: 0, lifestealRatio: 0, boardDebuffs: {} };
     }
 
     openSubScreen('battleScreen');
@@ -13718,6 +14032,8 @@
 
     let simCombo = 0;
     let simDmg = 0;
+    enemyTurnScoreDmg = 0;
+    updateTurnHUD();
     let aiPoisonTriggered = false;
     let aiShockDrainedSec = 0;
     updateFeverHUD();
@@ -14676,7 +14992,7 @@
     document.getElementById('bAllyHpTxt').textContent = `${ally.hp}/${ally.maxHp}`;
     document.getElementById('bAllyHpBar').style.width = `${(ally.hp / ally.maxHp) * 100}%`;
 
-    document.getElementById('bEnemyName').textContent = enemy.name;
+    document.getElementById('bEnemyName').textContent = (enemy.name || '').replace(/:/g, ' ');
     document.getElementById('bEnemyHpTxt').textContent = `${enemy.hp}/${enemy.maxHp}`;
     document.getElementById('bEnemyHpBar').style.width = `${(enemy.hp / enemy.maxHp) * 100}%`;
 
@@ -15042,7 +15358,16 @@
     const btn = document.getElementById('btnCastUlt');
     const fillEl = document.getElementById('barUltFill');
     const veilEl = document.getElementById('veilUltMask');
-    document.getElementById('txtTurnCharge').textContent = `누적 공격: ${turnScoreDmg.toLocaleString()}`;
+    const chargeEl = document.getElementById('txtTurnCharge');
+    if (chargeEl) {
+      if (isMyTurn) {
+        chargeEl.style.color = '#fde047';
+        chargeEl.textContent = `내 누적 공격: ${turnScoreDmg.toLocaleString()}`;
+      } else {
+        chargeEl.style.color = '#fb923c';
+        chargeEl.textContent = `상대 누적 공격: ${(enemyTurnScoreDmg || 0).toLocaleString()}`;
+      }
+    }
     if (!ally.hero.hasUlt) {
       btn.classList.remove('is-ready', 'is-charged-100');
       btn.classList.add('no-skill');
