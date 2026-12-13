@@ -5392,6 +5392,145 @@
     overflow: hidden !important;
   }
 
+
+  /* =========================================================================
+     VER 4.50: LARGER BATTLE CHARACTERS + HIGH-CONTRAST FEVER & STRIKE SHOT GAUGES
+     ========================================================================= */
+  .arena-top {
+    height: 31.5dvh !important;
+    min-height: 184px !important;
+    max-height: 242px !important;
+  }
+  .sd-fighters-row {
+    padding: 0 6px 4px 6px !important;
+    margin-top: -10px !important;
+  }
+  #allySdSprite img, #enemySdSprite img {
+    max-height: 158px !important;
+    transform-origin: bottom center;
+  }
+
+  /* High-Contrast Dark Track for Fever & Strike Shot Gauges so Fill Bar Pops Immediately */
+  .tactical-gauge-card {
+    position: relative !important;
+    overflow: hidden !important;
+    background: linear-gradient(180deg, #111629 0%, #090c18 100%) !important;
+    border: 2px solid #475569 !important;
+    border-radius: 99px !important;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.92), 0 3px 10px rgba(0, 0, 0, 0.72) !important;
+  }
+  .tactical-gauge-card.fever-card {
+    height: 32px !important;
+    border-color: rgba(56, 189, 248, 0.55) !important;
+  }
+  .tactical-gauge-card.ult-card {
+    height: 42px !important;
+    border-color: rgba(245, 158, 11, 0.55) !important;
+  }
+
+  /* Crisp, Bright Liquid-Energy Fill Bars with Leading Edge Glow */
+  .tg-fill-bg {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    opacity: 1 !important;
+    border-radius: 99px !important;
+    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    overflow: hidden !important;
+  }
+  .tg-fill-bg::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 10px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.92));
+    box-shadow: 0 0 12px #ffffff;
+  }
+  .tg-fill-bg.fever-bg {
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 45%, #ec4899 82%, #fde047 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 0 14px rgba(56, 189, 248, 0.75) !important;
+  }
+  .tg-fill-bg.ult-bg {
+    background: linear-gradient(90deg, #b91c1c 0%, #ea580c 48%, #f59e0b 82%, #fef08a 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 0 14px rgba(245, 158, 11, 0.75) !important;
+  }
+
+  /* High-Legibility Text Over Dark Track + Bright Fill */
+  .tactical-gauge-card.fever-card .tg-badge {
+    color: #e0f2fe !important;
+    text-shadow: 0 1.5px 3px #000, 0 0 6px rgba(0, 0, 0, 0.9) !important;
+  }
+  .tactical-gauge-card.fever-card .tg-pct {
+    color: #fde047 !important;
+    font-size: 0.80rem !important;
+    text-shadow: 0 1.5px 3px #000, 0 0 6px rgba(0, 0, 0, 0.9) !important;
+  }
+  .tactical-gauge-card.fever-card .tg-main-lbl {
+    color: #f8fafc !important;
+    text-shadow: 0 1.5px 3px #000, 0 0 6px rgba(0, 0, 0, 0.9) !important;
+  }
+  .tactical-gauge-card.ult-card .tg-top-row {
+    background: rgba(8, 11, 22, 0.78) !important;
+    border: 1px solid rgba(254, 240, 138, 0.35) !important;
+  }
+  .tactical-gauge-card.ult-card .tg-pct {
+    color: #fde047 !important;
+    font-size: 0.84rem !important;
+  }
+  .tactical-gauge-card.ult-card .tg-main-lbl {
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px #000, 0 0 8px rgba(0, 0, 0, 0.95) !important;
+  }
+
+  /* 100% READY / ACTIVE SPECTACULAR SHIMMER & PULSE */
+  @keyframes gaugeShimmerSweep {
+    0%   { transform: translateX(-120%) skewX(-22deg); }
+    100% { transform: translateX(340%) skewX(-22deg); }
+  }
+  .tactical-gauge-card.is-ready::before,
+  .tactical-gauge-card.is-active::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 34%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+    z-index: 3;
+    pointer-events: none;
+    animation: gaugeShimmerSweep 1.25s ease-in-out infinite;
+  }
+
+  .tactical-gauge-card.fever-card.is-active {
+    background: linear-gradient(90deg, #0284c7, #db2777, #f59e0b, #0284c7) !important;
+    background-size: 200% 100% !important;
+    border: 2.5px solid #ffffff !important;
+    box-shadow: 0 0 18px #38bdf8, 0 0 32px #f472b6, inset 0 0 12px #fef08a !important;
+    animation: feverGaugeMaxGlow 0.65s ease-in-out infinite alternate !important;
+  }
+  @keyframes feverGaugeMaxGlow {
+    0%   { transform: scale(1); filter: brightness(1.05); }
+    100% { transform: scale(1.018); filter: brightness(1.25); }
+  }
+
+  .tactical-gauge-card.ult-card.is-ready {
+    background: linear-gradient(90deg, #dc2626 0%, #f59e0b 50%, #ec4899 100%) !important;
+    border: 2.5px solid #fef08a !important;
+    box-shadow: 0 0 20px #facc15, 0 0 38px #f97316, inset 0 0 14px #ffffff !important;
+    animation: ultReadyMaxPulse 0.62s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate !important;
+  }
+  .tactical-gauge-card.ult-card.is-ready .tg-top-row {
+    background: rgba(69, 10, 10, 0.85) !important;
+    border-color: #fde047 !important;
+  }
+  .tactical-gauge-card.ult-card.is-ready .tg-pct {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px #fde047, 0 1px 2px #000 !important;
+  }
+  @keyframes ultReadyMaxPulse {
+    0%   { transform: scale(1); box-shadow: 0 0 16px #facc15, 0 0 28px #ef4444; }
+    100% { transform: scale(1.024); box-shadow: 0 0 26px #ffffff, 0 0 44px #facc15, 0 0 60px #ec4899; }
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -12283,8 +12422,8 @@
     if (hudsRow && allyHudCard && enemyHudCard) {
       hudsRow.style.flexDirection = isGuest2P ? 'row-reverse' : 'row';
     }
-    document.getElementById('allySdSprite').innerHTML = renderCharacterArtSVG(ally.hero, 166, isGuest2P);
-    document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 166, !isGuest2P);
+    document.getElementById('allySdSprite').innerHTML = renderCharacterArtSVG(ally.hero, 188, isGuest2P);
+    document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 188, !isGuest2P);
     fillEntireBoardClean();
     renderPuzzleBoard();
 
@@ -13869,12 +14008,17 @@
     btn.classList.remove('no-skill');
     const pct = Math.min(100, Math.floor(ally.ult));
     const ready = pct >= 100 && isMyTurn;
+    const wasReady = btn.classList.contains('is-ready');
     btn.classList.toggle('is-ready', ready);
+    if (ready && !wasReady) {
+      SFX.select();
+      triggerHaptic([35, 25, 55]);
+    }
     if (fillEl) fillEl.style.width = `${pct}%`;
     document.getElementById('txtUltTitle').textContent = ready
-      ? `터치하여 필살기 발동!`
+      ? `⚡ 터치하여 [${ally.hero.ult}] 발동!`
       : `${ally.hero.ult}`;
-    document.getElementById('txtUltPct').textContent = ready ? 'READY!' : `${pct}%`;
+    document.getElementById('txtUltPct').textContent = ready ? 'MAX READY!' : `${pct}%`;
   }
 
   function finishBattle(victory) {
