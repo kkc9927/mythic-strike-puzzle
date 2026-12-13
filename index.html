@@ -6139,6 +6139,128 @@
     100% { transform: scale(0.35); opacity: 0.15; }
   }
 
+
+  /* =========================================================================
+     VER 5.10: DEDICATED TRANSCENDENCE SANCTUARY SCREEN & RITUAL ANIMATIONS
+     ========================================================================= */
+  #transcendScreen {
+    background:
+      linear-gradient(180deg, rgba(10, 13, 28, 0.58) 0%, rgba(12, 16, 36, 0.42) 48%, rgba(8, 10, 22, 0.94) 100%),
+      url('images/bg/bg_transcend.webp') center 32% / cover no-repeat !important;
+  }
+  .transcend-sanctuary-stage {
+    position: relative;
+    border-radius: 18px;
+    border: 2px solid #facc15;
+    overflow: hidden;
+    padding: 14px 12px 12px 12px;
+    background:
+      radial-gradient(circle at 50% 44%, rgba(254, 240, 138, 0.22) 0%, rgba(168, 85, 247, 0.26) 48%, rgba(9, 12, 24, 0.86) 100%),
+      url('images/bg/bg_transcend.webp') center / cover no-repeat;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 0 28px rgba(250, 204, 21, 0.25);
+    margin-bottom: 10px;
+  }
+  .transcend-magic-ring {
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    width: 224px;
+    height: 224px;
+    margin-left: -112px;
+    margin-top: -112px;
+    border-radius: 50%;
+    border: 2px dashed rgba(253, 224, 71, 0.65);
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.45), inset 0 0 24px rgba(192, 132, 252, 0.35);
+    pointer-events: none;
+    animation: spinOrb 16s linear infinite;
+  }
+  .transcend-magic-ring.ritual-fast {
+    border-color: #ffffff;
+    box-shadow: 0 0 48px #fde047, 0 0 80px #f472b6, inset 0 0 36px #38bdf8;
+    animation: spinOrb 0.65s linear infinite !important;
+  }
+  .transcend-hero-pedestal {
+    position: relative;
+    z-index: 4;
+    min-height: 215px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .transcend-hero-pedestal.ritual-charging {
+    animation: transcendHeroCharge 1.35s ease-in-out forwards;
+  }
+  @keyframes transcendHeroCharge {
+    0%   { transform: scale(1) translateY(0); filter: brightness(1); }
+    35%  { transform: scale(1.06) translateY(-8px); filter: brightness(1.45) drop-shadow(0 0 18px #fde047); }
+    75%  { transform: scale(1.12) translateY(-14px); filter: brightness(2.2) drop-shadow(0 0 34px #ffffff); }
+    100% { transform: scale(1.15) translateY(-16px); filter: brightness(2.8) drop-shadow(0 0 46px #f472b6); }
+  }
+  .transcend-hero-pedestal.ritual-success {
+    animation: transcendSuccessBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes transcendSuccessBurst {
+    0%   { transform: scale(1.32); filter: brightness(3.2) drop-shadow(0 0 48px #fff); }
+    45%  { transform: scale(0.96); filter: brightness(1.4) drop-shadow(0 0 28px #fde047); }
+    100% { transform: scale(1.0);  filter: brightness(1.08) drop-shadow(0 0 20px #f472b6); }
+  }
+  .transcend-hero-pedestal.ritual-fail {
+    animation: transcendFailRecoil 0.55s ease-out forwards;
+  }
+  @keyframes transcendFailRecoil {
+    0%   { transform: translateX(0); filter: grayscale(0.6) brightness(0.7); }
+    20%  { transform: translateX(-10px); }
+    40%  { transform: translateX(10px); }
+    60%  { transform: translateX(-6px); }
+    80%  { transform: translateX(6px); }
+    100% { transform: translateX(0); filter: none; }
+  }
+  .transcend-ritual-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    animation: transcendFlashFade 0.75s ease-out forwards;
+  }
+  .transcend-ritual-flash.win {
+    background: radial-gradient(circle, #ffffff 0%, rgba(254, 240, 138, 0.92) 45%, rgba(244, 114, 182, 0.55) 80%, transparent 100%);
+  }
+  .transcend-ritual-flash.lose {
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.65) 0%, rgba(15, 23, 42, 0.45) 70%, transparent 100%);
+  }
+  @keyframes transcendFlashFade {
+    0%   { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  .transcend-result-banner {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 25;
+    padding: 8px 18px;
+    border-radius: 99px;
+    font-size: 0.92rem;
+    font-weight: 900;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: bannerPop 0.35s ease-out;
+  }
+  .transcend-result-banner.win {
+    background: linear-gradient(90deg, #ec4899, #eab308, #38bdf8);
+    border: 2px solid #fff;
+    color: #fff;
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.95);
+    text-shadow: 0 2px 4px #000;
+  }
+  .transcend-result-banner.lose {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1.5px solid #f87171;
+    color: #fca5a5;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -6355,7 +6477,7 @@
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
       <strong style="font-size:0.88rem; color:#fde047;">내 캐릭터 (<span id="txtBoxHeaderCnt">5/28</span>)</strong>
-      <span style="font-size:0.68rem; color:#bae6fd;">터치 시 상세·서포트 편성</span>
+      <button class="c-btn awaken" style="flex:none; padding:5px 11px; font-size:0.74rem;" onclick="openSubScreen('transcendScreen')">🔥 초월</button>
     </div>
     <div class="scroll-area">
       <div class="squad-overview-card" id="squadOverviewBox"></div>
@@ -6372,6 +6494,17 @@
     </div>
   </div>
 
+
+
+  <!-- ================= 4-D. DEDICATED TRANSCENDENCE SANCTUARY SCREEN ================= -->
+  <div id="transcendScreen" class="sub-screen hidden">
+    <div class="sub-header">
+      <button class="back-btn" onclick="openSubScreen('rosterScreen')">◀ 보관함</button>
+      <strong style="font-size:0.88rem; color:#f472b6;">🔥 신화 초월 제단</strong>
+      <span id="txtTranscendStoneHeader" style="font-size:0.70rem; color:#fde047; font-weight:900;">초월석 0개</span>
+    </div>
+    <div class="scroll-area" id="transcendScreenBody"></div>
+  </div>
 
   <!-- ================= 4-B. SHARD ALCHEMY & TRANSCENDENCE SCREEN ================= -->
   <div id="alchemyScreen" class="sub-screen hidden">
@@ -7630,7 +7763,7 @@
         'images/ui/combo_2.webp', 'images/ui/combo_3.webp', 'images/ui/combo_4.webp', 'images/ui/combo_5.webp', 'images/ui/combo_6.webp', 'images/ui/combo_7.webp', 'images/ui/combo_8.webp', 'images/ui/combo_9.webp', 'images/ui/combo_fantastic.webp', 'images/banners/fever_banner.webp',
         'images/ui/map_ch1.webp?v=38', 'images/ui/map_ch2.webp?v=38', 'images/ui/map_ch3.webp?v=38',
         'images/ui/map_ch4.webp?v=38', 'images/ui/map_ch5.webp?v=38',
-        'images/banners/banner_olympus.webp', 'images/banners/banner_archangel.webp?v=216', 'images/ui/ico_alchemy.webp', 'images/ui/ico_collection.webp'
+        'images/banners/banner_olympus.webp', 'images/banners/banner_archangel.webp?v=216', 'images/ui/ico_alchemy.webp', 'images/ui/ico_collection.webp', 'images/bg/bg_transcend.webp'
       ];
 
       const heroImageTasks = [];
@@ -7824,7 +7957,7 @@
       return;
     }
 
-    const subScreens = ['campaignScreen', 'adventScreen', 'rosterScreen', 'alchemyScreen', 'collectionScreen', 'shopScreen'];
+    const subScreens = ['campaignScreen', 'adventScreen', 'rosterScreen', 'transcendScreen', 'alchemyScreen', 'collectionScreen', 'shopScreen'];
     for (const sid of subScreens) {
       const sEl = document.getElementById(sid);
       if (sEl && !sEl.classList.contains('hidden')) {
@@ -8917,6 +9050,18 @@
         if (typeof save.transcendStones !== 'number') save.transcendStones = 0;
         if (!save.transcendPity || typeof save.transcendPity !== 'object') save.transcendPity = {};
         if (!save.claimedMilestones || typeof save.claimedMilestones !== 'object') save.claimedMilestones = {};
+        Object.keys(save.owned).forEach(hid => {
+          const bRef = HEROES.find(x => x.id === hid);
+          const stObj = save.owned[hid];
+          if (!bRef || !stObj) return;
+          const effR = stObj.rarity || bRef.rarity;
+          const mSt = RARITY_BASE_STARS[effR] || 1;
+          if (typeof stObj.awakenLv !== 'number' || Number.isNaN(stObj.awakenLv)) {
+            stObj.awakenLv = stObj.transcended ? mSt : 0;
+          } else {
+            stObj.awakenLv = Math.max(0, Math.min(mSt, Math.floor(stObj.awakenLv)));
+          }
+        });
         if (!Array.isArray(save.gachaHistory)) save.gachaHistory = [];
       }
     }
@@ -9289,21 +9434,21 @@
   function getCollectionResonanceStats() {
     const ownedIds = Object.keys(save.owned || {});
     const ownedCount = ownedIds.length;
-    let totalStars = 0;
+    let fullAwakenedCount = 0;
     let transcendedCount = 0;
     ownedIds.forEach(id => {
       const h = getHeroStats(id);
-      totalStars += (h.stars || 0);
+      if (h.stars >= h.maxStars) fullAwakenedCount++;
       if (h.transcended) transcendedCount++;
     });
-    // Every owned hero grants +1.2% HP/ATK; every awakened star grants +1.5% HP/ATK; every 6★ transcendence grants +3% HP/ATK & +2% combo
-    const hpBonusPct = +(ownedCount * 0.012 + totalStars * 0.015 + transcendedCount * 0.03).toFixed(4);
-    const atkBonusPct = +(ownedCount * 0.012 + totalStars * 0.015 + transcendedCount * 0.03).toFixed(4);
-    const comboBonusPct = +(Math.floor(totalStars / 5) * 0.02 + transcendedCount * 0.02).toFixed(4);
+    // Every owned hero grants +1.5% HP/ATK; every full-awakened hero grants +2.5% HP/ATK; every 6★ transcendence grants +4% HP/ATK & +2% combo
+    const hpBonusPct = +(ownedCount * 0.015 + fullAwakenedCount * 0.025 + transcendedCount * 0.04).toFixed(4);
+    const atkBonusPct = +(ownedCount * 0.015 + fullAwakenedCount * 0.025 + transcendedCount * 0.04).toFixed(4);
+    const comboBonusPct = +(Math.floor(fullAwakenedCount / 2) * 0.02 + transcendedCount * 0.02).toFixed(4);
     return {
       ownedCount,
       totalCount: HEROES.length,
-      totalStars,
+      fullAwakenedCount,
       transcendedCount,
       hpBonusPct,
       atkBonusPct,
@@ -10027,7 +10172,7 @@
 
   window.openSubScreen = function(id) {
     if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
-    ['homeScreen', 'campaignScreen', 'adventScreen', 'rosterScreen', 'alchemyScreen', 'collectionScreen', 'shopScreen', 'battleScreen'].forEach(s => {
+    ['homeScreen', 'campaignScreen', 'adventScreen', 'rosterScreen', 'transcendScreen', 'alchemyScreen', 'collectionScreen', 'shopScreen', 'battleScreen'].forEach(s => {
       const el = document.getElementById(s);
       if (el) el.classList.toggle('hidden', s !== id);
     });
@@ -10043,6 +10188,7 @@
     }
     if (id === 'adventScreen') renderAdventList();
     if (id === 'rosterScreen') { rosterTargetSlot = null; renderRosterGrid(); }
+    if (id === 'transcendScreen') renderTranscendScreen();
     if (id === 'alchemyScreen') renderAlchemyScreen();
     if (id === 'collectionScreen') renderCollectionScreen();
     if (id === 'shopScreen') renderGachaThemeUI();
@@ -10551,11 +10697,11 @@
         ${owned && isTranscendableHero && isMaxStar && !h.transcended ? `
           <div style="background:linear-gradient(90deg,rgba(131,24,67,0.88),rgba(49,46,129,0.92)); border:1.5px solid #f472b6; border-radius:10px; padding:7px 9px; margin-top:3px; text-align:left;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <span style="font-size:0.68rem; font-weight:900; color:#fbcfe8;">🔥 6성 초월 도전 (성공률 ${(save.transcendPity[id] || 0) >= 19 ? '100% 천장!' : '11%'} · 천장 ${save.transcendPity[id] || 0}/20)</span>
+              <span style="font-size:0.68rem; font-weight:900; color:#fbcfe8;">🔥 6성 초월 가능 (천장 ${save.transcendPity[id] || 0}/20)</span>
               <span style="font-size:0.64rem; color:#fde047; font-weight:900;">보유 초월석: ${save.transcendStones || 0}개</span>
             </div>
-            <button class="c-btn awaken" style="width:100%; font-size:0.72rem; padding:7px;" onclick="doTranscend('${id}')" ${(save.transcendStones || 0) < 1 ? 'disabled' : ''}>
-              초월석 1개 소모 → 6성(USR) 초월 도전!
+            <button class="c-btn awaken" style="width:100%; font-size:0.72rem; padding:7px;" onclick="selectedTranscendHeroId='${id}'; closeModals(); openSubScreen('transcendScreen');">
+              🔥 신화 초월 제단으로 이동 ▶
             </button>
           </div>
         ` : ''}
@@ -10735,14 +10881,17 @@
   };
 
   let selectedTranscendHeroId = null;
+  let transcendRitualBusy = false;
 
   window.selectTranscendHero = function(id) {
+    if (transcendRitualBusy) return;
     selectedTranscendHeroId = id;
     SFX.click();
-    renderAlchemyScreen();
+    renderTranscendScreen();
   };
 
-  window.doTranscend = function(id, fromAlchemyPage = false) {
+  window.performTranscendRitual = async function(id) {
+    if (transcendRitualBusy) return;
     const st = save.owned[id];
     if (!st) return;
     const h = getHeroStats(id);
@@ -10755,33 +10904,186 @@
       toast(`초월석이 부족합니다! 연성소에서 조각을 연성해 획득하세요 (필요: ${stoneCost}개)`);
       return;
     }
+
+    transcendRitualBusy = true;
+    const btn = document.getElementById('btnStartTranscendRitual');
+    if (btn) btn.disabled = true;
+
+    const ringEl = document.getElementById('transcendMagicRing');
+    const pedEl = document.getElementById('transcendHeroPedestal');
+    const stageEl = document.getElementById('transcendSanctuaryStage');
+    const statusTxt = document.getElementById('txtTranscendRitualStatus');
+
+    if (ringEl) ringEl.classList.add('ritual-fast');
+    if (pedEl) pedEl.classList.add('ritual-charging');
+    if (statusTxt) {
+      statusTxt.style.color = '#fde047';
+      statusTxt.textContent = '✨ 천상의 별빛 마력이 제단에 응축되는 중...';
+    }
+    SFX.gachaCharge();
+    triggerHaptic([35, 30, 55]);
+
+    await sleep(1350);
+
     if (!save.transcendPity) save.transcendPity = {};
     const curPity = save.transcendPity[id] || 0;
     const isPityGuaranteed = (curPity + 1) >= TRANSCEND_PITY_MAX;
     const success = isPityGuaranteed || (Math.random() < TRANSCEND_SUCCESS_RATE);
 
     save.transcendStones -= stoneCost;
+    if (ringEl) ringEl.classList.remove('ritual-fast');
+    if (pedEl) pedEl.classList.remove('ritual-charging');
+
     if (success) {
       save.transcendPity[id] = 0;
       st.rarity = nextRar;
       st.transcended = true;
       st.awakenLv = RARITY_BASE_STARS[nextRar] || 6;
       persist();
+      SFX.transcend();
+      triggerHaptic([70, 40, 120]);
+
+      if (stageEl) {
+        const flash = document.createElement('div');
+        flash.className = 'transcend-ritual-flash win';
+        stageEl.appendChild(flash);
+        const ban = document.createElement('div');
+        ban.className = 'transcend-result-banner win';
+        ban.textContent = isPityGuaranteed ? '★ 천장 확정! 6성(USR) 초월 성공! ★' : '🎉 11% 돌파! 6성(USR) 초월 대성공! 🎉';
+        stageEl.appendChild(ban);
+        setTimeout(() => { flash.remove(); ban.remove(); }, 1350);
+      }
+      if (pedEl) pedEl.classList.add('ritual-success');
+      await sleep(950);
+      transcendRitualBusy = false;
       renderRosterGrid();
       renderHomeLobby();
-      if (fromAlchemyPage) renderAlchemyScreen();
-      else openHeroDetail(id);
-      SFX.transcend();
-      triggerHaptic([60, 40, 100]);
-      toast(`🎉 [${h.name}] 6성 초월 대성공!! (11% 돌파) 스탯 대폭 상승 & 초월 패시브 개방!`);
+      renderTranscendScreen();
+      toast(`🎉 [${h.name}] 6성 신화 초월 달성! 스탯 대폭 상승 & 초월 패시브 개방!`);
     } else {
       save.transcendPity[id] = curPity + 1;
       persist();
-      if (fromAlchemyPage) renderAlchemyScreen();
-      else openHeroDetail(id);
       SFX.invalid();
+      triggerHaptic([50, 40, 50]);
+
+      if (stageEl) {
+        const flash = document.createElement('div');
+        flash.className = 'transcend-ritual-flash lose';
+        stageEl.appendChild(flash);
+        const ban = document.createElement('div');
+        ban.className = 'transcend-result-banner lose';
+        ban.textContent = `초월 실패 · 초월 기운 누적 (${save.transcendPity[id]} / ${TRANSCEND_PITY_MAX}회)`;
+        stageEl.appendChild(ban);
+        setTimeout(() => { flash.remove(); ban.remove(); }, 1150);
+      }
+      if (pedEl) pedEl.classList.add('ritual-fail');
+      await sleep(750);
+      transcendRitualBusy = false;
+      renderTranscendScreen();
       toast(`초월 실패... (${save.transcendPity[id]}/${TRANSCEND_PITY_MAX}회 천장 누적 · 20회 시 100% 확정)`);
     }
+  };
+
+  window.renderTranscendScreen = function() {
+    const body = document.getElementById('transcendScreenBody');
+    const hdrStone = document.getElementById('txtTranscendStoneHeader');
+    const stones = save.transcendStones || 0;
+    if (hdrStone) hdrStone.textContent = `초월석 ${stones}개`;
+    if (!body) return;
+
+    const ssrList = HEROES.filter(b => b.rarity === 'SSR').map(b => ({
+      owned: !!save.owned[b.id],
+      hero: getHeroStats(b.id)
+    }));
+
+    const ownedSsr = ssrList.filter(x => x.owned).map(x => x.hero);
+    if (!selectedTranscendHeroId || !save.owned[selectedTranscendHeroId] || getHeroStats(selectedTranscendHeroId).baseRarity !== 'SSR') {
+      if (ownedSsr.length > 0) {
+        const cand = ownedSsr.find(x => !x.transcended && x.stars >= x.maxStars) || ownedSsr[0];
+        selectedTranscendHeroId = cand.id;
+      } else {
+        selectedTranscendHeroId = ssrList[0].hero.id;
+      }
+    }
+
+    const selHero = getHeroStats(selectedTranscendHeroId);
+    const selOwned = !!save.owned[selHero.id];
+    const pityCnt = (save.transcendPity && save.transcendPity[selHero.id]) || 0;
+    const isGuaranteed = (pityCnt + 1) >= TRANSCEND_PITY_MAX;
+    const canTry = selOwned && !selHero.transcended && (selHero.stars >= selHero.maxStars) && stones >= 1;
+
+    const nextHp = Math.round(selHero.hp * 1.28 * (1.22 / 1.0));
+    const nextAtk = Math.round(selHero.atk * 1.28 * (1.22 / 1.0));
+
+    const rosterSelectorHtml = ssrList.map(item => {
+      const h = item.hero;
+      const active = h.id === selHero.id;
+      const badgeTxt = !item.owned ? '미보유' : (h.transcended ? '6성완료' : (h.stars >= h.maxStars ? '초월가능' : `${h.stars}/5성`));
+      const badgeBg = !item.owned ? 'rgba(15,23,42,0.85)' : (h.transcended ? '#be185d' : (h.stars >= h.maxStars ? '#16a34a' : 'rgba(0,0,0,0.78)'));
+      return `
+        <div onclick="selectTranscendHero('${h.id}')" style="aspect-ratio:1/1; border-radius:12px; overflow:hidden; cursor:pointer; position:relative; opacity:${item.owned ? 1 : 0.45}; border:${active ? '2.5px solid #fde047' : '1.5px solid #475569'}; box-shadow:${active ? '0 0 14px #facc15' : 'none'};">
+          ${renderMSBoxPortraitSVG(h, !item.owned)}
+          <div style="position:absolute; bottom:0; left:0; right:0; background:${badgeBg}; color:#fff; font-size:0.54rem; font-weight:900; text-align:center; padding:1px 0;">${badgeTxt}</div>
+        </div>
+      `;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="transcend-sanctuary-stage" id="transcendSanctuaryStage">
+        <div class="transcend-magic-ring" id="transcendMagicRing"></div>
+        <div style="position:relative; z-index:5; display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <span style="background:rgba(9,13,24,0.82); border:1px solid #f472b6; color:#fbcfe8; font-size:0.64rem; font-weight:900; padding:2px 9px; border-radius:99px;">
+            5성(SSR) 풀각성 → 6성(USR) 초월
+          </span>
+          <span style="background:rgba(9,13,24,0.82); border:1px solid #fde047; color:#fde047; font-size:0.64rem; font-weight:900; padding:2px 9px; border-radius:99px;">
+            성공률: ${selHero.transcended ? '달성완료' : (isGuaranteed ? '100% 천장 확정!' : '11%')}
+          </span>
+        </div>
+
+        <div class="transcend-hero-pedestal" id="transcendHeroPedestal">
+          ${renderCharacterArtSVG(selHero, 195, false, !selOwned)}
+        </div>
+
+        <div style="position:relative; z-index:5; background:rgba(9,13,24,0.86); border:1.5px solid rgba(250,204,21,0.55); border-radius:12px; padding:8px 10px;">
+          <div style="font-size:0.92rem; font-weight:900; color:#fde047;">${selHero.name} <span style="font-size:0.74rem; color:#fff;">(${selOwned ? selHero.starsVisual : selHero.starsDisp})</span></div>
+          <div id="txtTranscendRitualStatus" style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:2px;">
+            ${selHero.transcended ? '★ 이미 6성 신화 초월을 완료한 영웅입니다!' : selHero.transcendDesc}
+          </div>
+          ${!selHero.transcended ? `
+            <div style="display:flex; justify-content:center; gap:12px; font-size:0.66rem; color:#86efac; font-weight:900; margin-top:4px;">
+              <span>HP ${selHero.hp.toLocaleString()} → ${nextHp.toLocaleString()}</span>
+              <span>ATK ${selHero.atk.toLocaleString()} → ${nextAtk.toLocaleString()}</span>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+
+      <div style="background:#0f172a; border:1.5px solid #f472b6; border-radius:14px; padding:10px 12px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:900; margin-bottom:5px;">
+          <span style="color:#fbcfe8;">🔥 초월 천장 게이지 (20회 시 100% 확정)</span>
+          <span style="color:#fde047;">${pityCnt} / ${TRANSCEND_PITY_MAX}회</span>
+        </div>
+        <div class="shard-bar" style="height:9px; margin-bottom:9px;">
+          <div class="shard-fill" style="width:${Math.min(100, (pityCnt / TRANSCEND_PITY_MAX) * 100)}%; background:linear-gradient(90deg,#ec4899,#fde047);"></div>
+        </div>
+
+        ${!selOwned
+          ? `<button class="c-btn" disabled style="width:100%; padding:11px;">🔒 미보유 영웅 (소환 또는 강림에서 획득)</button>`
+          : (selHero.transcended
+              ? `<button class="c-btn" disabled style="width:100%; padding:11px;">★ 6성(USR) 초월 완료</button>`
+              : (selHero.stars < selHero.maxStars
+                  ? `<button class="c-btn" disabled style="width:100%; padding:11px;">먼저 5성 별 각성 완료 필요 (현재 ${selHero.stars}/5성)</button>`
+                  : `<button id="btnStartTranscendRitual" class="s-btn x5" style="width:100%; padding:12px; font-size:0.88rem;" onclick="performTranscendRitual('${selHero.id}')" ${!canTry ? 'disabled' : ''}>
+                      ${ICO.stone} 초월석 1개 소모 → 신화 초월 의식 거행! (${isGuaranteed ? '100% 확정' : '11%'})
+                    </button>`))}
+        ${stones < 1 ? `<div style="margin-top:6px; font-size:0.66rem; color:#93c5fd;">💡 초월석이 부족하다면 <b style="color:#fde047; cursor:pointer; text-decoration:underline;" onclick="openSubScreen('alchemyScreen')">조각 연성소</b>에서 잉여 조각으로 연성하세요!</div>` : ''}
+      </div>
+
+      <div style="text-align:left; font-size:0.74rem; font-weight:900; color:#fde047; margin-bottom:6px;">초월 대상 5성(SSR) 영웅 선택</div>
+      <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:5px;">
+        ${rosterSelectorHtml}
+      </div>
+    `;
   };
 
   window.renderAlchemyScreen = function() {
@@ -10823,67 +11125,23 @@
       `;
     }).join('');
 
-    // 5-star SSR heroes eligible for 6-star Transcendence
-    const ssrOwned = HEROES.filter(b => b.rarity === 'SSR' && save.owned[b.id]).map(b => getHeroStats(b.id));
-    if (!selectedTranscendHeroId && ssrOwned.length > 0) {
-      const cand = ssrOwned.find(x => !x.transcended && x.stars >= x.maxStars) || ssrOwned[0];
-      selectedTranscendHeroId = cand.id;
-    }
-
-    let transcendSectionHtml = '';
-    if (ssrOwned.length === 0) {
-      transcendSectionHtml = `<div style="font-size:0.74rem; color:#94a3b8; padding:12px;">보유 중인 5성(SSR) 영웅이 없습니다. 영웅 소환이나 강림 던전에서 5성 영웅을 획득해 보세요!</div>`;
-    } else {
-      const selHero = ssrOwned.find(x => x.id === selectedTranscendHeroId) || ssrOwned[0];
-      const pityCnt = (save.transcendPity && save.transcendPity[selHero.id]) || 0;
-      const isGuaranteed = (pityCnt + 1) >= TRANSCEND_PITY_MAX;
-      const readyToTry = (selHero.stars >= selHero.maxStars) && !selHero.transcended && stones >= 1;
-
-      const selectorRow = ssrOwned.map(h => {
-        const active = h.id === selHero.id;
-        return `
-          <div onclick="selectTranscendHero('${h.id}')" style="width:46px; height:46px; border-radius:11px; overflow:hidden; cursor:pointer; position:relative; border:${active ? '2.5px solid #fde047' : '1.5px solid #475569'}; box-shadow:${active ? '0 0 12px #facc15' : 'none'};">
-            ${renderMSBoxPortraitSVG(h)}
-            ${h.transcended ? `<div style="position:absolute; bottom:0; left:0; right:0; background:#be185d; color:#fff; font-size:0.50rem; font-weight:900; text-align:center;">6성완료</div>` : `<div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.75); color:#fde047; font-size:0.50rem; font-weight:900; text-align:center;">${h.stars}/5성</div>`}
-          </div>
-        `;
-      }).join('');
-
-      transcendSectionHtml = `
-        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:10px;">${selectorRow}</div>
-        <div style="background:rgba(9,13,24,0.85); border:1px solid rgba(250,204,21,0.45); border-radius:12px; padding:10px; text-align:center;">
-          <div style="font-size:0.86rem; font-weight:900; color:#fde047;">${selHero.name} (${selHero.starsVisual})</div>
-          <div style="font-size:0.68rem; color:#fbcfe8; margin:3px 0 6px 0;">${selHero.transcendDesc}</div>
-          <div style="display:flex; justify-content:center; gap:10px; font-size:0.72rem; font-weight:900; margin-bottom:8px;">
-            <span style="color:#38bdf8;">초월 확률: <b style="color:#fde047;">${selHero.transcended ? '달성 완료' : (isGuaranteed ? '100% 확정(천장)' : '11%')}</b></span>
-            <span style="color:#f472b6;">천장 게이지: <b>${pityCnt} / ${TRANSCEND_PITY_MAX}회</b></span>
-          </div>
-          <div class="shard-bar" style="margin-bottom:8px;"><div class="shard-fill" style="width:${Math.min(100, (pityCnt / TRANSCEND_PITY_MAX) * 100)}%; background:linear-gradient(90deg,#ec4899,#fde047);"></div></div>
-          ${selHero.transcended
-            ? `<button class="c-btn" disabled style="width:100%; padding:10px;">★ 6성(USR) 초월 완료 영웅</button>`
-            : (selHero.stars < selHero.maxStars
-                ? `<button class="c-btn" disabled style="width:100%; padding:10px;">먼저 5성 별 각성 완료 필요 (현재 ${selHero.stars}/5성)</button>`
-                : `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.86rem;" onclick="doTranscend('${selHero.id}', true)" ${!readyToTry ? 'disabled' : ''}>
-                    ${ICO.stone} 초월석 1개 소모 → 6성 초월 도전! (${isGuaranteed ? '100% 확정' : '11%'})
-                  </button>`)}
-        </div>
-      `;
-    }
-
     body.innerHTML = `
       <div class="alchemy-hero-banner">
         <img src="images/ui/ico_alchemy.webp" style="width:68px; height:68px; border-radius:14px; border:2px solid #fde047; flex-shrink:0;" alt="" />
-        <div style="text-align:left;">
-          <div style="font-size:0.92rem; font-weight:900; color:#fde047;">잉여 조각 연성 &amp; 초월 제단</div>
+        <div style="text-align:left; flex:1;">
+          <div style="font-size:0.92rem; font-weight:900; color:#fde047;">신화 잉여 조각 연성소</div>
           <div style="font-size:0.68rem; color:#cbd5e1; line-height:1.4; margin-top:2px;">
-            풀각성(★MAX)을 마친 캐릭터의 남는 조각을 상위 등급 조각이나 <b style="color:#f472b6;">초월석</b>으로 변환하세요!
+            풀각성(★MAX)을 마친 캐릭터의 남는 조각을 상위 등급 조각이나 <b style="color:#f472b6;">초월석</b>으로 연성하세요!
           </div>
         </div>
       </div>
       ${recipeHtml}
-      <div class="transcend-altar-card">
-        <div style="font-size:0.88rem; font-weight:900; color:#f472b6; margin-bottom:6px;">🔥 5성 → 6성(USR) 신화 초월 제단 (11% 확률 · 20회 천장)</div>
-        ${transcendSectionHtml}
+      <div style="margin-top:10px; background:rgba(15,23,42,0.88); border:1.5px solid #f472b6; border-radius:14px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="text-align:left;">
+          <div style="font-size:0.78rem; font-weight:900; color:#fbcfe8;">🔥 연성한 초월석으로 6성 초월 도전</div>
+          <div style="font-size:0.64rem; color:#94a3b8;">보유 초월석: <b style="color:#fde047;">${stones}개</b> · 캐릭터 보관함 [🔥 초월]에서도 입장 가능</div>
+        </div>
+        <button class="c-btn awaken" style="flex:none; padding:8px 12px; font-size:0.74rem;" onclick="openSubScreen('transcendScreen')">초월 제단 ▶</button>
       </div>
     `;
   };
@@ -10950,12 +11208,13 @@
         const owned = !!save.owned[b.id];
         const h = getHeroStats(b.id);
         const em = ELEM_META[b.elem] || ELEM_META.fire;
+        const statusLbl = !owned ? '미보유' : (h.transcended ? '6성초월' : (h.stars >= h.maxStars ? '풀각성' : '보유중'));
         return `
           <div class="ms-icon-tile ${em.frame}" style="opacity:${owned ? 1 : 0.45};" onclick="openHeroDetail('${b.id}')">
             <div class="ms-tile-elem" style="background:${em.bg};">${em.icon}</div>
             ${h.transcended ? `<div class="ms-tile-ribbon rib-main">6성초월</div>` : (owned && h.stars >= h.maxStars ? `<div class="ms-tile-ribbon rib-sub">MAX</div>` : '')}
             ${renderMSBoxPortraitSVG(h, !owned)}
-            <div class="ms-tile-lv">${owned ? `${h.stars}/${h.maxStars}성` : '미보유'}</div>
+            <div class="ms-tile-lv">${statusLbl}</div>
           </div>
         `;
       }).join('');
@@ -10975,7 +11234,7 @@
         <img src="images/ui/ico_collection.webp" style="width:68px; height:68px; border-radius:14px; border:2px solid #38bdf8; flex-shrink:0;" alt="" />
         <div style="text-align:left; flex:1;">
           <div style="font-size:0.92rem; font-weight:900; color:#7dd3fc;">도감 공명 영구 스탯 보너스</div>
-          <div style="font-size:0.68rem; color:#e2e8f0; margin-top:2px;">수집: <b>${stats.ownedCount}/${stats.totalCount}종</b> · 누적 각성: <b>${stats.totalStars}성</b> · 초월: <b>${stats.transcendedCount}종</b></div>
+          <div style="font-size:0.68rem; color:#e2e8f0; margin-top:2px;">수집: <b>${stats.ownedCount}/${stats.totalCount}종</b> · 풀각성: <b>${stats.fullAwakenedCount}종</b> · 6성초월: <b>${stats.transcendedCount}종</b></div>
           <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:5px;">
             <span style="background:rgba(22,163,74,0.28); border:1px solid #4ade80; color:#86efac; font-size:0.64rem; font-weight:900; padding:2px 7px; border-radius:6px;">팀 HP +${hpPctStr}%</span>
             <span style="background:rgba(234,88,12,0.28); border:1px solid #fb923c; color:#fed7aa; font-size:0.64rem; font-weight:900; padding:2px 7px; border-radius:6px;">팀 ATK +${atkPctStr}%</span>
