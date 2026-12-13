@@ -6623,14 +6623,16 @@
     const bgmUrls = {
       title: './Audio/bgm_title.mp3?v=41',
       lobby: './Audio/bgm_lobby.mp3?v=41',
-      battle: './Audio/bgm_battle.mp3?v=41'
+      battle: './Audio/bgm_battle.mp3?v=41',
+      gacha: './Audio/bgm_gacha.wav?v=42'
     };
     const bgmTracks = {
       title: new Audio(),
       lobby: new Audio(),
-      battle: new Audio()
+      battle: new Audio(),
+      gacha: new Audio()
     };
-    const bgmLoadState = { title: 'loading', lobby: 'loading', battle: 'loading' };
+    const bgmLoadState = { title: 'loading', lobby: 'loading', battle: 'loading', gacha: 'loading' };
 
     function applyBgmVolume() {
       const targetVol = bgmDucked ? 0.16 : 0.65;
@@ -6660,8 +6662,10 @@
       hit:       'Audio/sfx_hit.wav',
       crit:      'Audio/sfx_crit.wav',
       ult:       'Audio/sfx_ult.wav',
-      gacha:     'Audio/sfx_gacha.wav',
-      upgrade:   'Audio/sfx_upgrade.wav',
+      gacha:         'Audio/sfx_gacha.wav',
+      gacha_sr:      'Audio/sfx_gacha_sr.wav',
+      gacha_ssr_up:  'Audio/sfx_gacha_ssr_fakeout.wav',
+      upgrade:       'Audio/sfx_upgrade.wav',
       victory:   'Audio/sfx_victory.wav',
       defeat:    'Audio/sfx_defeat.wav'
     };
@@ -7013,14 +7017,29 @@
         }
       },
       gachaCharge() {
-        playTone(220, 'sine', 0.75, 0.10, 0, 660);
-        playTone(330, 'triangle', 0.75, 0.07, 0.05, 880);
+        playTone(196, 'sine', 0.90, 0.12, 0, 587.33);
+        playTone(293.66, 'triangle', 0.90, 0.08, 0.06, 880);
+      },
+      gachaSrOrb() {
+        if (!playClip('gacha_sr', 0.92, 1.0)) {
+          [523.25, 659.25, 783.99, 987.77, 1174.66].forEach((f, i) => {
+            playTone(f, 'triangle', 0.42, 0.12, i * 0.05);
+          });
+        }
+      },
+      gachaSsrFakeout() {
+        if (!playClip('gacha_ssr_up', 0.98, 1.0)) {
+          playTone(440, 'sawtooth', 0.32, 0.12, 0, 1760);
+          [587.33, 739.99, 880, 1174.66, 1479.98, 1760, 2349.32].forEach((f, i) => {
+            playTone(f, 'triangle', 0.55, 0.14, 0.32 + i * 0.06);
+          });
+        }
       },
       cardFlip(rarity) {
         if (rarity === 'SSR') {
-          playClip('gacha', 0.95, 1.05);
+          if (!playClip('gacha_ssr_up', 0.96, 1.04)) playClip('gacha', 0.95, 1.05);
         } else if (rarity === 'SR') {
-          playClip('gacha', 0.82, 0.96);
+          if (!playClip('gacha_sr', 0.88, 1.02)) playClip('gacha', 0.82, 0.96);
         } else {
           playClip('swap', 0.72, 1.25);
         }
@@ -9241,6 +9260,9 @@
     const subMsg = document.getElementById('gachaSubMsg');
     const ring = document.getElementById('gachaLightningRing');
 
+    // Switch from lobby BGM to high-tension mystic altar gacha BGM!
+    try { SFX.setBgm('gacha'); } catch (_) {}
+
     animOv.classList.remove('stage-zoom');
     core.className = 'altar-energy-core core-normal';
     hdr.textContent = 'SUMMONING...';
@@ -9250,29 +9272,40 @@
     animOv.classList.remove('hidden');
     SFX.gachaCharge();
 
-    await waitGachaStep(900);
+    await waitGachaStep(950);
 
     if (!gachaSkipRequested) {
       if (bestTier === 'SSR') {
+        // Stage 1: First looks like SR Golden Awakening!
         triggerGachaFlash(animOv);
+        triggerGachaShockwave(animOv);
         animOv.classList.add('stage-zoom');
         core.className = 'altar-energy-core core-sr';
-        hdr.textContent = '승격 징조 감지!!';
+        hdr.textContent = 'SR 등급 각성...?!';
         ring.classList.remove('hidden');
-        subMsg.textContent = '제단의 룬 문자가 황금빛으로 폭주합니다...!';
-        await waitGachaStep(950);
+        rarBan.textContent = 'SR 등급 수정구 공명!!';
+        rarBan.style.background = 'linear-gradient(90deg, #d97706, #facc15)';
+        rarBan.style.color = '#1c1917';
+        rarBan.classList.remove('hidden');
+        subMsg.textContent = '제단의 수정구가 황금빛으로 폭발합니다...!';
+        SFX.gachaSrOrb();
+        triggerHaptic([35, 30, 50]);
+        await waitGachaStep(1050);
 
         if (!gachaSkipRequested) {
+          // Stage 2: Fake-Out Crack -> Rainbow SSR Promotion Explosion!
           triggerGachaFlash(animOv);
           triggerGachaShockwave(animOv);
           core.className = 'altar-energy-core core-ssr';
-          hdr.textContent = 'SSR 등급 강림 확정!!';
-          rarBan.textContent = 'SSR 등급 확정 연출!!';
+          hdr.textContent = '승격 돌파!! SSR 강림!!';
+          rarBan.textContent = '★ SSR 신화 등급 승격 확정 ★';
           rarBan.style.background = 'linear-gradient(90deg, #ec4899, #eab308, #38bdf8)';
           rarBan.style.color = '#fff';
           rarBan.classList.remove('hidden');
-          subMsg.textContent = '차원의 제단에서 SSR 등급이 강림합니다!!';
-          await waitGachaStep(1250);
+          subMsg.textContent = '황금 봉인을 깨고 무지갯빛 SSR 영웅이 강림합니다!!';
+          SFX.gachaSsrFakeout();
+          triggerHaptic([60, 25, 90, 25, 140]);
+          await waitGachaStep(1350);
         }
       } else if (bestTier === 'SR') {
         triggerGachaFlash(animOv);
@@ -9281,15 +9314,17 @@
         core.className = 'altar-energy-core core-sr';
         hdr.textContent = 'SR 등급 확정!!';
         ring.classList.remove('hidden');
-        rarBan.textContent = 'SR 등급 확정 연출!!';
+        rarBan.textContent = '★ SR 등급 확정 연출 ★';
         rarBan.style.background = 'linear-gradient(90deg, #d97706, #facc15)';
         rarBan.style.color = '#1c1917';
         rarBan.classList.remove('hidden');
-        subMsg.textContent = '차원의 제단에서 SR 등급이 강림합니다!!';
-        await waitGachaStep(1150);
+        subMsg.textContent = '차원의 제단에서 황금빛 SR 영웅이 강림합니다!!';
+        SFX.gachaSrOrb();
+        triggerHaptic([40, 30, 65]);
+        await waitGachaStep(1200);
       } else {
-        subMsg.textContent = '제단의 수정구가 빛을 발합니다...';
-        await waitGachaStep(750);
+        subMsg.textContent = '제단의 수정구가 은은한 빛을 발합니다...';
+        await waitGachaStep(800);
       }
     }
 
@@ -9595,6 +9630,7 @@
   window.closeGachaStageModal = function() {
     if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
     document.getElementById('gachaStageModal').classList.add('hidden');
+    try { SFX.setBgm('lobby'); } catch (_) {}
   };
 
   function triggerGachaFlash(parent) {
