@@ -5294,6 +5294,104 @@
     100% { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.25); opacity: 0; }
   }
 
+
+  /* =========================================================================
+     VER 4.40: STABLE BATTLE ARENA LAYOUT (ZERO BOARD JITTER + HIGHER HUD/SPRITES)
+     ========================================================================= */
+  #battleScreen {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  #battleScreen.hidden {
+    display: none !important;
+  }
+  .arena-top {
+    height: 29dvh !important;
+    min-height: 172px !important;
+    max-height: 224px !important;
+    flex: 0 0 auto !important;
+    padding: 3px 10px 6px 10px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+  }
+  .battle-huds {
+    position: relative !important;
+    z-index: 8 !important;
+    margin-top: 0 !important;
+    align-items: flex-start !important;
+    flex: 0 0 auto !important;
+  }
+  .b-hud-card {
+    padding: 4px 8px !important;
+  }
+  #bAllyStatusRow, #bEnemyStatusRow {
+    height: 15px !important;
+    min-height: 15px !important;
+    max-height: 15px !important;
+    overflow: hidden !important;
+    flex-wrap: nowrap !important;
+    margin-top: 2px !important;
+  }
+  .sd-fighters-row {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    align-items: flex-end !important;
+    padding: 0 8px 6px 8px !important;
+    margin-top: -6px !important;
+  }
+  #allySdSprite img, #enemySdSprite img {
+    max-height: 136px !important;
+  }
+  #allyTurnBadge, #enemyTurnBadge {
+    margin-top: -6px !important;
+    line-height: 1.1 !important;
+  }
+  .turn-control-bar {
+    flex: 0 0 auto !important;
+    position: relative !important;
+    z-index: 12 !important;
+    padding: 5px 10px !important;
+    gap: 4px !important;
+  }
+  .board-container {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+  .puzzle-board-ornament-wrap {
+    width: min(92vw, 390px, calc(100% - 4px)) !important;
+    height: min(92vw, 390px, calc(100% - 4px)) !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  .puzzle-grid {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    box-sizing: border-box !important;
+  }
+  .puzzle-grid.fever-board-active .tile {
+    overflow: hidden !important;
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -6035,19 +6133,42 @@
 
   // Cute Puyo-style Combo Voice Announcer (3~9 combos: Audio/combo_3.wav ~ combo_9.wav, 10+ combos: Audio/fantastic_combo.wav)
   const comboVoiceBlobCache = {};
+  const comboVoiceArrayBufCache = {};
+  const comboVoiceAudioBufCache = {};
   const comboVoiceMissing = {};
 
   function getComboVoicePath(clipIdx) {
     return clipIdx >= 10 ? 'Audio/fantastic_combo.wav' : `Audio/combo_${clipIdx}.wav`;
   }
 
+  function getSharedGameAudioCtx() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!window._taikoCtx) window._taikoCtx = new AudioCtx();
+    if (window._taikoCtx.state === 'suspended') {
+      window._taikoCtx.resume().catch(() => {});
+    }
+    return window._taikoCtx;
+  }
+
+  function decodeComboVoiceBuffer(cIdx) {
+    if (comboVoiceAudioBufCache[cIdx] || !comboVoiceArrayBufCache[cIdx]) return;
+    const c = getSharedGameAudioCtx();
+    if (!c) return;
+    c.decodeAudioData(comboVoiceArrayBufCache[cIdx].slice(0), (decoded) => {
+      comboVoiceAudioBufCache[cIdx] = decoded;
+    }, () => {});
+  }
+
   for (let cIdx = 3; cIdx <= 10; cIdx++) {
     const cPath = getComboVoicePath(cIdx);
     fetch(cPath)
-      .then(r => r.ok ? r.blob() : null)
-      .then(blob => {
-        if (blob && blob.size > 100) {
-          comboVoiceBlobCache[cIdx] = URL.createObjectURL(blob);
+      .then(r => r.ok ? r.arrayBuffer() : null)
+      .then(arrBuf => {
+        if (arrBuf && arrBuf.byteLength > 100) {
+          comboVoiceArrayBufCache[cIdx] = arrBuf;
+          comboVoiceBlobCache[cIdx] = URL.createObjectURL(new Blob([arrBuf], { type: 'audio/wav' }));
+          decodeComboVoiceBuffer(cIdx);
         } else {
           comboVoiceMissing[cIdx] = true;
         }
@@ -6156,27 +6277,78 @@
   }
 
   let activeComboVoiceEl = null;
+  let activeComboWebAudioSrc = null;
+  let lastComboSpokenKey = '';
+  let lastComboSpokenAt = 0;
+
+  function stopCurrentComboVoice() {
+    if (activeComboWebAudioSrc) {
+      try {
+        activeComboWebAudioSrc.src.stop(0);
+      } catch (_) {}
+      activeComboWebAudioSrc = null;
+    }
+    if (activeComboVoiceEl) {
+      try {
+        activeComboVoiceEl.pause();
+        activeComboVoiceEl.currentTime = 0;
+      } catch (_) {}
+      activeComboVoiceEl = null;
+    }
+  }
 
   function speakCutePuyoCombo(combo) {
     if (combo < 3 || document.hidden) return;
     if (typeof SFX !== 'undefined' && SFX.isMuted && SFX.isMuted()) return;
 
+    const nowMs = Date.now();
+    const dedupKey = `${combo}`;
+    if (lastComboSpokenKey === dedupKey && (nowMs - lastComboSpokenAt) < 180) {
+      return;
+    }
+    lastComboSpokenKey = dedupKey;
+    lastComboSpokenAt = nowMs;
+
     playTaikoFestivalPercussion(combo);
 
-    // 1) Play custom VOICEVOX WAV (Audio/combo_3.wav ~ Audio/combo_9.wav, 10+ -> Audio/fantastic_combo.wav)
     const clipIdx = Math.min(10, combo);
+    const rate = combo <= 10 ? 1.0 : Math.min(1.08, 1.0 + (combo - 10) * 0.015);
+
+    // 1) Primary: Low-latency WebAudio AudioBuffer playback (never drops or clips on mobile)
+    const c = getSharedGameAudioCtx();
+    if (c && !comboVoiceAudioBufCache[clipIdx] && comboVoiceArrayBufCache[clipIdx]) {
+      decodeComboVoiceBuffer(clipIdx);
+    }
+    if (c && comboVoiceAudioBufCache[clipIdx]) {
+      try {
+        stopCurrentComboVoice();
+        const src = c.createBufferSource();
+        src.buffer = comboVoiceAudioBufCache[clipIdx];
+        src.playbackRate.value = rate;
+        const gain = c.createGain();
+        gain.gain.value = 1.0;
+        src.connect(gain);
+        gain.connect(c.destination);
+        src.start(0);
+        activeComboWebAudioSrc = { src, gain };
+        src.onended = () => {
+          if (activeComboWebAudioSrc && activeComboWebAudioSrc.src === src) {
+            activeComboWebAudioSrc = null;
+          }
+        };
+        return;
+      } catch (_) {}
+    }
+
+    // 2) Secondary: Preloaded Blob / WAV HTML5 Audio
     const cachedUrl = comboVoiceBlobCache[clipIdx] || (!comboVoiceMissing[clipIdx] ? getComboVoicePath(clipIdx) : null);
     if (cachedUrl) {
       try {
-        if (activeComboVoiceEl) {
-          activeComboVoiceEl.pause();
-          activeComboVoiceEl.currentTime = 0;
-        }
+        stopCurrentComboVoice();
         const a = new Audio(cachedUrl);
         activeComboVoiceEl = a;
         a.volume = 1.0;
-        // 3~10 combos play at exact 1.0x recorded speed; 11+ combos gently escalate up to 1.08x
-        a.playbackRate = combo <= 10 ? 1.0 : Math.min(1.08, 1.0 + (combo - 10) * 0.015);
+        a.playbackRate = rate;
         if ('preservesPitch' in a) a.preservesPitch = false;
         else if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = false;
         a.play().catch(() => {});
@@ -7222,6 +7394,7 @@
         ensureCtx();
         updateMuteIcon();
         if (typeof unlockWebComboSpeech === 'function') unlockWebComboSpeech();
+        if (typeof decodeComboVoiceBuffer === 'function') { for (let ci = 3; ci <= 10; ci++) decodeComboVoiceBuffer(ci); }
         if (bgmUnlockedOnce && activeBgmEl && !activeBgmEl.paused) return;
         const splashEl = document.getElementById('titleSplashScreen');
         const isSplashVisible = splashEl && !splashEl.classList.contains('hidden');
