@@ -6067,10 +6067,15 @@
     height: 6px !important;
   }
   #bAllyStatusRow, #bEnemyStatusRow {
-    height: 13px !important;
-    min-height: 13px !important;
-    max-height: 13px !important;
+    height: 16px !important;
+    min-height: 16px !important;
+    max-height: 16px !important;
     margin-top: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    overflow: hidden !important;
+    flex-wrap: nowrap !important;
   }
   .sd-fighters-row {
     padding: 0 4px 2px 4px !important;
@@ -13037,11 +13042,19 @@
     roomRef.child('liveBoard').on('value', snap => {
       const lb = snap.val();
       if (!lb || lb.senderSid === sessionPlayerId) return;
+      if (typeof lb.seq === 'number' && lb.seq <= lastEnemyBoardSyncSeq) return;
+      if (typeof lb.seq === 'number') lastEnemyBoardSyncSeq = lb.seq;
       if (inBattle && isMulti && !isMyTurn) {
         if (typeof lb.feverCharge === 'number') enemyFeverCharge = lb.feverCharge;
         if (typeof lb.isFever === 'boolean') isEnemyFeverActive = lb.isFever;
         updateFeverHUD();
-        renderEnemySpectatorBoard(lb.boardStr, lb.popKeys || [], lb.combo || 1, lb.scoreDmg || 0);
+        const dbList = [];
+        if (typeof lb.debuffStr === 'string') {
+          for (let i = 0; i < lb.debuffStr.length; i++) {
+            dbList.push(CODE_TO_DEBUFF[lb.debuffStr[i]] || '');
+          }
+        }
+        renderEnemySpectatorBoard(lb.boardStr, lb.popKeys || [], lb.combo || 1, lb.scoreDmg || 0, dbList, lb.specStr || '');
       }
     });
 
@@ -13755,28 +13768,48 @@
   const CHAR_TO_TYPE = { F: 'fire', I: 'ice', L: 'leaf', B: 'bolt', D: 'dark' };
   let enemySpecTimer = null;
 
+  const DEBUFF_TO_CODE = { frozen: 'Z', petrified: 'P', blind: 'B', burn: 'F', poison: 'X', shock: 'S' };
+  const CODE_TO_DEBUFF = { Z: 'frozen', P: 'petrified', B: 'blind', F: 'burn', X: 'poison', S: 'shock' };
+  const SPEC_TO_CODE   = { line: 'L', bomb: 'M', nova: 'N' };
+  const CODE_TO_SPEC   = { L: 'line', M: 'bomb', N: 'nova' };
+
   function serializeCurrentGrid() {
-    let out = '';
+    let boardOut = '';
+    let debuffOut = '';
+    let specOut = '';
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const cell = grid[r] && grid[r][c];
-        out += cell ? (TYPE_TO_CHAR[cell.type] || 'F') : 'F';
+        boardOut += cell ? (TYPE_TO_CHAR[cell.type] || 'F') : 'F';
+        if (!cell) {
+          debuffOut += '_';
+          specOut += '_';
+        } else {
+          const dbKey = cell.frozen ? 'frozen' : (cell.debuff || '');
+          debuffOut += DEBUFF_TO_CODE[dbKey] || '_';
+          specOut += SPEC_TO_CODE[cell.special] || '_';
+        }
       }
     }
-    return out;
+    return { boardStr: boardOut, debuffStr: debuffOut, specStr: specOut };
   }
 
-  let lastBoardBroadcastAt = 0;
-  function broadcastMyBoardSnapshot(popKeys, combo, scoreDmg) {
+  let myBoardSyncSeq = 0;
+  let lastEnemyBoardSyncSeq = -1;
+
+  function broadcastMyBoardSnapshot(popKeys, combo, scoreDmg, forceImmediate = false) {
     if (!isMulti || !mpRoomRef || !mpRoomRole) return;
     const now = Date.now();
-    if (now - lastBoardBroadcastAt < 240 && combo > 2) return;
-    lastBoardBroadcastAt = now;
+    myBoardSyncSeq++;
+    const snap = serializeCurrentGrid();
     mpRoomRef.child('liveBoard').set({
-      boardStr: serializeCurrentGrid(),
-      popKeys: popKeys.slice(0, 36),
-      combo,
-      scoreDmg,
+      seq: myBoardSyncSeq,
+      boardStr: snap.boardStr,
+      debuffStr: snap.debuffStr,
+      specStr: snap.specStr,
+      popKeys: (popKeys || []).slice(0, 36),
+      combo: combo || 0,
+      scoreDmg: scoreDmg || 0,
       feverCharge: feverChainCharge,
       isFever: isFeverActive,
       senderSid: sessionPlayerId,
@@ -13784,8 +13817,7 @@
     }).catch(() => {});
   }
 
-  let lastSpectatorRenderMs = 0;
-  function renderEnemySpectatorBoard(boardStr, popKeys = [], combo = 1, estDmg = 0, enemyDebuffList = []) {
+  function renderEnemySpectatorBoard(boardStr, popKeys = [], combo = 1, estDmg = 0, enemyDebuffList = [], specStr = '') {
     if (!inBattle || isMyTurn) return;
     enemyTurnScoreDmg = Math.max(0, Math.round(estDmg || 0));
     const chargeEl = document.getElementById('txtTurnCharge');
@@ -13794,11 +13826,41 @@
       chargeEl.textContent = `상대 누적 공격: ${enemyTurnScoreDmg.toLocaleString()}`;
     }
 
-    const nowMs = performance.now();
-    if (popKeys.length > 0 && (nowMs - lastSpectatorRenderMs) < 140) {
-      return;
+    const gridEl = document.getElementById('puzzleGrid');
+    const containerEl = document.getElementById('boardContainer');
+    if (!gridEl || !containerEl) return;
+
+    if (!gridEl.classList.contains('spectator-enemy-board')) {
+      gridEl.classList.add('spectator-enemy-board');
     }
-    lastSpectatorRenderMs = nowMs;
+    const popSet = popKeys.length ? new Set(popKeys) : null;
+    const existingTiles = gridEl.children;
+
+    if (existingTiles.length === ROWS * COLS) {
+      for (let flatIdx = 0; flatIdx < ROWS * COLS; flatIdx++) {
+        const tileEl = existingTiles[flatIdx];
+        const ch = (boardStr && boardStr[flatIdx]) || 'F';
+        const t = CHAR_TO_TYPE[ch] || 'fire';
+        const r = (flatIdx / COLS) | 0;
+        const c = flatIdx % COLS;
+        const isPop = popSet ? popSet.has(`${r},${c}`) : false;
+        const dbKind = enemyDebuffList[flatIdx] || '';
+        const spKind = (specStr && CODE_TO_SPEC[specStr[flatIdx]]) || '';
+        const spCls = spKind ? `sp-${spKind}` : '';
+        const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
+        const nextCls = ['tile', spCls, isPop ? 'pop' : '', dbCls].filter(Boolean).join(' ');
+        if (tileEl.className !== nextCls) tileEl.className = nextCls;
+        const img = tileEl.firstElementChild;
+        if (img && img.tagName === 'IMG') {
+          if (img.dataset.orbType !== t) {
+            img.dataset.orbType = t;
+            img.src = `images/icons/orb_${t}.webp`;
+          }
+        } else {
+          tileEl.innerHTML = renderCuteBlockSVG(t);
+        }
+      }
+    } else {
 
     const gridEl = document.getElementById('puzzleGrid');
     const containerEl = document.getElementById('boardContainer');
@@ -13902,6 +13964,10 @@
       }
     }
     el.innerHTML = html;
+
+    if (inBattle && ally) {
+      renderStatusPills('bAllyStatusRow', ally);
+    }
 
     el.querySelectorAll('.tile').forEach(node => {
       node.addEventListener('pointerdown', (ev) => {
@@ -14272,6 +14338,9 @@
     grid[r2][c2] = tA;
     SFX.swap();
     renderPuzzleBoard();
+    if (isMulti) {
+      broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg, true);
+    }
 
     let forcedMatch = null;
     if (tA.special === 'nova' && tB) {
@@ -14598,6 +14667,9 @@
     document.getElementById('enemyTurnBadge').textContent = '대기 중';
     renderPuzzleBoard();
     ensurePlayableBoard(false);
+    if (isMulti) {
+      broadcastMyBoardSnapshot([], 0, 0, true);
+    }
     updateFeverHUD();
     updateTurnHUD();
     processTurnTickEffects(true);
@@ -14767,6 +14839,7 @@
   function startEnemyTurn() {
     if (!inBattle) return;
     isMyTurn = false;
+    lastEnemyBoardSyncSeq = -1;
     clearInterval(turnInterval);
     clearInterval(enemySpecTimer);
 
@@ -15570,6 +15643,9 @@
     }
     renderPuzzleBoard();
     await ensurePlayableBoard(true);
+    if (isMulti) {
+      broadcastMyBoardSnapshot(Array.from(blasted), swipeChainCount, turnScoreDmg, true);
+    }
     return blasted.size;
   }
 
@@ -15898,40 +15974,62 @@
     renderStatusPills('bEnemyStatusRow', enemy);
   }
 
+  function scanAllyBoardDebuffsFromGrid() {
+    const counts = { frozen: 0, petrified: 0, blind: 0, burn: 0, poison: 0, shock: 0 };
+    if (!Array.isArray(grid) || grid.length === 0) return counts;
+    for (let r = 0; r < ROWS; r++) {
+      if (!grid[r]) continue;
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
+        if (!cell) continue;
+        if (cell.frozen) counts.frozen++;
+        if (cell.debuff && counts.hasOwnProperty(cell.debuff)) {
+          counts[cell.debuff]++;
+        }
+      }
+    }
+    return counts;
+  }
+
   function renderStatusPills(domId, unitObj) {
     const el = document.getElementById(domId);
     if (!el || !unitObj) return;
     const pills = [];
+    const pillBase = 'font-size:0.58rem; font-weight:900; padding:0px 5px; height:14px; line-height:13px; border-radius:99px; display:inline-flex; align-items:center; gap:1px; white-space:nowrap; flex-shrink:0;';
+
     (unitObj.dots || []).forEach(d => {
-      const cls = d.type === 'poison'
-        ? 'background:#14532d; border:1px solid #4ade80; color:#bbf7d0;'
-        : 'background:#7f1d1d; border:1px solid #f97316; color:#fed7aa;';
-      pills.push(`<span style="${cls} font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:6px;">${d.label} ${d.turns}턴(-${d.dmg})</span>`);
+      if (d.type === 'poison') {
+        pills.push(`<span style="background:#14532d; border:1px solid #4ade80; color:#bbf7d0; ${pillBase}" title="맹독 ${d.turns}턴 (-${d.dmg})">☠${d.turns}</span>`);
+      } else {
+        pills.push(`<span style="background:#7f1d1d; border:1px solid #f97316; color:#fed7aa; ${pillBase}" title="화상 ${d.turns}턴 (-${d.dmg})">🔥${d.turns}</span>`);
+      }
     });
     (unitObj.hots || []).forEach(h => {
-      pills.push(`<span style="background:#0c4a6e; border:1px solid #38bdf8; color:#bae6fd; font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:6px;">💧재생 ${h.turns}턴(+${h.heal})</span>`);
+      pills.push(`<span style="background:#0c4a6e; border:1px solid #38bdf8; color:#bae6fd; ${pillBase}" title="재생 ${h.turns}턴 (+${h.heal})">💧${h.turns}</span>`);
     });
     if (unitObj.lifestealTurns > 0) {
-      pills.push(`<span style="background:#4c1d95; border:1px solid #c084fc; color:#f3e8ff; font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:6px;">🦇흡혈 ${Math.round(unitObj.lifestealRatio * 100)}%</span>`);
+      pills.push(`<span style="background:#4c1d95; border:1px solid #c084fc; color:#f3e8ff; ${pillBase}" title="흡혈 ${Math.round(unitObj.lifestealRatio * 100)}%">🦇${unitObj.lifestealTurns}</span>`);
     }
     if (unitObj.atkDownTurns > 0 && unitObj.atkDownPct > 0) {
-      pills.push(`<span style="background:#312e81; border:1px solid #818cf8; color:#e0e7ff; font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:6px;">⚔공격력-${Math.round(unitObj.atkDownPct * 100)}% (${unitObj.atkDownTurns}턴)</span>`);
+      pills.push(`<span style="background:#312e81; border:1px solid #818cf8; color:#e0e7ff; ${pillBase}" title="공격력 -${Math.round(unitObj.atkDownPct * 100)}%">⚔-${Math.round(unitObj.atkDownPct * 100)}%</span>`);
     }
-    if (unitObj.boardDebuffs) {
-      const dbMeta = {
-        burn:      { icon: '🔥', name: '화염폭탄', style: 'background:#7f1d1d; border:1px solid #fb923c; color:#ffedd5;' },
-        frozen:    { icon: '❄', name: '빙결',     style: 'background:#0c4a6e; border:1px solid #7dd3fc; color:#e0f2fe;' },
-        poison:    { icon: '☠', name: '독블록',   style: 'background:#14532d; border:1px solid #4ade80; color:#dcfce7;' },
-        shock:     { icon: '⚡', name: '전기블록', style: 'background:#713f12; border:1px solid #fde047; color:#fef9c3;' },
-        blind:     { icon: '🌑', name: '블라인드', style: 'background:#1e293b; border:1px solid #94a3b8; color:#f1f5f9;' },
-        petrified: { icon: '🗿', name: '석화',     style: 'background:#44403c; border:1px solid #d6d3d1; color:#f5f5f4;' }
-      };
-      Object.entries(unitObj.boardDebuffs).forEach(([k, cnt]) => {
-        if (cnt > 0 && dbMeta[k]) {
-          pills.push(`<span style="${dbMeta[k].style} font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:6px;">${dbMeta[k].icon}${dbMeta[k].name} ${cnt}칸</span>`);
-        }
-      });
-    }
+
+    const dbSource = (unitObj === ally) ? scanAllyBoardDebuffsFromGrid() : (unitObj.boardDebuffs || {});
+    const dbMeta = {
+      frozen:    { icon: '❄',  style: 'background:#0c4a6e; border:1px solid #7dd3fc; color:#e0f2fe;' },
+      petrified: { icon: '🗿', style: 'background:#44403c; border:1px solid #d6d3d1; color:#f5f5f4;' },
+      blind:     { icon: '🌑', style: 'background:#1e293b; border:1px solid #94a3b8; color:#f1f5f9;' },
+      burn:      { icon: '💣', style: 'background:#7f1d1d; border:1px solid #fb923c; color:#ffedd5;' },
+      poison:    { icon: '🧪', style: 'background:#14532d; border:1px solid #4ade80; color:#dcfce7;' },
+      shock:     { icon: '⚡', style: 'background:#713f12; border:1px solid #fde047; color:#fef9c3;' }
+    };
+    ['frozen', 'petrified', 'blind', 'burn', 'poison', 'shock'].forEach(k => {
+      const cnt = dbSource[k] || 0;
+      if (cnt > 0 && dbMeta[k]) {
+        pills.push(`<span style="${dbMeta[k].style} ${pillBase}">${dbMeta[k].icon}${cnt}</span>`);
+      }
+    });
+
     el.innerHTML = pills.join('');
   }
 
