@@ -7,9 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#090b10" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#090b10" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#090b10" />
+<meta name="background-color" content="#090b10" />
 <meta name="msapplication-navbutton-color" content="#090b10" />
 <meta name="color-scheme" content="dark" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -6488,6 +6487,28 @@
     background: rgba(9, 13, 24, 0.80) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     white-space: nowrap !important;
+  }
+
+
+  /* =========================================================================
+     VER 5.50: COMPLETE TOP STATUS BAR WHITE-LINE ELIMINATION (ALL MOBILE BROWSERS)
+     ========================================================================= */
+  :root, html, body {
+    background: #090b10 !important;
+    background-color: #090b10 !important;
+    border: 0 !important;
+    outline: 0 !important;
+  }
+  #app {
+    top: -3px !important;
+    height: calc(100dvh + 3px) !important;
+    padding-top: calc(3px + env(safe-area-inset-top, 0px)) !important;
+    border-top: 3px solid #090b10 !important;
+  }
+  #titleSplashScreen {
+    top: -3px !important;
+    height: calc(100% + 3px) !important;
+    padding-top: calc(39px + env(safe-area-inset-top, 0px)) !important;
   }
 
 </style>
@@ -13849,40 +13870,6 @@
         const spCls = spKind ? `sp-${spKind}` : '';
         const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
         const nextCls = ['tile', spCls, isPop ? 'pop' : '', dbCls].filter(Boolean).join(' ');
-        if (tileEl.className !== nextCls) tileEl.className = nextCls;
-        const img = tileEl.firstElementChild;
-        if (img && img.tagName === 'IMG') {
-          if (img.dataset.orbType !== t) {
-            img.dataset.orbType = t;
-            img.src = `images/icons/orb_${t}.webp`;
-          }
-        } else {
-          tileEl.innerHTML = renderCuteBlockSVG(t);
-        }
-      }
-    } else {
-
-    const gridEl = document.getElementById('puzzleGrid');
-    const containerEl = document.getElementById('boardContainer');
-    if (!gridEl || !containerEl) return;
-
-    if (!gridEl.classList.contains('spectator-enemy-board')) {
-      gridEl.classList.add('spectator-enemy-board');
-    }
-    const popSet = popKeys.length ? new Set(popKeys) : null;
-    const existingTiles = gridEl.children;
-
-    if (existingTiles.length === ROWS * COLS) {
-      for (let flatIdx = 0; flatIdx < ROWS * COLS; flatIdx++) {
-        const tileEl = existingTiles[flatIdx];
-        const ch = (boardStr && boardStr[flatIdx]) || 'F';
-        const t = CHAR_TO_TYPE[ch] || 'fire';
-        const r = (flatIdx / COLS) | 0;
-        const c = flatIdx % COLS;
-        const isPop = popSet ? popSet.has(`${r},${c}`) : false;
-        const dbKind = enemyDebuffList[flatIdx] || '';
-        const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
-        const nextCls = isPop ? `tile pop ${dbCls}` : (dbCls ? `tile ${dbCls}` : 'tile');
         if (tileEl.className !== nextCls) tileEl.className = nextCls;
         const img = tileEl.firstElementChild;
         if (img && img.tagName === 'IMG') {
