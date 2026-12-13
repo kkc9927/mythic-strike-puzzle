@@ -672,8 +672,8 @@
     pointer-events: none;
   }
   .gacha-face-back.back-R {
-    border: 2px solid #38bdf8;
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.25);
+    border: 1.5px solid #5289b5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
   }
   .gacha-face-back.back-SR {
     border: 2.5px solid #facc15;
@@ -879,65 +879,65 @@
     font-size: 0.74rem; font-weight: 900; cursor: pointer;
   }
   .gacha-sunburst {
-    position: absolute; top: 41%; left: 50%;
-    width: 520px; height: 520px;
-    margin-top: -260px; margin-left: -260px;
+    position: absolute; top: 46.8%; left: 50%;
+    width: 440px; height: 440px;
+    margin-top: -220px; margin-left: -220px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,0.34) 0%, rgba(253,224,71,0.20) 35%, rgba(244,114,182,0.12) 60%, transparent 76%);
+    background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(253,224,71,0.16) 35%, rgba(244,114,182,0.10) 60%, transparent 76%);
     filter: blur(22px);
-    animation: gachaAuraBreath 1.8s ease-in-out infinite alternate;
+    animation: gachaAuraBreath 2.4s ease-in-out infinite alternate;
     pointer-events: none;
   }
   @keyframes spinOrb { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   .gacha-lightning-ring {
-    position: absolute; top: 41%; left: 50%;
-    width: 230px; height: 230px;
-    margin-top: -115px; margin-left: -115px;
+    position: absolute; top: 46.8%; left: 50%;
+    width: 204px; height: 204px;
+    margin-top: -102px; margin-left: -102px;
     border-radius: 50%;
-    border: 1.5px solid rgba(254, 240, 138, 0.75);
-    box-shadow: 0 0 42px rgba(245, 158, 11, 0.85), 0 0 75px rgba(244, 114, 182, 0.55), inset 0 0 32px rgba(255, 255, 255, 0.45);
-    animation: gachaAuraBreath 0.9s ease-in-out infinite alternate;
+    border: 2px solid rgba(254, 240, 138, 0.85);
+    box-shadow: 0 0 32px rgba(245, 158, 11, 0.85), 0 0 58px rgba(244, 114, 182, 0.55), inset 0 0 24px rgba(255, 255, 255, 0.45);
+    animation: gachaAuraBreath 1.2s ease-in-out infinite alternate;
     pointer-events: none; z-index: 2;
   }
   .gacha-shockwave {
-    position: absolute; top: 41%; left: 50%;
-    width: 160px; height: 160px;
-    margin-top: -80px; margin-left: -80px;
+    position: absolute; top: 46.8%; left: 50%;
+    width: 178px; height: 178px;
+    margin-top: -89px; margin-left: -89px;
     border-radius: 50%;
-    border: 5px solid #fff;
+    border: 4px solid #fff;
     pointer-events: none; z-index: 4;
-    animation: shockwaveExpand 0.75s ease-out forwards;
+    animation: shockwaveExpand 0.85s ease-out forwards;
   }
   @keyframes shockwaveExpand {
-    0%   { transform: scale(0.8); opacity: 1; }
-    100% { transform: scale(3.6); opacity: 0; }
+    0%   { transform: scale(0.75); opacity: 1; }
+    100% { transform: scale(3.2); opacity: 0; }
   }
   .altar-energy-core {
-    position: absolute; top: 41%; left: 50%;
-    width: 185px; height: 185px;
-    margin-top: -92.5px; margin-left: -92.5px;
+    position: absolute; top: 46.8%; left: 50%;
+    width: 176px; height: 176px;
+    margin-top: -88px; margin-left: -88px;
     border-radius: 50%;
     pointer-events: none; z-index: 3;
-    transition: all 0.35s ease;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
   }
   .core-normal {
-    background: radial-gradient(circle, rgba(186,230,253,0.75) 0%, rgba(56,189,248,0.25) 55%, transparent 75%);
-    box-shadow: 0 0 45px rgba(56,189,248,0.8);
-    animation: corePulse 0.4s infinite alternate;
+    background: radial-gradient(circle, rgba(224,242,254,0.82) 0%, rgba(56,189,248,0.34) 52%, transparent 74%);
+    box-shadow: 0 0 26px rgba(56,189,248,0.75), inset 0 0 18px rgba(255,255,255,0.55);
+    animation: corePulse 1.35s ease-in-out infinite alternate;
   }
   .core-sr {
-    background: radial-gradient(circle, rgba(254,249,195,0.92) 0%, rgba(250,204,21,0.55) 50%, transparent 75%);
-    box-shadow: 0 0 75px #facc15, 0 0 120px #f59e0b;
-    animation: corePulse 0.22s infinite alternate;
+    background: radial-gradient(circle, rgba(254,249,195,0.94) 0%, rgba(250,204,21,0.58) 52%, transparent 76%);
+    box-shadow: 0 0 42px #facc15, 0 0 78px #f59e0b, inset 0 0 24px #fff;
+    animation: corePulse 0.72s ease-in-out infinite alternate;
   }
   .core-ssr {
-    background: radial-gradient(circle, #ffffff 0%, rgba(244,114,182,0.75) 40%, rgba(250,204,21,0.5) 65%, transparent 80%);
-    box-shadow: 0 0 95px #fff, 0 0 150px #f472b6, 0 0 200px #facc15;
-    animation: corePulse 0.14s infinite alternate;
+    background: radial-gradient(circle, #ffffff 0%, rgba(244,114,182,0.85) 38%, rgba(250,204,21,0.65) 62%, transparent 80%);
+    box-shadow: 0 0 58px #fff, 0 0 105px #f472b6, 0 0 155px #38bdf8, inset 0 0 32px #fff;
+    animation: corePulse 0.42s ease-in-out infinite alternate;
   }
   @keyframes corePulse {
-    0%   { transform: scale(0.92); }
-    100% { transform: scale(1.22); }
+    0%   { transform: scale(0.76); opacity: 0.78; }
+    100% { transform: scale(1.03); opacity: 1.0; }
   }
   .ssr-cutin-banner {
     margin-top: 12px; padding: 7px 20px; border-radius: 99px;
@@ -5078,9 +5078,9 @@
 
   /* Interactive Summoning Orb Touch Target & Heartbeat Prompt */
   .altar-orb-touch-zone {
-    position: absolute; top: 41%; left: 50%;
-    width: 230px; height: 230px;
-    margin-top: -115px; margin-left: -115px;
+    position: absolute; top: 46.8%; left: 50%;
+    width: 206px; height: 206px;
+    margin-top: -103px; margin-left: -103px;
     border-radius: 50%;
     z-index: 12; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
@@ -5088,22 +5088,22 @@
   }
   .altar-orb-touch-zone.is-waiting::before {
     content: '';
-    position: absolute; inset: 12px;
+    position: absolute; inset: 8px;
     border-radius: 50%;
-    border: 3px dashed rgba(254, 240, 138, 0.85);
-    box-shadow: 0 0 28px rgba(250, 204, 21, 0.65), inset 0 0 24px rgba(186, 230, 253, 0.45);
-    animation: orbRingSpinPulse 2.4s linear infinite;
+    border: 2.5px dashed rgba(254, 240, 138, 0.88);
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.6), inset 0 0 16px rgba(186, 230, 253, 0.42);
+    animation: orbRingSpinPulse 3.6s linear infinite;
   }
   .altar-orb-touch-zone.is-waiting::after {
     content: 'TOUCH!';
     font-family: 'Fredoka', 'Jua', sans-serif !important;
-    font-size: 1.28rem; font-weight: 700; letter-spacing: 1.5px;
+    font-size: 1.18rem; font-weight: 700; letter-spacing: 1.5px;
     color: #fffbeb;
-    background: radial-gradient(circle, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.25) 100%);
-    padding: 8px 18px; border-radius: 99px;
-    border: 1.5px solid rgba(254, 240, 138, 0.8);
+    background: radial-gradient(circle, rgba(15, 23, 42, 0.76) 0%, rgba(15, 23, 42, 0.30) 100%);
+    padding: 7px 17px; border-radius: 99px;
+    border: 1.5px solid rgba(254, 240, 138, 0.85);
     text-shadow: 0 2px 6px #000, 0 0 12px #facc15;
-    animation: orbTouchHeartbeat 0.75s ease-in-out infinite alternate;
+    animation: orbTouchHeartbeat 1.15s ease-in-out infinite alternate;
   }
   .altar-orb-touch-zone:active {
     transform: scale(0.92);
@@ -5153,19 +5153,20 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.78) !important;
   }
 
-  /* 2) R Tier: Luminous Sapphire / Azure Blue */
+  /* 2) R Tier: Muted Soft Slate-Blue (Subtle, non-distracting tier above Normal) */
   .gacha-card-art-bg.tier-bg-R {
     background:
-      radial-gradient(circle at 50% 40%, rgba(186, 230, 253, 0.44) 0%, rgba(2, 132, 199, 0.56) 48%, rgba(12, 74, 110, 0.94) 100%),
+      radial-gradient(circle at 50% 42%, rgba(148, 197, 233, 0.24) 0%, rgba(30, 64, 110, 0.58) 52%, rgba(15, 23, 42, 0.94) 100%),
       url('images/ui/map_ch2.webp?v=38') center/cover no-repeat !important;
+    filter: saturate(0.62) brightness(0.92);
   }
   .gacha-full-card.card-R,
   .gacha-mini-card.card-R {
-    border: 2px solid #38bdf8 !important;
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.55), inset 0 0 14px rgba(125, 211, 252, 0.25) !important;
+    border: 1.5px solid #4e89b8 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.78), inset 0 0 8px rgba(96, 165, 250, 0.12) !important;
   }
   .card-R .gacha-card-godrays {
-    background: radial-gradient(circle at 50% 42%, rgba(125, 211, 252, 0.30) 0%, rgba(14, 165, 233, 0.12) 55%, transparent 76%) !important;
+    background: radial-gradient(circle at 50% 42%, rgba(147, 197, 253, 0.14) 0%, transparent 65%) !important;
   }
 
   /* 3) SR Tier: Radiant Imperial Gold & Sunburst */
@@ -5229,6 +5230,73 @@
     mix-blend-mode: screen;
     pointer-events: none;
     z-index: 2;
+  }
+
+
+  /* =========================================================================
+     VER 4.30: SPECTACULAR SSR CONFIRMATION CINEMATIC FX
+     ========================================================================= */
+  .ssr-prism-screen-border {
+    position: absolute; inset: 0; pointer-events: none; z-index: 14;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      inset 0 0 38px rgba(244, 114, 182, 0.85),
+      inset 0 0 75px rgba(250, 204, 21, 0.72),
+      inset 0 0 115px rgba(56, 189, 248, 0.62);
+    animation: ssrScreenRainbowPulse 0.75s ease-in-out infinite alternate;
+  }
+  @keyframes ssrScreenRainbowPulse {
+    0% {
+      border-color: #fde047;
+      box-shadow: inset 0 0 34px rgba(250, 204, 21, 0.88), inset 0 0 72px rgba(244, 114, 182, 0.68), inset 0 0 110px rgba(56, 189, 248, 0.5);
+    }
+    100% {
+      border-color: #ffffff;
+      box-shadow: inset 0 0 46px rgba(56, 189, 248, 0.92), inset 0 0 88px rgba(192, 132, 252, 0.78), inset 0 0 130px rgba(250, 204, 21, 0.65);
+    }
+  }
+  .ssr-orbit-halo-ring {
+    position: absolute; top: 46.8%; left: 50%;
+    width: 242px; height: 242px;
+    margin-top: -121px; margin-left: -121px;
+    border-radius: 50%;
+    border: 3px dashed #ffffff;
+    box-shadow: 0 0 36px #f472b6, 0 0 68px #38bdf8, inset 0 0 28px #fde047;
+    pointer-events: none; z-index: 4;
+    animation: ssrHaloSpinZoom 1.6s linear infinite;
+  }
+  @keyframes ssrHaloSpinZoom {
+    0%   { transform: rotate(0deg) scale(0.92); opacity: 0.85; }
+    50%  { transform: rotate(180deg) scale(1.06); opacity: 1; }
+    100% { transform: rotate(360deg) scale(0.92); opacity: 0.85; }
+  }
+  .ssr-shooting-beam {
+    position: absolute; top: 46.8%; left: 50%;
+    width: 4px; height: 260px;
+    margin-left: -2px; margin-top: -260px;
+    transform-origin: bottom center;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.95) 55%, #fde047 85%, #f472b6 100%);
+    border-radius: 99px;
+    filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 14px #f472b6);
+    pointer-events: none; z-index: 4;
+    animation: ssrBeamShoot 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes ssrBeamShoot {
+    0%   { transform: rotate(var(--deg)) scaleY(0.1); opacity: 0; }
+    35%  { transform: rotate(var(--deg)) scaleY(1.05); opacity: 1; }
+    100% { transform: rotate(var(--deg)) scaleY(1.35) translateY(-45px); opacity: 0; }
+  }
+  .ssr-star-burst-particle {
+    position: absolute; top: 46.8%; left: 50%;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    pointer-events: none; z-index: 6;
+    animation: ssrStarFly 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes ssrStarFly {
+    0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+    70%  { opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.25); opacity: 0; }
   }
 
 </style>
@@ -9619,19 +9687,22 @@
         await waitGachaStep(1100);
 
         if (!gachaSkipRequested) {
-          // Stage 2: Fake-Out Crack -> Rainbow SSR Promotion Explosion!
+          // Stage 2: Fake-Out Crack -> Spectacular Rainbow SSR Promotion Explosion!
           triggerGachaFlash(animOv);
           triggerGachaShockwave(animOv);
+          setTimeout(() => { if (!gachaSkipRequested) triggerGachaShockwave(animOv); }, 220);
+          spawnSsrSpectacularEffects(animOv);
           core.className = 'altar-energy-core core-ssr';
           hdr.textContent = '승격 돌파!! SSR 강림!!';
           rarBan.textContent = '★ SSR 신화 등급 승격 확정 ★';
-          rarBan.style.background = 'linear-gradient(90deg, #ec4899, #eab308, #38bdf8)';
+          rarBan.style.background = 'linear-gradient(90deg, #ec4899, #eab308, #38bdf8, #a855f7)';
           rarBan.style.color = '#fff';
+          rarBan.style.boxShadow = '0 0 28px rgba(244,114,182,0.95), 0 0 48px rgba(250,204,21,0.85)';
           rarBan.classList.remove('hidden');
           subMsg.textContent = '황금 봉인을 깨고 무지갯빛 SSR 영웅이 강림합니다!!';
           SFX.gachaSsrFakeout();
           triggerHaptic([70, 25, 100, 25, 150]);
-          await waitGachaStep(1400);
+          await waitGachaStep(1550);
         }
       } else if (bestTier === 'SR') {
         triggerGachaFlash(animOv);
@@ -9999,7 +10070,49 @@
     const s = document.createElement('div');
     s.className = 'gacha-shockwave';
     parent.appendChild(s);
-    setTimeout(() => s.remove(), 750);
+    setTimeout(() => s.remove(), 860);
+  }
+
+  function spawnSsrSpectacularEffects(parent) {
+    if (!parent) return;
+    // 1) Rainbow prism edge aura
+    const border = document.createElement('div');
+    border.className = 'ssr-prism-screen-border';
+    parent.appendChild(border);
+    setTimeout(() => { if (border.parentNode) border.remove(); }, 1650);
+
+    // 2) Orbiting celestial magic ring around the orb
+    const halo = document.createElement('div');
+    halo.className = 'ssr-orbit-halo-ring';
+    parent.appendChild(halo);
+    setTimeout(() => { if (halo.parentNode) halo.remove(); }, 1650);
+
+    // 3) 12 radial light beams shooting out from the orb center
+    for (let i = 0; i < 12; i++) {
+      const beam = document.createElement('div');
+      beam.className = 'ssr-shooting-beam';
+      beam.style.setProperty('--deg', `${i * 30}deg`);
+      beam.style.animationDelay = `${(i % 3) * 0.08}s`;
+      parent.appendChild(beam);
+      setTimeout(() => { if (beam.parentNode) beam.remove(); }, 950);
+    }
+
+    // 4) 28 prism starlight burst particles
+    const palette = ['#ffffff', '#fde047', '#f472b6', '#38bdf8', '#c084fc', '#4ade80'];
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'ssr-star-burst-particle';
+      const ang = (Math.PI * 2 * i) / 28 + (Math.random() * 0.2);
+      const dist = 115 + Math.random() * 145;
+      const col = palette[i % palette.length];
+      p.style.setProperty('--bx', `${Math.round(Math.cos(ang) * dist)}px`);
+      p.style.setProperty('--by', `${Math.round(Math.sin(ang) * dist)}px`);
+      p.style.background = `radial-gradient(circle, #fff 0%, ${col} 65%, transparent 100%)`;
+      p.style.boxShadow = `0 0 12px ${col}, 0 0 20px #fff`;
+      p.style.animationDelay = `${Math.random() * 0.18}s`;
+      parent.appendChild(p);
+      setTimeout(() => { if (p.parentNode) p.remove(); }, 1250);
+    }
   }
 
   window.openGachaHistoryModal = function() {
