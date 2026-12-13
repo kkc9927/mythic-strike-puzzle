@@ -5075,6 +5075,58 @@
     border: 1.5px solid rgba(196, 181, 253, 0.35) !important;
   }
 
+
+  /* Interactive Summoning Orb Touch Target & Heartbeat Prompt */
+  .altar-orb-touch-zone {
+    position: absolute; top: 41%; left: 50%;
+    width: 230px; height: 230px;
+    margin-top: -115px; margin-left: -115px;
+    border-radius: 50%;
+    z-index: 12; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .altar-orb-touch-zone.is-waiting::before {
+    content: '';
+    position: absolute; inset: 12px;
+    border-radius: 50%;
+    border: 3px dashed rgba(254, 240, 138, 0.85);
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.65), inset 0 0 24px rgba(186, 230, 253, 0.45);
+    animation: orbRingSpinPulse 2.4s linear infinite;
+  }
+  .altar-orb-touch-zone.is-waiting::after {
+    content: 'TOUCH!';
+    font-family: 'Fredoka', 'Jua', sans-serif !important;
+    font-size: 1.28rem; font-weight: 700; letter-spacing: 1.5px;
+    color: #fffbeb;
+    background: radial-gradient(circle, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.25) 100%);
+    padding: 8px 18px; border-radius: 99px;
+    border: 1.5px solid rgba(254, 240, 138, 0.8);
+    text-shadow: 0 2px 6px #000, 0 0 12px #facc15;
+    animation: orbTouchHeartbeat 0.75s ease-in-out infinite alternate;
+  }
+  .altar-orb-touch-zone:active {
+    transform: scale(0.92);
+  }
+  @keyframes orbRingSpinPulse {
+    0%   { transform: rotate(0deg) scale(0.96); opacity: 0.75; }
+    50%  { transform: rotate(180deg) scale(1.05); opacity: 1; }
+    100% { transform: rotate(360deg) scale(0.96); opacity: 0.75; }
+  }
+  @keyframes orbTouchHeartbeat {
+    0%   { transform: scale(0.94); box-shadow: 0 0 10px rgba(250, 204, 21, 0.4); }
+    100% { transform: scale(1.10); box-shadow: 0 0 24px rgba(250, 204, 21, 0.95); }
+  }
+  #gachaSubMsg.is-prompt-pulse {
+    border: 2px solid #fde047 !important;
+    background: linear-gradient(180deg, rgba(46, 31, 102, 0.92) 0%, rgba(20, 12, 50, 0.96) 100%) !important;
+    color: #fef08a !important;
+    font-size: 0.96rem !important;
+    padding: 9px 22px !important;
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.75) !important;
+    animation: orbTouchHeartbeat 0.75s ease-in-out infinite alternate;
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -5491,6 +5543,7 @@
     <div class="gacha-sunburst" style="opacity:0.45;"></div>
     <div id="gachaLightningRing" class="gacha-lightning-ring hidden"></div>
     <div id="altarEnergyCore" class="altar-energy-core core-normal"></div>
+    <div id="altarOrbTouchZone" class="altar-orb-touch-zone" title="수정구를 터치하세요!"></div>
 
     <div style="z-index:5;">
       <div class="ms-gold-banner-text" id="gachaBannerHeader">SUMMONING...</div>
@@ -6663,6 +6716,7 @@
       crit:      'Audio/sfx_crit.wav',
       ult:       'Audio/sfx_ult.wav',
       gacha:         'Audio/sfx_gacha.wav',
+      gacha_tap:     'Audio/sfx_gacha_orb_tap.wav',
       gacha_sr:      'Audio/sfx_gacha_sr.wav',
       gacha_ssr_up:  'Audio/sfx_gacha_ssr_fakeout.wav',
       upgrade:       'Audio/sfx_upgrade.wav',
@@ -7019,6 +7073,12 @@
       gachaCharge() {
         playTone(196, 'sine', 0.90, 0.12, 0, 587.33);
         playTone(293.66, 'triangle', 0.90, 0.08, 0.06, 880);
+      },
+      gachaOrbTap() {
+        if (!playClip('gacha_tap', 0.95, 1.0)) {
+          playTone(180, 'sine', 0.25, 0.14, 0, 520);
+          playTone(270, 'triangle', 0.55, 0.12, 0.12, 880);
+        }
       },
       gachaSrOrb() {
         if (!playClip('gacha_sr', 0.92, 1.0)) {
@@ -9192,9 +9252,55 @@
   }
 
   let gachaSkipRequested = false;
-  document.getElementById('btnSkipGacha').addEventListener('click', () => {
+  let resolveOrbTouchWait = null;
+  document.getElementById('btnSkipGacha').addEventListener('click', (e) => {
+    e.stopPropagation();
     gachaSkipRequested = true;
+    if (resolveOrbTouchWait) {
+      const fn = resolveOrbTouchWait;
+      resolveOrbTouchWait = null;
+      fn('skip');
+    }
   });
+
+  function waitForOrbTouch() {
+    return new Promise((resolve) => {
+      if (gachaSkipRequested) return resolve('skip');
+      const touchZone = document.getElementById('altarOrbTouchZone');
+      const animOv = document.getElementById('gachaAnimOverlay');
+      if (touchZone) touchZone.classList.add('is-waiting');
+
+      const onTap = (ev) => {
+        if (ev && ev.target && ev.target.id === 'btnSkipGacha') return;
+        cleanup();
+        resolve('tap');
+      };
+      const cleanup = () => {
+        resolveOrbTouchWait = null;
+        if (touchZone) {
+          touchZone.classList.remove('is-waiting');
+          touchZone.removeEventListener('pointerup', onTap);
+          touchZone.removeEventListener('click', onTap);
+        }
+        if (animOv) {
+          animOv.removeEventListener('pointerup', onTap);
+          animOv.removeEventListener('click', onTap);
+        }
+      };
+      resolveOrbTouchWait = (reason) => {
+        cleanup();
+        resolve(reason);
+      };
+      if (touchZone) {
+        touchZone.addEventListener('pointerup', onTap);
+        touchZone.addEventListener('click', onTap);
+      }
+      if (animOv) {
+        animOv.addEventListener('pointerup', onTap);
+        animOv.addEventListener('click', onTap);
+      }
+    });
+  }
 
   async function waitGachaStep(ms) {
     const step = 40;
@@ -9265,14 +9371,27 @@
 
     animOv.classList.remove('stage-zoom');
     core.className = 'altar-energy-core core-normal';
-    hdr.textContent = 'SUMMONING...';
+    hdr.textContent = 'MYTHIC ALTAR';
     rarBan.classList.add('hidden');
     ring.classList.add('hidden');
-    subMsg.textContent = '신화 제단의 수정구에 마력을 주입하는 중...';
+    subMsg.classList.add('is-prompt-pulse');
+    subMsg.textContent = '✨ 수정구를 클릭하세요! ✨';
     animOv.classList.remove('hidden');
-    SFX.gachaCharge();
 
-    await waitGachaStep(950);
+    // Wait for player to tap the glowing crystal orb!
+    const tapOutcome = await waitForOrbTouch();
+    subMsg.classList.remove('is-prompt-pulse');
+
+    if (tapOutcome === 'tap' && !gachaSkipRequested) {
+      // Tactile touch hit-stop, shockwave, haptic & rising heartbeat sound!
+      SFX.gachaOrbTap();
+      triggerHaptic([45, 35, 70]);
+      triggerGachaShockwave(animOv);
+      animOv.classList.add('stage-zoom');
+      hdr.textContent = '두근... 두근...!!';
+      subMsg.textContent = '수정구 내부의 마력이 격렬하게 공명합니다...!';
+      await waitGachaStep(880);
+    }
 
     if (!gachaSkipRequested) {
       if (bestTier === 'SSR') {
@@ -9287,10 +9406,10 @@
         rarBan.style.background = 'linear-gradient(90deg, #d97706, #facc15)';
         rarBan.style.color = '#1c1917';
         rarBan.classList.remove('hidden');
-        subMsg.textContent = '제단의 수정구가 황금빛으로 폭발합니다...!';
+        subMsg.textContent = '수정구가 황금빛으로 폭발합니다... 잠깐, 이 기운은?!';
         SFX.gachaSrOrb();
-        triggerHaptic([35, 30, 50]);
-        await waitGachaStep(1050);
+        triggerHaptic([40, 30, 60]);
+        await waitGachaStep(1100);
 
         if (!gachaSkipRequested) {
           // Stage 2: Fake-Out Crack -> Rainbow SSR Promotion Explosion!
@@ -9304,8 +9423,8 @@
           rarBan.classList.remove('hidden');
           subMsg.textContent = '황금 봉인을 깨고 무지갯빛 SSR 영웅이 강림합니다!!';
           SFX.gachaSsrFakeout();
-          triggerHaptic([60, 25, 90, 25, 140]);
-          await waitGachaStep(1350);
+          triggerHaptic([70, 25, 100, 25, 150]);
+          await waitGachaStep(1400);
         }
       } else if (bestTier === 'SR') {
         triggerGachaFlash(animOv);
@@ -9318,13 +9437,14 @@
         rarBan.style.background = 'linear-gradient(90deg, #d97706, #facc15)';
         rarBan.style.color = '#1c1917';
         rarBan.classList.remove('hidden');
-        subMsg.textContent = '차원의 제단에서 황금빛 SR 영웅이 강림합니다!!';
+        subMsg.textContent = '수정구에서 황금빛 SR 영웅이 강림합니다!!';
         SFX.gachaSrOrb();
-        triggerHaptic([40, 30, 65]);
-        await waitGachaStep(1200);
+        triggerHaptic([45, 30, 75]);
+        await waitGachaStep(1250);
       } else {
-        subMsg.textContent = '제단의 수정구가 은은한 빛을 발합니다...';
-        await waitGachaStep(800);
+        triggerGachaFlash(animOv);
+        subMsg.textContent = '수정구에서 신화의 빛이 흘러나옵니다...';
+        await waitGachaStep(750);
       }
     }
 
