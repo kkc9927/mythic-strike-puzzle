@@ -9195,25 +9195,36 @@
     }
   ];
 
+  const CHAPTER_DIFF_CURVE = [
+    { hpMult: 1.00, atkMult: 1.00, armor: 0.00, hazardCnt: 0, ultCharge: 28, petrifyBoss: 0 }, // 1장: 입문
+    { hpMult: 1.32, atkMult: 1.28, armor: 0.08, hazardCnt: 1, ultCharge: 34, petrifyBoss: 0 }, // 2장: 미궁 방벽
+    { hpMult: 1.72, atkMult: 1.62, armor: 0.14, hazardCnt: 2, ultCharge: 38, petrifyBoss: 1 }, // 3장: 저주 신전
+    { hpMult: 2.25, atkMult: 2.05, armor: 0.20, hazardCnt: 2, ultCharge: 42, petrifyBoss: 1 }, // 4장: 차원 성벽
+    { hpMult: 2.95, atkMult: 2.60, armor: 0.26, hazardCnt: 3, ultCharge: 48, petrifyBoss: 2 }  // 5장: 신들의 왕좌
+  ];
+
   const ALL_STAGES = [];
   for (let i = 1; i <= 50; i++) {
     const chIdx = Math.floor((i - 1) / 10);
     const ch = CHAPTER_META[chIdx];
+    const curve = CHAPTER_DIFF_CURVE[chIdx] || CHAPTER_DIFF_CURVE[0];
     const isBoss = i % 5 === 0;
     const bossIndexInCh = Math.floor((i - 1) / 5) % ch.bossPool.length;
     const bossId = isBoss
       ? ch.bossPool[bossIndexInCh]
       : ch.pool[(i - 1) % ch.pool.length];
     const heroRef = HEROES.find(h => h.id === bossId) || HEROES[0];
-    const hp = Math.round((2100 + i * 290 + Math.pow(i, 1.58) * 48) * 2.45 * (isBoss ? 1.45 : 1.0));
-    // ATK scales aggressively across all 50 stages to match upgraded player HP & collection power!
-    const atk = Math.round((220 + i * 24.0 + Math.pow(i, 1.55) * 6.8) * 2.35 * (isBoss ? 1.38 : 1.0));
-    const shardChance = isBoss ? 0.24 : 0.14;
-    const gems = 5;
-    const gold = isBoss ? (350 + i * 26) : (140 + i * 15);
-    const exp = isBoss ? (70 + i * 6) : (32 + i * 4);
+    const baseHpCurve = 3200 + i * 520 + Math.pow(i, 1.68) * 95;
+    const baseAtkCurve = 360 + i * 38 + Math.pow(i, 1.62) * 11.5;
+    const hp = Math.round(baseHpCurve * curve.hpMult * (isBoss ? 1.48 : 1.0));
+    const atk = Math.round(baseAtkCurve * curve.atkMult * (isBoss ? 1.36 : 1.0));
+    const dmgReduce = +(curve.armor + (isBoss ? 0.04 : 0)).toFixed(2);
+    const shardChance = isBoss ? 0.26 : 0.15;
+    const gems = isBoss ? 10 : 5;
+    const gold = isBoss ? (480 + i * 36) : (180 + i * 20);
+    const exp = isBoss ? (90 + i * 8) : (40 + i * 5);
     ALL_STAGES.push({
-      stageNo: i, chIdx, isBoss, bossId, shardChance,
+      stageNo: i, chIdx, isBoss, bossId, shardChance, dmgReduce,
       name: `${isBoss ? '[BOSS] ' : ''}${heroRef.name}`,
       hp, atk, gems, gold, exp, stamCost: 5
     });
@@ -9852,6 +9863,13 @@
     return `<span class="star-pip-row">${fullSvg.repeat(f)}${emptySvg.repeat(t - f)}</span>`;
   }
 
+  function getHeroMaxLevel(idOrHero) {
+    const id = typeof idOrHero === 'string' ? idOrHero : (idOrHero && idOrHero.id);
+    const st = id ? save.owned[id] : null;
+    const isTr = !!(st && st.transcended) || !!(idOrHero && idOrHero.transcended);
+    return isTr ? 40 : 30;
+  }
+
   function getHeroStats(id) {
     const base = HEROES.find(x => x.id === id) || HEROES[0];
     const st = save.owned[id];
@@ -9877,7 +9895,8 @@
       ult: trKit ? trKit.ultTitle : base.ult,
       transcendDesc: trKit ? `${trKit.transcendName}: ${trKit.transcendSummary}` : base.transcendDesc,
       transcendMod: trKit ? trKit.mod : base.transcendMod,
-      lv: st ? st.lv : 1,
+      lv: st ? Math.min(getHeroMaxLevel(id), st.lv) : 1,
+      maxLv: getHeroMaxLevel(id),
       stars: filledStars,
       maxStars: maxStars,
       shards: st ? (st.shards || 0) : (save.unownedShards[id] || 0),
@@ -10964,8 +10983,8 @@
         ${ribbonHTML}
         ${renderMSBoxPortraitSVG(h, !owned)}
         ${owned ? `<div class="ms-tile-luck" style="width:auto; padding:0 3px; border-radius:4px;">${h.stars}/${h.maxStars}성</div>` : ''}
-        <div class="ms-tile-lv">
-          ${owned ? ('LV' + h.lv) : '미해금'}
+        <div class="ms-tile-lv ${owned && h.lv >= h.maxLv ? 'max-kiwami' : ''}">
+          ${owned ? (h.lv >= h.maxLv ? `MAX ${h.lv}` : 'LV' + h.lv) : '미해금'}
         </div>
         ${canAwaken ? `<div class="ms-tile-awaken-dot" title="별 각성 가능!"></div>` : ''}
       </div>`;
@@ -10993,8 +11012,8 @@
     const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
     const canTranscend = !!owned && isTranscendableHero && isMaxStar && !!nextRar && (save.transcendStones || 0) >= stoneCost;
 
-    const hpPct = Math.min(100, (h.hp / 3200) * 100);
-    const atkPct = Math.min(100, (h.atk / 320) * 100);
+    const hpPct = Math.min(100, (h.hp / 16000) * 100);
+    const atkPct = Math.min(100, (h.atk / 1800) * 100);
 
     const cutinBadge = h.cutinFrames === 2
       ? `<span style="background:#be185d; color:#fff; font-size:0.60rem; padding:1px 6px; border-radius:4px; margin-left:6px;">2프레임 컷인</span>`
@@ -11027,7 +11046,7 @@
         ${!owned ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:7; background:rgba(9,13,24,0.82); border:1.5px solid #64748b; color:#e2e8f0; font-size:0.76rem; font-weight:900; padding:5px 14px; border-radius:99px; pointer-events:none;">🔒 미해금 영웅</div>` : ''}
         <div style="position:absolute; bottom:8px; left:12px; z-index:6; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.65); padding:3px 8px; border-radius:99px;">
           <span style="background:${em.bg}; border:1.5px solid #fff; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:0.74rem;">${em.icon}</span>
-          <span style="font-size:0.84rem; font-weight:900; color:#fff;">${owned ? ('LV ' + h.lv) : '미해금'}</span>
+          <span style="font-size:0.84rem; font-weight:900; color:${owned && h.lv >= h.maxLv ? '#fde047' : '#fff'};">${owned ? (h.lv >= h.maxLv ? `MAX LV.${h.lv}` : `LV ${h.lv}/${h.maxLv}`) : '미해금'}</span>
           <span style="font-size:0.74rem; font-weight:900; color:#fde047;">${owned ? h.starsVisual : h.starsDisp}</span>
         </div>
       </div>
@@ -11084,7 +11103,9 @@
         </div>
 
         <div style="display:flex; gap:5px; margin-top:2px;">
-          <button class="c-btn" onclick="doLevelUp('${id}')" ${!owned || save.gold < lvCost ? 'disabled' : ''}>강화 (${lvCost}G)</button>
+          ${owned && h.lv >= h.maxLv
+            ? `<button class="c-btn" disabled style="color:#fde047;">★ 최대 레벨 달성 (LV.${h.maxLv})</button>`
+            : `<button class="c-btn" onclick="doLevelUp('${id}')" ${!owned || save.gold < lvCost ? 'disabled' : ''}>강화 (${lvCost.toLocaleString()}G)</button>`}
           ${!owned
             ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${id}', ${unlockNeed}); openHeroDetail('${id}');" ${unownedSh < unlockNeed ? 'disabled' : ''}>조각 해금 (${unownedSh}/${unlockNeed}개)</button>`
             : (!isMaxStar
@@ -11142,16 +11163,21 @@
   window.doLevelUp = function(id) {
     const st = save.owned[id];
     if (!st) return;
+    const maxLv = getHeroMaxLevel(id);
+    if (st.lv >= maxLv) {
+      toast(`최대 레벨(LV.${maxLv})에 도달했습니다!`);
+      return;
+    }
     const cost = st.lv * 150;
     if (save.gold < cost) { toast('골드가 부족합니다!'); return; }
     save.gold -= cost;
-    st.lv++;
+    st.lv = Math.min(maxLv, st.lv + 1);
     persist();
     renderRosterGrid();
     renderHomeLobby();
     openHeroDetail(id);
     SFX.upgrade();
-    toast(`강화 성공! LV ${st.lv}`);
+    toast(st.lv >= maxLv ? `🎉 최대 레벨 달성! MAX LV.${st.lv}` : `강화 성공! LV ${st.lv}/${maxLv}`);
   };
 
 
@@ -14671,9 +14697,10 @@
       updateBattleBars();
     }
     const advBossObj = (activeBattleContext.mode === 'advent') ? ADVENT_RAIDS.find(a => a.id === activeBattleContext.adventId) : null;
-    const advReduce = advBossObj ? (advBossObj.dmgReduce || 0) : 0;
+    const stgObj = (activeBattleContext.mode === 'stage') ? ALL_STAGES[(activeBattleContext.stageNo || 1) - 1] : null;
+    const enemyArmorReduce = advBossObj ? (advBossObj.dmgReduce || 0) : (stgObj ? (stgObj.dmgReduce || 0) : 0);
     const rawFinalDmg = Math.max(Math.round(ally.atk * 0.35 * myAtkDownMult), Math.round(turnScoreDmg * myAtkDownMult));
-    const finalDmg = Math.max(10, Math.round(rawFinalDmg * (1 - advReduce)));
+    const finalDmg = Math.max(10, Math.round(rawFinalDmg * (1 - enemyArmorReduce)));
     document.getElementById('txtTurnOwner').textContent = `퍼즐 종료! 공격 준비 중... (${finalDmg.toLocaleString()} DMG)`;
     document.getElementById('txtTurnOwner').style.color = '#fde047';
     document.getElementById('boardLockMask').textContent = `퍼즐 종료! 누적 공격력 ${finalDmg.toLocaleString()} 집중 중...`;
@@ -14866,21 +14893,28 @@
         updateBattleBars();
         const isAdventBoss = (activeBattleContext.mode === 'advent');
         const isHardAdvent = isAdventBoss && activeBattleContext.diffKey === 'hard';
-        if (enemy.hero.hasUlt) enemy.ult = Math.min(100, enemy.ult + (isAdventBoss ? (isHardAdvent ? 50 : 42) : 34));
+        const curStageObj = (activeBattleContext.mode === 'stage') ? ALL_STAGES[(activeBattleContext.stageNo || 1) - 1] : null;
+        const chCurve = curStageObj ? (CHAPTER_DIFF_CURVE[curStageObj.chIdx] || CHAPTER_DIFF_CURVE[0]) : CHAPTER_DIFF_CURVE[0];
+
+        if (enemy.hero.hasUlt) {
+          const ultGain = isAdventBoss ? (isHardAdvent ? 50 : 42) : chCurve.ultCharge;
+          enemy.ult = Math.min(100, enemy.ult + ultGain);
+        }
         const isUlt = enemy.hero.hasUlt && enemy.ult >= 100;
         if (isUlt) enemy.ult = 0;
         if (enemy.hp <= 0) {
           finishBattle(true);
           return;
         }
-        const debuffPenalty = Math.max(isAdventBoss ? 0.72 : 0.55, 1 - totalEnemyDebuffTiles * 0.05);
+        const minPenalty = isAdventBoss ? 0.72 : (0.58 + (curStageObj ? curStageObj.chIdx * 0.04 : 0));
+        const debuffPenalty = Math.max(minPenalty, 1 - totalEnemyDebuffTiles * 0.05);
         const atkDownMult = (enemy.atkDownTurns > 0 && enemy.atkDownPct > 0) ? Math.max(0.55, 1 - enemy.atkDownPct) : 1.0;
         if (enemy.atkDownTurns > 0) {
           enemy.atkDownTurns -= 1;
           if (enemy.atkDownTurns <= 0) enemy.atkDownPct = 0;
         }
-        const ultCoef = isAdventBoss ? 2.15 : 1.85;
-        const normCoef = isAdventBoss ? (1.08 + Math.random() * 0.42) : (0.9 + Math.random() * 0.45);
+        const ultCoef = isAdventBoss ? 2.15 : (1.85 + (curStageObj ? curStageObj.chIdx * 0.08 : 0));
+        const normCoef = isAdventBoss ? (1.08 + Math.random() * 0.42) : (0.95 + Math.random() * 0.45);
         const rawEnemyDmg = Math.round(enemy.atk * (isUlt ? ultCoef : normCoef) * debuffPenalty * atkDownMult);
         const dmg = Math.max(10, Math.round(rawEnemyDmg * (1 - Math.min(0.4, ally.links.dmgReduce || 0))));
         let debuffCnt = 0;
@@ -14903,11 +14937,18 @@
           debuffCnt = (isUlt ? 5 : 2) + advDiffBonus;
           enemyDebuffType = 'blind';
           if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
-        } else if (eElem === 'fire') {
-          debuffCnt = 0;
-          if (isUlt || Math.random() < 0.45) enemyDotType = 'burn';
         } else {
-          debuffCnt = isUlt ? 4 : (Math.random() < 0.48 ? 1 : 0);
+          // Chapter-scaled stage gimmicks so higher chapters demand active purification & board management
+          if (eElem === 'fire') {
+            debuffCnt = isUlt ? Math.max(2, chCurve.hazardCnt) : (curStageObj && curStageObj.chIdx >= 2 ? 1 : 0);
+            enemyDebuffType = 'burn';
+            if (isUlt || Math.random() < (0.40 + (curStageObj ? curStageObj.chIdx * 0.10 : 0))) enemyDotType = 'burn';
+          } else {
+            debuffCnt = isUlt ? (3 + Math.floor(chCurve.hazardCnt / 2)) : chCurve.hazardCnt;
+          }
+          if (curStageObj && curStageObj.isBoss && chCurve.petrifyBoss > 0 && (isUlt || Math.random() < 0.45)) {
+            applyDebuffToBoard(chCurve.petrifyBoss, 'petrified');
+          }
         }
         onEnemyTurnComplete(dmg, debuffCnt, isUlt, enemy.hero.ult, enemyDebuffType, enemyDotType, enemyAtkDown);
       }
@@ -15606,10 +15647,11 @@
     }
 
     const advUltBoss = (activeBattleContext.mode === 'advent') ? ADVENT_RAIDS.find(a => a.id === activeBattleContext.adventId) : null;
-    const advUltReduce = advUltBoss ? (advUltBoss.dmgReduce || 0) : 0;
+    const stgUltObj = (activeBattleContext.mode === 'stage') ? ALL_STAGES[(activeBattleContext.stageNo || 1) - 1] : null;
+    const enemyUltReduce = advUltBoss ? (advUltBoss.dmgReduce || 0) : (stgUltObj ? (stgUltObj.dmgReduce || 0) : 0);
     const trBonus = h.transcended ? 1.12 : 1.0;
     const blastBonusDmg = blastCount > 0 ? Math.round(ally.atk * 0.08 * blastCount) : 0;
-    const ultBonus = Math.max(50, Math.round((Math.round(ally.atk * spec.mult * trBonus) + blastBonusDmg) * (1 - advUltReduce)));
+    const ultBonus = Math.max(50, Math.round((Math.round(ally.atk * spec.mult * trBonus) + blastBonusDmg) * (1 - enemyUltReduce)));
 
     await animateStrike(true, ultBonus, `${h.ult} -${ultBonus.toLocaleString()}`, true, h.elem);
 
