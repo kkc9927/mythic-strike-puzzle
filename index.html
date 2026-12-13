@@ -5783,6 +5783,132 @@
     margin-top: 2px;
   }
 
+
+  /* =========================================================================
+     VER 4.80: 3-STAR (R+) TIER, ALCHEMY FORGE SCREEN & COLLECTION RESONANCE
+     ========================================================================= */
+  .ms-nav-grid.four-col {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+  }
+  .ms-nav-grid.four-col .ms-nav-btn {
+    padding: 9px 4px !important;
+    font-size: 0.72rem !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    min-height: 54px !important;
+  }
+  .ms-nav-btn.alchemy {
+    background: url('images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important;
+    color: #fef08a !important;
+  }
+  .ms-nav-btn.collection {
+    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
+    color: #bae6fd !important;
+  }
+
+  /* 3-Star (R+) Card Styling */
+  .gacha-face-back.back-RP {
+    border: 2px solid #38bdf8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), inset 0 0 16px rgba(56, 189, 248, 0.25);
+  }
+  .gacha-card-art-bg.tier-bg-RP {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(186, 230, 253, 0.42) 0%, rgba(2, 132, 199, 0.52) 50%, rgba(12, 74, 110, 0.94) 100%),
+      url('images/ui/map_ch2.webp?v=38') center/cover no-repeat !important;
+  }
+  .gacha-full-card.card-RP,
+  .gacha-mini-card.card-RP {
+    border: 2px solid #38bdf8 !important;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.65), inset 0 0 14px rgba(125, 211, 252, 0.24) !important;
+  }
+  .gacha-full-card.card-USR,
+  .gacha-mini-card.card-USR {
+    border: 3px solid #fde047 !important;
+    box-shadow: 0 0 26px rgba(250, 204, 21, 0.95), 0 0 44px rgba(244, 114, 182, 0.85) !important;
+  }
+
+  /* Alchemy Screen Cards */
+  .alchemy-hero-banner {
+    background: linear-gradient(145deg, #1e1b4b 0%, #0f172a 65%, #311042 100%);
+    border: 2px solid #eab308;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85);
+  }
+  .alchemy-recipe-card {
+    background: linear-gradient(160deg, #161b2e, #0b0f1c);
+    border: 1.5px solid #475569;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .alchemy-recipe-card.can-craft {
+    border-color: #facc15;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.22);
+  }
+  .transcend-altar-card {
+    background: radial-gradient(circle at 50% 25%, rgba(244, 114, 182, 0.24), rgba(15, 23, 42, 0.96) 72%);
+    border: 2px solid #f472b6;
+    border-radius: 16px;
+    padding: 12px;
+    margin-top: 10px;
+    box-shadow: 0 0 24px rgba(244, 114, 182, 0.32);
+  }
+
+  /* Collection Screen Cards */
+  .collection-banner-card {
+    background: linear-gradient(145deg, #1e1b4b, #0f172a);
+    border: 2px solid #38bdf8;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85);
+  }
+  .milestone-card {
+    background: #0b0e17;
+    border: 1.5px solid #334155;
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .milestone-card.ready {
+    border-color: #fde047;
+    background: linear-gradient(90deg, rgba(120, 53, 15, 0.55), rgba(15, 23, 42, 0.95));
+  }
+  .milestone-card.claimed {
+    opacity: 0.55;
+    border-color: #10b981;
+  }
+  .codex-tier-section {
+    margin-top: 10px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 9px;
+  }
+  .codex-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-top: 7px;
+  }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -5943,12 +6069,22 @@
           <span id="txtLobbyTierBadge" style="font-size:0.68rem; opacity:0.88;">브론즈 · 1000 RP</span>
         </button>
       </div>
-      <div class="ms-nav-grid">
+      <div class="ms-nav-grid four-col">
         <button class="ms-nav-btn" onclick="openSubScreen('rosterScreen')">
-          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg> 캐릭터 (<span id="txtOwnedCount">5/28</span>)
+          <span>캐릭터</span>
+          <span style="font-size:0.64rem; color:#fde047;" id="txtOwnedCount">5/28</span>
+        </button>
+        <button class="ms-nav-btn alchemy" onclick="openSubScreen('alchemyScreen')">
+          <img src="images/ui/ico_alchemy.webp" class="rpg-ico" alt="" />
+          <span>연성소</span>
+        </button>
+        <button class="ms-nav-btn collection" onclick="openSubScreen('collectionScreen')">
+          <img src="images/ui/ico_collection.webp" class="rpg-ico" alt="" />
+          <span>컬렉션</span>
         </button>
         <button class="ms-nav-btn gacha" onclick="openSubScreen('shopScreen')">
-          <img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 영웅 소환
+          <img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" />
+          <span>영웅 소환</span>
         </button>
       </div>
     </div>
@@ -6000,13 +6136,36 @@
       <div class="squad-overview-card" id="squadOverviewBox"></div>
       <div class="filter-row" id="rosterFilters">
         <button class="f-chip active" data-f="ALL">전체 (28)</button>
+        <button class="f-chip" data-f="USR">6성 초월</button>
         <button class="f-chip" data-f="SSR">5성 SSR</button>
         <button class="f-chip" data-f="SR">4성 SR</button>
+        <button class="f-chip" data-f="RP">3성 R+</button>
         <button class="f-chip" data-f="R">2성 R</button>
         <button class="f-chip" data-f="N">1성 N</button>
       </div>
       <div class="ms-box-grid" id="rosterGrid"></div>
     </div>
+  </div>
+
+
+  <!-- ================= 4-B. SHARD ALCHEMY & TRANSCENDENCE SCREEN ================= -->
+  <div id="alchemyScreen" class="sub-screen hidden">
+    <div class="sub-header">
+      <button class="back-btn" onclick="goHome()">◀ 홈</button>
+      <strong style="font-size:0.88rem; color:#fde047;"><img src="images/ui/ico_alchemy.webp" class="rpg-ico" alt="" /> 신화 조각 연성소</strong>
+      <span id="txtAlchemyStoneHeader" style="font-size:0.70rem; color:#f472b6; font-weight:900;">초월석 0개</span>
+    </div>
+    <div class="scroll-area" id="alchemyScreenBody"></div>
+  </div>
+
+  <!-- ================= 4-C. MYTHIC COLLECTION & RESONANCE SCREEN ================= -->
+  <div id="collectionScreen" class="sub-screen hidden">
+    <div class="sub-header">
+      <button class="back-btn" onclick="goHome()">◀ 홈</button>
+      <strong style="font-size:0.88rem; color:#7dd3fc;"><img src="images/ui/ico_collection.webp" class="rpg-ico" alt="" /> 신화 컬렉션 도감</strong>
+      <span id="txtCollectionHeaderCnt" style="font-size:0.70rem; color:#fde047; font-weight:900;">5/28</span>
+    </div>
+    <div class="scroll-area" id="collectionScreenBody"></div>
   </div>
 
   <!-- ================= 5. GACHA SHOP (THEMED PICKUP BANNERS) ================= -->
@@ -6287,7 +6446,7 @@
   <div id="gachaRatesModal" class="modal-overlay hidden" style="z-index:52;">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
       <div id="gachaRatesModalTitle" style="font-size:1.06rem; font-weight:900; color:#fde047; margin-bottom:4px;">📊 테마별 소환 등장 확률표</div>
-      <div id="gachaRatesModalSub" style="font-size:0.68rem; color:#93c5fd; margin-bottom:8px;">등급별 기본 확률: 5성(SSR) 5% · 4성(SR) 10% · 2성(R) 45% · 1성(N) 40%</div>
+      <div id="gachaRatesModalSub" style="font-size:0.68rem; color:#93c5fd; margin-bottom:8px;">등급별 기본 확률: 5성(SSR) 5% · 4성(SR) 10% · 3성(R+) 20% · 2성(R) 30% · 1성(N) 35%</div>
       <div id="gachaRatesList" style="flex:1; overflow-y:auto; max-height:54dvh; padding-right:2px; margin-bottom:10px; text-align:left;"></div>
       <button class="back-btn" style="width:100%; padding:9px;" onclick="document.getElementById('gachaRatesModal').classList.add('hidden')">닫기</button>
     </div>
@@ -7246,7 +7405,7 @@
         'images/ui/combo_2.webp', 'images/ui/combo_3.webp', 'images/ui/combo_4.webp', 'images/ui/combo_5.webp', 'images/ui/combo_6.webp', 'images/ui/combo_7.webp', 'images/ui/combo_8.webp', 'images/ui/combo_9.webp', 'images/ui/combo_fantastic.webp', 'images/banners/fever_banner.webp',
         'images/ui/map_ch1.webp?v=38', 'images/ui/map_ch2.webp?v=38', 'images/ui/map_ch3.webp?v=38',
         'images/ui/map_ch4.webp?v=38', 'images/ui/map_ch5.webp?v=38',
-        'images/banners/banner_olympus.webp', 'images/banners/banner_archangel.webp?v=216'
+        'images/banners/banner_olympus.webp', 'images/banners/banner_archangel.webp?v=216', 'images/ui/ico_alchemy.webp', 'images/ui/ico_collection.webp'
       ];
 
       const heroImageTasks = [];
@@ -7440,7 +7599,7 @@
       return;
     }
 
-    const subScreens = ['campaignScreen', 'adventScreen', 'rosterScreen', 'shopScreen'];
+    const subScreens = ['campaignScreen', 'adventScreen', 'rosterScreen', 'alchemyScreen', 'collectionScreen', 'shopScreen'];
     for (const sid of subScreens) {
       const sEl = document.getElementById(sid);
       if (sEl && !sEl.classList.contains('hidden')) {
@@ -8189,28 +8348,28 @@
       subDesc: '목속 데미지 +14% & 3콤보 시 내 빙결 블록 1칸 정화', subMod: { elemBonus: { leaf: 0.14 }, purifyOnCombo: 'frozen' } },
 
     // ==================== R 2성 (7 Heroes) ====================
-    { id: 'centaur', no: 'No.015', name: '숲의 현자 켄타우로스', cat: '수인 / 목속·독포자정화형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 1010, baseAtk: 102,
+    { id: 'centaur', no: 'No.015', name: '숲의 현자 켄타우로스', cat: '수인 / 목속·독포자정화형', rarity: 'RP', theme: '환수', starsDisp: '3성', elem: 'leaf', baseHp: 1010, baseAtk: 102,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
       ult: '생명의 독포자 화살', ultDesc: '정밀 사격 + 내 모든 빙결 정화 + 상대 독 블록 (각성 시 계수·독블록 증가)',
       transcendDesc: '숲의 대현자 각성: 목속 데미지 +24% & 콤보 배율 +15%', transcendMod: { elemBonus: { leaf: 0.24 }, comboBonus: 0.15 },
       subDesc: '목속 데미지 +12% & 3콤보 시 내 빙결 블록 1칸 정화', subMod: { elemBonus: { leaf: 0.12 }, purifyOnCombo: 'frozen' } },
 
-    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 화염·돌파형', rarity: 'R', theme: '그리스', starsDisp: '2성', elem: 'fire', baseHp: 1050, baseAtk: 98,
+    { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 화염·돌파형', rarity: 'RP', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1050, baseAtk: 98,
       sub: '#451a03', trim: '#f59e0b', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '미궁의 패자 각성: 팀 최대 HP +20% & 팀 공격력 +10%', transcendMod: { hpMult: 0.20, atkMult: 0.10 },
       subDesc: '팀 최종 공격력 +7% & 3콤보 시 내 독 블록 1칸 정화', subMod: { atkMult: 0.07, purifyOnCombo: 'poison' } },
 
-    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 암속·공격약화형', rarity: 'R', theme: '마계', starsDisp: '2성', elem: 'dark', baseHp: 1020, baseAtk: 104,
+    { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 암속·공격약화형', rarity: 'RP', theme: '마계', starsDisp: '3성', elem: 'dark', baseHp: 1020, baseAtk: 104,
       sub: '#0f172a', trim: '#ef4444', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '지옥의 파수견 각성: 암속 데미지 +24% & 초기 게이지 +15%', transcendMod: { elemBonus: { dark: 0.24 }, initUlt: 15 },
       subDesc: '전투 시작 게이지 +10% & 3콤보 시 전기 블록 1칸 정화', subMod: { initUlt: 10, purifyOnCombo: 'shock' } },
 
-    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 목속·독포자재생형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'leaf', baseHp: 1090, baseAtk: 96,
+    { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 목속·독포자재생형', rarity: 'RP', theme: '환수', starsDisp: '3성', elem: 'leaf', baseHp: 1090, baseAtk: 96,
       sub: '#14532d', trim: '#a3e635', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '불사의 히드라 각성: 목속 데미지 +22% & 매 턴 HP 4% 재생', transcendMod: { elemBonus: { leaf: 0.22 }, regenPct: 0.04 },
       subDesc: '매 턴 HP 2.5% 재생 & 3콤보 시 상대 독 블록 +1칸 추가 생성', subMod: { regenPct: 0.025, extraDebuff: 1 } },
 
-    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 빛속·전격가속형', rarity: 'R', theme: '환수', starsDisp: '2성', elem: 'bolt', baseHp: 1000, baseAtk: 102,
+    { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 빛속·전격가속형', rarity: 'RP', theme: '환수', starsDisp: '3성', elem: 'bolt', baseHp: 1000, baseAtk: 102,
       sub: '#d97706', trim: '#fde047', hasUlt: false, cutinFrames: 0,
       ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '폭풍의 환수 각성: 빛속 데미지 +22% & 턴 시간 +0.9초', transcendMod: { elemBonus: { bolt: 0.22 }, extraTime: 0.9 },
       subDesc: '턴 시간 +0.6초 연장 & 3콤보 시 블라인드 1칸 정화', subMod: { extraTime: 0.6, purifyOnCombo: 'blind' } },
@@ -8374,30 +8533,30 @@
     return `<img src="images/icons/orb_${t}.webp" class="orb-tile-img" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';" alt="" />`;
   }
 
-  // Chapters 1~5: Regular stages feature <=3-star (N/R) enemies; Boss stages (every 5th) feature 4-star (SR) bosses!
+  // Chapters 1~5: Regular stages feature <=3-star (1★ N, 2★ R, 3★ R+) enemies; Boss stages feature 4-star (SR) bosses!
   const CHAPTER_META = [
     {
-      title: '1장 · 잊혀진 숲의 입구', desc: '일반: 1~2성 몬스터 · 보스: 4성 영웅 조각 드랍',
+      title: '1장 · 잊혀진 숲의 입구', desc: '일반: 1성 몬스터 · 보스: 4성 영웅 조각 드랍',
       pool: ['slime', 'goblin', 'wolf', 'kobold', 'harpy', 'skeleton', 'golem'],
       bossPool: ['apollo', 'artemis']
     },
     {
       title: '2장 · 고대 미궁의 심연', desc: '일반: 2성 정예 괴수 · 보스: 4성 영웅 조각 드랍',
-      pool: ['orc', 'ghoul', 'centaur', 'griffin', 'minotaur'],
+      pool: ['orc', 'ghoul', 'orc', 'ghoul', 'golem'],
       bossPool: ['hermes', 'hephaestus']
     },
     {
-      title: '3장 · 저주받은 신전', desc: '일반: 2성 마수 군단 · 보스: 4성 고르곤/영웅 조각 드랍',
-      pool: ['minotaur', 'hydra', 'cerberus', 'griffin', 'ghoul'],
+      title: '3장 · 저주받은 신전', desc: '일반: 3성 상급 마수 · 보스: 4성 고르곤/영웅 조각 드랍',
+      pool: ['minotaur', 'hydra', 'cerberus', 'griffin', 'centaur'],
       bossPool: ['medusa', 'heracles']
     },
     {
-      title: '4장 · 차원 교차의 성벽', desc: '일반: 2성 차원 수호병 · 보스: 4성 대천사/신격 조각 드랍',
-      pool: ['centaur', 'cerberus', 'hydra', 'orc', 'minotaur'],
+      title: '4장 · 차원 교차의 성벽', desc: '일반: 3성 차원 수호병 · 보스: 4성 대천사/신격 조각 드랍',
+      pool: ['centaur', 'cerberus', 'hydra', 'griffin', 'minotaur'],
       bossPool: ['raphael', 'apollo']
     },
     {
-      title: '5장 · 신들의 왕좌 (최종장)', desc: '일반: 2성 왕좌 친위대 · 보스: 4성 최정예 영웅 조각 드랍',
+      title: '5장 · 신들의 왕좌 (최종장)', desc: '일반: 3성 왕좌 친위대 · 보스: 4성 최정예 영웅 조각 드랍',
       pool: ['cerberus', 'hydra', 'minotaur', 'centaur', 'griffin'],
       bossPool: ['raphael', 'heracles']
     }
@@ -8489,6 +8648,8 @@
     gems: 300,
     summonTickets: 20,
     transcendStones: 0,
+    transcendPity: {},
+    claimedMilestones: {},
     maxClearedStage: 0,
     arenaRp: 1000,
     arenaStreak: 0,
@@ -8529,6 +8690,8 @@
         if (!save.nickname) save.nickname = '신화도전자';
         if (typeof save.summonTickets !== 'number') save.summonTickets = 0;
         if (typeof save.transcendStones !== 'number') save.transcendStones = 0;
+        if (!save.transcendPity || typeof save.transcendPity !== 'object') save.transcendPity = {};
+        if (!save.claimedMilestones || typeof save.claimedMilestones !== 'object') save.claimedMilestones = {};
         if (!Array.isArray(save.gachaHistory)) save.gachaHistory = [];
       }
     }
@@ -8882,10 +9045,46 @@
     }
   }, 1000);
 
-  const RARITY_ORDER = ['N', 'R', 'SR', 'SSR', 'USR'];
-  const RARITY_BASE_STARS = { N: 1, R: 2, SR: 4, SSR: 5, USR: 6 };
-  const TRANSCEND_STONE_COST = { SSR: 8 };
+  const RARITY_ORDER = ['N', 'R', 'RP', 'SR', 'SSR', 'USR'];
+  const RARITY_BASE_STARS = { N: 1, R: 2, RP: 3, SR: 4, SSR: 5, USR: 6 };
+  const RARITY_LABEL_KO = { N: '1성 N', R: '2성 R', RP: '3성 R+', SR: '4성 SR', SSR: '5성 SSR', USR: '6성 초월' };
+  const TRANSCEND_STONE_COST = 1;
+  const TRANSCEND_SUCCESS_RATE = 0.11;
+  const TRANSCEND_PITY_MAX = 20;
   const SHARDS_PER_STAR = 1;
+
+  const COLLECTION_MILESTONES = [
+    { id: 'col_8',  needOwned: 8,  gems: 150, title: '초심자 도감 수집가 (8종 달성)' },
+    { id: 'col_14', needOwned: 14, gems: 250, title: '숙련된 신화 기록자 (14종 달성)' },
+    { id: 'col_20', needOwned: 20, gems: 450, title: '대영웅 수집가 (20종 달성)' },
+    { id: 'col_25', needOwned: 25, gems: 700, title: '차원 현자 (25종 달성)' },
+    { id: 'col_28', needOwned: 28, gems: 1200, title: '신화 완전체 컬렉터 (28종 전체 달성)' }
+  ];
+
+  function getCollectionResonanceStats() {
+    const ownedIds = Object.keys(save.owned || {});
+    const ownedCount = ownedIds.length;
+    let totalStars = 0;
+    let transcendedCount = 0;
+    ownedIds.forEach(id => {
+      const h = getHeroStats(id);
+      totalStars += (h.stars || 0);
+      if (h.transcended) transcendedCount++;
+    });
+    // Every owned hero grants +1.2% HP/ATK; every awakened star grants +1.5% HP/ATK; every 6★ transcendence grants +3% HP/ATK & +2% combo
+    const hpBonusPct = +(ownedCount * 0.012 + totalStars * 0.015 + transcendedCount * 0.03).toFixed(4);
+    const atkBonusPct = +(ownedCount * 0.012 + totalStars * 0.015 + transcendedCount * 0.03).toFixed(4);
+    const comboBonusPct = +(Math.floor(totalStars / 5) * 0.02 + transcendedCount * 0.02).toFixed(4);
+    return {
+      ownedCount,
+      totalCount: HEROES.length,
+      totalStars,
+      transcendedCount,
+      hpBonusPct,
+      atkBonusPct,
+      comboBonusPct
+    };
+  }
 
   function getNextRarity(curRar) {
     if (curRar === 'SSR') return 'USR';
@@ -8985,9 +9184,11 @@
 
     [sub1, sub2].forEach(s => applyMod(s.subMod));
 
-    const totalHp = Math.round(rawHp * (1 + links.hpMult));
-    const totalAtk = Math.round(rawAtk * (1 + links.atkMult));
-    return { main, sub1, sub2, totalHp, totalAtk, links };
+    const colRes = getCollectionResonanceStats();
+    links.comboBonus += colRes.comboBonusPct;
+    const totalHp = Math.round(rawHp * (1 + links.hpMult + colRes.hpBonusPct));
+    const totalAtk = Math.round(rawAtk * (1 + links.atkMult + colRes.atkBonusPct));
+    return { main, sub1, sub2, totalHp, totalAtk, links, colRes };
   }
 
   let activeMissionTab = 'daily';
@@ -9600,8 +9801,9 @@
 
   window.openSubScreen = function(id) {
     if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
-    ['homeScreen', 'campaignScreen', 'adventScreen', 'rosterScreen', 'shopScreen', 'battleScreen'].forEach(s => {
-      document.getElementById(s).classList.toggle('hidden', s !== id);
+    ['homeScreen', 'campaignScreen', 'adventScreen', 'rosterScreen', 'alchemyScreen', 'collectionScreen', 'shopScreen', 'battleScreen'].forEach(s => {
+      const el = document.getElementById(s);
+      if (el) el.classList.toggle('hidden', s !== id);
     });
     const backBtn = document.getElementById('btnGlobalInGameBack');
     if (backBtn) {
@@ -9615,6 +9817,8 @@
     }
     if (id === 'adventScreen') renderAdventList();
     if (id === 'rosterScreen') renderRosterGrid();
+    if (id === 'alchemyScreen') renderAlchemyScreen();
+    if (id === 'collectionScreen') renderCollectionScreen();
     if (id === 'shopScreen') renderGachaThemeUI();
     if (id === 'homeScreen') renderHomeLobby();
   };
@@ -10025,24 +10229,35 @@
                 : `<button class="c-btn awaken" disabled>${h.maxStars}성 각성 완료</button>`)}
         </div>
         ${owned && isMaxStar ? `
-          <div style="background:rgba(15,23,42,0.88); border:1.5px solid #f59e0b; border-radius:10px; padding:7px 9px; margin-top:3px; text-align:left;">
-            <div style="font-size:0.68rem; font-weight:900; color:#fde047; margin-bottom:4px;">
-              ♻ 잉여 조각 연성소 (현재 보유: ${h.shards}개)
+          <div style="background:rgba(15,23,42,0.9); border:1.5px solid #f59e0b; border-radius:10px; padding:7px 9px; margin-top:3px; text-align:left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:0.68rem; font-weight:900; color:#fde047;">♻ 잉여 조각 연성 (보유: ${h.shards}개)</span>
+              <button class="c-btn subslot" style="flex:none; font-size:0.62rem; padding:2px 8px;" onclick="closeModals(); openSubScreen('alchemyScreen');">연성소 이동 ▶</button>
             </div>
             <div style="display:flex; gap:5px;">
               ${h.baseRarity === 'N' ? `
-                <button class="c-btn deck" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'up_R')" ${h.shards < 5 ? 'disabled' : ''}>5조각 → 2성(R) 조각 +2</button>
-                <button class="c-btn" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'gold')" ${h.shards < 3 ? 'disabled' : ''}>3조각 → 800 골드</button>
+                <button class="c-btn deck" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'up_R')" ${h.shards < 5 ? 'disabled' : ''}>5조각 → 2성 조각 +1</button>
               ` : (h.baseRarity === 'R' ? `
-                <button class="c-btn deck" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'up_SR')" ${h.shards < 4 ? 'disabled' : ''}>4조각 → 4성(SR) 조각 +1</button>
-                <button class="c-btn" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'gold')" ${h.shards < 2 ? 'disabled' : ''}>2조각 → 1,200 골드</button>
+                <button class="c-btn deck" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'up_RP')" ${h.shards < 5 ? 'disabled' : ''}>5조각 → 3성 조각 +1</button>
+              ` : (h.baseRarity === 'RP' ? `
+                <button class="c-btn deck" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'up_SR')" ${h.shards < 5 ? 'disabled' : ''}>5조각 → 4성 조각 +1</button>
               ` : (h.baseRarity === 'SR' ? `
-                <button class="c-btn awaken" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'stone')" ${h.shards < 3 ? 'disabled' : ''}>3조각 → 초월석 +1</button>
-                <button class="c-btn deck" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'ticket')" ${h.shards < 3 ? 'disabled' : ''}>3조각 → 소환권 +1장</button>
+                <button class="c-btn awaken" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'stone_sr')" ${h.shards < 5 ? 'disabled' : ''}>5조각 → 초월석 +1</button>
               ` : `
-                <button class="c-btn awaken" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'stone_ssr')" ${h.shards < 2 ? 'disabled' : ''}>2조각 → 초월석 +2</button>
-              `))}
+                <button class="c-btn awaken" style="font-size:0.66rem; padding:6px 4px;" onclick="exchangeSurplusShards('${id}', 'stone_ssr')" ${h.shards < 1 ? 'disabled' : ''}>1조각 → 초월석 +1</button>
+              `)))}
             </div>
+          </div>
+        ` : ''}
+        ${owned && isTranscendableHero && isMaxStar && !h.transcended ? `
+          <div style="background:linear-gradient(90deg,rgba(131,24,67,0.88),rgba(49,46,129,0.92)); border:1.5px solid #f472b6; border-radius:10px; padding:7px 9px; margin-top:3px; text-align:left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:0.68rem; font-weight:900; color:#fbcfe8;">🔥 6성 초월 도전 (성공률 ${(save.transcendPity[id] || 0) >= 19 ? '100% 천장!' : '11%'} · 천장 ${save.transcendPity[id] || 0}/20)</span>
+              <span style="font-size:0.64rem; color:#fde047; font-weight:900;">보유 초월석: ${save.transcendStones || 0}개</span>
+            </div>
+            <button class="c-btn awaken" style="width:100%; font-size:0.72rem; padding:7px;" onclick="doTranscend('${id}')" ${(save.transcendStones || 0) < 1 ? 'disabled' : ''}>
+              초월석 1개 소모 → 6성(USR) 초월 도전!
+            </button>
           </div>
         ` : ''}
         <div style="display:flex; gap:5px; margin-top:2px;">
@@ -10077,6 +10292,72 @@
   };
 
 
+  function getTotalSurplusShardsByRarity(baseRarity) {
+    let total = 0;
+    HEROES.forEach(base => {
+      if (base.rarity !== baseRarity) return;
+      const st = save.owned[base.id];
+      if (!st) return;
+      const h = getHeroStats(base.id);
+      if (h.stars >= h.maxStars && (st.shards || 0) > 0) {
+        total += st.shards;
+      }
+    });
+    return total;
+  }
+
+  function consumeSurplusShardsByRarity(baseRarity, amount) {
+    let rem = amount;
+    for (const base of HEROES) {
+      if (rem <= 0) break;
+      if (base.rarity !== baseRarity) continue;
+      const st = save.owned[base.id];
+      if (!st) continue;
+      const h = getHeroStats(base.id);
+      if (h.stars >= h.maxStars && (st.shards || 0) > 0) {
+        const take = Math.min(rem, st.shards);
+        st.shards -= take;
+        rem -= take;
+      }
+    }
+    return rem === 0;
+  }
+
+  window.transmutePooledShards = function(fromRarity, times = 1) {
+    const costPer = (fromRarity === 'SSR') ? 1 : 5;
+    const avail = getTotalSurplusShardsByRarity(fromRarity);
+    const actualTimes = Math.min(times, Math.floor(avail / costPer));
+    if (actualTimes <= 0) {
+      toast(`연성 가능한 잉여 조각이 부족합니다! (필요: ${costPer}개)`);
+      return;
+    }
+    consumeSurplusShardsByRarity(fromRarity, actualTimes * costPer);
+
+    if (fromRarity === 'N' || fromRarity === 'R' || fromRarity === 'RP') {
+      const targetRar = fromRarity === 'N' ? 'R' : (fromRarity === 'R' ? 'RP' : 'SR');
+      const targetLabel = targetRar === 'R' ? '2성(R)' : (targetRar === 'RP' ? '3성(R+)' : '4성(SR)');
+      const pool = HEROES.filter(x => x.rarity === targetRar);
+      const gainedNames = [];
+      for (let i = 0; i < actualTimes; i++) {
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        addSpecialDungeonShards(pick.id, 1);
+        gainedNames.push(pick.name.split(' ').pop());
+      }
+      SFX.upgrade();
+      persist();
+      renderAlchemyScreen();
+      renderRosterGrid();
+      toast(`연성 완료! ${targetLabel} 조각 +${actualTimes}개 (${gainedNames.slice(0, 3).join(', ')}${gainedNames.length > 3 ? ' 외' : ''})`);
+    } else {
+      save.transcendStones = (save.transcendStones || 0) + actualTimes;
+      SFX.transcend();
+      persist();
+      renderAlchemyScreen();
+      renderRosterGrid();
+      toast(`초월석 연성 완료! 초월석 +${actualTimes}개 획득!`);
+    }
+  };
+
   window.exchangeSurplusShards = function(id, mode) {
     const st = save.owned[id];
     if (!st) return;
@@ -10090,14 +10371,24 @@
       st.shards -= 5;
       const rPool = HEROES.filter(x => x.rarity === 'R');
       const pick = rPool[Math.floor(Math.random() * rPool.length)];
-      addSpecialDungeonShards(pick.id, 2);
+      addSpecialDungeonShards(pick.id, 1);
       SFX.upgrade();
       persist();
       openHeroDetail(id);
-      toast(`연성 성공! [2성] ${pick.name} 조각 +2개 획득!`);
+      toast(`연성 성공! [2성] ${pick.name} 조각 +1개 획득!`);
+    } else if (mode === 'up_RP') {
+      if ((st.shards || 0) < 5) return;
+      st.shards -= 5;
+      const rpPool = HEROES.filter(x => x.rarity === 'RP');
+      const pick = rpPool[Math.floor(Math.random() * rpPool.length)];
+      addSpecialDungeonShards(pick.id, 1);
+      SFX.upgrade();
+      persist();
+      openHeroDetail(id);
+      toast(`연성 성공! [3성] ${pick.name} 조각 +1개 획득!`);
     } else if (mode === 'up_SR') {
-      if ((st.shards || 0) < 4) return;
-      st.shards -= 4;
+      if ((st.shards || 0) < 5) return;
+      st.shards -= 5;
       const srPool = HEROES.filter(x => x.rarity === 'SR');
       const pick = srPool[Math.floor(Math.random() * srPool.length)];
       addSpecialDungeonShards(pick.id, 1);
@@ -10105,40 +10396,22 @@
       persist();
       openHeroDetail(id);
       toast(`상위 연성 성공! [4성] ${pick.name} 조각 +1개 획득!`);
-    } else if (mode === 'gold') {
-      const cost = h.baseRarity === 'N' ? 3 : 2;
-      const gain = h.baseRarity === 'N' ? 800 : 1200;
-      if ((st.shards || 0) < cost) return;
-      st.shards -= cost;
-      save.gold += gain;
-      SFX.upgrade();
-      persist();
-      openHeroDetail(id);
-      toast(`잉여 조각 교환 완료! 골드 +${gain.toLocaleString()}G`);
-    } else if (mode === 'stone') {
-      if ((st.shards || 0) < 3) return;
-      st.shards -= 3;
+    } else if (mode === 'stone_sr') {
+      if ((st.shards || 0) < 5) return;
+      st.shards -= 5;
       save.transcendStones = (save.transcendStones || 0) + 1;
       SFX.transcend();
       persist();
       openHeroDetail(id);
-      toast('초월석 +1개 연성 완료!');
-    } else if (mode === 'ticket') {
-      if ((st.shards || 0) < 3) return;
-      st.shards -= 3;
-      save.summonTickets = (save.summonTickets || 0) + 1;
-      SFX.victory();
-      persist();
-      openHeroDetail(id);
-      toast('영웅 소환권 +1장 교환 완료!');
+      toast('4성 조각 5개 연성! 초월석 +1개 획득!');
     } else if (mode === 'stone_ssr') {
-      if ((st.shards || 0) < 2) return;
-      st.shards -= 2;
-      save.transcendStones = (save.transcendStones || 0) + 2;
+      if ((st.shards || 0) < 1) return;
+      st.shards -= 1;
+      save.transcendStones = (save.transcendStones || 0) + 1;
       SFX.transcend();
       persist();
       openHeroDetail(id);
-      toast('SSR 조각 연성! 초월석 +2개 획득!');
+      toast('5성 조각 1개 연성! 초월석 +1개 획득!');
     }
   };
 
@@ -10162,29 +10435,260 @@
     toast(`★ 별 각성 성공! (${st.awakenLv}/${h.maxStars}성 달성)`);
   };
 
-  window.doTranscend = function(id) {
+  let selectedTranscendHeroId = null;
+
+  window.selectTranscendHero = function(id) {
+    selectedTranscendHeroId = id;
+    SFX.click();
+    renderAlchemyScreen();
+  };
+
+  window.doTranscend = function(id, fromAlchemyPage = false) {
     const st = save.owned[id];
     if (!st) return;
     const h = getHeroStats(id);
-    if (h.baseRarity !== 'SSR') { toast('초월은 SSR 등급 영웅만 가능합니다!'); return; }
+    if (h.baseRarity !== 'SSR') { toast('초월은 5성(SSR) 등급 영웅만 가능합니다!'); return; }
     if (h.stars < h.maxStars) { toast('먼저 5성까지 모든 별 각성을 완료해 주세요!'); return; }
     const nextRar = getNextRarity(h.rarity);
-    if (!nextRar) { toast('이미 최고 등급(USR)입니다!'); return; }
-    const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
+    if (!nextRar) { toast('이미 최고 등급(6성 초월)입니다!'); return; }
+    const stoneCost = TRANSCEND_STONE_COST;
     if ((save.transcendStones || 0) < stoneCost) {
-      toast(`초월석이 부족합니다! 강림 퀘스트에서 획득하세요 (필요: ${stoneCost}개)`);
+      toast(`초월석이 부족합니다! 연성소에서 조각을 연성해 획득하세요 (필요: ${stoneCost}개)`);
       return;
     }
+    if (!save.transcendPity) save.transcendPity = {};
+    const curPity = save.transcendPity[id] || 0;
+    const isPityGuaranteed = (curPity + 1) >= TRANSCEND_PITY_MAX;
+    const success = isPityGuaranteed || (Math.random() < TRANSCEND_SUCCESS_RATE);
+
     save.transcendStones -= stoneCost;
-    st.rarity = nextRar;
-    st.transcended = true;
-    st.awakenLv = RARITY_BASE_STARS[nextRar] || 6;
+    if (success) {
+      save.transcendPity[id] = 0;
+      st.rarity = nextRar;
+      st.transcended = true;
+      st.awakenLv = RARITY_BASE_STARS[nextRar] || 6;
+      persist();
+      renderRosterGrid();
+      renderHomeLobby();
+      if (fromAlchemyPage) renderAlchemyScreen();
+      else openHeroDetail(id);
+      SFX.transcend();
+      triggerHaptic([60, 40, 100]);
+      toast(`🎉 [${h.name}] 6성 초월 대성공!! (11% 돌파) 스탯 대폭 상승 & 초월 패시브 개방!`);
+    } else {
+      save.transcendPity[id] = curPity + 1;
+      persist();
+      if (fromAlchemyPage) renderAlchemyScreen();
+      else openHeroDetail(id);
+      SFX.invalid();
+      toast(`초월 실패... (${save.transcendPity[id]}/${TRANSCEND_PITY_MAX}회 천장 누적 · 20회 시 100% 확정)`);
+    }
+  };
+
+  window.renderAlchemyScreen = function() {
+    const body = document.getElementById('alchemyScreenBody');
+    const hdrStone = document.getElementById('txtAlchemyStoneHeader');
+    const stones = save.transcendStones || 0;
+    if (hdrStone) hdrStone.textContent = `초월석 ${stones}개`;
+    if (!body) return;
+
+    const recipes = [
+      { from: 'N',  cost: 5, title: '1성 잉여 조각 → 2성(R) 조각',  desc: '1성 풀각성 잉여 조각 5개 → 2성 랜덤 조각 +1개', badge: '5 : 1 연성' },
+      { from: 'R',  cost: 5, title: '2성 잉여 조각 → 3성(R+) 조각', desc: '2성 풀각성 잉여 조각 5개 → 3성 랜덤 조각 +1개', badge: '5 : 1 연성' },
+      { from: 'RP', cost: 5, title: '3성 잉여 조각 → 4성(SR) 조각', desc: '3성 풀각성 잉여 조각 5개 → 4성 랜덤 조각 +1개', badge: '5 : 1 연성' },
+      { from: 'SR', cost: 5, title: '4성 잉여 조각 → 초월석',       desc: '4성 풀각성 잉여 조각 5개 → 초월석 +1개',       badge: '5 : 1 연성' },
+      { from: 'SSR',cost: 1, title: '5성 잉여 조각 → 초월석',       desc: '5성 풀각성 잉여 조각 1개 → 초월석 +1개',       badge: '1 : 1 확정' }
+    ];
+
+    const recipeHtml = recipes.map(r => {
+      const avail = getTotalSurplusShardsByRarity(r.from);
+      const times = Math.floor(avail / r.cost);
+      const canCraft = times >= 1;
+      return `
+        <div class="alchemy-recipe-card ${canCraft ? 'can-craft' : ''}">
+          <div style="text-align:left; flex:1;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="background:${canCraft ? '#eab308' : '#334155'}; color:${canCraft ? '#1c1917' : '#cbd5e1'}; font-size:0.58rem; font-weight:900; padding:1px 6px; border-radius:5px;">${r.badge}</span>
+              <strong style="font-size:0.80rem; color:#fff;">${r.title}</strong>
+            </div>
+            <div style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">${r.desc}</div>
+            <div style="font-size:0.68rem; color:${canCraft ? '#4ade80' : '#64748b'}; font-weight:900; margin-top:2px;">
+              보유 잉여 조각: ${avail}개 (연성 가능: ${times}회)
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px; min-width:78px;">
+            <button class="c-btn deck" style="padding:6px 8px; font-size:0.68rem;" onclick="transmutePooledShards('${r.from}', 1)" ${!canCraft ? 'disabled' : ''}>1회 연성</button>
+            <button class="c-btn awaken" style="padding:5px 8px; font-size:0.64rem;" onclick="transmutePooledShards('${r.from}', 99)" ${times < 2 ? 'disabled' : ''}>일괄 (${times}회)</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // 5-star SSR heroes eligible for 6-star Transcendence
+    const ssrOwned = HEROES.filter(b => b.rarity === 'SSR' && save.owned[b.id]).map(b => getHeroStats(b.id));
+    if (!selectedTranscendHeroId && ssrOwned.length > 0) {
+      const cand = ssrOwned.find(x => !x.transcended && x.stars >= x.maxStars) || ssrOwned[0];
+      selectedTranscendHeroId = cand.id;
+    }
+
+    let transcendSectionHtml = '';
+    if (ssrOwned.length === 0) {
+      transcendSectionHtml = `<div style="font-size:0.74rem; color:#94a3b8; padding:12px;">보유 중인 5성(SSR) 영웅이 없습니다. 영웅 소환이나 강림 던전에서 5성 영웅을 획득해 보세요!</div>`;
+    } else {
+      const selHero = ssrOwned.find(x => x.id === selectedTranscendHeroId) || ssrOwned[0];
+      const pityCnt = (save.transcendPity && save.transcendPity[selHero.id]) || 0;
+      const isGuaranteed = (pityCnt + 1) >= TRANSCEND_PITY_MAX;
+      const readyToTry = (selHero.stars >= selHero.maxStars) && !selHero.transcended && stones >= 1;
+
+      const selectorRow = ssrOwned.map(h => {
+        const active = h.id === selHero.id;
+        return `
+          <div onclick="selectTranscendHero('${h.id}')" style="width:46px; height:46px; border-radius:11px; overflow:hidden; cursor:pointer; position:relative; border:${active ? '2.5px solid #fde047' : '1.5px solid #475569'}; box-shadow:${active ? '0 0 12px #facc15' : 'none'};">
+            ${renderMSBoxPortraitSVG(h)}
+            ${h.transcended ? `<div style="position:absolute; bottom:0; left:0; right:0; background:#be185d; color:#fff; font-size:0.50rem; font-weight:900; text-align:center;">6성완료</div>` : `<div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.75); color:#fde047; font-size:0.50rem; font-weight:900; text-align:center;">${h.stars}/5성</div>`}
+          </div>
+        `;
+      }).join('');
+
+      transcendSectionHtml = `
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:10px;">${selectorRow}</div>
+        <div style="background:rgba(9,13,24,0.85); border:1px solid rgba(250,204,21,0.45); border-radius:12px; padding:10px; text-align:center;">
+          <div style="font-size:0.86rem; font-weight:900; color:#fde047;">${selHero.name} (${selHero.starsVisual})</div>
+          <div style="font-size:0.68rem; color:#fbcfe8; margin:3px 0 6px 0;">${selHero.transcendDesc}</div>
+          <div style="display:flex; justify-content:center; gap:10px; font-size:0.72rem; font-weight:900; margin-bottom:8px;">
+            <span style="color:#38bdf8;">초월 확률: <b style="color:#fde047;">${selHero.transcended ? '달성 완료' : (isGuaranteed ? '100% 확정(천장)' : '11%')}</b></span>
+            <span style="color:#f472b6;">천장 게이지: <b>${pityCnt} / ${TRANSCEND_PITY_MAX}회</b></span>
+          </div>
+          <div class="shard-bar" style="margin-bottom:8px;"><div class="shard-fill" style="width:${Math.min(100, (pityCnt / TRANSCEND_PITY_MAX) * 100)}%; background:linear-gradient(90deg,#ec4899,#fde047);"></div></div>
+          ${selHero.transcended
+            ? `<button class="c-btn" disabled style="width:100%; padding:10px;">★ 6성(USR) 초월 완료 영웅</button>`
+            : (selHero.stars < selHero.maxStars
+                ? `<button class="c-btn" disabled style="width:100%; padding:10px;">먼저 5성 별 각성 완료 필요 (현재 ${selHero.stars}/5성)</button>`
+                : `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.86rem;" onclick="doTranscend('${selHero.id}', true)" ${!readyToTry ? 'disabled' : ''}>
+                    ${ICO.stone} 초월석 1개 소모 → 6성 초월 도전! (${isGuaranteed ? '100% 확정' : '11%'})
+                  </button>`)}
+        </div>
+      `;
+    }
+
+    body.innerHTML = `
+      <div class="alchemy-hero-banner">
+        <img src="images/ui/ico_alchemy.webp" style="width:68px; height:68px; border-radius:14px; border:2px solid #fde047; flex-shrink:0;" alt="" />
+        <div style="text-align:left;">
+          <div style="font-size:0.92rem; font-weight:900; color:#fde047;">잉여 조각 연성 &amp; 초월 제단</div>
+          <div style="font-size:0.68rem; color:#cbd5e1; line-height:1.4; margin-top:2px;">
+            풀각성(★MAX)을 마친 캐릭터의 남는 조각을 상위 등급 조각이나 <b style="color:#f472b6;">초월석</b>으로 변환하세요!
+          </div>
+        </div>
+      </div>
+      ${recipeHtml}
+      <div class="transcend-altar-card">
+        <div style="font-size:0.88rem; font-weight:900; color:#f472b6; margin-bottom:6px;">🔥 5성 → 6성(USR) 신화 초월 제단 (11% 확률 · 20회 천장)</div>
+        ${transcendSectionHtml}
+      </div>
+    `;
+  };
+
+  window.claimCollectionMilestone = function(msId) {
+    const ms = COLLECTION_MILESTONES.find(x => x.id === msId);
+    if (!ms) return;
+    if (!save.claimedMilestones) save.claimedMilestones = {};
+    if (save.claimedMilestones[msId]) return;
+    const stats = getCollectionResonanceStats();
+    if (stats.ownedCount < ms.needOwned) return;
+    save.claimedMilestones[msId] = true;
+    save.gems += ms.gems;
+    SFX.victory();
     persist();
-    renderRosterGrid();
-    renderHomeLobby();
-    openHeroDetail(id);
-    SFX.transcend();
-    toast(`[${h.name}] ${nextRar} 등급 초월 성공! (6성) 일러스트 진화 & 특수능력 개방!`);
+    renderCollectionScreen();
+    toast(`🎉 컬렉션 달성 보상! 신화석 +${ms.gems}개 획득!`);
+  };
+
+  window.renderCollectionScreen = function() {
+    const body = document.getElementById('collectionScreenBody');
+    const hdr = document.getElementById('txtCollectionHeaderCnt');
+    const stats = getCollectionResonanceStats();
+    if (hdr) hdr.textContent = `${stats.ownedCount}/${stats.totalCount}`;
+    if (!body) return;
+    if (!save.claimedMilestones) save.claimedMilestones = {};
+
+    const hpPctStr = (stats.hpBonusPct * 100).toFixed(1);
+    const atkPctStr = (stats.atkBonusPct * 100).toFixed(1);
+    const cmbPctStr = (stats.comboBonusPct * 100).toFixed(1);
+
+    const msHtml = COLLECTION_MILESTONES.map(ms => {
+      const claimed = !!save.claimedMilestones[ms.id];
+      const ready = !claimed && stats.ownedCount >= ms.needOwned;
+      return `
+        <div class="milestone-card ${ready ? 'ready' : ''} ${claimed ? 'claimed' : ''}">
+          <div style="text-align:left;">
+            <div style="font-size:0.74rem; font-weight:900; color:${ready ? '#fde047' : '#fff'};">${ms.title}</div>
+            <div style="font-size:0.65rem; color:#38bdf8; font-weight:800;">보상: ${ICO.gem} 신화석 +${ms.gems}개 (${Math.min(stats.ownedCount, ms.needOwned)}/${ms.needOwned})</div>
+          </div>
+          <div>
+            ${claimed
+              ? `<button class="c-btn" disabled style="padding:6px 10px;">${ICO.check} 수령완료</button>`
+              : (ready
+                  ? `<button class="c-btn deck" style="padding:7px 12px;" onclick="claimCollectionMilestone('${ms.id}')">신화석 받기</button>`
+                  : `<button class="c-btn" disabled style="padding:6px 10px;">미달성</button>`)}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const tiers = [
+      { key: 'SSR', label: '★ 5성 신화 영웅 (SSR / 6성 초월)', color: '#f472b6' },
+      { key: 'SR',  label: '★ 4성 상급 영웅 (SR)', color: '#fde047' },
+      { key: 'RP',  label: '★ 3성 정예 환수 (R+)', color: '#38bdf8' },
+      { key: 'R',   label: '★ 2성 정예 몬스터 (R)', color: '#4ade80' },
+      { key: 'N',   label: '★ 1성 하급 몬스터 (N)', color: '#94a3b8' }
+    ];
+
+    const codexHtml = tiers.map(t => {
+      const list = HEROES.filter(b => b.rarity === t.key);
+      const ownedInTier = list.filter(b => !!save.owned[b.id]).length;
+      const cards = list.map(b => {
+        const owned = !!save.owned[b.id];
+        const h = getHeroStats(b.id);
+        const em = ELEM_META[b.elem] || ELEM_META.fire;
+        return `
+          <div class="ms-icon-tile ${em.frame}" style="opacity:${owned ? 1 : 0.45};" onclick="openHeroDetail('${b.id}')">
+            <div class="ms-tile-elem" style="background:${em.bg};">${em.icon}</div>
+            ${h.transcended ? `<div class="ms-tile-ribbon rib-main">6성초월</div>` : (owned && h.stars >= h.maxStars ? `<div class="ms-tile-ribbon rib-sub">MAX</div>` : '')}
+            ${renderMSBoxPortraitSVG(h, !owned)}
+            <div class="ms-tile-lv">${owned ? `${h.stars}/${h.maxStars}성` : '미보유'}</div>
+          </div>
+        `;
+      }).join('');
+      return `
+        <div class="codex-tier-section">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; font-weight:900;">
+            <span style="color:${t.color};">${t.label}</span>
+            <span style="color:#cbd5e1;">${ownedInTier} / ${list.length}</span>
+          </div>
+          <div class="codex-grid">${cards}</div>
+        </div>
+      `;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="collection-banner-card">
+        <img src="images/ui/ico_collection.webp" style="width:68px; height:68px; border-radius:14px; border:2px solid #38bdf8; flex-shrink:0;" alt="" />
+        <div style="text-align:left; flex:1;">
+          <div style="font-size:0.92rem; font-weight:900; color:#7dd3fc;">도감 공명 영구 스탯 보너스</div>
+          <div style="font-size:0.68rem; color:#e2e8f0; margin-top:2px;">수집: <b>${stats.ownedCount}/${stats.totalCount}종</b> · 누적 각성: <b>${stats.totalStars}성</b> · 초월: <b>${stats.transcendedCount}종</b></div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:5px;">
+            <span style="background:rgba(22,163,74,0.28); border:1px solid #4ade80; color:#86efac; font-size:0.64rem; font-weight:900; padding:2px 7px; border-radius:6px;">팀 HP +${hpPctStr}%</span>
+            <span style="background:rgba(234,88,12,0.28); border:1px solid #fb923c; color:#fed7aa; font-size:0.64rem; font-weight:900; padding:2px 7px; border-radius:6px;">팀 ATK +${atkPctStr}%</span>
+            <span style="background:rgba(147,51,234,0.28); border:1px solid #c084fc; color:#f3e8ff; font-size:0.64rem; font-weight:900; padding:2px 7px; border-radius:6px;">콤보 배율 +${cmbPctStr}%</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:0.78rem; font-weight:900; color:#fde047; text-align:left; margin:6px 0;">💎 컬렉션 수집 신화석 보상</div>
+      ${msHtml}
+      ${codexHtml}
+    `;
   };
 
   window.assignSquadSlot = function(id, targetSlot) {
@@ -10236,10 +10740,10 @@
 
   function getThemeCharacterRates(themeKey) {
     const th = GACHA_THEMES[themeKey] || GACHA_THEMES.olympus;
-    const baseTierRates = { SSR: 5.0, SR: 10.0, R: 45.0, N: 40.0 };
+    const baseTierRates = { SSR: 5.0, SR: 10.0, RP: 20.0, R: 30.0, N: 35.0 };
     const rows = [];
 
-    ['SSR', 'SR', 'R', 'N'].forEach(rar => {
+    ['SSR', 'SR', 'RP', 'R', 'N'].forEach(rar => {
       const pool = HEROES.filter(h => h.rarity === rar);
       const tierPct = baseTierRates[rar];
       if (rar === 'SSR') {
@@ -10295,7 +10799,7 @@
       const srPick = rates.filter(r => r.h.rarity === 'SR' && r.isPickup);
       sumEl.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-          <span style="color:#fde047;">등급 확률: <b style="color:#f472b6;">5성 5%</b> · <b style="color:#facc15;">4성 10%</b> · <b style="color:#38bdf8;">2성 45%</b> · 1성 40%</span>
+          <span style="color:#fde047;">확률: <b style="color:#f472b6;">5성 5%</b> · <b style="color:#facc15;">4성 10%</b> · <b style="color:#38bdf8;">3성 20%</b> · 2성 30% · 1성 35%</span>
         </div>
         <div style="font-size:0.65rem; color:#93c5fd;">
           · 5성 픽업 (${ssrPick.map(x => x.h.name.split(' ').pop()).join('·')}): <b style="color:#fef08a;">각 ${ssrPick[0]?.rate.toFixed(2)}%</b> (비픽업 5성 각 ${ssrOff[0]?.rate.toFixed(2)}%)
