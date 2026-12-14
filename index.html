@@ -6679,19 +6679,6 @@
     0%   { border-color: #fde047; transform: scale(0.99); }
     100% { border-color: #38bdf8; transform: scale(1.02); }
   }
-  .tut-finger-badge {
-    position: absolute;
-    font-size: 1.55rem;
-    line-height: 1;
-    filter: drop-shadow(0 3px 6px #000);
-    animation: tutFingerBounce 0.75s ease-in-out infinite alternate;
-    pointer-events: none;
-    z-index: 84;
-  }
-  @keyframes tutFingerBounce {
-    0%   { transform: translateY(0); }
-    100% { transform: translateY(-9px); }
-  }
   .tut-operator-card {
     position: absolute; left: 12px; right: 12px;
     background: linear-gradient(165deg, rgba(16, 23, 42, 0.97), rgba(9, 13, 24, 0.99));
@@ -6766,7 +6753,6 @@
   <!-- INTERACTIVE SPOTLIGHT TUTORIAL OVERLAY -->
   <div id="tutorialGuideLayer" class="hidden">
     <div id="tutSpotlightRing" class="tut-spotlight-ring hidden"></div>
-    <div id="tutFingerBadge" class="tut-finger-badge hidden">👆</div>
     <div id="tutOperatorCard" class="tut-operator-card pos-bottom">
       <div class="tut-op-portrait">
         <img src="images/characters/guide_luna.webp" onerror="this.style.display='none'" alt="" />
@@ -12324,6 +12310,12 @@
     const subMsg = document.getElementById('gachaSubMsg');
     const ring = document.getElementById('gachaLightningRing');
 
+    // Pause tutorial spotlight overlay while gacha animation & card reveal stage are active
+    if (typeof tutActive !== 'undefined' && tutActive) {
+      const tutLayer = document.getElementById('tutorialGuideLayer');
+      if (tutLayer) tutLayer.classList.add('hidden');
+    }
+
     // Switch from lobby BGM to high-tension mystic altar gacha BGM!
     try { SFX.setBgm('gacha'); } catch (_) {}
 
@@ -12741,6 +12733,15 @@
     if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
     document.getElementById('gachaStageModal').classList.add('hidden');
     try { SFX.setBgm('lobby'); } catch (_) {}
+    if (typeof tutActive !== 'undefined' && tutActive) {
+      const steps = getActiveTutorialSteps();
+      const curStep = steps[tutStepIdx];
+      if (curStep && curStep.screen === 'shopScreen') {
+        advanceTutorialStepManual();
+      } else {
+        renderTutorialStep();
+      }
+    }
   };
 
   function triggerGachaFlash(parent) {
@@ -17418,10 +17419,9 @@
 
   function positionTutorialSpotlight(step) {
     const ringEl = document.getElementById('tutSpotlightRing');
-    const fingerEl = document.getElementById('tutFingerBadge');
     const cardEl = document.getElementById('tutOperatorCard');
     const layerEl = document.getElementById('tutorialGuideLayer');
-    if (!ringEl || !fingerEl || !cardEl || !layerEl) return;
+    if (!ringEl || !cardEl || !layerEl) return;
 
     cardEl.className = `tut-operator-card ${step.cardPos || 'pos-bottom'}`;
     let targetEl = step.targetSelector ? document.querySelector(step.targetSelector) : null;
@@ -17440,15 +17440,10 @@
         ringEl.style.width = `${rect.width + 8}px`;
         ringEl.style.height = `${rect.height + 8}px`;
         ringEl.classList.remove('hidden');
-
-        fingerEl.style.left = `${relLeft + rect.width / 2 - 12}px`;
-        fingerEl.style.top = `${Math.max(12, relTop - 32)}px`;
-        fingerEl.classList.remove('hidden');
         return;
       }
     }
     ringEl.classList.add('hidden');
-    fingerEl.classList.add('hidden');
   }
 
   window.addEventListener('resize', () => {
@@ -17478,6 +17473,13 @@
     }
     const step = steps[tutStepIdx];
     ensureStepScreenVisible(step);
+
+    const gAnim = document.getElementById('gachaAnimOverlay');
+    const gStage = document.getElementById('gachaStageModal');
+    if ((gAnim && !gAnim.classList.contains('hidden')) || (gStage && !gStage.classList.contains('hidden'))) {
+      layer.classList.add('hidden');
+      return;
+    }
 
     layer.classList.remove('hidden');
     document.getElementById('tutStepBadge').textContent = step.badge;
