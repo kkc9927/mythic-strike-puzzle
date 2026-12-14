@@ -5581,8 +5581,223 @@ html, body {
 .board-container {
   padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)) 8px !important;
 }
+/* ================= VER 6.30: IMMERSIVE EDGE-TO-EDGE & TOP WHITE-LINE REMOVAL ================= */
+:root, html, body {
+  background: #090b10 !important;
+  background-color: #090b10 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+html::before, html::after, body::before, body::after {
+  content: '' !important;
+  position: fixed !important;
+  left: -60px !important;
+  right: -60px !important;
+  background: #090b10 !important;
+  background-color: #090b10 !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+}
+html::before, body::before {
+  top: -160px !important;
+  height: calc(162px + env(safe-area-inset-top, 0px)) !important;
+}
+html::after, body::after {
+  bottom: -160px !important;
+  height: calc(162px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.top-status-curtain {
+  top: -160px !important;
+  height: calc(162px + env(safe-area-inset-top, 0px)) !important;
+  background: #090b10 !important;
+}
+.bottom-nav-curtain {
+  bottom: -160px !important;
+  height: calc(162px + env(safe-area-inset-bottom, 0px)) !important;
+  background: #090b10 !important;
+}
+#app {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  background: #090b10 !important;
+}
+#app:fullscreen,
+#app:-webkit-full-screen,
+html:fullscreen,
+html:-webkit-full-screen {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  background: #090b10 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+#app:fullscreen > *,
+html:fullscreen #app {
+  max-width: 520px !important;
+  margin: 0 auto !important;
+}
+.ms-top-bar {
+  margin-top: -1px !important;
+  border-top: none !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.85) !important;
+}
+
+/* ================= VER 6.40: BUTTON & PLATE TEXT CENTERING FIX ================= */
+.account-badge-btn,
+.account-badge-btn.guest,
+.mission-badge-btn,
+.advent-badge-btn,
+.mailbox-badge-btn {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 4px 5px !important;
+  box-sizing: border-box !important;
+}
+.account-badge-btn strong,
+.mission-badge-btn strong,
+.advent-badge-btn strong,
+.mailbox-badge-btn strong {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  gap: 2px !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+}
+.account-badge-btn strong .rpg-ico,
+.mission-badge-btn strong .rpg-ico,
+.advent-badge-btn strong .rpg-ico {
+  width: 19px !important;
+  height: 19px !important;
+  margin: 0 auto !important;
+  vertical-align: middle !important;
+}
+.ms-title-plate {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: 44px !important;
+  padding: 7px 26px !important;
+  box-sizing: border-box !important;
+}
+.ms-title-plate strong {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  transform: translateY(-1px) !important;
+}
+.ms-quest-btn {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 8px 12px 10px 12px !important;
+  gap: 3px !important;
+  box-sizing: border-box !important;
+}
+.ms-quest-btn strong {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+}
+.ms-quest-btn span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+.ms-nav-grid.four-col .ms-nav-btn {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 6px 4px 8px 4px !important;
+  gap: 2px !important;
+  line-height: 1.15 !important;
+  box-sizing: border-box !important;
+}
+.ms-nav-grid.four-col .ms-nav-btn .rpg-ico {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 auto !important;
+}
+.ms-nav-grid.four-col .ms-nav-btn > span {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  line-height: 1.15 !important;
+}
+.ms-top-bar {
+  align-items: center !important;
+}
+.ms-stam-box,
+.ms-orb-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.15 !important;
+}
+.ms-stam-box {
+  flex-direction: column !important;
+  padding: 3px 10px !important;
+}
+.ms-stam-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.1 !important;
+}
+.ms-stam-timer {
+  line-height: 1.05 !important;
+  margin-top: 1px !important;
+}
+.f-chip,
+.c-btn,
+.s-btn,
+.back-btn,
+.ms-floating-back-btn,
+.gacha-tab-btn,
+.gacha-rate-btn,
+.btn-reveal-all,
+.gacha-skip-btn,
+.ms-voice-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  vertical-align: middle !important;
+}
+.s-btn,
+.gacha-tab-btn {
+  flex-direction: column !important;
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="src/transcend_lucifer.css" />
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
 <div class="top-status-curtain" aria-hidden="true"></div>
@@ -7928,17 +8143,37 @@ html, body {
   })();
 
   function requestImmersiveModeSilent() {
-    const el = document.documentElement;
-    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-      if (el.requestFullscreen) {
-        el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-      } else if (el.webkitRequestFullscreen) {
-        el.webkitRequestFullscreen();
+    try {
+      const targets = [document.documentElement, document.body, document.getElementById('app')].filter(Boolean);
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+      if (!isFs) {
+        for (const el of targets) {
+          if (el.requestFullscreen) {
+            el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+            break;
+          } else if (el.webkitRequestFullscreen) {
+            el.webkitRequestFullscreen();
+            break;
+          } else if (el.msRequestFullscreen) {
+            el.msRequestFullscreen();
+            break;
+          }
+        }
       }
-    }
-    if (screen.orientation && screen.orientation.lock) {
-      screen.orientation.lock('portrait').catch(() => {});
-    }
+      if (navigator.virtualKeyboard && 'overlaysContent' in navigator.virtualKeyboard) {
+        navigator.virtualKeyboard.overlaysContent = true;
+      }
+      if (window.Android && typeof window.Android.hideSystemUI === 'function') {
+        window.Android.hideSystemUI();
+      }
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.hideSystemUI) {
+        window.webkit.messageHandlers.hideSystemUI.postMessage(true);
+      }
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('portrait').catch(() => {});
+      }
+      window.scrollTo(0, 1);
+    } catch (_) {}
   }
 
   window.toggleImmersiveFullscreen = function() {
@@ -14551,6 +14786,9 @@ html, body {
     if (enemy.hero) {
       GameVoice.playUlt(enemy.hero.id, !!enemy.hero.transcended);
       if (enemy.hero.id === 'medusa') SFX.medusaSnakePetrify();
+      if (enemy.hero.id === 'lucifer' && enemy.hero.transcended && window.TranscendLuciferFX) {
+        window.TranscendLuciferFX.playUltimateBlackhole(false);
+      }
       await playElementalUltVfx(enemy.hero.elem || 'dark', false);
     }
     await animateStrike(false, dmg, `${ultName} -${dmg}`, true);
@@ -14623,6 +14861,9 @@ html, body {
     if (isUlt && enemy.hero) {
       GameVoice.playUlt(enemy.hero.id, !!enemy.hero.transcended);
       if (enemy.hero.id === 'medusa') SFX.medusaSnakePetrify();
+      if (enemy.hero.id === 'lucifer' && enemy.hero.transcended && window.TranscendLuciferFX) {
+        window.TranscendLuciferFX.playUltimateBlackhole(false);
+      }
       await playElementalUltVfx(enemy.hero.elem || 'dark', false);
     }
     await animateStrike(false, dmg, isUlt ? `${ultName} -${dmg}` : `-${dmg}`, isUlt);
@@ -15433,7 +15674,9 @@ html, body {
     cutin.style.animation = '';
     stripBox.style.animation = '';
 
-    if (h.cutinFrames === 2) {
+    if (h.id === 'lucifer' && h.transcended && window.TranscendLuciferFX) {
+      await window.TranscendLuciferFX.playUltimateCutin(h.ult, h.ultDesc, true);
+    } else if (h.cutinFrames === 2) {
       stripBox.classList.add('ssr-tier');
       document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR MYTHIC STRIKE!!';
       bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin_1.webp" class="cutin-strip-img" alt="" />`;
@@ -15643,11 +15886,19 @@ html, body {
 
     const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
     const attackerOnLeft = isGuest2P ? !isAllyAttacking : isAllyAttacking;
-    if (isUltMotion && isAllyAttacking) {
+    const atkHero = isAllyAttacking ? ally.hero : enemy.hero;
+    const isTrLucifer = !!(atkHero && atkHero.id === 'lucifer' && atkHero.transcended && window.TranscendLuciferFX);
+
+    if (isTrLucifer && !isUltMotion) {
+      window.TranscendLuciferFX.playBasicAttack(isAllyAttacking, attackerOnLeft);
+      await sleep(330);
+    } else if (isUltMotion && isAllyAttacking) {
       attacker.classList.add('ult-motion');
+      if (isTrLucifer) window.TranscendLuciferFX.playUltimateBlackhole(true);
       await sleep(340);
     } else {
       attacker.classList.add(attackerOnLeft ? 'atk-r' : 'atk-l');
+      if (isTrLucifer && isUltMotion) window.TranscendLuciferFX.playUltimateBlackhole(isAllyAttacking);
       await sleep(330);
     }
 
@@ -16532,11 +16783,17 @@ html, body {
     }, { passive: true });
   });
 
-  ['pointerdown', 'touchend', 'click'].forEach(evt => {
+  ['pointerdown', 'touchstart', 'touchend', 'click'].forEach(evt => {
     document.addEventListener(evt, () => {
       requestImmersiveModeSilent();
     }, { passive: true });
   });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) requestImmersiveModeSilent();
+  });
+  window.addEventListener('resize', () => {
+    window.scrollTo(0, 1);
+  }, { passive: true });
   document.addEventListener('fullscreenchange', () => {
     pushNavGuardState(true);
   });
@@ -17815,5 +18072,6 @@ html, body {
   runTitleResourcePatcher();
 })();
 </script>
+<script src="src/transcend_lucifer.js"></script>
 </body>
 </html>
