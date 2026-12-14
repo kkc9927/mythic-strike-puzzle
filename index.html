@@ -14345,7 +14345,7 @@ html:fullscreen #app {
     let lastTickMs = Date.now();
     turnInterval = setInterval(() => {
       if (!inBattle || !isMyTurn) return;
-      if (typeof tutActive !== 'undefined' && tutActive) {
+      if ((typeof tutActive !== 'undefined' && tutActive) || resolving) {
         lastTickMs = Date.now();
         return;
       }
@@ -15648,6 +15648,7 @@ html:fullscreen #app {
       return;
     }
     resolving = true;
+    try {
     ally.ult = 0;
     updateTurnHUD();
 
@@ -15841,10 +15842,12 @@ html:fullscreen #app {
     if (spec.frozenScaleBonusMax > 0 && curEnemyFrozen > 0) extraNotes.push(`빙결비례 +${Math.round(Math.min(spec.frozenScaleBonusMax, curEnemyFrozen * 0.10) * 100)}%`);
     if (spec.refundUlt) extraNotes.push(`게이지 ${spec.refundUlt}% 반환`);
     toast(`${h.ult}! 피해 ${ultBonus.toLocaleString()}${extraNotes.length ? ` (${extraNotes.join(' · ')})` : ''}`);
-    resolving = false;
 
     if (enemy.hp <= 0) {
       finishBattle(true);
+    }
+    } finally {
+      resolving = false;
     }
   });
 
