@@ -13310,6 +13310,7 @@ html:fullscreen #app {
   let turnTimeLeft = 10.0;
   let turnInterval = null;
   let resolving = false;
+  let isCutscenePlaying = false;
 
   let turnScoreDmg = 0;
   let enemyTurnScoreDmg = 0;
@@ -14732,7 +14733,7 @@ html:fullscreen #app {
     let lastTickMs = Date.now();
     turnInterval = setInterval(() => {
       if (!inBattle || !isMyTurn) return;
-      if ((typeof tutActive !== 'undefined' && tutActive) || resolving) {
+      if ((typeof tutActive !== 'undefined' && tutActive) || isCutscenePlaying) {
         lastTickMs = Date.now();
         return;
       }
@@ -14753,6 +14754,10 @@ html:fullscreen #app {
   }
 
   async function endMyTurnAndStrike() {
+    if (turnInterval) {
+      clearInterval(turnInterval);
+      turnInterval = null;
+    }
     isMyTurn = false;
     sel = null;
     cleanupDragState();
@@ -16035,6 +16040,7 @@ html:fullscreen #app {
       return;
     }
     resolving = true;
+    isCutscenePlaying = true;
     try {
     ally.ult = 0;
     updateTurnHUD();
@@ -16090,6 +16096,7 @@ html:fullscreen #app {
 
     const spec = getScaledUltSpec(h);
     await playElementalUltVfx(h.elem || 'fire', true);
+    isCutscenePlaying = false;
 
     let blastCount = 0;
     let boardUltNote = '';
@@ -16234,6 +16241,7 @@ html:fullscreen #app {
       finishBattle(true);
     }
     } finally {
+      isCutscenePlaying = false;
       resolving = false;
     }
   });
