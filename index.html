@@ -55,8 +55,6 @@
     box-shadow: 0 0 60px rgba(0,0,0,0.95);
   }
   .hidden { display: none !important; }
-
-  /* ================= TOP HUD (RANK, TIER, STAMINA, CURRENCY) ================= */
   .ms-top-bar {
     display: flex; justify-content: space-between; align-items: center;
     padding: 6px 10px;
@@ -82,7 +80,6 @@
     border-radius: 99px; overflow: hidden; border: 1px solid #475569;
   }
   .ms-exp-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); transition: width 0.3s; }
-
   .ms-stam-box {
     background: linear-gradient(180deg, #1b2234, #0b0e17);
     border: 1.5px solid #22c55e; border-radius: 10px;
@@ -91,7 +88,6 @@
   }
   .ms-stam-row { font-size: 0.72rem; font-weight: 900; color: #4ade80; display: flex; align-items: center; gap: 3px; }
   .ms-stam-timer { font-size: 0.56rem; color: #94a3b8; font-weight: 800; line-height: 1.1; }
-
   .ms-curr-row { display: flex; gap: 4px; align-items: center; }
   .ms-orb-pill {
     background: linear-gradient(180deg, #1f2433, #0b0d14);
@@ -100,8 +96,6 @@
     display: flex; align-items: center; gap: 3px;
     box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
   }
-
-  /* ================= CELESTIAL SANCTUARY ARENA BACKDROP ================= */
   .temple-stage-bg {
     position: absolute; inset: 0; pointer-events: none; z-index: 1;
     background:
@@ -121,11 +115,6 @@
     box-shadow: 0 0 34px rgba(250, 204, 21, 0.28);
     pointer-events: none; z-index: 2;
   }
-  .arena-stage-ring {
-    display: none !important;
-  }
-
-  /* ================= HOME LOBBY ================= */
   #homeScreen {
     flex: 1; position: relative; overflow: hidden;
     display: flex; flex-direction: column; justify-content: space-between;
@@ -250,7 +239,6 @@
   }
   .ms-title-plate strong { display: block; font-size: 0.94rem; color: #fde047; text-shadow: 0 2px 3px #000; }
   .ms-title-plate span { font-size: 0.68rem; color: #cbd5e1; font-weight: 800; }
-
   .lobby-left-badges {
     position: absolute; top: 12px; left: 10px; z-index: 8;
     display: flex; flex-direction: column; gap: 7px;
@@ -281,7 +269,6 @@
   @keyframes adventPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
   .advent-badge-btn strong { display: block; font-size: 0.74rem; font-weight: 900; color: #fef08a; }
   .advent-badge-btn span { display: block; font-size: 0.59rem; color: #fbcfe8; font-weight: 800; margin-top: 2px; }
-
   .ms-deck-dock {
     position: absolute; top: 12px; right: 10px; z-index: 8;
     background: rgba(14, 17, 28, 0.94); border: 1.5px solid #64748b;
@@ -299,7 +286,6 @@
     font-size: 0.48rem; font-weight: 900; text-align: center; line-height: 1.2;
   }
   .ms-thumb-role.sub { color: #7dd3fc; }
-
   .lobby-dock {
     z-index: 12; padding: 8px 12px 14px 12px;
     background: linear-gradient(180deg, transparent 0%, rgba(10,12,18,0.97) 20%, #090b10 100%);
@@ -324,7 +310,6 @@
   }
   .ms-quest-btn strong { display: block; font-size: 0.94rem; font-weight: 900; text-shadow: 0 2px 3px #000; }
   .ms-quest-btn span { display: block; font-size: 0.66rem; font-weight: 800; margin-top: 2px; color: #fef9c3; }
-
   .ms-nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .ms-nav-btn {
     background: linear-gradient(180deg, #2a3147, #141824);
@@ -338,8 +323,6 @@
     background: linear-gradient(180deg, #9333ea, #4c1d95);
     color: #fef08a;
   }
-
-  /* ================= SUB SCREENS ================= */
   .sub-screen { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #0e1017; }
   .sub-header {
     display: flex; justify-content: space-between; align-items: center;
@@ -354,7 +337,6 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.6);
   }
   .scroll-area { flex: 1; overflow-y: auto; padding: 10px; }
-
   .filter-row { display: flex; gap: 5px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 2px; }
   .f-chip {
     background: #1b2030; border: 1.5px solid #3f4865; color: #94a3b8;
@@ -365,8 +347,6 @@
     background: linear-gradient(180deg, #f59e0b, #b45309);
     border-color: #fef08a; color: #fff; text-shadow: 0 1px 2px #000;
   }
-
-  /* ================= ACTIVE SQUAD SUMMARY CARD ================= */
   .squad-overview-card {
     background: linear-gradient(145deg, #1a2035, #0f1320);
     border: 1.5px solid #eab308; border-radius: 14px;
@@ -381,8 +361,6 @@
   }
   .sq-slot-pill.main { border-color: #facc15; background: rgba(250, 204, 21, 0.08); }
   .sq-slot-pill.sub  { border-color: #38bdf8; }
-
-  /* ================= 5-COLUMN MONSTER BOX GRID ================= */
   .ms-box-grid {
     display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
   }
@@ -402,7 +380,6 @@
   .frame-leaf { border: 3px solid #22c55e; box-shadow: inset 0 0 8px rgba(34,197,94,0.6), 0 3px 8px #000; }
   .frame-bolt { border: 3px solid #facc15; box-shadow: inset 0 0 8px rgba(250,204,21,0.6), 0 3px 8px #000; }
   .frame-dark { border: 3px solid #c084fc; box-shadow: inset 0 0 8px rgba(192,132,252,0.6), 0 3px 8px #000; }
-
   .ms-tile-elem {
     position: absolute; top: 2px; left: 2px;
     width: 17px; height: 17px; border-radius: 50%;
@@ -420,7 +397,6 @@
   .rib-main { background: linear-gradient(90deg, #d97706, #ea580c); border-top: 1px solid #fde047; border-bottom: 1px solid #fde047; }
   .rib-sub  { background: linear-gradient(90deg, #0284c7, #1d4ed8); border-top: 1px solid #7dd3fc; border-bottom: 1px solid #7dd3fc; }
   .rib-new  { background: linear-gradient(90deg, #dc2626, #be185d); border-top: 1px solid #fde047; border-bottom: 1px solid #fde047; }
-
   .ms-tile-lv {
     position: absolute; bottom: 1px; right: 3px;
     font-size: 0.64rem; font-weight: 900; color: #fff;
@@ -440,8 +416,6 @@
     font-size: 0.52rem; font-weight: 900;
     display: flex; align-items: center; justify-content: center; z-index: 4;
   }
-
-  /* ================= CHARACTER DETAIL SHEET ================= */
   .ms-sheet-modal {
     position: absolute; inset: 0; background: #0c0e14;
     z-index: 45; display: flex; flex-direction: column; overflow: hidden;
@@ -500,7 +474,6 @@
     font-size: 0.70rem; font-weight: 900; color: #fff;
     text-shadow: 1px 1px 0 #000, -1px -1px 0 #000;
   }
-
   .ms-ability-panel {
     flex: 1; overflow-y: auto; padding: 10px 12px;
     background: #171b26;
@@ -518,8 +491,6 @@
     display: inline-block; padding: 1px 7px; border-radius: 4px;
     font-size: 0.64rem; font-weight: 900; color: #fff; margin-right: 6px;
   }
-
-  /* ================= 50-STAGE CAMPAIGN & ADVENT ================= */
   .chapter-banner {
     background: linear-gradient(90deg, #1e293b, #0f172a);
     border: 1.5px solid #eab308; border-radius: 12px;
@@ -536,7 +507,6 @@
   .stage-card.boss { border-color: #f59e0b; background: linear-gradient(160deg, #2b1d0e, #161b2b); }
   .stage-card.locked { opacity: 0.45; cursor: not-allowed; border-style: dashed; }
   .st-num { font-size: 0.68rem; font-weight: 900; color: #38bdf8; display: flex; justify-content: space-between; }
-
   .advent-card {
     background: linear-gradient(145deg, #281242, #111830);
     border: 1.5px solid #c084fc; border-radius: 16px;
@@ -545,7 +515,6 @@
   .advent-info { flex: 1; text-align: left; }
   .shard-bar { width: 100%; height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; margin: 5px 0; }
   .shard-fill { height: 100%; background: linear-gradient(90deg, #c084fc, #f472b6); }
-
   .c-btn {
     flex: 1; padding: 8px 6px; border: none; border-radius: 9px;
     font-size: 0.72rem; font-weight: 900; cursor: pointer;
@@ -556,8 +525,6 @@
   .c-btn.deck { background: linear-gradient(180deg, #10b981, #065f46); border-color: #6ee7b7; }
   .c-btn.subslot { background: linear-gradient(180deg, #0284c7, #0c4a6e); border-color: #7dd3fc; }
   .c-btn:disabled { opacity: 0.38; cursor: not-allowed; }
-
-  /* ================= GACHA SYSTEM WITH CALIBRATED ORB GLOW (41%) ================= */
   .hatcher-stage {
     background: linear-gradient(180deg, rgba(15, 18, 36, 0.55) 0%, rgba(12, 14, 28, 0.92) 100%),
                 url('images/ui/gacha_altar.webp') center 38% / cover no-repeat;
@@ -576,7 +543,6 @@
     border-color: #fde047;
     background: linear-gradient(135deg, #ea580c, #be185d);
   }
-
   .gacha-reveal-StageBar {
     display: flex; justify-content: space-between; align-items: center;
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 27, 75, 0.92));
@@ -598,12 +564,10 @@
     opacity: 0.45; cursor: default; box-shadow: none; border-color: #64748b;
     background: linear-gradient(135deg, #334155, #1e293b);
   }
-
   .gacha-card-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
     perspective: 1100px;
   }
-
   .gacha-flip-slot {
     position: relative;
     min-height: 212px;
@@ -649,7 +613,6 @@
     60% { transform: translate(-3px, -2px) rotate(-1.5deg) scale(1.08); }
     80% { transform: translate(3px, 2px) rotate(1.5deg) scale(1.06); }
   }
-
   .gacha-face-back, .gacha-face-front {
     position: absolute; inset: 0;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
@@ -658,8 +621,6 @@
   .gacha-face-front {
     transform: rotateY(180deg);
   }
-
-  /* Sealed Card Back Tiers */
   .gacha-face-back {
     background: #12152b url('images/ui/card_back.webp') center/cover no-repeat;
     border: 2px solid #64748b;
@@ -704,7 +665,6 @@
     0% { box-shadow: 0 0 22px rgba(244, 114, 182, 0.85), 0 0 36px rgba(250, 204, 21, 0.65); }
     100% { box-shadow: 0 0 34px rgba(56, 189, 248, 0.98), 0 0 56px rgba(244, 114, 182, 0.92), 0 0 72px rgba(250, 204, 21, 0.75); }
   }
-
   .seal-crest-ring {
     position: absolute; top: 50%; left: 50%;
     width: 110px; height: 110px; margin-left: -55px; margin-top: -62px;
@@ -738,7 +698,6 @@
     background: linear-gradient(90deg, #be185d, #7e22ce, #0284c7);
     box-shadow: 0 0 12px rgba(244, 114, 182, 0.9);
   }
-
   .seal-break-flash {
     position: absolute; inset: -8px; border-radius: 18px;
     pointer-events: none; z-index: 15;
@@ -777,7 +736,6 @@
     display: flex; flex-direction: column; justify-content: space-between;
     box-shadow: 0 8px 20px rgba(0,0,0,0.85);
   }
-  /* Elemental Illustrated Backdrop Scenes behind Gacha Card Characters */
   .gacha-card-art-bg {
     position: absolute; inset: 0; pointer-events: none; z-index: 0;
     background-size: cover; background-position: center;
@@ -807,7 +765,6 @@
       radial-gradient(circle at 50% 42%, rgba(226, 232, 240, 0.25) 0%, rgba(71, 85, 105, 0.42) 45%, rgba(9, 11, 16, 0.92) 100%),
       url('images/ui/map_ch3.webp?v=38') center/cover no-repeat;
   }
-  /* Rotating Divine Sunburst Rays & Magic Pedestal Ring inside Gacha Card */
   .gacha-card-godrays {
     position: absolute; inset: 0; pointer-events: none; z-index: 1;
     background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.22) 0%, transparent 68%);
@@ -851,7 +808,6 @@
     0% { transform: scale(0.65) rotateY(85deg); opacity: 0; }
     100% { transform: scale(1) rotateY(0deg); opacity: 1; }
   }
-
   .ms-gold-banner-text {
     font-size: 1.65rem; font-weight: 900;
     background: linear-gradient(180deg, #ffffff 0%, #fef08a 38%, #f59e0b 75%, #b45309 100%);
@@ -859,7 +815,6 @@
     filter: drop-shadow(0 3px 0 #451a03) drop-shadow(0 0 12px rgba(250, 204, 21, 0.85));
     letter-spacing: 2px;
   }
-
   #gachaAnimOverlay {
     position: absolute; inset: 0;
     background: url('images/ui/gacha_altar.webp') 50% 48% / cover no-repeat;
@@ -878,9 +833,6 @@
     background: rgba(15, 23, 42, 0.85); border: 1.5px solid #94a3b8;
     color: #e2e8f0; border-radius: 99px; padding: 6px 14px;
     font-size: 0.74rem; font-weight: 900; cursor: pointer;
-  }
-  .gacha-sunburst {
-    display: none !important;
   }
   @keyframes spinOrb { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   .gacha-lightning-ring {
@@ -941,8 +893,6 @@
   @keyframes bannerPop { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
   .flash-burst { position: absolute; inset: 0; background: #fff; pointer-events: none; z-index: 15; animation: burstFade 0.55s ease-out forwards; }
   @keyframes burstFade { 0% { opacity: 1; } 100% { opacity: 0; } }
-
-  /* MODALS */
   .modal-overlay {
     position: absolute; inset: 0; background: rgba(4, 6, 15, 0.88);
     backdrop-filter: blur(7px); display: flex; align-items: center; justify-content: center;
@@ -960,7 +910,6 @@
     margin-bottom: 8px; user-select: text; -webkit-user-select: text;
   }
   .auth-input:focus { outline: none; border-color: #38bdf8; }
-
   .dice-arena { display: flex; justify-content: space-around; align-items: center; margin: 18px 0; }
   .dice-box {
     width: 76px; height: 76px; border-radius: 16px;
@@ -971,8 +920,6 @@
   }
   .dice-rolling { animation: diceSpin 0.14s infinite linear; }
   @keyframes diceSpin { 0% { transform: rotate(-12deg) scale(1.06); } 50% { transform: rotate(12deg) scale(0.96); } 100% { transform: rotate(-12deg) scale(1.06); } }
-
-  /* ================= LEADERBOARD LIST ================= */
   .lb-row {
     display: flex; align-items: center; gap: 8px;
     background: #0b0e17; border: 1px solid #334155; border-radius: 11px;
@@ -985,8 +932,6 @@
   .lb-rank-num.top1 { color: #fde047; font-size: 1.05rem; }
   .lb-rank-num.top2 { color: #e2e8f0; font-size: 0.98rem; }
   .lb-rank-num.top3 { color: #fb923c; font-size: 0.95rem; }
-
-  /* ================= BATTLE SCREEN ================= */
   #battleScreen { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
   .arena-top {
     height: 39dvh; min-height: 235px; max-height: 295px;
@@ -1003,13 +948,6 @@
     60% { transform: translate(-5px, -2px); }
     80% { transform: translate(5px, 3px); }
   }
-  .arena-stage-ring {
-    position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
-    width: 112%; height: 68px; border-radius: 50%;
-    background: radial-gradient(ellipse, #575043 0%, #29251e 65%, #0f0e0c 100%);
-    border-top: 2px solid #eab308;
-    pointer-events: none;
-  }
   .battle-huds { display: flex; justify-content: space-between; align-items: center; gap: 6px; z-index: 5; }
   .b-hud-card {
     flex: 1; background: rgba(12, 14, 22, 0.92); border: 1.5px solid #64748b;
@@ -1020,19 +958,16 @@
   .hp-fill { height: 100%; transition: width 0.22s; }
   .hp-fill.ally { background: linear-gradient(90deg, #16a34a, #4ade80); }
   .hp-fill.enemy { background: linear-gradient(90deg, #dc2626, #fb923c); }
-
   .sd-fighters-row {
     flex: 1; display: flex; justify-content: space-between; align-items: flex-end;
     padding: 0 6px 2px 6px; z-index: 4;
   }
   .sd-unit { display: flex; flex-direction: column; align-items: center; position: relative; transform-origin: bottom center; }
-
   .sd-idle { animation: charIdleMotion 2.4s ease-in-out infinite; }
   @keyframes charIdleMotion {
     0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
     50% { transform: translateY(-6px) scaleY(1.03) scaleX(0.985); }
   }
-
   .sd-unit.atk-r { animation: charAttackRight 1.18s cubic-bezier(0.22, 1, 0.36, 1); }
   .sd-unit.atk-l { animation: charAttackLeft 1.18s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes charAttackRight {
@@ -1049,7 +984,6 @@
     75%  { transform: translateX(-74px) scale(1.10) rotate(-3deg); }
     100% { transform: translateX(0) scale(1) rotate(0deg); }
   }
-
   .sd-unit.ult-motion { animation: charUltBurst 1.05s cubic-bezier(0.16, 1, 0.3, 1); }
   @keyframes charUltBurst {
     0%   { transform: translateX(0) translateY(0) scale(1); filter: brightness(1); }
@@ -1058,7 +992,6 @@
     80%  { transform: translateX(92px) translateY(0) scale(1.18); }
     100% { transform: translateX(0) translateY(0) scale(1); filter: brightness(1); }
   }
-
   .sd-unit.hit-fx { animation: charHurtRecoil 0.72s ease-out; }
   @keyframes charHurtRecoil {
     0%   { transform: translateX(0) rotate(0deg); filter: brightness(1); }
@@ -1067,7 +1000,6 @@
     68%  { transform: translateX(-7px) rotate(-3deg); }
     100% { transform: translateX(0) rotate(0deg); filter: brightness(1); }
   }
-
   .slash-impact-vfx {
     position: absolute; top: 38%; width: 96px; height: 96px; border-radius: 50%;
     border: 4px solid #fde047;
@@ -1079,7 +1011,6 @@
     0%   { transform: translate(-50%, -50%) scale(0.25) rotate(0deg); opacity: 1; }
     100% { transform: translate(-50%, -50%) scale(1.45) rotate(45deg); opacity: 0; }
   }
-
   .turn-control-bar {
     background: #121521; border-bottom: 1.5px solid #334155;
     padding: 6px 12px; display: flex; flex-direction: column; gap: 5px;
@@ -1107,8 +1038,6 @@
     background: #1a2033; border: 1px solid #facc15; border-radius: 10px;
     padding: 6px 10px; font-size: 0.74rem; font-weight: 900; color: #fde047; white-space: nowrap;
   }
-
-  /* ================= PUZZLE BOARD ================= */
   .board-container {
     flex: 1; display: flex; align-items: center; justify-content: center;
     padding: 8px; background: #151926; position: relative;
@@ -1171,9 +1100,6 @@
   }
   .tile.pop { animation: popOut 0.38s ease-out forwards; }
   @keyframes popOut { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.15); opacity: 0; } }
-
-  /* ================= VER 1.81: DISTINCTIVE HIGH-VISIBILITY ELEMENTAL BOARD DEBUFFS ================= */
-  /* 1) 빙결 (FROZEN): Glacial Ice Crystalline Cage */
   .tile.frozen {
     cursor: not-allowed !important;
     box-shadow: inset 0 0 14px rgba(186, 230, 253, 0.9), 0 0 10px rgba(56, 189, 248, 0.85) !important;
@@ -1194,8 +1120,6 @@
     border-radius: 12px;
     pointer-events: none;
   }
-
-  /* 2) 암흑 (BLIND): Charcoal-Black & Dark-Slate Shadow Veil (No purple — sleek obsidian/ash eclipse!) */
   .tile.debuff-blind .orb-tile-img,
   .tile.debuff-blind .sp-tag {
     opacity: 0 !important;
@@ -1221,8 +1145,6 @@
     0%   { filter: brightness(0.92); }
     100% { filter: brightness(1.12); }
   }
-
-  /* 3) 석화 (PETRIFIED): Chiseled Granite Stone Block (1-Turn Unbreakable Obstacle) */
   .tile.debuff-petrified {
     cursor: not-allowed !important;
     background: linear-gradient(145deg, #78716c, #292524) !important;
@@ -1243,8 +1165,6 @@
     border-radius: 12px;
     pointer-events: none;
   }
-
-  /* 4) 독 블록 (POISON TILE): Toxic Emerald Spore Ring (Triggers 3-Turn Poison DoT when popped!) */
   .tile.debuff-poison {
     animation: poisonSporePulse 1.15s ease-in-out infinite alternate;
   }
@@ -1264,8 +1184,6 @@
     0%   { box-shadow: 0 0 4px rgba(74, 222, 128, 0.5); }
     100% { box-shadow: 0 0 14px rgba(74, 222, 128, 0.95); }
   }
-
-  /* 4-B) 화염 폭탄 블록 (FLAME BOMB TILE): Explodes immediately for instant fire damage when popped! */
   .tile.debuff-burn {
     animation: flameBombPulse 0.85s ease-in-out infinite alternate;
   }
@@ -1285,8 +1203,6 @@
     0%   { box-shadow: 0 0 5px rgba(249, 115, 22, 0.6); }
     100% { box-shadow: 0 0 15px rgba(239, 68, 68, 1); }
   }
-
-  /* Gacha Theme Tabs & Banner Showcase */
   .gacha-theme-tabs {
     display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 9px;
   }
@@ -1336,8 +1252,6 @@
     background: linear-gradient(180deg, transparent 0%, rgba(6, 8, 16, 0.94) 68%);
     text-align: left; z-index: 3;
   }
-
-  /* 5) 전기 블록 (ELECTRIC / SHOCK TILE): High-Voltage Arc Border (Drains -0.5s when popped!) */
   .tile.debuff-shock {
     animation: electricArcJitter 0.55s steps(2, end) infinite;
   }
@@ -1358,8 +1272,6 @@
     50%  { filter: brightness(1.22); }
     100% { filter: brightness(1.04); }
   }
-
-  /* 6) Subtle, clean DoT / HoT tick impact animations (non-intrusive!) */
   .sd-unit.dot-tick-burn {
     animation: dotBurnTickFx 0.48s ease-out;
   }
@@ -1395,7 +1307,6 @@
     80%  { opacity: 1; transform: translate(-50%, -22px) scale(1.0); }
     100% { opacity: 0; transform: translate(-50%, -32px) scale(0.92); }
   }
-
   .tile.sp-line { background: radial-gradient(circle, #fef9c3, #f59e0b); box-shadow: 0 0 10px #facc15, 0 0 0 2.5px #fef08a; }
   .tile.sp-bomb { background: radial-gradient(circle, #ffe4e6, #e11d48); box-shadow: 0 0 10px #fb7185, 0 0 0 2.5px #fda4af; }
   .tile.sp-nova { background: conic-gradient(#fca5a5, #fde047, #86efac, #7dd3fc, #d8b4fe, #fca5a5); box-shadow: 0 0 14px #fff, 0 0 0 2.5px #fff; }
@@ -1406,15 +1317,12 @@
     width: 19px; height: 19px; display: flex; align-items: center; justify-content: center;
     box-shadow: 0 2px 5px rgba(0,0,0,0.85);
   }
-
   .dmg-float {
     position: absolute; top: 34%; font-size: 1.3rem; font-weight: 900; color: #fde047;
     text-shadow: 0 2px 8px #000, 0 0 10px #ef4444;
     pointer-events: none; z-index: 15; animation: floatUp 1.45s ease-out forwards;
   }
   @keyframes floatUp { 0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); } 40% { opacity: 1; transform: translate(-50%, -22px) scale(1.18); } 100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); } }
-
-  /* ================= HORIZONTAL SKILL CUT-IN ================= */
   #ultCutin {
     position: absolute; inset: 0;
     background: rgba(3, 5, 14, 0.76);
@@ -1479,8 +1387,6 @@
     padding: 4px 14px; border-right: 4px solid #fde047;
     text-align: right; z-index: 5;
   }
-
-  /* ================= ARENA TIER & REWARD BOX ================= */
   .arena-tier-card {
     background: linear-gradient(145deg, #1e293b, #0f172a);
     border: 1.5px solid #38bdf8; border-radius: 14px;
@@ -1492,7 +1398,6 @@
     display: flex; justify-content: space-between; align-items: center;
     font-size: 0.72rem;
   }
-
   #portraitGuard {
     display: none; position: fixed; inset: 0; z-index: 9999;
     background: #06070c; color: #fde047;
@@ -1503,9 +1408,6 @@
   @media screen and (orientation: landscape) and (max-height: 540px) {
     #portraitGuard { display: flex; }
   }
-
-
-  /* ================= TITLE SPLASH & RESOURCE PATCH LOADER (VER 1.60 CINEMATIC) ================= */
   #titleSplashScreen {
     position: absolute; inset: 0; z-index: 90;
     background:
@@ -1648,9 +1550,6 @@
     background: linear-gradient(180deg, #0284c7 0%, #1e3a8a 100%);
     border-color: #7dd3fc;
   }
-
-
-  /* ================= FULLSCREEN & IN-GAME BACK NAV BAR ================= */
   .ms-ingame-back-btn {
     background: linear-gradient(180deg, #334155, #0f172a);
     border: 1.5px solid #94a3b8;
@@ -1666,7 +1565,6 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.65);
   }
   .ms-ingame-back-btn:active { transform: scale(0.94); }
-
   .mission-badge-btn {
     background: linear-gradient(145deg, #b45309, #78350f);
     border: 2px solid #fde047; border-radius: 14px;
@@ -1682,8 +1580,6 @@
     background: #ef4444; border: 2px solid #fff;
     animation: adventPulse 1.1s infinite;
   }
-
-  /* ================= ADVENTURE MAP PATH UI (CAMPAIGN) ================= */
   .map-canvas-wrap {
     position: relative;
     border-radius: 18px;
@@ -1699,7 +1595,6 @@
   .map-theme-2 { background-image: url('images/ui/map_ch3.webp?v=38'); background-color: #26103d; }
   .map-theme-3 { background-image: url('images/ui/map_ch4.webp?v=38'); background-color: #3b160c; }
   .map-theme-4 { background-image: url('images/ui/map_ch5.webp?v=38'); background-color: #3b2508; }
-
   .map-bg-svg-layer {
     position: absolute;
     inset: 0;
@@ -1708,7 +1603,6 @@
     pointer-events: none;
     z-index: 1;
   }
-
   .map-path-list {
     position: relative;
     display: flex;
@@ -1733,7 +1627,6 @@
   }
   .map-node-btn:active { transform: scale(0.93); }
   .map-node-btn.locked { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.8); }
-
   .map-circle {
     width: 64px; height: 64px;
     border-radius: 50%;
@@ -1787,8 +1680,6 @@
     padding: 1px 7px; border-radius: 99px; border: 1px solid #fff;
     z-index: 5; white-space: nowrap;
   }
-
-  /* ================= MISSION LIST CARDS ================= */
   .mission-row-card {
     background: #0b0e17;
     border: 1.5px solid #334155;
@@ -1809,15 +1700,12 @@
     opacity: 0.55;
     border-color: #10b981;
   }
-
   #toast {
     position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
     background: rgba(15, 23, 42, 0.95); border: 1px solid #facc15; color: #fef08a;
     padding: 5px 14px; border-radius: 99px; font-size: 0.74rem; font-weight: 800;
     z-index: 50; pointer-events: none; opacity: 0; transition: opacity 0.2s; white-space: nowrap;
   }
-
-  /* ================= RPG VECTOR & ILLUSTRATION ICON SYSTEM ================= */
   .splash-main-logo, .ms-gold-banner-text {
     font-family: 'Fredoka', 'Jua', sans-serif;
   }
@@ -1898,9 +1786,6 @@
     mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 54%, transparent 94%);
     filter: contrast(1.22) saturate(1.15) drop-shadow(0 4px 14px rgba(250, 204, 21, 0.75));
   }
-
-
-  /* ================= ELEMENTAL FULL-SCREEN STRIKE SHOT VFX (VER 1.51) ================= */
   .cutin-strip-box.cutin-elem-fire {
     background: linear-gradient(90deg, #2a0808, #b91c1c 35%, #ea580c 70%, #2a0808);
     border-top-color: #fde047; border-bottom-color: #fde047;
@@ -1926,7 +1811,6 @@
     border-top-color: #f5d0fe; border-bottom-color: #f5d0fe;
     box-shadow: 0 0 52px rgba(192, 132, 252, 0.95), 0 0 90px rgba(236, 72, 153, 0.75);
   }
-
   #elemUltStage {
     position: absolute; inset: 0;
     pointer-events: none; z-index: 33; overflow: hidden;
@@ -1943,7 +1827,6 @@
     68% { transform: translate(-6px, 4px) scale(1.01); }
     84% { transform: translate(5px, -3px) scale(1.005); }
   }
-
   .ult-atmo-tint {
     position: absolute; inset: 0; opacity: 0;
     animation: ultAtmoFade 1.05s ease-out forwards;
@@ -1963,8 +1846,6 @@
     35%  { opacity: 0.45; }
     100% { opacity: 0; }
   }
-
-  /* 1) FIRE: Towering Solar Inferno Pillar & Rising Embers */
   .ult-fire-pillar {
     position: absolute; top: -4%; width: 175px; height: 52%;
     transform: translateX(-50%);
@@ -2002,8 +1883,6 @@
     0%   { transform: translate(0, 0) scale(1.2); opacity: 1; }
     100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
   }
-
-  /* 2) ICE: Sweeping Tsunami Surge & Shattering Glacier Spires */
   .ult-ice-wave {
     position: absolute; top: 3%; left: -30%; width: 160%; height: 42%;
     filter: drop-shadow(0 0 24px #38bdf8) drop-shadow(0 0 44px #0284c7);
@@ -2037,8 +1916,6 @@
     68%  { transform: translateX(-50%) scaleY(1.05) scaleX(1.0); opacity: 0.95; }
     100% { transform: translateX(-50%) scaleY(1.22) scaleX(1.18); opacity: 0; }
   }
-
-  /* 3) BOLT: Storm Blackout & Triple Sky-to-Ground Keraunos Lightning */
   .ult-bolt-strike {
     position: absolute; top: -2%; width: 165px; height: 44%;
     transform: translateX(-50%);
@@ -2066,8 +1943,6 @@
     50%  { transform: translate(-50%, -50%) scale(1.2); opacity: 0.9; }
     100% { transform: translate(-50%, -50%) scale(1.68); opacity: 0; }
   }
-
-  /* 4) LEAF: Sylvan Tempest Vortex & Starlight Meteor Arrow Volley */
   .ult-leaf-arrow {
     position: absolute; width: 130px; height: 6px;
     background: linear-gradient(90deg, transparent, #fde047, #4ade80, #ffffff);
@@ -2094,8 +1969,6 @@
     25%  { transform: translate(-50%, -50%) scale(1.1) rotate(120deg); opacity: 1; }
     100% { transform: translate(-50%, -50%) scale(1.52) rotate(380deg); opacity: 0; }
   }
-
-  /* 5) DARK: Tartarus Eclipse & Gravitational Black Hole Singularity */
   .ult-dark-blackhole {
     position: absolute; top: 23%; width: 190px; height: 190px;
     transform: translate(-50%, -50%);
@@ -2118,15 +1991,11 @@
     border: 2.5px dashed #e879f9;
     animation: leafVortexSpin 0.98s linear forwards;
   }
-
   .heal-float {
     position: absolute; top: 32%; font-size: 1.24rem; font-weight: 900; color: #4ade80;
     text-shadow: 0 2px 8px #000, 0 0 12px #10b981;
     pointer-events: none; z-index: 18; animation: floatUp 0.95s ease-out forwards;
   }
-
-
-  /* ================= VER 1.61: HIGH-QUALITY ULTIMATE IMPACT & STAGE FIRST-CLEAR BADGE ================= */
   .stage-reward-badge {
     margin-top: 4px;
     padding: 2px 8px;
@@ -2159,8 +2028,6 @@
     border: 1px solid rgba(148, 163, 184, 0.45);
     color: #cbd5e1;
   }
-
-  /* Cinematic Ultimate Impact Overlay (Anime Impact Frame + Multi-Ring Shockwave + Light Beams + Shards) */
   .ult-cinema-letterbox-top, .ult-cinema-letterbox-bot {
     position: absolute; left: 0; right: 0; height: 22px;
     background: #020308; z-index: 22; pointer-events: none;
@@ -2174,7 +2041,6 @@
     80%  { opacity: 0.9; transform: scaleY(1); }
     100% { opacity: 0; transform: scaleY(0.2); }
   }
-
   .ult-impact-invert-frame {
     position: absolute; inset: 0; z-index: 21; pointer-events: none;
     background: radial-gradient(circle at var(--tx, 75%) 42%, #ffffff 0%, #000000 58%, #ffffff 100%);
@@ -2186,7 +2052,6 @@
     50%  { opacity: 0.85; }
     100% { opacity: 0; }
   }
-
   .ult-godray-burst {
     position: absolute; top: 42%; width: 340px; height: 340px;
     transform: translate(-50%, -50%);
@@ -2200,7 +2065,6 @@
     45%  { transform: translate(-50%, -50%) scale(1.15) rotate(65deg); opacity: 0.95; }
     100% { transform: translate(-50%, -50%) scale(1.55) rotate(130deg); opacity: 0; }
   }
-
   .ult-shock-ring-outer, .ult-shock-ring-inner {
     position: absolute; top: 42%; border-radius: 50%;
     transform: translate(-50%, -50%);
@@ -2224,7 +2088,6 @@
     0%   { transform: translate(-50%, -50%) scale(0.25) rotate(0deg); opacity: 1; }
     100% { transform: translate(-50%, -50%) scale(1.95) rotate(140deg); opacity: 0; }
   }
-
   .ult-mega-slash {
     position: absolute; top: 42%; width: 220px; height: 22px;
     border-radius: 99px; pointer-events: none; z-index: 18;
@@ -2236,7 +2099,6 @@
     35%  { transform: translate(-50%, -50%) rotate(var(--ang, -35deg)) scaleX(1.25) scaleY(1.1); opacity: 1; }
     100% { transform: translate(-50%, -50%) rotate(var(--ang, -35deg)) scaleX(1.45) scaleY(0.1); opacity: 0; }
   }
-
   .ult-ground-crater {
     position: absolute; top: 72%; width: 175px; height: 42px;
     transform: translate(-50%, -50%);
@@ -2249,7 +2111,6 @@
     30%  { transform: translate(-50%, -50%) scale(1.12); opacity: 0.95; }
     100% { transform: translate(-50%, -50%) scale(1.38); opacity: 0; }
   }
-
   .ult-hit-shard {
     position: absolute; top: 42%;
     width: 10px; height: 10px;
@@ -2260,7 +2121,6 @@
     0%   { transform: translate(-50%, -50%) rotate(0deg) scale(1.3); opacity: 1; }
     100% { transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) rotate(var(--rot, 240deg)) scale(0.15); opacity: 0; }
   }
-
   .dmg-float.ult-dmg-crit {
     font-size: 1.78rem !important;
     font-family: 'Fredoka', 'Jua', sans-serif;
@@ -2277,9 +2137,6 @@
     80%  { opacity: 1; transform: translate(-50%, -36px) scale(1.04); }
     100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
   }
-
-
-  /* ================= VER 1.62: PREVENT IMAGE DRAG/LONG-PRESS + REAL ASSET PRELOADER ================= */
   img {
     pointer-events: none !important;
     user-select: none !important;
@@ -2313,9 +2170,6 @@
     0%, 100% { transform: scale(1); box-shadow: 0 0 16px rgba(250, 204, 21, 0.65); }
     50%      { transform: scale(1.035); box-shadow: 0 0 30px rgba(250, 204, 21, 1), 0 0 48px rgba(249, 115, 22, 0.75); }
   }
-
-
-  /* ================= VER 1.63: FULL-APP EARTHQUAKE SHAKE + HAPTIC IMPACT ================= */
   #app.app-ult-quake {
     animation: appUltEarthquake 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -2348,9 +2202,6 @@
     0%   { opacity: 1; }
     100% { opacity: 0; }
   }
-
-
-  /* ================= VER 1.85: GALAXY Z FOLD COVER SCREEN + TOP WHITE LINE COMPLETE FIX ================= */
   html {
     background: #090b10 !important;
     background-color: #090b10 !important;
@@ -2389,7 +2240,6 @@
     inset: 0 !important;
     padding-top: calc(36px + env(safe-area-inset-top, 0px)) !important;
   }
-  /* Solid obsidian backdrop behind status bar / Fold cover punch-hole camera */
   body::before {
     content: '';
     position: fixed;
@@ -2405,7 +2255,6 @@
       border-right: none !important;
     }
   }
-  /* Responsive compact HUD for narrow cover screens (Galaxy Z Fold 6 front cover ~344px-375px) */
   @media screen and (max-width: 390px) {
     .ms-top-bar {
       padding: 5px 6px !important;
@@ -2458,8 +2307,6 @@
     .ms-stam-box { min-width: 64px !important; padding: 2px 4px !important; }
     .ms-orb-pill { padding: 2px 4px !important; font-size: 0.58rem !important; }
   }
-
-  /* Cinematic Cut-in Slide inside Title Showcase */
   .splash-cutin-banner {
     position: absolute;
     width: 92%;
@@ -2483,9 +2330,6 @@
     45%  { transform: translateX(0%) skewX(-4deg) scale(1.03); opacity: 1; }
     100% { transform: translateX(0%) skewX(0deg) scale(1.0); opacity: 1; }
   }
-
-
-  /* ================= VER 1.66: STAGE FIRST-CLEAR RIBBON & PUYO-STYLE PROGRESSIVE COMBO ================= */
   .map-first-gem-tag {
     position: absolute;
     top: -15px;
@@ -2525,8 +2369,6 @@
     text-shadow: 0 1px 4px #000;
     border-radius: 50%;
   }
-
-  /* Puyo-style Progressive Combo Popup */
   .combo-puyo-wrap {
     position: absolute;
     top: 45%;
@@ -2631,9 +2473,6 @@
     letter-spacing: 0.5px;
     box-shadow: 0 3px 10px rgba(0,0,0,0.85);
   }
-
-
-  /* ================= VER 1.67: 7-COMBO MYTHIC FEVER TIME & PUYO POP GRAPHICS ================= */
   .fever-gauge-wrap {
     display: flex;
     align-items: center;
@@ -2698,8 +2537,6 @@
     color: #fff;
     box-shadow: 0 0 10px #fde047;
   }
-
-  /* Board Fever Glow & Tile Awakening */
   .puzzle-grid.fever-board-active {
     border-color: #fde047 !important;
     box-shadow: inset 0 0 28px rgba(250, 204, 21, 0.38), 0 0 28px rgba(250, 204, 21, 0.75), 0 0 48px rgba(244, 114, 182, 0.55) !important;
@@ -2746,9 +2583,6 @@
     82%  { transform: translate(-50%, -54%) scale(1.06) rotate(0deg); opacity: 1; }
     100% { transform: translate(-50%, -68%) scale(0.95); opacity: 0; }
   }
-
-
-  /* ================= VER 1.68: 3D GLASS ELEMENTAL ORBS & NANO BANANA POP BANNERS ================= */
   .orb-tile-img {
     width: 96%;
     height: 96%;
@@ -2766,9 +2600,6 @@
     object-fit: contain;
     filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 16px rgba(250, 204, 21, 0.55));
   }
-
-
-  /* ================= VER 1.69: COMMERCIAL-GRADE FEVER AURA, PRISM FRAME & CANVAS VFX ================= */
   .puzzle-vfx-canvas {
     position: absolute;
     inset: 0;
@@ -2778,8 +2609,6 @@
     z-index: 32;
     mix-blend-mode: screen;
   }
-
-  /* Full-Screen Rainbow Prism Edge Aura during Mythic Fever */
   .screen-fever-aura-frame {
     position: absolute;
     inset: 0;
@@ -2815,8 +2644,6 @@
         inset 0 0 100px rgba(74, 222, 128, 0.48);
     }
   }
-
-  /* Fever Awakening Spin Ring & Golden Core Pulse on Every Tile */
   .puzzle-grid.fever-board-active .tile {
     overflow: visible;
     background: radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.24), rgba(30, 27, 75, 0.92)) !important;
@@ -2849,8 +2676,6 @@
     0%   { transform: scale(0.97); }
     100% { transform: scale(1.05); }
   }
-
-  /* Fever Ignition God-Ray Burst Overlay */
   .fever-godray-burst {
     position: absolute;
     top: 46%;
@@ -2876,9 +2701,6 @@
     35%  { transform: scale(1.12) rotate(75deg); opacity: 0.95; }
     100% { transform: scale(1.45) rotate(165deg); opacity: 0; }
   }
-
-
-  /* ================= VER 1.71: HIGH-VISIBILITY FEVER BAR, FAT STRIKE BUTTON & AAA ULT VFX ================= */
   .turn-control-bar {
     padding: 7px 10px !important;
     gap: 6px !important;
@@ -2928,8 +2750,6 @@
     font-size: 0.80rem !important;
     border-width: 1.5px !important;
   }
-
-  /* Fix #10: Readable, crisp damage & ultimate callout banner positioned cleanly without covering character names */
   .dmg-float {
     top: 46% !important;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -2963,9 +2783,6 @@
     padding: 4px 16px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 18px rgba(250, 204, 21, 0.75);
   }
-
-
-  /* ================= VER 1.72: SERVER-SYNCED MULTIPLAYER WAITING ROOM & COUNTDOWN ================= */
   .waiting-room-header {
     display: flex; justify-content: space-between; align-items: center;
     background: linear-gradient(90deg, #1e1b4b, #312e81, #1e1b4b);
@@ -3025,9 +2842,6 @@
     font-family: 'Fredoka', 'Jua', sans-serif; font-size: 2.1rem; font-weight: 900;
     color: #fff; text-shadow: 0 3px 8px #000, 0 0 18px #fde047; line-height: 1.05;
   }
-
-
-  /* ================= VER 1.73: DEDICATED IN-GAME FLOATING BACK BUTTON ================= */
   .ms-floating-back-btn {
     position: absolute;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
@@ -3050,9 +2864,6 @@
   .ms-floating-back-btn:active {
     transform: scale(0.93);
   }
-
-
-  /* ================= VER 1.74: OPTION POPUP, COMBO IMAGE IMPACT & FLOATING BACK FIX ================= */
   .ms-floating-back-btn {
     z-index: 95 !important;
     pointer-events: auto !important;
@@ -3128,9 +2939,6 @@
     0%   { transform: scale(0.2); opacity: 1; }
     100% { transform: scale(2.35); opacity: 0; }
   }
-
-
-  /* ================= VER 1.75: OPPONENT LIVE BOARD SPECTATOR VIEW & PVP BALANCE ================= */
   .puzzle-grid.spectator-enemy-board {
     border-color: #fb923c !important;
     box-shadow: inset 0 0 24px rgba(234, 88, 12, 0.35), 0 0 24px rgba(249, 115, 22, 0.55), 0 10px 28px rgba(0, 0, 0, 0.85) !important;
@@ -3163,9 +2971,6 @@
     box-shadow: 0 0 8px #ef4444;
     animation: adventPulse 0.8s infinite;
   }
-
-
-  /* ================= VER 1.76: LOBBY HERO VOICE BUBBLE & NO-SCROLL GACHA STAGE ================= */
   .lobby-speech-bubble {
     position: absolute;
     top: 66px;
@@ -3193,7 +2998,6 @@
     35%  { transform: scale(1.06) translateY(-10px); filter: brightness(1.18); }
     100% { transform: scale(1) translateY(0); filter: brightness(1); }
   }
-
   #gachaStageModal {
     position: absolute;
     inset: 0;
@@ -3251,8 +3055,6 @@
     min-height: 300px;
     height: 300px;
   }
-
-  /* Compact 5 columns x 2 rows grid so all 10 cards fit on 1 screen with ZERO scrolling! */
   .gacha-batch-grid-area {
     position: relative;
     z-index: 5;
@@ -3306,293 +3108,6 @@
     background: linear-gradient(145deg, #581c87, #be185d 45%, #1e3a8a 100%);
     box-shadow: 0 0 16px rgba(244, 114, 182, 0.9), 0 0 24px rgba(250, 204, 21, 0.7);
   }
-
-
-  /* =========================================================================
-     VER 1.86: STARLIGHT & ROSE-GOLD ARCADE THEME (CUTE & VIBRANT REDESIGN)
-     ========================================================================= */
-  :root {
-    --arc-bg-deep: #140f2d;
-    --arc-bg-panel: #1f1742;
-    --arc-rose-gold: #f472b6;
-    --arc-champagne: #fde68a;
-    --arc-mint: #67e8f9;
-    --arc-lavender: #c084fc;
-  }
-
-  #app {
-    background: linear-gradient(180deg, #171136 0%, #110c29 100%) !important;
-    border-left: 2px solid rgba(244, 114, 182, 0.45) !important;
-    border-right: 2px solid rgba(244, 114, 182, 0.45) !important;
-    box-shadow: 0 0 60px rgba(236, 72, 153, 0.25), 0 0 90px rgba(0, 0, 0, 0.95) !important;
-  }
-
-  /* 1) Top HUD Bar: Glossy Twilight Lavender & Rose-Gold Trim */
-  .ms-top-bar {
-    background: linear-gradient(180deg, #332463 0%, #201644 55%, #150e30 100%) !important;
-    border-bottom: 2.5px solid #f472b6 !important;
-    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
-  }
-  .ms-rank-gem {
-    background: linear-gradient(135deg, #fbcfe8 0%, #f472b6 50%, #db2777 100%) !important;
-    color: #fff !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-    border-radius: 99px !important;
-    box-shadow: 0 2px 8px rgba(244, 114, 182, 0.55);
-  }
-  .ms-exp-fill {
-    background: linear-gradient(90deg, #f472b6, #38bdf8, #fde047) !important;
-  }
-  .ms-stam-box {
-    background: linear-gradient(180deg, #231b4a, #130e2b) !important;
-    border: 1.5px solid #34d399 !important;
-    border-radius: 14px !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 3px 10px rgba(0, 0, 0, 0.5);
-  }
-  .ms-orb-pill {
-    background: linear-gradient(180deg, #2b2059, #150f33) !important;
-    border: 1.5px solid rgba(244, 114, 182, 0.55) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.5) !important;
-  }
-
-  /* 2) Lobby Stage, Pedestal & Floating Badges */
-  .temple-stage-bg {
-    background:
-      radial-gradient(circle at 50% 35%, rgba(244, 114, 182, 0.22) 0%, rgba(139, 92, 246, 0.16) 45%, rgba(17, 12, 41, 0.78) 100%),
-      url('images/ui/arena_bg.webp') center 62% / cover no-repeat !important;
-  }
-  .temple-pedestal-disc {
-    background: radial-gradient(ellipse at 50% 50%, rgba(244, 114, 182, 0.42) 0%, rgba(192, 132, 252, 0.18) 52%, transparent 78%) !important;
-    box-shadow: 0 0 38px rgba(244, 114, 182, 0.45), 0 0 60px rgba(56, 189, 248, 0.25) !important;
-  }
-  .ms-title-plate {
-    background: linear-gradient(180deg, rgba(49, 34, 99, 0.94) 0%, rgba(24, 16, 54, 0.96) 100%) !important;
-    border: 2px solid #f472b6 !important;
-    border-radius: 18px !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 18px rgba(244, 114, 182, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-  }
-  .ms-title-plate strong {
-    color: #fef08a !important;
-  }
-
-  .account-badge-btn {
-    border-radius: 15px !important;
-    background: linear-gradient(145deg, #0d9488, #115e59) !important;
-    border-color: #5eead4 !important;
-  }
-  .account-badge-btn.guest {
-    background: linear-gradient(145deg, #3b2d6e, #1e1640) !important;
-    border-color: #c084fc !important;
-  }
-  .mission-badge-btn {
-    background: linear-gradient(145deg, #db2777, #831843) !important;
-    border: 2px solid #fbcfe8 !important;
-    border-radius: 16px !important;
-    box-shadow: 0 6px 18px rgba(219, 39, 119, 0.45) !important;
-  }
-  .advent-badge-btn {
-    background: linear-gradient(145deg, #9333ea, #581c87) !important;
-    border: 2px solid #f5d0fe !important;
-    border-radius: 16px !important;
-    box-shadow: 0 6px 18px rgba(147, 51, 234, 0.45) !important;
-  }
-  .tier-badge-btn {
-    background: linear-gradient(145deg, #0284c7, #1e3a8a) !important;
-    border: 1.5px solid #7dd3fc !important;
-    border-radius: 15px !important;
-  }
-  .ms-deck-dock {
-    background: rgba(29, 20, 64, 0.92) !important;
-    border: 2px solid #f472b6 !important;
-    border-radius: 16px !important;
-    box-shadow: 0 6px 20px rgba(244, 114, 182, 0.28) !important;
-  }
-  .ms-thumb-mini {
-    border-radius: 12px !important;
-  }
-
-  /* 3) Glossy Candy-Jewel Arcade Buttons (Spring Bounce & Top Highlight) */
-  .lobby-dock {
-    background: linear-gradient(180deg, transparent 0%, rgba(18, 13, 44, 0.96) 22%, #110c29 100%) !important;
-  }
-  .ms-quest-btn {
-    border-radius: 20px !important;
-    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease !important;
-  }
-  .ms-quest-btn::after {
-    content: '';
-    position: absolute;
-    top: 3px; left: 10px; right: 10px; height: 36%;
-    border-radius: 99px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 100%);
-    pointer-events: none;
-  }
-  .ms-quest-btn.single {
-    background: linear-gradient(180deg, #fb7185 0%, #e11d48 55%, #9f1239 100%) !important;
-    border: 2.5px solid #fecdd3 !important;
-    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.5), inset 0 2px 1px rgba(255, 255, 255, 0.45) !important;
-  }
-  .ms-quest-btn.multi {
-    background: linear-gradient(180deg, #38bdf8 0%, #2563eb 55%, #3730a3 100%) !important;
-    border: 2.5px solid #bae6fd !important;
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5), inset 0 2px 1px rgba(255, 255, 255, 0.45) !important;
-  }
-  .ms-nav-btn {
-    background: linear-gradient(180deg, #342669, #1d1442) !important;
-    border: 2px solid #a78bfa !important;
-    border-radius: 16px !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
-    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-  }
-  .ms-nav-btn:active { transform: scale(0.94); }
-  .ms-nav-btn.gacha {
-    background: linear-gradient(180deg, #ec4899 0%, #a855f7 55%, #6b21a8 100%) !important;
-    border: 2.5px solid #fde047 !important;
-    color: #fef9c3 !important;
-    box-shadow: 0 5px 18px rgba(236, 72, 153, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.45) !important;
-  }
-
-  .s-btn {
-    border-radius: 16px !important;
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 55%, #1e40af 100%) !important;
-    border: 2px solid #bae6fd !important;
-    box-shadow: 0 5px 15px rgba(2, 132, 199, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-  }
-  .s-btn:active { transform: scale(0.94); }
-  .s-btn.x5 {
-    background: linear-gradient(180deg, #f472b6 0%, #db2777 52%, #9d174d 100%) !important;
-    border: 2px solid #fde047 !important;
-    box-shadow: 0 5px 18px rgba(219, 39, 119, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
-  }
-  .c-btn {
-    border-radius: 12px !important;
-    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-  }
-  .c-btn:active:not(:disabled) { transform: scale(0.94); }
-  .back-btn {
-    background: linear-gradient(180deg, #8b5cf6, #4c1d95) !important;
-    border: 1.5px solid #ddd6fe !important;
-    border-radius: 11px !important;
-  }
-  .ms-floating-back-btn {
-    background: linear-gradient(180deg, #3b2673 0%, #1b113b 100%) !important;
-    border: 2px solid #f472b6 !important;
-    color: #fbcfe8 !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85), 0 0 16px rgba(244, 114, 182, 0.45) !important;
-  }
-
-  /* 4) Sub-Screens, Roster Box & Modals: Pastel-Jewel Twilight Cards */
-  .sub-screen {
-    background: linear-gradient(180deg, #161033 0%, #0f0b24 100%) !important;
-  }
-  .sub-header {
-    background: linear-gradient(180deg, #322261, #1c133b) !important;
-    border-bottom: 2px solid #f472b6 !important;
-  }
-  .f-chip {
-    background: #23194a !important;
-    border: 1.5px solid #5b469c !important;
-    border-radius: 99px !important;
-    color: #cbd5e1 !important;
-  }
-  .f-chip.active {
-    background: linear-gradient(180deg, #f472b6, #db2777) !important;
-    border-color: #fde047 !important;
-    color: #fff !important;
-    box-shadow: 0 3px 10px rgba(244, 114, 182, 0.5);
-  }
-  .squad-overview-card, .chapter-banner, .arena-tier-card {
-    background: linear-gradient(145deg, #251a4d, #150e30) !important;
-    border: 1.5px solid #f472b6 !important;
-    border-radius: 16px !important;
-  }
-  .ms-icon-tile {
-    border-radius: 14px !important;
-    background: #221847 !important;
-  }
-  .modal-box {
-    background: linear-gradient(170deg, #23184a 0%, #130c2b 100%) !important;
-    border: 2px solid #f472b6 !important;
-    border-radius: 22px !important;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 28px rgba(244, 114, 182, 0.25) !important;
-  }
-
-  /* 5) Starlight Crystal Puzzle Board & Pastel Glass Tiles */
-  .board-container {
-    background: radial-gradient(circle at 50% 50%, #24194d 0%, #120c29 100%) !important;
-  }
-  .puzzle-grid {
-    background:
-      radial-gradient(circle at 50% 50%, rgba(244, 114, 182, 0.18) 0%, rgba(22, 16, 51, 0.95) 74%),
-      linear-gradient(145deg, #281c54, #140e30) !important;
-    border: 3px solid #f472b6 !important;
-    border-radius: 22px !important;
-    box-shadow:
-      inset 0 0 24px rgba(15, 10, 36, 0.9),
-      0 0 24px rgba(244, 114, 182, 0.42),
-      0 0 42px rgba(56, 189, 248, 0.22) !important;
-  }
-  .tile {
-    border-radius: 14px !important;
-    background: linear-gradient(180deg, rgba(55, 41, 107, 0.72), rgba(27, 19, 59, 0.90)) !important;
-    border: 1px solid rgba(244, 114, 182, 0.24) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 4px rgba(10, 6, 26, 0.65) !important;
-  }
-  .tile.sel {
-    background: #fdf2f8 !important;
-    box-shadow: 0 0 0 3px #f472b6, 0 0 16px rgba(244, 114, 182, 0.85) !important;
-  }
-  .turn-control-bar {
-    background: linear-gradient(180deg, #1d1440, #130d2b) !important;
-    border-bottom: 1.5px solid rgba(244, 114, 182, 0.35) !important;
-  }
-  .ult-trigger {
-    border-radius: 15px !important;
-    background: linear-gradient(180deg, #2a1e59, #181038) !important;
-    border-color: #6d55b8 !important;
-  }
-  .ult-trigger.ready {
-    background: linear-gradient(90deg, #ec4899, #f59e0b, #8b5cf6) !important;
-    border-color: #fef08a !important;
-    box-shadow: 0 0 18px rgba(244, 114, 182, 0.85), 0 0 32px rgba(250, 204, 21, 0.65) !important;
-  }
-
-  /* 6) Title Splash Starlight & Sakura-Gold Shimmer */
-  #titleSplashScreen {
-    background:
-      radial-gradient(ellipse at 50% 42%, rgba(244, 114, 182, 0.28) 0%, rgba(24, 16, 56, 0.58) 58%, #090617 100%),
-      url('images/ui/title_bg.webp') center center / cover no-repeat,
-      url('images/ui/gacha_altar.webp') center 38% / cover no-repeat !important;
-  }
-  .splash-sub-badge {
-    background: rgba(31, 20, 66, 0.90) !important;
-    border: 1.5px solid #f472b6 !important;
-    color: #fbcfe8 !important;
-  }
-  .splash-loader-panel {
-    background: rgba(24, 16, 54, 0.92) !important;
-    border: 2px solid #f472b6 !important;
-    border-radius: 20px !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), 0 0 22px rgba(244, 114, 182, 0.28) !important;
-  }
-  .splash-bar-fill {
-    background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6, #fde047) !important;
-  }
-  .splash-ember.stardust-pink {
-    background: radial-gradient(circle, #fff 0%, #f472b6 55%, transparent 100%) !important;
-    box-shadow: 0 0 10px #f472b6, 0 0 18px #c084fc !important;
-  }
-  .splash-ember.stardust-mint {
-    background: radial-gradient(circle, #fff 0%, #67e8f9 55%, transparent 100%) !important;
-    box-shadow: 0 0 10px #38bdf8, 0 0 18px #a5f3fc !important;
-  }
-
-
-  /* =========================================================================
-     VER 1.87: AAA COMMERCIAL STARLIGHT ARCADE POLISH (PURE CSS + SVG + CANVAS)
-     ========================================================================= */
-  /* 1) Living Aurora Beams & Rotating Celestial Magic Circle in Lobby */
   .arcade-aurora-beams {
     position: absolute; inset: -15%; pointer-events: none; z-index: 2;
     background:
@@ -3611,7 +3126,6 @@
     0%   { transform: rotate(-6deg) scale(1.02); opacity: 0.78; }
     100% { transform: rotate(6deg) scale(1.08); opacity: 1; }
   }
-
   .arcade-celestial-circle {
     position: absolute;
     bottom: 19%;
@@ -3629,7 +3143,6 @@
     from { transform: rotate(0deg); }
     to   { transform: rotate(360deg); }
   }
-
   .arcade-lobby-stardust {
     position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden;
   }
@@ -3646,8 +3159,6 @@
     80%  { opacity: 0.75; }
     100% { transform: translateY(-420px) translateX(var(--ldrift, 18px)) scale(1.15); opacity: 0; }
   }
-
-  /* Multi-ring Hologram Pedestal under Lobby Hero */
   .temple-pedestal-disc {
     width: 350px !important;
     height: 76px !important;
@@ -3664,8 +3175,6 @@
     0%   { transform: translateX(-50%) scale(0.97); }
     100% { transform: translateX(-50%) scale(1.04); }
   }
-
-  /* 2) Double-Bevel Glassmorphism & Holographic Foil Sweep on Cards/Tiles */
   .ms-icon-tile::after,
   .gacha-full-card::after,
   .gacha-mini-card::after {
@@ -3687,7 +3196,6 @@
     0%, 58% { left: -120%; }
     100%    { left: 165%; }
   }
-
   .ms-title-plate,
   .squad-overview-card,
   .chapter-banner,
@@ -3697,37 +3205,16 @@
     backdrop-filter: blur(10px) saturate(1.25) !important;
     -webkit-backdrop-filter: blur(10px) saturate(1.25) !important;
   }
-
-  /* 3) Puzzle Board Ornament Frame & Jelly Tile Squish/Bounce Physics */
   .puzzle-board-ornament-wrap {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .board-corner-jewel {
-    position: absolute;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f472b6 55%, #9d174d 100%);
-    border: 2px solid #fef08a;
-    color: #fff;
-    font-size: 0.72rem;
-    font-weight: 900;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 12px rgba(244, 114, 182, 0.9), 0 2px 6px rgba(0, 0, 0, 0.85);
-    z-index: 12;
-    pointer-events: none;
-    text-shadow: 0 1px 2px #000;
-  }
   .board-corner-jewel.tl { top: -8px; left: -8px; }
   .board-corner-jewel.tr { top: -8px; right: -8px; }
   .board-corner-jewel.bl { bottom: -8px; left: -8px; background: radial-gradient(circle at 35% 30%, #ffffff 0%, #38bdf8 55%, #1d4ed8 100%); }
   .board-corner-jewel.br { bottom: -8px; right: -8px; background: radial-gradient(circle at 35% 30%, #ffffff 0%, #38bdf8 55%, #1d4ed8 100%); }
-
   .tile {
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease !important;
   }
@@ -3749,8 +3236,6 @@
     35%  { transform: scale(1.26); opacity: 1; filter: brightness(1.6); }
     100% { transform: scale(0.1); opacity: 0; }
   }
-
-  /* 4) Rainbow Rhythm Edge Pulse on High Combos (3+ Chain) */
   #app.arcade-combo-pulse {
     animation: arcadeComboEdgeFlash 0.55s ease-out;
   }
@@ -3758,11 +3243,6 @@
     0%   { box-shadow: inset 0 0 42px rgba(244, 114, 182, 0.85), inset 0 0 80px rgba(56, 189, 248, 0.65); }
     100% { box-shadow: 0 0 60px rgba(236, 72, 153, 0.25), 0 0 90px rgba(0, 0, 0, 0.95); }
   }
-
-
-  /* =========================================================================
-     VER 1.89: SAMSUNG INTERNET / GALAXY Z FOLD TOP WHITE BAR COMPLETE ERADICATION
-     ========================================================================= */
   html, body {
     background: #090b10 !important;
     background-color: #090b10 !important;
@@ -3773,7 +3253,6 @@
     margin: 0 !important;
     padding: 0 !important;
   }
-  /* Fixed full-bleed obsidian curtain covering top status bar / cutout area even when browser chrome shifts */
   .top-status-curtain {
     position: fixed;
     top: -60px;
@@ -3800,263 +3279,6 @@
     padding-bottom: env(safe-area-inset-bottom, 0px) !important;
     background-color: #090b10 !important;
   }
-
-
-  /* =========================================================================
-     VER 1.96: UNIFIED OBSIDIAN & ROYAL GOLD ARCADE UI (COHESIVE PALETTE + LIFESTEAL BALANCE)
-     ========================================================================= */
-  /* Unified Top HUD: Sleek Obsidian & Champagne Gold */
-  .ms-top-bar {
-    background: linear-gradient(180deg, #181c28 0%, #0d1018 100%) !important;
-    border-bottom: 2px solid #334155 !important;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.75) !important;
-    padding: 7px 10px !important;
-  }
-  .ms-rank-gem {
-    background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%) !important;
-    color: #090d16 !important;
-    border: 1.5px solid #090d16 !important;
-    border-radius: 7px !important;
-    font-size: 0.70rem !important;
-    padding: 2px 7px !important;
-    box-shadow: 0 2px 0 #422006 !important;
-  }
-  .ms-power-txt {
-    color: #e2e8f0 !important;
-    font-size: 0.75rem !important;
-    -webkit-text-stroke: 0 !important;
-  }
-  .ms-exp-track {
-    height: 6px !important;
-    background: #090b10 !important;
-    border: 1px solid #334155 !important;
-  }
-  .ms-exp-fill {
-    background: linear-gradient(90deg, #eab308, #fde047) !important;
-  }
-  .ms-stam-box {
-    background: #0b0e16 !important;
-    border: 1.5px solid #475569 !important;
-    border-radius: 10px !important;
-    padding: 3px 9px !important;
-    box-shadow: none !important;
-  }
-  .ms-orb-pill {
-    background: #0b0e16 !important;
-    border: 1.5px solid #334155 !important;
-    border-radius: 10px !important;
-    padding: 3px 8px !important;
-    box-shadow: none !important;
-  }
-
-  /* Cohesive Left Arcade Squircle Buttons (Unified Dark Slate & Gold Rim, no clashing neon green/yellow/pink!) */
-  .lobby-left-badges {
-    top: 14px !important;
-    left: 12px !important;
-    gap: 9px !important;
-  }
-  .account-badge-btn,
-  .account-badge-btn.guest,
-  .mission-badge-btn,
-  .advent-badge-btn {
-    width: 60px !important;
-    height: 60px !important;
-    padding: 4px !important;
-    border-radius: 16px !important;
-    background: linear-gradient(180deg, rgba(30, 36, 54, 0.94) 0%, rgba(15, 19, 30, 0.96) 100%) !important;
-    border: 2px solid #475569 !important;
-    box-shadow: 0 4px 0 #06080f, 0 6px 14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    animation: none !important;
-    position: relative !important;
-    transition: transform 0.08s ease, box-shadow 0.08s ease !important;
-  }
-  .advent-badge-btn {
-    border-color: #d97706 !important;
-  }
-  .account-badge-btn:active,
-  .mission-badge-btn:active,
-  .advent-badge-btn:active {
-    transform: translateY(3px) !important;
-    box-shadow: 0 1px 0 #06080f !important;
-  }
-  .account-badge-btn strong,
-  .mission-badge-btn strong,
-  .advent-badge-btn strong {
-    font-size: 0.70rem !important;
-    font-weight: 900 !important;
-    color: #f8fafc !important;
-    text-shadow: 0 1.5px 2px #000 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 2px !important;
-    line-height: 1.1 !important;
-  }
-  .advent-badge-btn strong {
-    color: #fde68a !important;
-  }
-  .account-badge-btn strong .rpg-ico,
-  .mission-badge-btn strong .rpg-ico,
-  .advent-badge-btn strong .rpg-ico {
-    width: 22px !important;
-    height: 22px !important;
-  }
-
-  /* Right Squad Dock: Matching Dark Slate & Champagne Gold */
-  .ms-deck-dock {
-    top: 14px !important;
-    right: 12px !important;
-    background: linear-gradient(180deg, rgba(30, 36, 54, 0.94) 0%, rgba(15, 19, 30, 0.96) 100%) !important;
-    border: 2px solid #475569 !important;
-    border-radius: 16px !important;
-    padding: 6px !important;
-    box-shadow: 0 4px 0 #06080f, 0 6px 16px rgba(0, 0, 0, 0.75) !important;
-  }
-  .ms-thumb-mini {
-    border-radius: 11px !important;
-    border-width: 2px !important;
-  }
-
-  /* Center Hero Nameplate: Clean Dark Slate & Gold Border */
-  .ms-title-plate {
-    background: linear-gradient(180deg, rgba(24, 29, 44, 0.95) 0%, rgba(11, 14, 22, 0.98) 100%) !important;
-    border: 2px solid #eab308 !important;
-    border-radius: 12px !important;
-    padding: 6px 20px !important;
-    transform: none !important;
-    box-shadow: 0 4px 0 #422006, 0 8px 20px rgba(0, 0, 0, 0.85) !important;
-  }
-  .ms-title-plate strong {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    transform: none !important;
-    font-size: 0.94rem !important;
-    color: #fef08a !important;
-    text-shadow: 0 2px 2px #000 !important;
-  }
-
-  /* Tone down excess rainbow beams/sparkles in lobby */
-  .arcade-aurora-beams {
-    opacity: 0.28 !important;
-  }
-  .temple-pedestal-disc {
-    background: radial-gradient(ellipse at 50% 50%, rgba(250, 204, 21, 0.26) 0%, rgba(148, 163, 184, 0.10) 55%, transparent 78%) !important;
-    box-shadow: 0 0 28px rgba(250, 204, 21, 0.25) !important;
-    border-color: rgba(250, 204, 21, 0.35) !important;
-  }
-
-  /* Bottom Arcade Action Deck: Restrained, High-Contrast 2-Tone Palette (Gold Primary + Deep Steel Secondary) */
-  .lobby-dock {
-    background: linear-gradient(180deg, transparent 0%, rgba(9, 11, 18, 0.95) 22%, #07090f 100%) !important;
-    padding: 6px 12px 15px 12px !important;
-  }
-  .quest-btn-grid {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 9px !important;
-    margin-bottom: 9px !important;
-  }
-  .ms-quest-btn {
-    border-radius: 15px !important;
-    padding: 13px 10px 11px 10px !important;
-    text-align: center !important;
-    position: relative !important;
-    border: 2px solid #090d16 !important;
-    transition: transform 0.08s ease, box-shadow 0.08s ease !important;
-  }
-  .ms-quest-btn::after {
-    content: '' !important;
-    display: block !important;
-    position: absolute !important;
-    top: 2px !important;
-    left: 10px !important;
-    right: 10px !important;
-    height: 30% !important;
-    border-radius: 99px !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 100%) !important;
-    pointer-events: none !important;
-  }
-  /* Primary CTA: Warm Champagne Gold */
-  .ms-quest-btn.single {
-    background: linear-gradient(180deg, #facc15 0%, #d97706 100%) !important;
-    box-shadow: 0 5px 0 #78350f, 0 8px 18px rgba(0, 0, 0, 0.75), inset 0 1.5px 0 #fef08a !important;
-  }
-  .ms-quest-btn.single:active {
-    transform: translateY(4px) !important;
-    box-shadow: 0 1px 0 #78350f !important;
-  }
-  .ms-quest-btn.single strong {
-    color: #1c1917 !important;
-    font-size: 1.04rem !important;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) !important;
-  }
-  .ms-quest-btn.single span {
-    color: #451a03 !important;
-    font-size: 0.70rem !important;
-    font-weight: 900 !important;
-  }
-
-  /* Secondary CTA: Deep Royal Sapphire-Steel */
-  .ms-quest-btn.multi {
-    background: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%) !important;
-    box-shadow: 0 5px 0 #172554, 0 8px 18px rgba(0, 0, 0, 0.75), inset 0 1.5px 0 #93c5fd !important;
-  }
-  .ms-quest-btn.multi:active {
-    transform: translateY(4px) !important;
-    box-shadow: 0 1px 0 #172554 !important;
-  }
-  .ms-quest-btn.multi strong {
-    color: #f8fafc !important;
-    font-size: 0.94rem !important;
-    text-shadow: 0 1.5px 0 #0f172a !important;
-  }
-  .ms-quest-btn.multi span {
-    color: #bfdbfe !important;
-    font-size: 0.68rem !important;
-    font-weight: 800 !important;
-  }
-
-  /* Bottom 2 Sub-Menu Buttons: Sleek Obsidian Slate + Royal Plum */
-  .ms-nav-grid {
-    gap: 9px !important;
-  }
-  .ms-nav-btn,
-  .ms-nav-btn.gacha {
-    border-radius: 14px !important;
-    padding: 11px 10px !important;
-    font-size: 0.85rem !important;
-    font-weight: 900 !important;
-    border: 2px solid #090d16 !important;
-    transition: transform 0.08s ease, box-shadow 0.08s ease !important;
-  }
-  .ms-nav-btn {
-    background: linear-gradient(180deg, #334155 0%, #1e293b 100%) !important;
-    color: #f1f5f9 !important;
-    text-shadow: 0 1.5px 0 #090d16 !important;
-    box-shadow: 0 4px 0 #090d16, 0 6px 14px rgba(0, 0, 0, 0.7), inset 0 1.5px 0 rgba(255, 255, 255, 0.18) !important;
-  }
-  .ms-nav-btn:active {
-    transform: translateY(3px) !important;
-    box-shadow: 0 1px 0 #090d16 !important;
-  }
-  .ms-nav-btn.gacha {
-    background: linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%) !important;
-    color: #fef08a !important;
-    text-shadow: 0 1.5px 0 #2e1065 !important;
-    box-shadow: 0 4px 0 #2e1065, 0 6px 14px rgba(0, 0, 0, 0.7), inset 0 1.5px 0 rgba(216, 180, 254, 0.28) !important;
-  }
-  .ms-nav-btn.gacha:active {
-    transform: translateY(3px) !important;
-    box-shadow: 0 1px 0 #2e1065 !important;
-  }
-
-  /* ================= VER 2.01: ZERO-QUALITY-LOSS RENDERING & GPU PIPELINE OPTIMIZATION ================= */
   #homeScreen.hidden .arcade-aurora-beams,
   #homeScreen.hidden .arcade-celestial-circle,
   #homeScreen.hidden .lobby-spark-orb,
@@ -4092,9 +3314,6 @@
     transform: translateZ(0);
     -webkit-transform: translateZ(0);
   }
-
-
-  /* ================= VER 2.06: MOBILE VIEWPORT & 6x6 PUZZLE BOARD AUTO-FIT FIX ================= */
   html, body {
     height: 100dvh !important;
     min-height: 100dvh !important;
@@ -4141,8 +3360,6 @@
     max-height: 100% !important;
     aspect-ratio: 1 / 1 !important;
   }
-
-  /* ================= VER 2.07: CLEAN ULT CALLOUT + TACTICAL FEVER & ULT CARDS ================= */
   .dmg-float {
     top: 44% !important;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -4170,8 +3387,6 @@
     box-shadow: none !important;
     white-space: nowrap;
   }
-
-  /* 2-Column Tactical Gauge Cards (Fever & Strike Shot) */
   .action-cards-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -4253,8 +3468,6 @@
     text-overflow: ellipsis;
     text-shadow: 0 1px 3px #000;
   }
-
-  /* Ready & Active Glowing States */
   .tactical-gauge-card.fever-card.is-ready {
     border-color: #38bdf8;
     background: linear-gradient(135deg, #0c4a6e, #701a75);
@@ -4286,459 +3499,6 @@
   .tactical-gauge-card.ult-card.is-ready .tg-pct {
     color: #fef08a;
   }
-
-  /* =========================================================================
-     VER 2.10: REFINED ARCADE ORNATE BUTTONS & SHARP TYPOGRAPHY (NON-GAUDY)
-     ========================================================================= */
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap');
-
-  body, button, input {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    letter-spacing: -0.2px;
-  }
-
-  /* Cohesive Arcane-Arcade Button Chassis (Sharp metallic double-bevel + subtle corner rivets, no rainbow clutter) */
-  .ms-quest-btn,
-  .ms-nav-btn,
-  .s-btn,
-  .back-btn,
-  .c-btn {
-    position: relative !important;
-    border-radius: 10px !important;
-    overflow: hidden !important;
-    font-weight: 900 !important;
-    letter-spacing: 0.3px !important;
-    transition: transform 0.09s ease, filter 0.15s ease, box-shadow 0.09s ease !important;
-  }
-
-  /* Inner engraved hairline border for an authentic arcade cabinet / mythic plaque feel */
-  .ms-quest-btn::before,
-  .ms-nav-btn::before,
-  .s-btn::before,
-  .back-btn::before {
-    content: '';
-    position: absolute;
-    inset: 3px;
-    border-radius: 7px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  /* Subtle top specular sheen */
-  .ms-quest-btn::after,
-  .ms-nav-btn::after,
-  .s-btn::after {
-    content: '' !important;
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    height: 46% !important;
-    border-radius: 0 !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
-    pointer-events: none !important;
-    z-index: 1 !important;
-  }
-
-  /* 1) PLAY · 퀘스트 (Burnished Imperial Gold Plaque) */
-  .ms-quest-btn.single {
-    background: linear-gradient(180deg, #eab308 0%, #b45309 58%, #78350f 100%) !important;
-    border: 2px solid #fde047 !important;
-    box-shadow: 0 4px 0 #451a03, 0 8px 18px rgba(0, 0, 0, 0.85), inset 0 1px 0 #fef9c3 !important;
-  }
-  .ms-quest-btn.single::before {
-    border-color: rgba(254, 249, 195, 0.55) !important;
-  }
-  .ms-quest-btn.single strong {
-    font-family: 'Fredoka', 'Jua', sans-serif !important;
-    font-size: 1.06rem !important;
-    font-weight: 900 !important;
-    color: #fffbeb !important;
-    text-shadow: 0 2px 0 #451a03, 0 0 8px rgba(0, 0, 0, 0.75) !important;
-    letter-spacing: 0.8px !important;
-  }
-  .ms-quest-btn.single span {
-    display: inline-block !important;
-    margin-top: 3px !important;
-    padding: 1px 10px !important;
-    border-radius: 4px !important;
-    background: rgba(28, 15, 4, 0.55) !important;
-    border: 1px solid rgba(253, 224, 71, 0.45) !important;
-    color: #fde68a !important;
-    font-size: 0.66rem !important;
-    font-weight: 900 !important;
-  }
-
-  /* 2) 1:1 아레나 (Deep Cobalt Steel Plaque) */
-  .ms-quest-btn.multi {
-    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 56%, #172554 100%) !important;
-    border: 2px solid #93c5fd !important;
-    box-shadow: 0 4px 0 #0f172a, 0 8px 18px rgba(0, 0, 0, 0.85), inset 0 1px 0 #dbeafe !important;
-  }
-  .ms-quest-btn.multi::before {
-    border-color: rgba(191, 219, 254, 0.45) !important;
-  }
-  .ms-quest-btn.multi strong {
-    font-family: 'Fredoka', 'Jua', sans-serif !important;
-    font-size: 0.96rem !important;
-    font-weight: 900 !important;
-    color: #f8fafc !important;
-    text-shadow: 0 2px 0 #0f172a !important;
-  }
-  .ms-quest-btn.multi span {
-    display: inline-block !important;
-    margin-top: 3px !important;
-    padding: 1px 8px !important;
-    border-radius: 4px !important;
-    background: rgba(9, 14, 32, 0.58) !important;
-    border: 1px solid rgba(147, 197, 253, 0.4) !important;
-    color: #bae6fd !important;
-    font-size: 0.64rem !important;
-  }
-
-  /* 3) 캐릭터 보관함 (Obsidian Iron Plate) */
-  .ms-nav-btn {
-    background: linear-gradient(180deg, #334155 0%, #1e293b 58%, #0f172a 100%) !important;
-    border: 1.5px solid #94a3b8 !important;
-    color: #f1f5f9 !important;
-    font-size: 0.86rem !important;
-    text-shadow: 0 1.5px 0 #090d16 !important;
-    box-shadow: 0 4px 0 #06080f, 0 6px 14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-  }
-
-  /* 4) 영웅 소환 (Royal Amethyst Crest) */
-  .ms-nav-btn.gacha {
-    background: linear-gradient(180deg, #7e22ce 0%, #581c87 58%, #3b0764 100%) !important;
-    border: 1.5px solid #e9d5ff !important;
-    color: #fef08a !important;
-    font-size: 0.86rem !important;
-    text-shadow: 0 1.5px 0 #2e1065 !important;
-    box-shadow: 0 4px 0 #1e0836, 0 6px 14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 232, 255, 0.32) !important;
-  }
-
-  /* 5) Gacha 1x & 10x Buttons (Azure Crystal & Crimson-Gold Crest) */
-  .s-btn {
-    background: linear-gradient(180deg, #0284c7 0%, #1e40af 60%, #172554 100%) !important;
-    border: 2px solid #7dd3fc !important;
-    box-shadow: 0 4px 0 #0c1938, 0 6px 15px rgba(0, 0, 0, 0.8), inset 0 1px 0 #e0f2fe !important;
-  }
-  .s-btn.x5 {
-    background: linear-gradient(180deg, #be185d 0%, #881337 58%, #4c0519 100%) !important;
-    border: 2px solid #fde047 !important;
-    box-shadow: 0 4px 0 #2e0310, 0 6px 16px rgba(0, 0, 0, 0.85), inset 0 1px 0 #fbcfe8 !important;
-  }
-  .s-btn > div:first-child {
-    font-family: 'Fredoka', 'Jua', sans-serif !important;
-    letter-spacing: 0.6px !important;
-    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85) !important;
-  }
-
-  /* 6) Header Back Button ('◀ 홈', '◀') */
-  .back-btn {
-    background: linear-gradient(180deg, #4c1d95 0%, #2e1065 100%) !important;
-    border: 1.5px solid #c4b5fd !important;
-    color: #f5f3ff !important;
-    padding: 5px 12px !important;
-    font-size: 0.76rem !important;
-    text-shadow: 0 1.5px 0 #1e0836 !important;
-    box-shadow: 0 3px 0 #18062b, 0 4px 10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-  }
-  .back-btn:active {
-    transform: translateY(2px) !important;
-    box-shadow: 0 1px 0 #18062b !important;
-  }
-
-  /* 7) Center Hero Nameplate in Lobby */
-  .ms-title-plate {
-    border-radius: 10px !important;
-    border: 2px solid #eab308 !important;
-    background: linear-gradient(180deg, rgba(23, 28, 43, 0.96) 0%, rgba(10, 13, 22, 0.98) 100%) !important;
-    box-shadow: 0 4px 0 #422006, 0 8px 20px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(253, 224, 71, 0.25) !important;
-  }
-  .ms-title-plate strong {
-    font-family: 'Fredoka', 'Jua', sans-serif !important;
-    letter-spacing: 0.4px !important;
-  }
-
-
-  /* =========================================================================
-     VER 2.15: COMPLETE ARCADE IMAGE PLATE SKINNING (ALL MENUS, BUTTONS, HUD & GAUGES)
-     ========================================================================= */
-  /* Reset pseudo-element hairline borders so custom PNG plates shine cleanly */
-  .ms-quest-btn::before,
-  .ms-nav-btn::before,
-  .s-btn::before,
-  .back-btn::before,
-  .c-btn::before,
-  .ms-quest-btn::after,
-  .ms-nav-btn::after,
-  .s-btn::after {
-    display: none !important;
-    content: none !important;
-  }
-
-  /* 1) Top System HUD & Status Pills */
-  .ms-top-bar {
-    background:
-      linear-gradient(180deg, rgba(11, 15, 25, 0.84) 0%, rgba(16, 22, 36, 0.90) 100%),
-      url('images/ui/btn_plate_hud.webp') center / 100% 100% no-repeat !important;
-    border-bottom: 2px solid #ca8a04 !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.88) !important;
-  }
-  .ms-stam-box,
-  .ms-orb-pill {
-    background: url('images/ui/btn_plate_chip.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 6px !important;
-    padding: 4px 10px !important;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.78) !important;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85));
-  }
-  .ms-ingame-back-btn,
-  .ms-floating-back-btn {
-    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 8px !important;
-    color: #fef08a !important;
-    text-shadow: 0 1.5px 2px #000 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85) !important;
-  }
-
-  /* 2) Left Lobby Squircle Badges (Account, Mission, Advent) & Right Squad Dock */
-  .account-badge-btn,
-  .account-badge-btn.guest,
-  .mission-badge-btn,
-  .advent-badge-btn {
-    width: 64px !important;
-    height: 64px !important;
-    background: url('images/ui/btn_plate_badge_sq.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 12px !important;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.82) !important;
-  }
-  .ms-deck-dock {
-    background:
-      linear-gradient(180deg, rgba(16, 20, 34, 0.86) 0%, rgba(10, 13, 24, 0.92) 100%),
-      url('images/ui/btn_plate_hud.webp') center / 100% 100% no-repeat !important;
-    border: 1.5px solid #eab308 !important;
-    border-radius: 14px !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88) !important;
-  }
-
-  /* 3) Center Hero Nameplate Banner */
-  .ms-title-plate {
-    background: url('images/ui/btn_plate_nameplate.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 8px !important;
-    padding: 9px 26px !important;
-    min-width: 240px !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85) !important;
-  }
-  .ms-title-plate strong {
-    color: #fffbeb !important;
-    text-shadow: 0 2px 3px #000, 0 0 8px rgba(250, 204, 21, 0.55) !important;
-  }
-
-  /* 4) Main Lobby Bottom 4 Menu Buttons */
-  .ms-quest-btn {
-    border: none !important;
-    border-radius: 8px !important;
-    min-height: 68px !important;
-    padding: 12px 12px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85) !important;
-  }
-  .ms-quest-btn.single {
-    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
-  }
-  .ms-quest-btn.single:active {
-    transform: translateY(3px) scale(0.98) !important;
-    filter: brightness(1.1);
-  }
-  .ms-quest-btn.multi {
-    background: url('images/ui/btn_plate_arena.webp') center / 100% 100% no-repeat !important;
-  }
-  .ms-quest-btn.multi:active {
-    transform: translateY(3px) scale(0.98) !important;
-    filter: brightness(1.1);
-  }
-
-  .ms-nav-btn {
-    background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 8px !important;
-    min-height: 48px !important;
-    padding: 11px 12px !important;
-    color: #f8fafc !important;
-    text-shadow: 0 2px 3px #000 !important;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.82) !important;
-  }
-  .ms-nav-btn.gacha {
-    background: url('images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    color: #fef08a !important;
-    text-shadow: 0 2px 3px #1e0836 !important;
-  }
-  .ms-nav-btn:active,
-  .ms-nav-btn.gacha:active {
-    transform: translateY(3px) scale(0.98) !important;
-    filter: brightness(1.12);
-  }
-
-  /* 5) Gacha Summon Buttons (1x Blue & 10x Crimson Golden Wings) & Theme Tabs */
-  .s-btn {
-    background: url('images/ui/btn_plate_blue.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 8px !important;
-    min-height: 54px !important;
-    padding: 11px 12px !important;
-    color: #ffffff !important;
-    text-shadow: 0 2px 3px #000 !important;
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.85) !important;
-  }
-  .s-btn.x5 {
-    background: url('images/ui/btn_plate_crimson_wings.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    min-height: 58px !important;
-    padding: 11px 18px !important;
-    color: #fffbeb !important;
-    text-shadow: 0 2px 4px #2e0310 !important;
-  }
-  #btnJoinMulti {
-    background: url('images/ui/btn_plate_emerald.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-  }
-
-  /* 6) Navigation, Modal, Auth & Utility Buttons */
-  .back-btn {
-    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 7px !important;
-    padding: 7px 15px !important;
-    color: #f8fafc !important;
-    text-shadow: 0 1.5px 2px #000 !important;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8) !important;
-  }
-  #btnGoogleLogin {
-    background: url('images/ui/btn_plate_ivory.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    color: #1c1917 !important;
-    font-weight: 900 !important;
-    min-height: 44px !important;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) !important;
-  }
-  #btnResetGuestData {
-    background: url('images/ui/btn_plate_red.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    color: #fef2f2 !important;
-    min-height: 44px !important;
-    text-shadow: 0 1.5px 2px #000 !important;
-  }
-
-  /* 7) Generic Action Buttons (.c-btn), Filter Chips (.f-chip), Gacha Tabs & Splash Button */
-  .c-btn {
-    background: url('images/ui/btn_plate_blue.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 7px !important;
-    padding: 9px 10px !important;
-    color: #f8fafc !important;
-    text-shadow: 0 1.5px 2px #000 !important;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75) !important;
-  }
-  .c-btn.deck {
-    background: url('images/ui/btn_plate_emerald.webp') center / 100% 100% no-repeat !important;
-  }
-  .c-btn.awaken {
-    background: url('images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important;
-  }
-  .c-btn.subslot {
-    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
-  }
-  .c-btn:disabled {
-    opacity: 0.42 !important;
-    filter: grayscale(0.75) !important;
-  }
-
-  .f-chip {
-    background: url('images/ui/btn_plate_chip.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 7px !important;
-    padding: 6px 13px !important;
-    color: #cbd5e1 !important;
-    text-shadow: 0 1px 2px #000 !important;
-  }
-  .f-chip.active {
-    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
-    color: #fffbeb !important;
-    text-shadow: 0 1.5px 2px #451a03 !important;
-  }
-
-  .gacha-tab-btn {
-    background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 8px !important;
-    padding: 9px 8px !important;
-    color: #cbd5e1 !important;
-  }
-  .gacha-tab-btn.active.olympus {
-    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
-    color: #fffbeb !important;
-  }
-  .gacha-tab-btn.active.archangel {
-    background: url('images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important;
-    color: #fef08a !important;
-  }
-  .gacha-rate-btn,
-  .btn-reveal-all,
-  .gacha-skip-btn,
-  .ms-voice-btn {
-    background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 7px !important;
-    padding: 6px 12px !important;
-    color: #fef08a !important;
-    text-shadow: 0 1px 2px #000 !important;
-  }
-
-  /* 8) Battle Fever & Strike Shot Gauge Cards */
-  .tactical-gauge-card {
-    background: url('images/ui/btn_plate_gauge.webp', 'images/ui/btn_plate_fever.webp', 'images/ui/btn_plate_pink.webp', 'images/ui/btn_plate_teal.webp', 'images/ui/btn_plate_danger.webp', 'images/ui/board_frame_arcade.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 9px !important;
-    height: 50px !important;
-    padding: 6px 12px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8) !important;
-  }
-  .tactical-gauge-card.fever-card.is-ready,
-  .tactical-gauge-card.fever-card.is-active {
-    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
-  }
-  .tactical-gauge-card.ult-card.is-ready {
-    background: url('images/ui/btn_plate_crimson_wings.webp') center / 100% 100% no-repeat !important;
-  }
-
-  /* 9) Title Splash Start Button */
-  .splash-touch-start,
-  .splash-touch-start.ready-pulse {
-    background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
-    border: none !important;
-    border-radius: 10px !important;
-    min-height: 52px !important;
-    padding: 13px 18px !important;
-    color: #fffbeb !important;
-    text-shadow: 0 2px 3px #451a03 !important;
-  }
-
-
-  /* =========================================================================
-     VER 4.10: TIGHT-CROPPED ROUNDED ARCADE UI PLATES & FULL JUA/FREDOKA FONT
-     ========================================================================= */
-
-  /* 1) Global Rounded Arcade Font (Jua + Fredoka) across all buttons, badges, headers, tabs, modals */
   body, button, input, select, textarea,
   .splash-main-logo, .splash-sub-badge, .splash-deity-caption, .splash-touch-start,
   .ms-gold-banner-text, .ms-quest-btn, .ms-quest-btn strong, .ms-quest-btn span,
@@ -4755,8 +3515,6 @@
     font-family: 'Fredoka', 'Jua', 'Pretendard', sans-serif !important;
     letter-spacing: 0.3px !important;
   }
-
-  /* 2) Title Splash Start Button (Tight-Cropped Gold Plate) */
   .splash-touch-start,
   .splash-touch-start.ready-pulse {
     background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important;
@@ -4769,8 +3527,6 @@
     text-shadow: 0 2px 0 #78350f, 0 0 8px rgba(0, 0, 0, 0.85) !important;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85) !important;
   }
-
-  /* 3) Top HUD Bar & Resource Pills */
   .ms-top-bar {
     background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important;
     border-bottom: none !important;
@@ -4789,8 +3545,6 @@
     padding: 2px 9px !important;
     font-size: 0.74rem !important;
   }
-
-  /* 4) Lobby Left Badges, Right Deck Dock & Center Nameplate */
   .account-badge-btn,
   .account-badge-btn.guest,
   .mission-badge-btn,
@@ -4818,8 +3572,6 @@
   .ms-title-plate strong {
     font-size: 1.04rem !important;
   }
-
-  /* 5) Main Lobby 2x2 Equal Grid & Tight-Cropped Rounded Arcade Plates */
   .quest-btn-grid {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -4876,7 +3628,6 @@
     transform: translateY(3px) scale(0.96) !important;
     filter: brightness(1.08);
   }
-
   .ms-nav-btn {
     background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important;
     border: none !important;
@@ -4892,8 +3643,6 @@
     color: #fef9c3 !important;
     text-shadow: 0 2px 3px #4c1d95 !important;
   }
-
-  /* 6) Sub-screen Headers, Filter Chips, Gacha Tabs & Action Buttons */
   .sub-header {
     background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important;
     border-bottom: none !important;
@@ -4938,7 +3687,6 @@
     padding: 6px 13px !important;
     color: #fef08a !important;
   }
-
   .s-btn {
     background: url('images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important;
     border: none !important;
@@ -4987,8 +3735,6 @@
     font-size: 0.84rem !important;
     color: #fef9c3 !important;
   }
-
-  /* 7) Battle Screen: 2-Tier Stacked Cute Fever Bar & Strike Shot Gauge */
   .action-cards-grid {
     display: flex !important;
     flex-direction: column !important;
@@ -5020,7 +3766,6 @@
     opacity: 0.85 !important;
     border-radius: 99px !important;
   }
-
   .tactical-gauge-card.ult-card {
     height: 40px !important;
     background: url('images/ui/btn_plate_gauge.webp') center / 100% 100% no-repeat !important;
@@ -5051,16 +3796,11 @@
     opacity: 0.75 !important;
     border-radius: 99px !important;
   }
-
-  /* 8) Ornate Rounded Arcade Puzzle Board Frame */
   .puzzle-board-ornament-wrap {
     background: url('images/ui/board_frame_arcade.webp') center / 100% 100% no-repeat !important;
     padding: 15px !important;
     border-radius: 30px !important;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85) !important;
-  }
-  .board-corner-jewel {
-    display: none !important;
   }
   .puzzle-grid {
     background: transparent !important;
@@ -5075,9 +3815,6 @@
     background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.18) 0%, rgba(26, 16, 68, 0.55) 100%) !important;
     border: 1.5px solid rgba(196, 181, 253, 0.35) !important;
   }
-
-
-  /* Interactive Summoning Orb Touch Target & Heartbeat Prompt */
   .altar-orb-touch-zone {
     position: absolute; top: 42.2%; left: 50%;
     width: 214px; height: 214px;
@@ -5122,21 +3859,11 @@
     box-shadow: 0 0 22px rgba(250, 204, 21, 0.75) !important;
     animation: orbTouchHeartbeat 0.75s ease-in-out infinite alternate;
   }
-
-
   .gacha-mini-slot.is-speaking .gacha-mini-card {
     box-shadow: 0 0 0 2.5px #fde047, 0 0 22px rgba(250, 204, 21, 0.95) !important;
     transform: scale(1.06);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-
-
-  /* =========================================================================
-     VER 4.20: RARITY-BASED GACHA CARD BACKGROUNDS, BORDERS & GLOW EFFECTS
-     (N: Slate/Stone, R: Azure Crystal, SR: Royal Gold, SSR: Rainbow Prism)
-     ========================================================================= */
-
-  /* 1) N Tier: Clean Slate / Stone Pedestal */
   .gacha-card-art-bg.tier-bg-N {
     background:
       radial-gradient(circle at 50% 42%, rgba(203, 213, 225, 0.22) 0%, rgba(51, 65, 85, 0.62) 52%, rgba(15, 23, 42, 0.94) 100%),
@@ -5148,8 +3875,6 @@
     border: 1.5px solid #64748b !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.78) !important;
   }
-
-  /* 2) R Tier: Muted Soft Slate-Blue (Subtle, non-distracting tier above Normal) */
   .gacha-card-art-bg.tier-bg-R {
     background:
       radial-gradient(circle at 50% 42%, rgba(148, 197, 233, 0.24) 0%, rgba(30, 64, 110, 0.58) 52%, rgba(15, 23, 42, 0.94) 100%),
@@ -5164,8 +3889,6 @@
   .card-R .gacha-card-godrays {
     background: radial-gradient(circle at 50% 42%, rgba(147, 197, 253, 0.14) 0%, transparent 65%) !important;
   }
-
-  /* 3) SR Tier: Radiant Imperial Gold & Sunburst */
   .gacha-card-art-bg.tier-bg-SR {
     background:
       radial-gradient(circle at 50% 38%, rgba(254, 249, 195, 0.58) 0%, rgba(245, 158, 11, 0.58) 46%, rgba(120, 53, 15, 0.94) 100%),
@@ -5179,8 +3902,6 @@
   .card-SR .gacha-card-godrays {
     background: radial-gradient(circle at 50% 42%, rgba(254, 249, 195, 0.52) 0%, rgba(245, 158, 11, 0.22) 52%, transparent 78%) !important;
   }
-
-  /* 4) SSR Tier: Celestial Rainbow Prism Aurora + Rotating Godrays + Shimmering Border */
   .gacha-card-art-bg.tier-bg-SSR {
     background:
       radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.68) 0%, rgba(244, 114, 182, 0.55) 36%, rgba(139, 92, 246, 0.56) 64%, rgba(14, 116, 144, 0.94) 100%),
@@ -5227,11 +3948,6 @@
     pointer-events: none;
     z-index: 2;
   }
-
-
-  /* =========================================================================
-     VER 4.30: SPECTACULAR SSR CONFIRMATION CINEMATIC FX
-     ========================================================================= */
   .ssr-prism-screen-border {
     position: absolute; inset: 0; pointer-events: none; z-index: 14;
     border: 4px solid rgba(255, 255, 255, 0.9);
@@ -5294,11 +4010,6 @@
     70%  { opacity: 1; }
     100% { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.25); opacity: 0; }
   }
-
-
-  /* =========================================================================
-     VER 4.40: STABLE BATTLE ARENA LAYOUT (ZERO BOARD JITTER + HIGHER HUD/SPRITES)
-     ========================================================================= */
   #battleScreen {
     display: flex !important;
     flex-direction: column !important;
@@ -5392,11 +4103,6 @@
   .puzzle-grid.fever-board-active .tile {
     overflow: hidden !important;
   }
-
-
-  /* =========================================================================
-     VER 4.50: LARGER BATTLE CHARACTERS + HIGH-CONTRAST FEVER & STRIKE SHOT GAUGES
-     ========================================================================= */
   .arena-top {
     height: 31.5dvh !important;
     min-height: 184px !important;
@@ -5410,8 +4116,6 @@
     max-height: 158px !important;
     transform-origin: bottom center;
   }
-
-  /* High-Contrast Dark Track for Fever & Strike Shot Gauges so Fill Bar Pops Immediately */
   .tactical-gauge-card {
     position: relative !important;
     overflow: hidden !important;
@@ -5428,8 +4132,6 @@
     height: 42px !important;
     border-color: rgba(245, 158, 11, 0.55) !important;
   }
-
-  /* Crisp, Bright Liquid-Energy Fill Bars with Leading Edge Glow */
   .tg-fill-bg {
     position: absolute !important;
     top: 0 !important;
@@ -5456,8 +4158,6 @@
     background: linear-gradient(90deg, #b91c1c 0%, #ea580c 48%, #f59e0b 82%, #fef08a 100%) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 0 14px rgba(245, 158, 11, 0.75) !important;
   }
-
-  /* High-Legibility Text Over Dark Track + Bright Fill */
   .tactical-gauge-card.fever-card .tg-badge {
     color: #e0f2fe !important;
     text-shadow: 0 1.5px 3px #000, 0 0 6px rgba(0, 0, 0, 0.9) !important;
@@ -5483,8 +4183,6 @@
     color: #ffffff !important;
     text-shadow: 0 2px 4px #000, 0 0 8px rgba(0, 0, 0, 0.95) !important;
   }
-
-  /* 100% READY / ACTIVE SPECTACULAR SHIMMER & PULSE */
   @keyframes gaugeShimmerSweep {
     0%   { transform: translateX(-120%) skewX(-22deg); }
     100% { transform: translateX(340%) skewX(-22deg); }
@@ -5500,7 +4198,6 @@
     pointer-events: none;
     animation: gaugeShimmerSweep 1.25s ease-in-out infinite;
   }
-
   .tactical-gauge-card.fever-card.is-active {
     background: linear-gradient(90deg, #0284c7, #db2777, #f59e0b, #0284c7) !important;
     background-size: 200% 100% !important;
@@ -5512,7 +4209,6 @@
     0%   { transform: scale(1); filter: brightness(1.05); }
     100% { transform: scale(1.018); filter: brightness(1.25); }
   }
-
   .tactical-gauge-card.ult-card.is-ready {
     background: linear-gradient(90deg, #dc2626 0%, #f59e0b 50%, #ec4899 100%) !important;
     border: 2.5px solid #fef08a !important;
@@ -5531,11 +4227,6 @@
     0%   { transform: scale(1); box-shadow: 0 0 16px #facc15, 0 0 28px #ef4444; }
     100% { transform: scale(1.024); box-shadow: 0 0 26px #ffffff, 0 0 44px #facc15, 0 0 60px #ec4899; }
   }
-
-
-  /* =========================================================================
-     VER 4.60: DARK-VEIL UNMASKING GAUGES + SPECTACULAR STRIKE SHOT READY FX
-     ========================================================================= */
   .tactical-gauge-card {
     position: relative !important;
     overflow: hidden !important;
@@ -5544,8 +4235,6 @@
     border-radius: 99px !important;
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95), 0 4px 12px rgba(0, 0, 0, 0.78) !important;
   }
-
-  /* 1) Full-width Vivid Artwork Layer underneath (revealed from left to right as dark veil shrinks!) */
   .tg-vivid-art {
     position: absolute;
     inset: 0;
@@ -5566,8 +4255,6 @@
     background-blend-mode: overlay, normal;
     filter: saturate(1.4) brightness(1.15);
   }
-
-  /* 2) Right-Anchored Dark Veil Mask: starts at width:100% (completely dark/dim) and shrinks to 0% as gauge fills! */
   .tg-dark-veil {
     position: absolute;
     top: 0;
@@ -5588,8 +4275,6 @@
     border-left: none !important;
     box-shadow: none !important;
   }
-
-  /* Subtle internal energy pulse overlay on the uncovered portion */
   .tg-fill-bg {
     z-index: 2 !important;
     opacity: 0.32 !important;
@@ -5598,12 +4283,9 @@
   .tg-fill-bg::after {
     display: none !important;
   }
-
   .tg-content {
     z-index: 5 !important;
   }
-
-  /* 3) Spectacular Strike Shot 100% READY / OK! Visuals */
   .tactical-gauge-card.ult-card.is-charged-100 {
     border: 2.5px solid #fde047 !important;
     box-shadow: 0 0 18px rgba(250, 204, 21, 0.85), 0 0 34px rgba(249, 115, 22, 0.72) !important;
@@ -5630,8 +4312,6 @@
     0%   { transform: scale(1.0);   filter: brightness(1.08); }
     100% { transform: scale(1.028); filter: brightness(1.34); }
   }
-
-  /* Expanding twin shockwave rings around Strike Shot button when ready */
   .tactical-gauge-card.ult-card.is-ready .tg-ready-aura {
     position: absolute;
     inset: -4px;
@@ -5645,8 +4325,6 @@
     0%   { transform: scale(0.98, 0.92); opacity: 0.95; border-color: #ffffff; }
     100% { transform: scale(1.07, 1.38); opacity: 0;    border-color: #f97316; }
   }
-
-  /* Diagonal blazing light sweep across Strike Shot bar */
   .tactical-gauge-card.ult-card.is-ready::after {
     content: '';
     position: absolute;
@@ -5662,8 +4340,6 @@
     0%   { background-position: 180% 0; }
     100% { background-position: -80% 0; }
   }
-
-  /* Arena Callout Banner when Strike Shot hits 100% */
   .ss-ready-callout {
     position: absolute;
     bottom: 10px;
@@ -5707,11 +4383,6 @@
     80%  { opacity: 1; transform: translate(-50%, -4px) scale(1.0); }
     100% { opacity: 0; transform: translate(-50%, -18px) scale(0.92); }
   }
-
-
-  /* =========================================================================
-     VER 4.70: VISUAL BATTLE REWARD CARDS & SHARD EXCHANGE UI
-     ========================================================================= */
   .end-reward-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
@@ -5783,11 +4454,6 @@
     color: #fde047;
     margin-top: 2px;
   }
-
-
-  /* =========================================================================
-     VER 4.80: 3-STAR (R+) TIER, ALCHEMY FORGE SCREEN & COLLECTION RESONANCE
-     ========================================================================= */
   .ms-nav-grid.four-col {
     grid-template-columns: repeat(4, 1fr) !important;
     gap: 6px !important;
@@ -5807,8 +4473,6 @@
     background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important;
     color: #bae6fd !important;
   }
-
-  /* 3-Star (R+) Card Styling */
   .gacha-face-back.back-RP {
     border: 2px solid #38bdf8;
     box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), inset 0 0 16px rgba(56, 189, 248, 0.25);
@@ -5828,8 +4492,6 @@
     border: 3px solid #fde047 !important;
     box-shadow: 0 0 26px rgba(250, 204, 21, 0.95), 0 0 44px rgba(244, 114, 182, 0.85) !important;
   }
-
-  /* Alchemy Screen Cards */
   .alchemy-hero-banner {
     background: linear-gradient(145deg, #1e1b4b 0%, #0f172a 65%, #311042 100%);
     border: 2px solid #eab308;
@@ -5864,8 +4526,6 @@
     margin-top: 10px;
     box-shadow: 0 0 24px rgba(244, 114, 182, 0.32);
   }
-
-  /* Collection Screen Cards */
   .collection-banner-card {
     background: linear-gradient(145deg, #1e1b4b, #0f172a);
     border: 2px solid #38bdf8;
@@ -5909,11 +4569,6 @@
     gap: 6px;
     margin-top: 7px;
   }
-
-
-  /* =========================================================================
-     VER 4.90: DIRECT ONE-TAP SQUAD & SUB-SLOT FORMATION UX IN ROSTER
-     ========================================================================= */
   .sq-slot-pill {
     position: relative;
     transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
@@ -5976,12 +4631,6 @@
     border-radius: 5px;
     line-height: 1.15;
   }
-
-
-  /* =========================================================================
-     VER 5.00: BATTLE POLISH, 6+ COMBO PACING, ENEMY TURN DMG, ZERO-LAG SPECTATOR & MOBILE EDGE FIT
-     ========================================================================= */
-  /* Item 6: Eliminate white top status line & Android bottom nav overlap on all phones */
   html, body {
     background: #090b10 !important;
     background-color: #090b10 !important;
@@ -6027,8 +4676,6 @@
     box-sizing: border-box !important;
     overflow: hidden !important;
   }
-
-  /* Item 1 & Item 7: Sleek compact HP HUD + Larger in-game battle sprites + Clean single-line name truncation */
   .arena-top {
     height: 33.5dvh !important;
     min-height: 196px !important;
@@ -6093,8 +4740,6 @@
     border-radius: 99px !important;
     background: rgba(9, 13, 24, 0.72) !important;
   }
-
-  /* Item 5: Prevent 1px horizontal overflow on Fever & Strike Shot gauge cards across all screen widths */
   .turn-control-bar {
     width: 100% !important;
     max-width: 100% !important;
@@ -6126,8 +4771,6 @@
   .tactical-gauge-card.fever-card.is-active {
     transform: none !important;
   }
-
-  /* Item 4: Zero-lag GPU-friendly Spectator Board styling */
   .puzzle-grid.spectator-enemy-board .tile {
     transition: none !important;
     animation: none !important;
@@ -6144,11 +4787,6 @@
     0%   { transform: scale(1); opacity: 1; }
     100% { transform: scale(0.35); opacity: 0.15; }
   }
-
-
-  /* =========================================================================
-     VER 5.10: DEDICATED TRANSCENDENCE SANCTUARY SCREEN & RITUAL ANIMATIONS
-     ========================================================================= */
   #transcendScreen {
     background:
       linear-gradient(180deg, rgba(10, 13, 28, 0.58) 0%, rgba(12, 16, 36, 0.42) 48%, rgba(8, 10, 22, 0.94) 100%),
@@ -6266,11 +4904,6 @@
     color: #fca5a5;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
   }
-
-
-  /* =========================================================================
-     VER 5.20: CLEAN ROSTER DETAIL VIEW + DEDICATED PARTY FORMATION MODE
-     ========================================================================= */
   .party-mode-toggle-btn {
     padding: 5px 11px !important;
     font-size: 0.72rem !important;
@@ -6304,12 +4937,6 @@
     color: #fff;
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
   }
-
-
-  /* =========================================================================
-     VER 5.30: LORE COLLECTION GROUPS, BOTTOM-TO-TOP STAGE MAP, 6★ TRANSCEND OVERHAUL & AWAKEN DOT
-     ========================================================================= */
-  /* 5) Roster Awakenable Red Dot at bottom-right */
   .ms-tile-awaken-dot {
     position: absolute;
     bottom: 2px;
@@ -6328,12 +4955,9 @@
     0%   { transform: scale(0.92); box-shadow: 0 0 6px #ef4444; }
     100% { transform: scale(1.16); box-shadow: 0 0 13px #fde047, 0 0 18px #ef4444; }
   }
-  /* Shift LV label slightly left when red dot is visible so they never overlap */
   .ms-icon-tile.has-awaken-dot .ms-tile-lv {
     right: 15px !important;
   }
-
-  /* 4) 6-Star Transcendent Radiant Visual Aura & Rainbow Prism Frame */
   .ms-icon-tile.is-transcended-tile {
     border: 2.5px solid #fde047 !important;
     box-shadow:
@@ -6369,8 +4993,6 @@
     position: relative;
     z-index: 1;
   }
-
-  /* 1) Lore Collection Group Cards */
   .lore-group-card {
     background: linear-gradient(155deg, rgba(24, 29, 48, 0.94), rgba(11, 14, 24, 0.96));
     border: 1.5px solid #475569;
@@ -6413,19 +5035,12 @@
     border-color: #fde047;
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.75);
   }
-
-  /* 2) Bottom-to-top stage map current stage highlight */
   .map-node-btn.current .map-stage-pill {
     background: linear-gradient(90deg, #f59e0b, #ea580c) !important;
     border-color: #fff !important;
     color: #fff !important;
     box-shadow: 0 0 12px rgba(250, 204, 21, 0.9) !important;
   }
-
-
-  /* =========================================================================
-     VER 5.40: SYMMETRIC BATTLE ARENA ANCHORS & VISUAL CENTER-OF-MASS ALIGNMENT
-     ========================================================================= */
   .sd-fighters-row {
     position: relative !important;
     flex: 1 1 auto !important;
@@ -6446,21 +5061,18 @@
     justify-content: flex-end !important;
     transform-origin: bottom center !important;
   }
-  /* Default: Ally on Left (24%), Enemy on Right (76%) */
   .sd-fighters-row:not(.is-guest-flip) #allySdUnit {
     left: 24% !important;
   }
   .sd-fighters-row:not(.is-guest-flip) #enemySdUnit {
     left: 76% !important;
   }
-  /* Guest 2P PvP: Ally on Right (76%), Enemy on Left (24%) */
   .sd-fighters-row.is-guest-flip #allySdUnit {
     left: 76% !important;
   }
   .sd-fighters-row.is-guest-flip #enemySdUnit {
     left: 24% !important;
   }
-
   #allySdSprite, #enemySdSprite {
     width: 185px !important;
     height: 176px !important;
@@ -6490,72 +5102,6 @@
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     white-space: nowrap !important;
   }
-
-
-  /* =========================================================================
-     VER 5.50: COMPLETE TOP STATUS BAR WHITE-LINE ELIMINATION (ALL MOBILE BROWSERS)
-     ========================================================================= */
-  :root, html, body {
-    background: #090b10 !important;
-    background-color: #090b10 !important;
-    border: 0 !important;
-    outline: 0 !important;
-  }
-  #app {
-    top: -3px !important;
-    height: calc(100dvh + 3px) !important;
-    padding-top: calc(3px + env(safe-area-inset-top, 0px)) !important;
-    border-top: 3px solid #090b10 !important;
-  }
-  #titleSplashScreen {
-    top: -12px !important;
-    height: calc(100% + 16px) !important;
-    padding-top: calc(48px + env(safe-area-inset-top, 0px)) !important;
-    background-color: #090b10 !important;
-  }
-
-  /* =========================================================================
-     VER 6.10: ANDROID TWA FULLSCREEN-STICKY TOP HAIRLINE SEAL
-     ========================================================================= */
-  html, body {
-    position: fixed !important;
-    top: -8px !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: -8px !important;
-    width: 100% !important;
-    height: calc(100dvh + 16px) !important;
-    min-height: calc(100vh + 16px) !important;
-    background: #090b10 !important;
-    background-color: #090b10 !important;
-    box-shadow: inset 0 12px 0 0 #090b10 !important;
-  }
-  .top-status-curtain {
-    position: fixed !important;
-    top: -160px !important;
-    left: -60px !important;
-    right: -60px !important;
-    height: calc(168px + env(safe-area-inset-top, 0px)) !important;
-    background: #090b10 !important;
-    background-color: #090b10 !important;
-    z-index: 2147483647 !important;
-    pointer-events: none !important;
-  }
-  #app {
-    top: -8px !important;
-    bottom: -8px !important;
-    height: calc(100dvh + 16px) !important;
-    min-height: calc(100vh + 16px) !important;
-    padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
-    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
-    border-top: 8px solid #090b10 !important;
-    background-color: #090b10 !important;
-  }
-
-
-  /* =========================================================================
-     VER 6.00: ORIGINAL STORY CUTSCENES, OPERATOR TUTORIAL & LEVEL UNLOCK GATES
-     ========================================================================= */
   #storySceneOverlay {
     position: absolute; inset: 0; z-index: 85;
     background: #05070e;
@@ -6623,7 +5169,6 @@
     transform: scale(1.03) translateY(-4px);
     z-index: 7;
   }
-  /* Hybrid Manga Motion & Speech Bubble Animations */
   .story-anim-slide-left {
     animation: storySlideInLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -6673,7 +5218,6 @@
     30%  { opacity: 1; transform: translateX(-18px) skewX(-8deg); }
     100% { opacity: 0; transform: translateX(280px) skewX(24deg) scale(0.85); filter: brightness(1.8) blur(2px); }
   }
-  /* Manga Pop Emote Bubble & Onomatopoeia SFX Banner */
   .story-emote-bubble {
     position: absolute;
     top: -22px;
@@ -6784,8 +5328,6 @@
     color: #38bdf8; margin-top: 4px;
     animation: adventPulse 1.1s infinite;
   }
-
-  /* Pure Spotlight Tutorial Overlay (Only the highlighted target button is clickable!) */
   #tutorialGuideLayer {
     position: absolute;
     inset: 0;
@@ -6855,8 +5397,6 @@
     pointer-events: none !important;
     filter: grayscale(1) !important;
   }
-
-  /* Lobby Top-Right Mailbox Button & Modal Cards */
   .lobby-right-badges {
     position: absolute;
     top: 14px;
@@ -6955,8 +5495,6 @@
     align-items: center;
     gap: 3px;
   }
-
-  /* Locked Feature Pill Badge */
   .nav-lock-badge {
     position: absolute; top: 3px; right: 4px;
     background: rgba(9, 11, 18, 0.92);
@@ -6970,7 +5508,79 @@
   .c-btn.is-locked-feature {
     filter: grayscale(0.55) brightness(0.78);
   }
-
+/* ================= VER 6.20: UNIFIED VIEWPORT, CENTERING & BOARD FIT ================= */
+html, body {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #090b10 !important;
+  background-color: #090b10 !important;
+  color-scheme: dark !important;
+  forced-color-adjust: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+.top-status-curtain {
+  position: fixed !important;
+  top: -120px !important;
+  left: -40px !important;
+  right: -40px !important;
+  height: calc(120px + env(safe-area-inset-top, 0px)) !important;
+  background: #090b10 !important;
+  background-color: #090b10 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+}
+.bottom-nav-curtain {
+  position: fixed !important;
+  bottom: -120px !important;
+  left: -40px !important;
+  right: -40px !important;
+  height: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
+  background: #090b10 !important;
+  background-color: #090b10 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+}
+#app {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  margin: 0 auto !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  border-top: none !important;
+  background-color: #090b10 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+#titleSplashScreen {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  height: 100% !important;
+  padding-top: calc(36px + env(safe-area-inset-top, 0px)) !important;
+  background-color: #090b10 !important;
+}
+.arcade-aurora-beams { opacity: 0.28 !important; }
+.ms-nav-grid { gap: 9px !important; }
+.board-container {
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)) 8px !important;
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -7351,7 +5961,7 @@
   <div id="battleScreen" class="hidden">
     <div class="arena-top" id="arenaTop">
       <div class="temple-stage-bg" style="opacity:0.78;"></div>
-      <div class="arena-stage-ring"></div>
+      
       <div class="battle-huds">
         <div class="b-hud-card">
           <div class="b-hud-row">
@@ -7424,10 +6034,6 @@
 
     <div class="board-container" id="boardContainer">
       <div class="puzzle-board-ornament-wrap">
-        <span class="board-corner-jewel tl">✦</span>
-        <span class="board-corner-jewel tr">✦</span>
-        <span class="board-corner-jewel bl">♥</span>
-        <span class="board-corner-jewel br">♥</span>
         <div class="puzzle-grid" id="puzzleGrid"></div>
       </div>
       <canvas id="puzzleVfxCanvas" class="puzzle-vfx-canvas"></canvas>
@@ -7480,7 +6086,7 @@
   <!-- GACHA CINEMATIC ANIMATION OVERLAY (CALIBRATED 41% ORB CORE) -->
   <div id="gachaAnimOverlay" class="hidden">
     <button class="gacha-skip-btn" id="btnSkipGacha">SKIP ▶▶</button>
-    <div class="gacha-sunburst" style="opacity:0.45;"></div>
+    
     <div id="gachaLightningRing" class="gacha-lightning-ring hidden"></div>
     <div id="altarEnergyCore" class="altar-energy-core core-normal"></div>
     <div id="altarOrbTouchZone" class="altar-orb-touch-zone" title="수정구를 터치하세요!"></div>

@@ -1,39 +1,55 @@
-const CACHE_NAME = 'mythic-offline-pack-v1';
+const CACHE_NAME = 'mythic-offline-pack-v2.10';
 
 const HERO_IDS = [
-  'uriel', 'zeus', 'athena', 'hades', 'poseidon',
-  'apollo', 'artemis', 'hermes', 'hephaestus', 'heracles', 'medusa',
-  'centaur', 'minotaur', 'cerberus', 'hydra', 'griffin',
-  'slime', 'goblin', 'skeleton', 'harpy', 'golem'
+  'lucifer', 'michael', 'uriel', 'zeus', 'athena', 'hades', 'poseidon',
+  'raphael', 'apollo', 'artemis', 'hermes', 'hephaestus', 'heracles', 'medusa',
+  'centaur', 'minotaur', 'cerberus', 'hydra', 'griffin', 'orc', 'ghoul',
+  'slime', 'goblin', 'skeleton', 'harpy', 'golem', 'wolf', 'kobold'
 ];
 
-const SSR_IDS = ['uriel', 'zeus', 'athena', 'hades', 'poseidon'];
-const SR_R_CUTIN_IDS = ['apollo', 'artemis', 'hermes', 'hephaestus', 'heracles', 'medusa', 'centaur'];
+const TWO_FRAME_CUTIN_IDS = ['lucifer', 'michael', 'uriel', 'zeus', 'athena', 'hades', 'poseidon', 'raphael'];
+const ONE_FRAME_CUTIN_IDS = ['apollo', 'artemis', 'hermes', 'hephaestus', 'heracles', 'medusa', 'centaur'];
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
-  './images/gacha_altar.png'
+  './images/ui/title_bg.webp',
+  './images/ui/arena_bg.webp',
+  './images/ui/gacha_altar.webp',
+  './images/ui/card_back.webp',
+  './images/ui/board_frame_arcade.webp',
+  './images/ui/story_hq_bg.webp',
+  './images/ui/story_gate_rift.webp',
+  './images/bg/bg_transcend.webp',
+  './images/banners/banner_olympus.webp',
+  './images/banners/banner_archangel.webp',
+  './images/banners/fever_banner.webp',
+  './images/banners/victory_crest.webp',
+  './images/icons/orb_fire.webp',
+  './images/icons/orb_ice.webp',
+  './images/icons/orb_leaf.webp',
+  './images/icons/orb_bolt.webp',
+  './images/icons/orb_dark.webp',
+  './images/icons/rune_dice.webp',
+  './images/characters/guide_luna.webp'
 ];
 
 HERO_IDS.forEach(id => {
-  PRECACHE_URLS.push(`./images/${id}_sprite.png`);
-  PRECACHE_URLS.push(`./images/${id}_transcend.png`);
+  PRECACHE_URLS.push(`./images/characters/${id}_sprite.webp`);
 });
-SSR_IDS.forEach(id => {
-  PRECACHE_URLS.push(`./images/${id}_cutin_1.png`);
-  PRECACHE_URLS.push(`./images/${id}_cutin_2.png`);
+TWO_FRAME_CUTIN_IDS.forEach(id => {
+  PRECACHE_URLS.push(`./images/cutins/${id}_cutin_1.webp`);
+  PRECACHE_URLS.push(`./images/cutins/${id}_cutin_2.webp`);
 });
-SR_R_CUTIN_IDS.forEach(id => {
-  PRECACHE_URLS.push(`./images/${id}_cutin.png`);
+ONE_FRAME_CUTIN_IDS.forEach(id => {
+  PRECACHE_URLS.push(`./images/cutins/${id}_cutin.webp`);
 });
 
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(async cache => {
-      // Cache core shell first, then attempt all hero images individually (ignore missing optional transcend files)
       await cache.addAll(['./', './index.html', './manifest.json']).catch(() => {});
       await Promise.all(
         PRECACHE_URLS.map(url =>
@@ -59,12 +75,10 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Keep Firebase Auth/DB and PeerJS multiplayer realtime
   if (req.url.includes('firebase') || req.url.includes('peerjs') || req.url.includes('googleapis')) {
     return;
   }
 
-  // Serve images directly from local device storage first (0ms load, works offline)
   if (req.destination === 'image' || req.url.includes('/images/')) {
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then(cached => {
@@ -81,7 +95,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // App shell (index.html): Network-first when online to get patches, instant local fallback when offline
   event.respondWith(
     fetch(req)
       .then(res => {
