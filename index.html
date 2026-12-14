@@ -7391,6 +7391,10 @@ html:fullscreen #app {
       const heroImageTasks = [];
       HEROES.forEach(h => {
         heroImageTasks.push({ label: `일러스트: ${h.name}`, src: `images/characters/${h.id}_sprite.webp` });
+        if (h.id === 'lucifer') {
+          heroImageTasks.push({ label: `6성 초월 스프라이트: ${h.name}`, src: `images/characters/lucifer_transcend.webp` });
+          heroImageTasks.push({ label: `6성 초월 일러스트: ${h.name}`, src: `images/characters/lucifer_transcend_illust.webp` });
+        }
         // _transcend.webp 별도 파일 미사용 시 _sprite.webp 공유
         if (h.cutinFrames === 2) {
           heroImageTasks.push({ label: `필살기 컷인 1: ${h.name}`, src: `images/cutins/${h.id}_cutin_1.webp` });
@@ -8576,7 +8580,9 @@ html:fullscreen #app {
 
   function renderMSBoxPortraitSVG(h, locked = false) {
     const isTr = !!h.transcended;
-    const primarySrc = isTr ? `images/characters/${h.id}_transcend.webp` : `images/characters/${h.id}_sprite.webp`;
+    const primarySrc = isTr
+      ? (h.id === 'lucifer' ? `images/characters/lucifer_transcend_illust.webp` : `images/characters/${h.id}_transcend.webp`)
+      : `images/characters/${h.id}_sprite.webp`;
     const fallbackSvg = encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
         <rect width="100" height="100" fill="${h.sub}"/>
@@ -10569,10 +10575,14 @@ html:fullscreen #app {
         </div>
       </div>
 
-      <div class="ms-sheet-stage" style="background: ${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat;">
-        <div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
+      <div class="ms-sheet-stage" style="background: ${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat; ${(h.id === 'lucifer' && h.transcended) ? 'height: 295px;' : ''}">
+        ${(h.id === 'lucifer' && h.transcended)
+          ? `<img src="images/characters/lucifer_transcend_illust.webp" onerror="this.style.display='none'" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 24%; z-index:2; filter:brightness(1.03);" alt="" />
+             <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,11,18,0.18) 0%, rgba(9,11,18,0.05) 55%, rgba(9,11,18,0.82) 100%); z-index:3; pointer-events:none;"></div>`
+          : `<div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
+             <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned)}</div>`
+        }
         <div style="position:absolute; top:10px; right:12px; z-index:8;">${owned ? voiceBtnHtml : ''}</div>
-        <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned)}</div>
         ${!owned ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:7; background:rgba(9,13,24,0.82); border:1.5px solid #64748b; color:#e2e8f0; font-size:0.76rem; font-weight:900; padding:5px 14px; border-radius:99px; pointer-events:none;">🔒 미해금 영웅</div>` : ''}
         <div style="position:absolute; bottom:8px; left:12px; z-index:6; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.65); padding:3px 8px; border-radius:99px;">
           <span style="background:${em.bg}; border:1.5px solid #fff; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:0.74rem;">${em.icon}</span>
