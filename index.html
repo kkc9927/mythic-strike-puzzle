@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>MYTHIC STRIKE PUZZLE - 차원 신화 & 몬스터 1:1 턴제 퍼즐 RPG</title>
+<title>RIFT STRIKE PUZZLE (리프트 스트라이크 퍼즐) - 다차원 영웅 & 몬스터 1:1 턴제 퍼즐 RPG</title>
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'" />
+<link rel="icon" type="image/webp" href="images/icons/app_icon_rsp.webp" />
+<link rel="apple-touch-icon" href="images/icons/app_icon_rsp.webp" />
 <link rel="manifest" href="manifest.json" />
 <script>
   if ('serviceWorker' in navigator) {
@@ -6751,7 +6753,7 @@
 
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
-      <div class="splash-main-logo">MYTHIC STRIKE<br/>PUZZLE</div>
+      <div class="splash-main-logo">RIFT STRIKE<br/>PUZZLE</div>
       <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.05 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
@@ -6911,7 +6913,7 @@
   <div id="campaignScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#fde047;"><img src="images/icons/ico_sword.webp" class="rpg-ico" alt="" /> 차원 신화 퀘스트 (행동력 5)</strong>
+      <strong style="font-size:0.88rem; color:#fde047;"><img src="images/icons/ico_sword.webp" class="rpg-ico" alt="" /> 차원 균열 퀘스트 (행동력 5)</strong>
       <span style="font-size:0.70rem; color:#4ade80;" id="txtClearBadge">0/50</span>
     </div>
     <div class="scroll-area">
@@ -6970,7 +6972,7 @@
   <div id="transcendScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="openSubScreen('rosterScreen')">◀ 보관함</button>
-      <strong style="font-size:0.88rem; color:#f472b6;">🔥 신화 초월 제단</strong>
+      <strong style="font-size:0.88rem; color:#f472b6;">🔥 차원 초월 제단</strong>
       <span id="txtTranscendStoneHeader" style="font-size:0.70rem; color:#fde047; font-weight:900;">초월석 0개</span>
     </div>
     <div class="scroll-area" id="transcendScreenBody"></div>
@@ -6980,7 +6982,7 @@
   <div id="alchemyScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#fde047;"><img src="images/ui/ico_alchemy.webp" class="rpg-ico" alt="" /> 신화 조각 연성소</strong>
+      <strong style="font-size:0.88rem; color:#fde047;"><img src="images/ui/ico_alchemy.webp" class="rpg-ico" alt="" /> 차원 조각 연성소</strong>
       <span id="txtAlchemyStoneHeader" style="font-size:0.70rem; color:#f472b6; font-weight:900;">초월석 0개</span>
     </div>
     <div class="scroll-area" id="alchemyScreenBody"></div>
@@ -6990,7 +6992,7 @@
   <div id="collectionScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#7dd3fc;"><img src="images/ui/ico_collection.webp" class="rpg-ico" alt="" /> 신화 컬렉션 도감</strong>
+      <strong style="font-size:0.88rem; color:#7dd3fc;"><img src="images/ui/ico_collection.webp" class="rpg-ico" alt="" /> 차원 컬렉션 도감</strong>
       <span id="txtCollectionHeaderCnt" style="font-size:0.70rem; color:#fde047; font-weight:900;">5/28</span>
     </div>
     <div class="scroll-area" id="collectionScreenBody"></div>
@@ -7000,7 +7002,7 @@
   <div id="shopScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
-      <strong style="font-size:0.88rem; color:#e879f9;"><img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 신화 테마 소환</strong>
+      <strong style="font-size:0.88rem; color:#e879f9;"><img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 차원 테마 소환</strong>
       <button class="c-btn" style="flex:none; padding:4px 9px; font-size:0.68rem; background:linear-gradient(135deg,#7e22ce,#4c1d95); border-color:#e879f9;" onclick="openGachaHistoryModal()">소환 이력</button>
     </div>
     <div class="scroll-area">
@@ -7032,7 +7034,7 @@
           <img src="images/icons/ico_ticket.webp" class="rpg-ico" alt="" /> 소환권 20장
         </span>
         <span id="txtSummonGemBar" style="background:rgba(15,23,42,0.9); border:1.5px solid #f472b6; border-radius:99px; padding:5px 12px; font-size:0.78rem; font-weight:900; color:#f9a8d4;">
-          <img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 신화석 300개
+          <img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 차원석 300개
         </span>
       </div>
 
@@ -7164,7 +7166,7 @@
     <div class="splash-particles" id="gachaStageParticles" style="z-index:2;"></div>
     <div class="gacha-stage-top">
       <div style="text-align:left;">
-        <div id="txtGachaStageTitle" style="font-size:0.96rem; font-weight:900; color:#fde047;">신화 소환 결과 (1 / 10)</div>
+        <div id="txtGachaStageTitle" style="font-size:0.96rem; font-weight:900; color:#fde047;">차원 소환 결과 (1 / 10)</div>
         <div id="txtGachaStageSub" style="font-size:0.68rem; color:#bae6fd; font-weight:700;">카드를 터치하여 봉인을 해제하세요!</div>
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
@@ -7199,14 +7201,14 @@
     </div>
 
     <div id="gachaSubMsg" style="font-size:0.86rem; color:#fff; background:rgba(9,13,28,0.78); border:1px solid #eab308; padding:6px 16px; border-radius:99px; font-weight:900; z-index:5;">
-      신화 제단의 수정구에 마력을 주입하는 중...
+      차원 제단의 수정구에 마력을 주입하는 중...
     </div>
   </div>
 
   <!-- CLOUD ACCOUNT & LOGIN MODAL -->
   <div id="accountModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; overflow-y:auto;">
-      <div style="font-size:1.12rem; font-weight:900; color:#34d399; margin-bottom:4px;">신화 클라우드 계정 연동</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#34d399; margin-bottom:4px;">차원 클라우드 계정 연동</div>
       <div style="font-size:0.75rem; color:#94a3b8; margin-bottom:12px;">계정 연동 시 데이터가 클라우드에 안전하게 저장됩니다</div>
 
       <div id="accountLoggedOutView">
@@ -7259,7 +7261,7 @@
   <!-- GACHA SUMMON HISTORY MODAL -->
   <div id="gachaHistoryModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
-      <div style="font-size:1.12rem; font-weight:900; color:#e879f9; margin-bottom:4px;"><img src="images/icons/ico_ticket.webp" class="rpg-ico" alt="" /> 신화 소환 기록 (최근 100회)</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#e879f9; margin-bottom:4px;"><img src="images/icons/ico_ticket.webp" class="rpg-ico" alt="" /> 차원 소환 기록 (최근 100회)</div>
       <div id="gachaHistorySummary" style="font-size:0.68rem; color:#cbd5e1; background:#0b0e17; border:1px solid #334155; border-radius:9px; padding:6px 8px; margin-bottom:8px;">
         누적 소환: 0회 · SSR 0 · SR 0 · R 0 · N 0
       </div>
@@ -7283,7 +7285,7 @@
   <!-- DAILY & ACHIEVEMENT MISSIONS MODAL -->
   <div id="missionModal" class="modal-overlay hidden">
     <div class="modal-box" style="max-height:90dvh; display:flex; flex-direction:column;">
-      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:6px;"><img src="images/icons/ico_target.webp" class="rpg-ico" alt="" /> 신화 미션 &amp; 업적 보상</div>
+      <div style="font-size:1.12rem; font-weight:900; color:#fde047; margin-bottom:6px;"><img src="images/icons/ico_target.webp" class="rpg-ico" alt="" /> 차원 미션 &amp; 업적 보상</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
         <button id="tabMissionDaily" type="button" class="f-chip active" style="padding:7px 8px; font-size:0.78rem; position:relative;" onclick="switchMissionTab('daily')">
           📅 일일 미션 <span id="badgeDailyCnt" style="background:#ef4444; color:#fff; border-radius:99px; padding:0 5px; font-size:0.62rem; margin-left:3px;">0</span>
@@ -7307,7 +7309,7 @@
       <div style="font-size:1.12rem; font-weight:900; color:#4ade80; margin-bottom:6px;"><img src="images/icons/ico_stam.webp" class="rpg-ico" alt="" /> 스태미나 충전</div>
       <div id="stamModalInfo" style="font-size:0.78rem; color:#cbd5e1; line-height:1.5; margin-bottom:14px;"></div>
       <div style="display:flex; gap:8px;">
-        <button class="s-btn x5" id="btnRefillStamGems"><img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 신화석 20개로 풀충전</button>
+        <button class="s-btn x5" id="btnRefillStamGems"><img src="images/icons/ico_gem.webp" class="rpg-ico" alt="" /> 차원석 20개로 풀충전</button>
         <button class="back-btn" style="padding:10px 14px;" onclick="closeModals()">닫기</button>
       </div>
     </div>
@@ -9523,7 +9525,7 @@
 
   const ASYNC_RIVAL_NAMES = [
     '아테네의수호자', '번개창제우스', '퍼즐마스터K', '달빛궁수', '올림포스패왕',
-    '명계의그림자', '크로노스', '태양전차', '신화사냥꾼', '별빛스트라이커'
+    '명계의그림자', '크로노스', '태양전차', '차원사냥꾼', '별빛스트라이커'
   ];
 
   function getTierByRp(rp) {
@@ -9538,7 +9540,7 @@
   const STAM_REGEN_SEC = 180;
 
   let save = {
-    nickname: '신화도전자',
+    nickname: '차원지휘관',
     accountLv: 1,
     accountExp: 0,
     stamina: 30,
@@ -9586,7 +9588,7 @@
         if (typeof save.arenaRp !== 'number') save.arenaRp = 1000;
         if (typeof save.arenaStreak !== 'number') save.arenaStreak = 0;
         if (typeof save.highestTierIdx !== 'number') save.highestTierIdx = 0;
-        if (!save.nickname) save.nickname = '신화도전자';
+        if (!save.nickname) save.nickname = '차원지휘관';
         if (typeof save.summonTickets !== 'number') save.summonTickets = 0;
         if (typeof save.transcendStones !== 'number') save.transcendStones = 0;
         if (!save.transcendPity || typeof save.transcendPity !== 'object') save.transcendPity = {};
@@ -9627,7 +9629,7 @@
       const tier = getTierByRp(save.arenaRp);
       await fbDb.ref(`leaderboard/${currentUser.uid}`).set({
         uid: currentUser.uid,
-        nickname: save.nickname || '신화도전자',
+        nickname: save.nickname || '차원지휘관',
         rp: save.arenaRp,
         tierName: `${tier.icon} ${tier.name}`,
         streak: save.arenaStreak,
@@ -9663,7 +9665,7 @@
           await pushSaveToCloud(true);
         }
       } else {
-        if (user.displayName && save.nickname === '신화도전자') {
+        if (user.displayName && save.nickname === '차원지휘관') {
           save.nickname = user.displayName.slice(0, 10);
         }
         await pushSaveToCloud(true);
@@ -9706,7 +9708,7 @@
       outView.classList.add('hidden');
       inView.classList.remove('hidden');
       document.getElementById('txtLoggedEmail').textContent = `연동 계정: ${currentUser.email || currentUser.uid.slice(0, 10)}`;
-      document.getElementById('inpNickname').value = save.nickname || '신화도전자';
+      document.getElementById('inpNickname').value = save.nickname || '차원지휘관';
     } else {
       outView.classList.remove('hidden');
       inView.classList.add('hidden');
@@ -9818,7 +9820,7 @@
             </div>
             <div style="flex:1; overflow:hidden;">
               <div style="font-size:0.78rem; font-weight:900; color:${isMe ? '#fde047' : '#fff'}; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">
-                ${u.nickname || '신화도전자'} ${isMe ? '(나)' : ''}
+                ${u.nickname || '차원지휘관'} ${isMe ? '(나)' : ''}
               </div>
               <div style="font-size:0.64rem; color:#94a3b8;">
                 ${u.tierName || '브론즈'} · 전투력 ${(u.power || 1400).toLocaleString()}
@@ -9929,7 +9931,7 @@
       return;
     }
     if (save.gems < 20) {
-      toast('신화석이 부족합니다! (20개 필요)');
+      toast('차원석이 부족합니다! (20개 필요)');
       return;
     }
     save.gems -= 20;
@@ -9966,10 +9968,10 @@
 
   const COLLECTION_MILESTONES = [
     { id: 'col_8',  needOwned: 8,  gems: 150, title: '초심자 도감 수집가 (8종 달성)' },
-    { id: 'col_14', needOwned: 14, gems: 250, title: '숙련된 신화 기록자 (14종 달성)' },
+    { id: 'col_14', needOwned: 14, gems: 250, title: '숙련된 차원 기록자 (14종 달성)' },
     { id: 'col_20', needOwned: 20, gems: 450, title: '대영웅 수집가 (20종 달성)' },
     { id: 'col_25', needOwned: 25, gems: 700, title: '차원 현자 (25종 달성)' },
-    { id: 'col_28', needOwned: 28, gems: 1200, title: '신화 완전체 컬렉터 (28종 전체 달성)' }
+    { id: 'col_28', needOwned: 28, gems: 1200, title: '차원 완전체 컬렉터 (28종 전체 달성)' }
   ];
 
   const LORE_COLLECTIONS = [
@@ -10074,7 +10076,7 @@
     SFX.victory();
     persist();
     renderCollectionScreen();
-    toast(`📖 [${lc.title}] 인연 완성 보상! 신화석 +${lc.rewardGems}개 획득!`);
+    toast(`📖 [${lc.title}] 인연 완성 보상! 차원석 +${lc.rewardGems}개 획득!`);
   };
 
   function getCollectionResonanceStats() {
@@ -10233,8 +10235,8 @@
       {
         id: 'daily_login',
         cat: 'daily',
-        title: '신화 제단 일일 출석',
-        desc: '오늘 신화 제단에 접속하기',
+        title: '차원 제단 일일 출석',
+        desc: '오늘 차원 제단에 접속하기',
         cur: 1, max: 1,
         rewardGems: 50, rewardTickets: 1, rewardGold: 300
       },
@@ -10304,7 +10306,7 @@
       {
         id: 'ach_collect10',
         cat: 'ach',
-        title: '신화 도감 수집가 (10종)',
+        title: '차원 도감 수집가 (10종)',
         desc: '서로 다른 영웅/몬스터 10종 보유',
         cur: ownedCount, max: 10,
         rewardGems: 250, rewardTickets: 3, rewardGold: 2000
@@ -10452,7 +10454,7 @@
     SFX.victory();
     persist();
     openMissionModal();
-    toast(`${count}개 보상 일괄 수령! (신화석 +${gSum}, 골드 +${goldSum.toLocaleString()})`);
+    toast(`${count}개 보상 일괄 수령! (차원석 +${gSum}, 골드 +${goldSum.toLocaleString()})`);
   };
 
   function persist(triggerCloud = true) {
@@ -10491,9 +10493,9 @@
     const lbl10 = document.getElementById('lblGacha10Cost');
     const tk = save.summonTickets || 0;
     if (tBar) tBar.innerHTML = `${ICO.ticket} 소환권: ${tk}장`;
-    if (gBar) gBar.innerHTML = `${ICO.gem} 신화석: ${save.gems.toLocaleString()}개`;
-    if (lbl1) lbl1.innerHTML = tk >= 1 ? `${ICO.ticket} 소환권 1장 소모` : `${ICO.gem} 신화석 30개 소모`;
-    if (lbl10) lbl10.innerHTML = tk >= 10 ? `${ICO.ticket} 소환권 10장 소모` : `${ICO.gem} 신화석 270개 (10%할인)`;
+    if (gBar) gBar.innerHTML = `${ICO.gem} 차원석: ${save.gems.toLocaleString()}개`;
+    if (lbl1) lbl1.innerHTML = tk >= 1 ? `${ICO.ticket} 소환권 1장 소모` : `${ICO.gem} 차원석 30개 소모`;
+    if (lbl10) lbl10.innerHTML = tk >= 10 ? `${ICO.ticket} 소환권 10장 소모` : `${ICO.gem} 차원석 270개 (10%할인)`;
 
     const stEl = document.getElementById('txtAdventStoneCount');
     if (stEl) stEl.innerHTML = `${ICO.stone} 보유 초월석: ${save.transcendStones || 0}개`;
@@ -11398,7 +11400,7 @@
               <span style="font-size:0.64rem; color:#fde047; font-weight:900;">보유 초월석: ${save.transcendStones || 0}개</span>
             </div>
             <button class="c-btn awaken" style="width:100%; font-size:0.72rem; padding:7px;" onclick="selectedTranscendHeroId='${id}'; closeModals(); openSubScreen('transcendScreen');">
-              🔥 신화 초월 제단으로 이동 ▶
+              🔥 차원 초월 제단으로 이동 ▶
             </button>
           </div>
         ` : ''}
@@ -11661,7 +11663,7 @@
       renderRosterGrid();
       renderHomeLobby();
       renderTranscendScreen();
-      toast(`🎉 [${h.name}] 6성 신화 초월 달성! 스탯 대폭 상승 & 초월 패시브 개방!`);
+      toast(`🎉 [${h.name}] 6성 차원 초월 달성! 스탯 대폭 상승 & 초월 패시브 개방!`);
     } else {
       save.transcendPity[id] = curPity + 1;
       persist();
@@ -11749,7 +11751,7 @@
         <div style="position:relative; z-index:5; background:rgba(9,13,24,0.86); border:1.5px solid rgba(250,204,21,0.55); border-radius:12px; padding:8px 10px;">
           <div style="font-size:0.92rem; font-weight:900; color:#fde047;">${selHero.name} <span style="font-size:0.74rem; color:#fff;">(${selOwned ? selHero.starsVisual : selHero.starsDisp})</span></div>
           <div id="txtTranscendRitualStatus" style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:2px;">
-            ${selHero.transcended ? '★ 이미 6성 신화 초월을 완료한 영웅입니다!' : selHero.transcendDesc}
+            ${selHero.transcended ? '★ 이미 6성 차원 초월을 완료한 영웅입니다!' : selHero.transcendDesc}
           </div>
           ${!selHero.transcended ? (() => {
             const kit = TRANSCEND_OVERHAUL_KIT[selHero.id];
@@ -11784,7 +11786,7 @@
               : (selHero.stars < selHero.maxStars
                   ? `<button class="c-btn" disabled style="width:100%; padding:11px;">먼저 5성 별 각성 완료 필요 (현재 ${selHero.stars}/5성)</button>`
                   : `<button id="btnStartTranscendRitual" class="s-btn x5" style="width:100%; padding:12px; font-size:0.88rem;" onclick="performTranscendRitual('${selHero.id}')" ${!canTry ? 'disabled' : ''}>
-                      ${ICO.stone} 초월석 1개 소모 → 신화 초월 의식 거행! (${isGuaranteed ? '100% 확정' : '11%'})
+                      ${ICO.stone} 초월석 1개 소모 → 차원 초월 의식 거행! (${isGuaranteed ? '100% 확정' : '11%'})
                     </button>`))}
         ${stones < 1 ? `<div style="margin-top:6px; font-size:0.66rem; color:#93c5fd;">💡 초월석이 부족하다면 <b style="color:#fde047; cursor:pointer; text-decoration:underline;" onclick="openSubScreen('alchemyScreen')">조각 연성소</b>에서 잉여 조각으로 연성하세요!</div>` : ''}
       </div>
@@ -11839,7 +11841,7 @@
       <div class="alchemy-hero-banner">
         <img src="images/ui/ico_alchemy.webp" style="width:68px; height:68px; border-radius:14px; border:2px solid #fde047; flex-shrink:0;" alt="" />
         <div style="text-align:left; flex:1;">
-          <div style="font-size:0.92rem; font-weight:900; color:#fde047;">신화 잉여 조각 연성소</div>
+          <div style="font-size:0.92rem; font-weight:900; color:#fde047;">차원 잉여 조각 연성소</div>
           <div style="font-size:0.68rem; color:#cbd5e1; line-height:1.4; margin-top:2px;">
             풀각성(★MAX)을 마친 캐릭터의 남는 조각을 상위 등급 조각이나 <b style="color:#f472b6;">초월석</b>으로 연성하세요!
           </div>
@@ -11868,7 +11870,7 @@
     SFX.victory();
     persist();
     renderCollectionScreen();
-    toast(`🎉 컬렉션 달성 보상! 신화석 +${ms.gems}개 획득!`);
+    toast(`🎉 컬렉션 달성 보상! 차원석 +${ms.gems}개 획득!`);
   };
 
   window.renderCollectionScreen = function() {
@@ -11890,13 +11892,13 @@
         <div class="milestone-card ${ready ? 'ready' : ''} ${claimed ? 'claimed' : ''}">
           <div style="text-align:left;">
             <div style="font-size:0.74rem; font-weight:900; color:${ready ? '#fde047' : '#fff'};">${ms.title}</div>
-            <div style="font-size:0.65rem; color:#38bdf8; font-weight:800;">보상: ${ICO.gem} 신화석 +${ms.gems}개 (${Math.min(stats.ownedCount, ms.needOwned)}/${ms.needOwned})</div>
+            <div style="font-size:0.65rem; color:#38bdf8; font-weight:800;">보상: ${ICO.gem} 차원석 +${ms.gems}개 (${Math.min(stats.ownedCount, ms.needOwned)}/${ms.needOwned})</div>
           </div>
           <div>
             ${claimed
               ? `<button class="c-btn" disabled style="padding:6px 10px;">${ICO.check} 수령완료</button>`
               : (ready
-                  ? `<button class="c-btn deck" style="padding:7px 12px;" onclick="claimCollectionMilestone('${ms.id}')">신화석 받기</button>`
+                  ? `<button class="c-btn deck" style="padding:7px 12px;" onclick="claimCollectionMilestone('${ms.id}')">차원석 받기</button>`
                   : `<button class="c-btn" disabled style="padding:6px 10px;">미달성</button>`)}
           </div>
         </div>
@@ -11904,7 +11906,7 @@
     }).join('');
 
     const tiers = [
-      { key: 'SSR', label: '★ 5성 신화 영웅 (SSR / 6성 초월)', color: '#f472b6' },
+      { key: 'SSR', label: '★ 5성 차원 영웅 (SSR / 6성 초월)', color: '#f472b6' },
       { key: 'SR',  label: '★ 4성 상급 영웅 (SR)', color: '#fde047' },
       { key: 'RP',  label: '★ 3성 정예 환수 (R+)', color: '#38bdf8' },
       { key: 'R',   label: '★ 2성 정예 몬스터 (R)', color: '#4ade80' },
@@ -11954,7 +11956,7 @@
       </div>
 
       <div style="font-size:0.80rem; font-weight:900; color:#f472b6; text-align:left; margin:8px 0 6px 0;">
-        📖 신화 오리지널 인연 스토리 (${stats.loreCompleted}/${stats.loreTotal} 완성)
+        📖 차원 오리지널 인연 스토리 (${stats.loreCompleted}/${stats.loreTotal} 완성)
       </div>
       ${LORE_COLLECTIONS.map(lc => {
         const ownedCnt = lc.members.filter(mid => !!save.owned[mid]).length;
@@ -12001,7 +12003,7 @@
         `;
       }).join('')}
 
-      <div style="font-size:0.78rem; font-weight:900; color:#fde047; text-align:left; margin:10px 0 6px 0;">💎 컬렉션 누적 수집 신화석 보상</div>
+      <div style="font-size:0.78rem; font-weight:900; color:#fde047; text-align:left; margin:10px 0 6px 0;">💎 컬렉션 누적 수집 차원석 보상</div>
       ${msHtml}
       ${codexHtml}
     `;
@@ -12234,7 +12236,7 @@
       toast(`소환권 ${cnt}장 사용! (남은 소환권: ${save.summonTickets}장)`);
     } else {
       if (save.gems < gemCost) {
-        toast(`신화석(${gemCost}개) 또는 소환권(${cnt}장)이 부족합니다!`);
+        toast(`차원석(${gemCost}개) 또는 소환권(${cnt}장)이 부족합니다!`);
         return;
       }
       save.gems -= gemCost;
@@ -12334,7 +12336,7 @@
           spawnSsrSpectacularEffects(animOv);
           core.className = 'altar-energy-core core-ssr';
           hdr.textContent = '승격 돌파!! SSR 강림!!';
-          rarBan.textContent = '★ SSR 신화 등급 승격 확정 ★';
+          rarBan.textContent = '★ SSR 차원 등급 승격 확정 ★';
           rarBan.style.background = 'linear-gradient(90deg, #ec4899, #eab308, #38bdf8, #a855f7)';
           rarBan.style.color = '#fff';
           rarBan.style.boxShadow = '0 0 28px rgba(244,114,182,0.95), 0 0 48px rgba(250,204,21,0.85)';
@@ -12361,7 +12363,7 @@
         await waitGachaStep(1250);
       } else {
         triggerGachaFlash(animOv);
-        subMsg.textContent = '수정구에서 신화의 빛이 흘러나옵니다...';
+        subMsg.textContent = '수정구에서 차원의 빛이 흘러나옵니다...';
         await waitGachaStep(750);
       }
     }
@@ -12438,8 +12440,8 @@
     const doneBtn = document.getElementById('btnGachaStageDone');
 
     titleEl.textContent = total > 1
-      ? `신화 소환 (${gachaSingleIndex + 1} / ${total})`
-      : `신화 단차 소환 (1 / 1)`;
+      ? `차원 소환 (${gachaSingleIndex + 1} / ${total})`
+      : `차원 단차 소환 (1 / 1)`;
     subEl.textContent = card.revealed
       ? (gachaSingleIndex + 1 < total ? '터치하면 다음 카드를 확인합니다' : '모든 소환 카드 확인 완료!')
       : '봉인된 카드를 터치하여 개봉하세요!';
@@ -12558,7 +12560,7 @@
         if (VOICED_HERO_IDS.has(card.h.id)) {
           GameVoice.playLobbyQueue([card.h.id], 480);
         }
-        toast(`SSR 신화 영웅 [${card.h.name}] 강림!!`);
+        toast(`SSR 차원 영웅 [${card.h.name}] 강림!!`);
       }
 
       const hintEl = document.getElementById('gachaSingleActionHint');
@@ -12598,7 +12600,7 @@
     batchBtn.classList.add('hidden');
     doneBtn.classList.remove('hidden');
 
-    titleEl.textContent = `신화 소환 결과 (${currentGachaDeck.length}장 일괄 확인)`;
+    titleEl.textContent = `차원 소환 결과 (${currentGachaDeck.length}장 일괄 확인)`;
     subEl.textContent = '카드를 터치하면 영웅 상세 정보를 확인할 수 있습니다';
 
     batchArea.innerHTML = currentGachaDeck.map((card, idx) => {
@@ -12684,8 +12686,8 @@
       ];
       const namesTxt = orderedSsr.map(x => x.hero.name).join(', ');
       toast(orderedSsr.length > 1
-        ? `SSR 신화 영웅 ${orderedSsr.length}명 동시 강림!! (${namesTxt})`
-        : `SSR 신화 영웅 [${orderedSsr[0].hero.name}] 강림!!`
+        ? `SSR 차원 영웅 ${orderedSsr.length}명 동시 강림!! (${namesTxt})`
+        : `SSR 차원 영웅 [${orderedSsr[0].hero.name}] 강림!!`
       );
       const voiceIds = orderedSsr.map(x => x.hero.id).filter(id => VOICED_HERO_IDS.has(id));
       if (voiceIds.length > 0) {
@@ -12831,9 +12833,9 @@
   let mpMatchStartedLock = false;
 
   function sanitizeDisplayNickname(rawName) {
-    if (!rawName || typeof rawName !== 'string') return '신화도전자';
+    if (!rawName || typeof rawName !== 'string') return '차원지휘관';
     const cleaned = rawName.replace(/[\u0000-\u001F\uFFFD<>]/g, '').trim();
-    return cleaned.length > 0 ? cleaned.slice(0, 12) : '신화도전자';
+    return cleaned.length > 0 ? cleaned.slice(0, 12) : '차원지휘관';
   }
 
   function buildMyRoomProfile() {
@@ -13053,7 +13055,7 @@
     save.gems += 30;
     persist();
     openMultiArenaModal();
-    toast('일일 1:1 아레나 미션 보상: 신화석 +30개 획득!');
+    toast('일일 1:1 아레나 미션 보상: 차원석 +30개 획득!');
   };
 
   document.getElementById('btnOpenMulti').addEventListener('click', openMultiArenaModal);
@@ -16671,7 +16673,7 @@
         title.textContent = '1:1 아레나 승리!';
         if (subEl) subEl.textContent = `${activeBattleContext.mode === 'multi' ? '실시간 유저 대전' : '랭커 라이벌 대전'} · ${save.arenaStreak}연승 달성!`;
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_crown.webp" alt="" />`, '레이팅 점수', `+${rpGain} RP`, 'tier-gold', `${save.arenaRp} RP`, 0));
-        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '신화석', `+${rGems}개`, 'tier-prism', '승리 보상', 1));
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '차원석', `+${rGems}개`, 'tier-prism', '승리 보상', 1));
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '골드', `+${rGold.toLocaleString()}`, '', '', 2));
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+110 EXP`, '', `LV.${save.accountLv}`, 3));
 
@@ -16680,7 +16682,7 @@
           save.gems += newTier.promoGems;
           persist();
           extraHtml += `<div style="background:linear-gradient(90deg,rgba(180,83,9,0.85),rgba(190,24,93,0.85)); border:1.5px solid #fde047; border-radius:12px; padding:8px; font-size:0.78rem; font-weight:900; color:#fef08a;">
-            🎉 [${newTier.icon} ${newTier.name}] 최초 승급 보너스! 신화석 +${newTier.promoGems}개 지급!
+            🎉 [${newTier.icon} ${newTier.name}] 최초 승급 보너스! 차원석 +${newTier.promoGems}개 지급!
           </div>`;
         }
         if (rankedUp) {
@@ -16770,7 +16772,7 @@
         if (subEl) subEl.textContent = firstClear ? '최초 클리어 전리품 획득!' : '스테이지 반복 토벌 전리품';
 
         if (rGems > 0) {
-          rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '첫클 신화석', `+${rGems}개`, 'tier-gold', 'FIRST CLEAR', 0));
+          rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '첫클 차원석', `+${rGems}개`, 'tier-gold', 'FIRST CLEAR', 0));
         }
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '전투 골드', `+${rGold.toLocaleString()}`, '', '', 1));
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+${st.exp} EXP`, '', `LV.${save.accountLv}`, 2));
@@ -16890,25 +16892,25 @@
       title: '컬렉션 도감 해금!',
       guideKey: 'unlock_collection',
       lines: [
-        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '지휘관님, 계정 LV.2 달성 축하드려요! 방금 본부의 [신화 컬렉션 도감] 시스템이 가동되었습니다!' },
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '지휘관님, 계정 LV.2 달성 축하드려요! 방금 본부의 [차원 컬렉션 도감] 시스템이 가동되었습니다!' },
         { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '여러 차원에서 영입한 영웅들을 도감에 등록하기만 해도 아군 전체의 HP와 공격력이 영구 상승해요!' }
       ]
     },
     alchemyScreen: {
       minLv: 3,
-      title: '신화 조각 연성소 해금!',
+      title: '차원 조각 연성소 해금!',
       guideKey: 'unlock_alchemy',
       lines: [
-        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '계정 LV.3 돌파! 이제 [신화 조각 연성소]에서 남는 영웅 조각을 상위 등급 조각이나 초월석으로 변환할 수 있어요!' },
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '계정 LV.3 돌파! 이제 [차원 조각 연성소]에서 남는 영웅 조각을 상위 등급 조각이나 초월석으로 변환할 수 있어요!' },
         { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '재료가 부족할 때 연성소를 적극 활용하면 최정예 영웅도 훨씬 빠르게 각성시킬 수 있답니다!' }
       ]
     },
     transcendScreen: {
       minLv: 5,
-      title: '신화 초월 제단 해금!',
+      title: '차원 초월 제단 해금!',
       guideKey: 'unlock_transcend',
       lines: [
-        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '대단해요, 지휘관님! 계정 LV.5에 도달해 금기의 [신화 초월 제단]이 개방되었습니다!' },
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '대단해요, 지휘관님! 계정 LV.5에 도달해 금기의 [차원 초월 제단]이 개방되었습니다!' },
         { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '최대 각성한 영웅과 초월석을 공명시키면 6성 초월 등급으로 한계 돌파해 전용 패시브와 오라를 얻게 돼요!' }
       ]
     }
@@ -17251,7 +17253,7 @@
       targetSelector: '.map-node-btn.current .map-circle',
       cardPos: 'pos-top',
       badge: 'TUTORIAL 4/4 · 브리핑 완료 보상!',
-      msg: '완벽해요, 지휘관님! 튜토리얼 완료 보상으로 [신화석 100개 + 2,000 골드]를 지급해 드렸어요. 이제 1-1 스테이지부터 차원 붕괴를 막아주세요!',
+      msg: '완벽해요, 지휘관님! 튜토리얼 완료 보상으로 [차원석 100개 + 2,000 골드]를 지급해 드렸어요. 이제 1-1 스테이지부터 차원 붕괴를 막아주세요!',
       isFinal: true
     }
   ];
@@ -17335,7 +17337,7 @@
       save.tutorialRewardClaimed = true;
       save.gems = (save.gems || 0) + 100;
       save.gold = (save.gold || 0) + 2000;
-      toast('🎉 튜토리얼 완료 보상! 신화석 +100개 & 2,000G 지급!');
+      toast('🎉 튜토리얼 완료 보상! 차원석 +100개 & 2,000G 지급!');
     }
     save.tutorialDone = true;
     persist();
