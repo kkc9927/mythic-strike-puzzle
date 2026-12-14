@@ -6623,6 +6623,131 @@
     transform: scale(1.03) translateY(-4px);
     z-index: 7;
   }
+  /* Hybrid Manga Motion & Speech Bubble Animations */
+  .story-anim-slide-left {
+    animation: storySlideInLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .story-anim-slide-right {
+    animation: storySlideInRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .story-anim-bounce {
+    animation: storyActorBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .story-anim-shake-actor {
+    animation: storyActorShake 0.45s ease-in-out both;
+  }
+  .story-anim-dash-out-left {
+    animation: storyDashOutLeft 0.68s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0.18s forwards;
+  }
+  .story-anim-dash-out-right {
+    animation: storyDashOutRight 0.68s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0.18s forwards;
+  }
+  @keyframes storySlideInLeft {
+    0%   { opacity: 0; transform: translateX(-70px) scale(0.95); }
+    100% { opacity: 1; transform: translateX(0) scale(1.03) translateY(-4px); }
+  }
+  @keyframes storySlideInRight {
+    0%   { opacity: 0; transform: translateX(70px) scale(0.95); }
+    100% { opacity: 1; transform: translateX(0) scale(1.03) translateY(-4px); }
+  }
+  @keyframes storyActorBounce {
+    0%   { transform: scale(1.03) translateY(0); }
+    35%  { transform: scale(1.07) translateY(-18px); }
+    70%  { transform: scale(1.02) translateY(2px); }
+    100% { transform: scale(1.03) translateY(-4px); }
+  }
+  @keyframes storyActorShake {
+    0%, 100% { transform: translateX(0) scale(1.03); }
+    20% { transform: translateX(-10px) rotate(-2deg) scale(1.03); }
+    40% { transform: translateX(10px) rotate(2deg) scale(1.03); }
+    60% { transform: translateX(-7px) rotate(-1deg) scale(1.03); }
+    80% { transform: translateX(7px) rotate(1deg) scale(1.03); }
+  }
+  @keyframes storyDashOutLeft {
+    0%   { opacity: 1; transform: translateX(0) skewX(0deg); filter: brightness(1.1); }
+    30%  { opacity: 1; transform: translateX(18px) skewX(8deg); }
+    100% { opacity: 0; transform: translateX(-280px) skewX(-24deg) scale(0.85); filter: brightness(1.8) blur(2px); }
+  }
+  @keyframes storyDashOutRight {
+    0%   { opacity: 1; transform: translateX(0) skewX(0deg); filter: brightness(1.1); }
+    30%  { opacity: 1; transform: translateX(-18px) skewX(-8deg); }
+    100% { opacity: 0; transform: translateX(280px) skewX(24deg) scale(0.85); filter: brightness(1.8) blur(2px); }
+  }
+  /* Manga Pop Emote Bubble & Onomatopoeia SFX Banner */
+  .story-emote-bubble {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    color: #0f172a;
+    border: 2.5px solid #0f172a;
+    border-radius: 99px;
+    padding: 3px 12px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.65);
+    z-index: 15;
+    animation: emoteBubblePop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .story-emote-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px 6px 0;
+    border-style: solid;
+    border-color: #ffffff transparent transparent transparent;
+  }
+  @keyframes emoteBubblePop {
+    0%   { opacity: 0; transform: translateX(-50%) scale(0.3) translateY(10px); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); }
+  }
+  .story-comic-sfx {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    z-index: 14;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #fde047;
+    text-shadow: -2px -2px 0 #090b10, 2px -2px 0 #090b10, -2px 2px 0 #090b10, 2px 2px 0 #090b10, 0 4px 14px rgba(234, 179, 8, 0.85);
+    letter-spacing: 1px;
+    pointer-events: none;
+    animation: comicSfxStamp 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .story-comic-sfx.warn {
+    color: #fb7185;
+    text-shadow: -2px -2px 0 #090b10, 2px -2px 0 #090b10, -2px 2px 0 #090b10, 2px 2px 0 #090b10, 0 4px 16px rgba(244, 63, 94, 0.9);
+  }
+  @keyframes comicSfxStamp {
+    0%   { opacity: 0; transform: translateX(-50%) scale(2.2) rotate(-14deg); }
+    70%  { opacity: 1; transform: translateX(-50%) scale(0.94) rotate(-3deg); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(-4deg); }
+  }
+  .story-flash-overlay {
+    position: absolute; inset: 0; z-index: 18; pointer-events: none;
+    background: #ffffff;
+    animation: storyFlashBang 0.36s ease-out forwards;
+  }
+  @keyframes storyFlashBang {
+    0%   { opacity: 0.88; }
+    100% { opacity: 0; }
+  }
+  .story-ball-throw {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    animation: storyBallArc 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes storyBallArc {
+    0%   { opacity: 0; transform: translate(-90px, 35px) scale(0.6) rotate(0deg); }
+    45%  { opacity: 1; transform: translate(0px, -28px) scale(1.15) rotate(220deg); }
+    100% { opacity: 1; transform: translate(75px, 12px) scale(0.95) rotate(420deg); }
+  }
   .story-center-prop {
     position: relative; z-index: 8; margin-bottom: 58px;
     display: flex; flex-direction: column; align-items: center;
@@ -9618,29 +9743,29 @@
   // Chapters 1~5: Regular stages feature <=3-star (1★ N, 2★ R, 3★ R+) enemies; Boss stages feature 4-star (SR) bosses!
   const CHAPTER_META = [
     {
-      title: '1장 · 잊혀진 숲의 입구', desc: '일반: 1성 몬스터 · 보스: 4성 영웅 조각 드랍',
+      title: '1장 · 잊혀진 숲의 입구', desc: '중간보스: 3성 켄타우로스 · 최종보스: 4성 아르테미스',
       pool: ['slime', 'goblin', 'wolf', 'kobold', 'harpy', 'skeleton', 'golem'],
-      bossPool: ['apollo', 'artemis']
+      bossPool: ['centaur', 'artemis']
     },
     {
-      title: '2장 · 고대 미궁의 심연', desc: '일반: 2성 정예 괴수 · 보스: 4성 영웅 조각 드랍',
-      pool: ['orc', 'ghoul', 'orc', 'ghoul', 'golem'],
-      bossPool: ['hermes', 'hephaestus']
+      title: '2장 · 고대 미궁의 심연', desc: '중간보스: 3성 미노타우로스 · 최종보스: 4성 헤르메스',
+      pool: ['orc', 'ghoul', 'golem', 'skeleton', 'harpy'],
+      bossPool: ['minotaur', 'hermes']
     },
     {
-      title: '3장 · 저주받은 신전', desc: '일반: 3성 상급 마수 · 보스: 4성 고르곤/영웅 조각 드랍',
-      pool: ['minotaur', 'hydra', 'cerberus', 'griffin', 'centaur'],
-      bossPool: ['medusa', 'heracles']
+      title: '3장 · 저주받은 신전', desc: '중간보스: 3성 케르베로스 · 최종보스: 4성 메두사',
+      pool: ['ghoul', 'hydra', 'skeleton', 'wolf', 'orc'],
+      bossPool: ['cerberus', 'medusa']
     },
     {
-      title: '4장 · 차원 교차의 성벽', desc: '일반: 3성 차원 수호병 · 보스: 4성 대천사/신격 조각 드랍',
-      pool: ['centaur', 'cerberus', 'hydra', 'griffin', 'minotaur'],
-      bossPool: ['raphael', 'apollo']
+      title: '4장 · 차원 교차의 성벽', desc: '중간보스: 4성 헤파이스토스 · 최종보스: 4성 헤라클레스',
+      pool: ['griffin', 'hydra', 'minotaur', 'cerberus', 'centaur'],
+      bossPool: ['hephaestus', 'heracles']
     },
     {
-      title: '5장 · 신들의 왕좌 (최종장)', desc: '일반: 3성 왕좌 친위대 · 보스: 4성 최정예 영웅 조각 드랍',
-      pool: ['cerberus', 'hydra', 'minotaur', 'centaur', 'griffin'],
-      bossPool: ['raphael', 'heracles']
+      title: '5장 · 신들의 왕좌 (최종장)', desc: '중간보스: 4성 아폴론 · 최종보스: 5성 천공의 패왕 제우스',
+      pool: ['griffin', 'hydra', 'cerberus', 'minotaur', 'centaur'],
+      bossPool: ['apollo', 'zeus']
     }
   ];
 
@@ -17207,22 +17332,25 @@
       lines: [
         {
           speaker: '긴급 차원 경보', warn: true, side: 'none',
-          bg: 'images/ui/story_gate_rift.webp', shake: true,
+          bg: 'images/ui/story_gate_rift.webp', shake: true, flash: true,
+          comicSfx: '콰아아앙——!!', comicWarn: true,
           text: '콰아아앙——!! 평화롭던 상공이 거대한 보랏빛 균열과 함께 찢어지며 거대한 차원 게이트가 열렸다!'
         },
         {
           speaker: '차원 관측 시스템', warn: true, side: 'none',
           bg: 'images/ui/story_gate_rift.webp',
-          propHtml: `<div style="display:flex; gap:10px; align-items:flex-end;">${renderCharacterArtSVG(HEROES.find(h=>h.id==='slime'), 96)}${renderCharacterArtSVG(HEROES.find(h=>h.id==='minotaur'), 128)}${renderCharacterArtSVG(HEROES.find(h=>h.id==='goblin'), 100)}</div>`,
+          comicSfx: '우르르르——!!', comicWarn: true,
+          propHtml: `<div class="story-anim-bounce" style="display:flex; gap:10px; align-items:flex-end;">${renderCharacterArtSVG(HEROES.find(h=>h.id==='slime'), 96)}${renderCharacterArtSVG(HEROES.find(h=>h.id==='minotaur'), 128)}${renderCharacterArtSVG(HEROES.find(h=>h.id==='goblin'), 100)}</div>`,
           text: '게이트 너머에서 정체불명의 몬스터 군단이 쏟아져 내리며, 서로 다른 시공간과 세계의 경계가 하나로 뒤섞이기 시작한다!'
         },
         {
-          speaker: '오퍼레이터 루나', side: 'left',
+          speaker: '오퍼레이터 루나', side: 'left', leftAnim: 'story-anim-slide-left',
+          leftEmote: '무사하셨군요!!',
           bg: 'images/ui/story_hq_bg.webp',
           text: '지휘관님, 무사하셨군요! 저는 차원 방위본부 오퍼레이터 [루나]예요! 방금 하늘이 찢어지면서 신화·역사·이세계 차원이 통째로 충돌해 버렸어요!'
         },
         {
-          speaker: '오퍼레이터 루나', side: 'left',
+          speaker: '오퍼레이터 루나', side: 'left', leftAnim: 'story-anim-bounce',
           bg: 'images/ui/story_hq_bg.webp',
           propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 0 18px #c084fc);" alt="" />`,
           text: '게이트에서 흩어진 [차원 균열 코어]를 회수해 봉인하지 않으면 세계가 완전히 붕괴해요! 먼저 우측 상단 [우편함]에서 환영 보급품(소환권 20장+차원석 300개)부터 수령하죠!'
@@ -17230,112 +17358,209 @@
       ]
     },
     ch0_intro: {
-      badge: '1장 · 잊혀진 숲의 게이트',
+      badge: '1장 시작 · 잊혀진 숲의 게이트',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/map_ch1.webp?v=38',
-          text: '첫 번째 균열 반응이 포착된 [잊혀진 숲]이에요! 게이트에서 떨어진 하급 몬스터들이 숲을 점령하고 있어요.'
+          speaker: '오퍼레이터 루나', side: 'left', leftAnim: 'story-anim-slide-left',
+          leftEmote: '긴장하세요!!',
+          bg: 'images/ui/map_ch1.webp?v=38',
+          text: '지휘관님, 차원 균열의 첫 관문 [잊혀진 숲]입니다! 긴장하세요! 이 숲의 지배자가 곧—'
         },
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/map_ch1.webp?v=38',
-          rightHeroId: 'goblin',
-          text: '3개 이상의 룬 블록을 드래그해 연결하면 강력한 연쇄 공격이 발동돼요! 차원 붕괴를 막기 위한 첫 여정을 시작해요!'
+          speaker: '푸른 초원 슬라임', side: 'right', rightHeroId: 'slime',
+          rightAnim: 'story-anim-bounce', rightEmote: '(...?)',
+          comicSfx: '뽀잉...?',
+          bg: 'images/ui/map_ch1.webp?v=38',
+          text: '(...?) — 1성짜리 말랑한 푸른 슬라임 한 마리가 자기가 최종 보스인 줄 알고 비장하게 쳐다보고 있다.'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'slime',
+          leftAnim: 'story-anim-shake-actor', leftEmote: '...1성이네?!',
+          bg: 'images/ui/map_ch1.webp?v=38',
+          text: '...일단 블록 3개씩 연결해 가볍게 몸풀기부터 하죠! 진짜 1장 보스는 10스테이지에서 기다리고 있을 거예요!'
         }
       ]
     },
     ch0_clear: {
-      badge: '1장 클리어 · 첫 번째 코어 회수',
+      badge: '1장 클리어 · 첫 번째 균열 코어 회수',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp',
-          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 0 18px #38bdf8);" alt="" />`,
-          text: '해냈어요, 지휘관님! 1장의 [차원 균열 코어]를 회수했습니다! 숲의 게이트가 안정화되고 있어요!'
+          speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'slime',
+          leftAnim: 'story-anim-bounce', rightEmote: '내가 보스였는데...',
+          bg: 'images/ui/story_hq_bg.webp',
+          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 0 18px #38bdf8);" alt="" />`,
+          text: '1장 클리어 축하드려요, 지휘관님! 아, 참고로 방금 전투 데이터 분석 결과... 1-1에 나왔던 그 슬라임, 본인이 최종 보스인 줄 알고 비장하게 서 있었던 거랍니다!'
         },
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp',
-          text: '하지만 레이더에 더 거대한 에너지 파동이 잡히고 있어요... 다음 목적지는 시공이 뒤틀린 [2장 · 고대 미궁]입니다!'
+          speaker: '오퍼레이터 루나', side: 'left',
+          bg: 'images/ui/story_hq_bg.webp',
+          text: '다음 2장부터는 진짜 강적들이 등장하니 방심 금물이에요!'
         }
       ]
     },
     ch1_intro: {
-      badge: '2장 · 고대 미궁의 심연',
+      badge: '2장 시작 · 고대 미궁의 심연',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/map_ch2.webp?v=38',
-          rightHeroId: 'orc',
-          text: '미궁 내부의 시공간이 꼬여 있어요! 적들이 방어 결계와 방해 블록을 쓰기 시작하니 연쇄 콤보로 정면 돌파해야 해요!'
+          speaker: '미궁의 괴수 미노타우로스', side: 'right', rightHeroId: 'minotaur',
+          rightAnim: 'story-anim-slide-right', rightEmote: '영원히 헤매라!',
+          comicSfx: '쿠웅——!!',
+          bg: 'images/ui/map_ch2.webp?v=38',
+          text: '크르르... 이 복잡한 고대 미궁에서 출구를 찾을 수 있을까? 한 번 발을 들이면 영원히 헤매게 될 것이다!'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'minotaur',
+          leftAnim: 'story-anim-bounce', leftEmote: '일직선 외길인데?',
+          bg: 'images/ui/map_ch2.webp?v=38',
+          text: '지휘관님, 걱정 마세요. 어차피 스테이지가 11번부터 20번까지 일직선 외길이라 길 잃을 일은 절대 없습니다!'
         }
       ]
     },
     ch1_clear: {
-      badge: '2장 클리어 · 미궁 균열 봉인',
+      badge: '2장 클리어 · 날개 신발 탈출 작전',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp',
-          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:92px;height:92px;object-fit:contain;" alt="" />`,
-          text: '두 번째 균열 코어 확보 완료! 이대로라면 다른 차원의 전설적인 영웅들도 곧 우리 편으로 합류할 수 있을 거예요!'
+          speaker: '신속의 전령신 헤르메스', side: 'right', rightHeroId: 'hermes',
+          rightAnim: 'story-anim-shake-actor', rightEmote: '포위당할 걸?!',
+          bg: 'images/ui/map_ch2.webp?v=38',
+          text: '크윽... 내가 턴제 퍼즐에 패배하다니! 하지만 미궁의 몬스터 군단이 몰려오고 있다, 빠져나갈 수 없을 걸!'
+        },
+        {
+          speaker: '긴급 경보', warn: true, side: 'left', rightHeroId: 'hermes',
+          shake: true, comicSfx: '우르르르——!!', comicWarn: true,
+          bg: 'images/ui/map_ch2.webp?v=38',
+          text: '우르르르——!! 사방에서 몬스터 무리가 떼로 몰려오기 시작한다!'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'hermes',
+          leftAnim: 'story-anim-dash-out-left', leftEmote: '신발 겟! 슈웅~!',
+          rightEmote: '어?! 내 날개 신발!!',
+          comicSfx: '슈우웅——!!', flash: true,
+          bg: 'images/ui/story_hq_bg.webp',
+          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:88px;height:88px;object-fit:contain;" alt="" />`,
+          text: '지휘관님, 꽉 잡으세요! 제가 방금 쓰러진 헤르메스님한테서 날개 신발을 슬쩍했거든요! 신발 가속 효과로 순식간에 탈출합니다— 슈웅!!'
         }
       ]
     },
     ch2_intro: {
-      badge: '3장 · 저주받은 신전',
+      badge: '3장 시작 · 저주받은 신전',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/map_ch3.webp?v=38',
-          rightHeroId: 'medusa',
-          text: '경고! 신전 일대에 석화와 맹독 파동이 감지돼요! 서포트 영웅의 정화 패시브를 활용하면 훨씬 수월하게 싸울 수 있어요!'
+          speaker: '지옥의 파수견 케르베로스', side: 'right', rightHeroId: 'cerberus',
+          rightAnim: 'story-anim-slide-right', rightEmote: '크르르릉!!',
+          comicSfx: '크르르릉!!', comicWarn: true,
+          bg: 'images/ui/map_ch3.webp?v=38',
+          text: '크르르릉——!! (지옥의 수문장 케르베로스가 세 머리로 으르렁거리며 신전 입구를 가로막았다!)'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'cerberus',
+          leftAnim: 'story-anim-bounce', rightAnim: 'story-anim-dash-out-right',
+          rightEmote: '멍! 공이다!! 🐶',
+          comicSfx: '휙—— 멍멍!!',
+          propHtml: `<div class="story-ball-throw"><img src="images/icons/orb_bolt.webp" style="width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 0 12px #fde047);" alt="" /></div>`,
+          bg: 'images/ui/map_ch3.webp?v=38',
+          text: '지휘관님, 저 빛나는 마법 룬 오브를 저 멀리 공처럼 던져보시죠! ...어? 진짜로 꼬리를 흔들며 공을 잡으러 달려가네요?!'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left',
+          leftAnim: 'story-anim-bounce', leftEmote: '결국 댕댕이였군!',
+          bg: 'images/ui/map_ch3.webp?v=38',
+          text: '역시 지옥의 케르베로스도 결국 댕댕이였군요! 지금 틈을 타 신전 안쪽으로 진입해요!'
         }
       ]
     },
     ch2_clear: {
-      badge: '3장 클리어 · 저주 코어 정화',
+      badge: '3장 클리어 · 석화의 마안 파훼',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp',
-          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:92px;height:92px;object-fit:contain;" alt="" />`,
-          text: '신전의 저주를 뚫고 세 번째 코어까지 봉인했어요! 이제 차원 균열의 중심부가 코앞이에요!'
+          speaker: '저주받은 고르곤 메두사', side: 'right', rightHeroId: 'medusa',
+          rightAnim: 'story-anim-shake-actor', rightEmote: '자존심 상해...',
+          comicSfx: '충격...',
+          bg: 'images/ui/map_ch3.webp?v=38',
+          text: '아니 진짜로 한 번도 눈을 안 마주치고 블록만 터뜨리다니... 자존심 상해...'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'medusa',
+          leftAnim: 'story-anim-bounce', leftEmote: '퍼즐 보느라 바빠서!',
+          bg: 'images/ui/story_hq_bg.webp',
+          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:88px;height:88px;object-fit:contain;" alt="" />`,
+          text: '아래쪽 퍼즐 보드 보느라 바빠서 고개를 들 틈이 없었거든요! 세 번째 균열 코어까지 깔끔하게 회수했습니다!'
         }
       ]
     },
     ch3_intro: {
-      badge: '4장 · 차원 교차의 성벽',
+      badge: '4장 시작 · 차원 교차의 성벽',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/map_ch4.webp?v=38',
-          text: '여러 차원의 에너지가 성벽 위에서 정면 충돌하고 있어요! 피버 타임과 스트라이크 샷을 아끼지 말고 총공격을 퍼부어요!'
+          speaker: '불굴의 반신 헤라클레스', side: 'right', rightHeroId: 'heracles',
+          rightAnim: 'story-anim-slide-right', rightEmote: '천하무적 근육!!',
+          comicSfx: '번쩍——!!',
+          bg: 'images/ui/map_ch4.webp?v=38',
+          text: '크하하! 나를 뚫고 지나갈 자는 없다! 천하무적의 근육을 맛보아라!'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'heracles',
+          leftAnim: 'story-anim-bounce', leftEmote: '불속성 약점 포착!',
+          bg: 'images/ui/map_ch4.webp?v=38',
+          text: '지휘관님, 저분 화염(불) 속성이라 우리 수속성(물) 덱으로 때리면 상성 배율로 살살 녹습니다! 대놓고 약점 찔러주죠!'
         }
       ]
     },
     ch3_clear: {
-      badge: '4장 클리어 · 경계 성벽 돌파',
+      badge: '4장 클리어 · 불굴의 성벽 돌파',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp',
-          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:92px;height:92px;object-fit:contain;" alt="" />`,
-          text: '성벽의 폭주를 멈췄어요! 이제 하늘을 찢은 거대 게이트의 심장부, [5장 · 신들의 왕좌]만 남았습니다!'
+          speaker: '불굴의 반신 헤라클레스', side: 'right', rightHeroId: 'heracles',
+          rightAnim: 'story-anim-dash-out-right', rightEmote: '물속성 전직한다!!',
+          comicSfx: '후다닥——!!',
+          bg: 'images/ui/map_ch4.webp?v=38',
+          text: '치사하게 속성 상성을 찌르다니... 다음엔 나도 물속성으로 전직해서 온다!'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left',
+          leftAnim: 'story-anim-bounce',
+          bg: 'images/ui/story_hq_bg.webp',
+          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:88px;height:88px;object-fit:contain;" alt="" />`,
+          text: '네 번째 코어 확보 완료! 이제 최상층 [5장 · 신들의 왕좌]만 남았습니다!'
         }
       ]
     },
     ch4_intro: {
-      badge: '5장 · 신들의 왕좌 (최종 결전)',
+      badge: '5장 시작 · 신들의 왕좌 (최종 결전)',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/map_ch5.webp?v=38',
-          text: '드디어 거대 게이트의 중심 핵에 도착했어요! 지금까지 모은 동료들과 함께 차원 붕괴를 완전히 막아내요, 지휘관님!'
+          speaker: '천공의 패왕 제우스', side: 'right', rightHeroId: 'zeus',
+          rightAnim: 'story-anim-slide-right', rightEmote: '천공의 패왕이—',
+          comicSfx: '우르릉 쾅!!',
+          bg: 'images/ui/map_ch5.webp?v=38',
+          text: '드디어 여기까지 왔군. 천공의 패왕이 직접 상대—'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'zeus',
+          leftAnim: 'story-anim-bounce', leftEmote: '대사 컷! 전투 개시!',
+          rightEmote: '어?! 말 안 끝났는데?!',
+          comicSfx: '스킵 방지 컷!!', flash: true,
+          bg: 'images/ui/map_ch5.webp?v=38',
+          text: '잠깐만요, 보스님 대사 길어서 지휘관님이 스킵 버튼 누르실 것 같은데 전투부터 하시죠!'
         }
       ]
     },
     ch4_clear: {
-      badge: '5장 클리어 · 차원 균열 봉인 성공!',
+      badge: '5장 클리어 · 차원 균열 완전 봉인!',
       lines: [
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp',
-          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 0 24px #fde047);" alt="" />`,
-          text: '해냈어요!! 다섯 개의 균열 코어가 공명하면서 찢어졌던 하늘이 닫히고 있어요! 세계의 붕괴를 막아내셨어요, 지휘관님!'
+          speaker: '천공의 패왕 제우스', side: 'right', rightHeroId: 'zeus',
+          rightAnim: 'story-anim-bounce', rightEmote: '파티 자리 남나...?',
+          bg: 'images/ui/map_ch5.webp?v=38',
+          text: '훌륭하다 지휘관. 이 차원의 평화는 너에게 맡기마... 그러니 이제 나 좀 메인 파티에 편성해 줄 생각 없나?'
         },
         {
-          speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp',
-          text: '잠깐... 레이더 너머 미지의 차원 좌표에서 새로운 영웅들의 신호가 계속 잡히고 있어요! 우리의 차원 원정은 이제부터가 진짜 시작이에요!'
+          speaker: '오퍼레이터 루나', side: 'left',
+          leftAnim: 'story-anim-bounce', leftEmote: '차원 봉인 대성공!!',
+          comicSfx: 'MISSION CLEAR!!', flash: true,
+          bg: 'images/ui/story_hq_bg.webp',
+          propHtml: `<img src="images/icons/ico_rift_core.webp" style="width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 0 24px #fde047);" alt="" />`,
+          text: '다섯 개의 균열 코어가 모두 공명하며 찢어졌던 하늘이 닫혔어요! 세계를 구해내셨습니다, 지휘관님!'
         }
       ]
     }
@@ -17344,10 +17569,65 @@
   let activeStoryQueue = [];
   let activeStoryIdx = 0;
   let activeStoryOnDone = null;
+  let storyTypewriterTimer = null;
+  let storyIsTyping = false;
+  let storyFullLineText = '';
+
+  function stopStoryTypewriter(revealAll = false) {
+    if (storyTypewriterTimer) {
+      clearInterval(storyTypewriterTimer);
+      storyTypewriterTimer = null;
+    }
+    storyIsTyping = false;
+    if (revealAll) {
+      const txtEl = document.getElementById('storyTextBody');
+      const hintEl = document.getElementById('storyNextHint');
+      if (txtEl) txtEl.textContent = storyFullLineText;
+      if (hintEl) {
+        hintEl.textContent = (activeStoryIdx >= activeStoryQueue.length - 1)
+          ? '터치하여 완료 ▶'
+          : `터치하여 계속 (${activeStoryIdx + 1}/${activeStoryQueue.length}) ▼`;
+      }
+    }
+  }
+
+  function startStoryTypewriter(fullText) {
+    stopStoryTypewriter(false);
+    storyFullLineText = fullText || '';
+    const txtEl = document.getElementById('storyTextBody');
+    const hintEl = document.getElementById('storyNextHint');
+    if (!txtEl) return;
+
+    if (storyFullLineText.length <= 2) {
+      txtEl.textContent = storyFullLineText;
+      if (hintEl) {
+        hintEl.textContent = (activeStoryIdx >= activeStoryQueue.length - 1)
+          ? '터치하여 완료 ▶'
+          : `터치하여 계속 (${activeStoryIdx + 1}/${activeStoryQueue.length}) ▼`;
+      }
+      return;
+    }
+
+    storyIsTyping = true;
+    txtEl.textContent = '';
+    if (hintEl) hintEl.textContent = '터치 시 전체 문장 표시 ⏩';
+
+    let charIdx = 0;
+    storyTypewriterTimer = setInterval(() => {
+      charIdx += 2;
+      if (charIdx >= storyFullLineText.length) {
+        stopStoryTypewriter(true);
+      } else {
+        txtEl.textContent = storyFullLineText.slice(0, charIdx);
+      }
+    }, 22);
+  }
 
   function renderCurrentStoryFrame() {
     const overlay = document.getElementById('storySceneOverlay');
     if (!overlay) return;
+    stopStoryTypewriter(false);
+
     if (activeStoryIdx >= activeStoryQueue.length) {
       overlay.classList.add('hidden');
       const cb = activeStoryOnDone;
@@ -17362,8 +17642,23 @@
     const rightEl = document.getElementById('storyActorRight');
     const propEl = document.getElementById('storyCenterProp');
     const spkEl = document.getElementById('storySpeakerTag');
-    const txtEl = document.getElementById('storyTextBody');
-    const hintEl = document.getElementById('storyNextHint');
+
+    // Clean up transient comic SFX / flash overlays
+    overlay.querySelectorAll('.story-comic-sfx, .story-flash-overlay').forEach(el => el.remove());
+
+    if (line.flash) {
+      const fl = document.createElement('div');
+      fl.className = 'story-flash-overlay';
+      overlay.appendChild(fl);
+      setTimeout(() => fl.remove(), 400);
+    }
+
+    if (line.comicSfx) {
+      const sfxTag = document.createElement('div');
+      sfxTag.className = `story-comic-sfx ${line.comicWarn ? 'warn' : ''}`;
+      sfxTag.textContent = line.comicSfx;
+      overlay.appendChild(sfxTag);
+    }
 
     if (bgEl && line.bg) {
       bgEl.style.backgroundImage = `url('${line.bg}')`;
@@ -17379,21 +17674,25 @@
     }
 
     if (leftEl) {
-      if (line.side === 'left' || line.showOperator) {
-        leftEl.innerHTML = `<img src="images/characters/guide_luna.webp" onerror="this.style.display='none'" style="height:265px; width:auto; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(0,0,0,0.9));" alt="" />`;
-        leftEl.className = `story-actor-left ${line.side === 'left' ? 'story-actor-active' : 'story-actor-dim'}`;
+      if (line.side === 'left' || line.showOperator || line.leftEmote) {
+        const emoteHtml = line.leftEmote ? `<div class="story-emote-bubble">${line.leftEmote}</div>` : '';
+        leftEl.innerHTML = `${emoteHtml}<img src="images/characters/guide_luna.webp" onerror="this.style.display='none'" style="height:265px; width:auto; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(0,0,0,0.9));" alt="" />`;
+        leftEl.className = `story-actor-left ${line.side === 'left' ? 'story-actor-active' : 'story-actor-dim'} ${line.leftAnim || ''}`;
       } else {
         leftEl.innerHTML = '';
+        leftEl.className = 'story-actor-left';
       }
     }
 
     if (rightEl) {
       const rHero = line.rightHeroId ? HEROES.find(h => h.id === line.rightHeroId) : null;
       if (rHero) {
-        rightEl.innerHTML = renderCharacterArtSVG(rHero, 235, true);
-        rightEl.className = `story-actor-right ${line.side === 'right' ? 'story-actor-active' : 'story-actor-dim'}`;
+        const emoteHtml = line.rightEmote ? `<div class="story-emote-bubble">${line.rightEmote}</div>` : '';
+        rightEl.innerHTML = `${emoteHtml}${renderCharacterArtSVG(rHero, 235, true)}`;
+        rightEl.className = `story-actor-right ${line.side === 'right' ? 'story-actor-active' : 'story-actor-dim'} ${line.rightAnim || ''}`;
       } else {
         rightEl.innerHTML = '';
+        rightEl.className = 'story-actor-right';
       }
     }
 
@@ -17411,19 +17710,23 @@
       spkEl.textContent = line.speaker || '오퍼레이터 루나';
       spkEl.className = `story-speaker-tag ${line.warn ? 'warn' : ''}`;
     }
-    if (txtEl) txtEl.textContent = line.text || '';
-    if (hintEl) {
-      hintEl.textContent = (activeStoryIdx === activeStoryQueue.length - 1) ? '터치하여 완료 ▶' : `터치하여 계속 (${activeStoryIdx + 1}/${activeStoryQueue.length}) ▼`;
-    }
+
+    startStoryTypewriter(line.text || '');
   }
 
   window.advanceStoryLine = function() {
+    if (storyIsTyping) {
+      stopStoryTypewriter(true);
+      SFX.click();
+      return;
+    }
     activeStoryIdx++;
     renderCurrentStoryFrame();
   };
 
   window.skipCurrentStoryScene = function() {
     SFX.click();
+    stopStoryTypewriter(false);
     activeStoryIdx = activeStoryQueue.length;
     renderCurrentStoryFrame();
   };
