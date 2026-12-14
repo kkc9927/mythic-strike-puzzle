@@ -4904,6 +4904,184 @@
     color: #fca5a5;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
   }
+  /* Fullscreen Cinematic Transcendence Ritual Overlay */
+  #transcendFullscreenRitual {
+    position: absolute;
+    inset: 0;
+    z-index: 98;
+    background: radial-gradient(circle at 50% 45%, #1e1035 0%, #070510 68%, #020105 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(28px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)) 16px;
+    overflow: hidden;
+    animation: trFsFadeIn 0.28s ease-out forwards;
+  }
+  @keyframes trFsFadeIn {
+    from { opacity: 0; transform: scale(1.04); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .tr-fs-bg-aurora {
+    position: absolute;
+    inset: -25%;
+    background: conic-gradient(from 0deg at 50% 48%,
+      transparent 0deg,
+      rgba(168, 85, 247, 0.28) 45deg,
+      transparent 95deg,
+      rgba(244, 63, 94, 0.25) 160deg,
+      transparent 220deg,
+      rgba(250, 204, 21, 0.24) 290deg,
+      transparent 360deg);
+    animation: spinOrb 6s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .tr-fs-magic-circle-outer {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    width: 340px;
+    height: 340px;
+    margin-left: -170px;
+    margin-top: -170px;
+    border-radius: 50%;
+    border: 3px dashed rgba(253, 224, 71, 0.85);
+    box-shadow: 0 0 42px rgba(250, 204, 21, 0.65), inset 0 0 36px rgba(192, 132, 252, 0.55);
+    animation: spinOrb 2.2s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .tr-fs-magic-circle-inner {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    width: 250px;
+    height: 250px;
+    margin-left: -125px;
+    margin-top: -125px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(244, 114, 182, 0.9);
+    box-shadow: 0 0 35px rgba(244, 114, 182, 0.75);
+    animation: spinOrbRev 1.5s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .tr-fs-energy-pillar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 180px;
+    margin-left: -90px;
+    background: linear-gradient(180deg, transparent 0%, rgba(192, 132, 252, 0.22) 35%, rgba(253, 224, 71, 0.36) 50%, rgba(244, 63, 94, 0.22) 65%, transparent 100%);
+    filter: blur(12px);
+    animation: trPillarPulse 0.45s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 2;
+  }
+  @keyframes trPillarPulse {
+    0%   { transform: scaleX(0.75); opacity: 0.55; }
+    100% { transform: scaleX(1.35); opacity: 1; }
+  }
+  .tr-fs-hero-stage {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tr-fs-hero-wrap.is-charging {
+    animation: trFsHeroTension 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes trFsHeroTension {
+    0%   { transform: scale(0.95) translateY(10px); filter: brightness(0.85) drop-shadow(0 0 12px #a855f7); }
+    35%  { transform: scale(1.04) translateY(-6px); filter: brightness(1.25) drop-shadow(0 0 26px #fde047); }
+    65%  { transform: scale(1.10) translateY(-12px) rotate(-1.5deg); filter: brightness(1.75) drop-shadow(0 0 40px #f43f5e); }
+    82%  { transform: scale(1.14) translateY(-16px) rotate(1.5deg); filter: brightness(2.4) drop-shadow(0 0 58px #ffffff); }
+    92%  { transform: scale(1.18) translateY(-18px) rotate(-2deg); filter: brightness(3.2) drop-shadow(0 0 75px #ffffff); }
+    100% { transform: scale(1.22) translateY(-20px); filter: brightness(4.0) drop-shadow(0 0 90px #ffffff); }
+  }
+  .tr-fs-hero-wrap.is-success {
+    animation: trFsSuccessAwaken 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes trFsSuccessAwaken {
+    0%   { transform: scale(1.42); filter: brightness(4.0) drop-shadow(0 0 70px #fff); }
+    40%  { transform: scale(0.95); filter: brightness(1.5) drop-shadow(0 0 38px #fde047); }
+    100% { transform: scale(1.05); filter: brightness(1.12) drop-shadow(0 0 28px #f472b6); }
+  }
+  .tr-fs-hero-wrap.is-fail {
+    animation: trFsFailShatter 0.75s ease-out forwards;
+  }
+  @keyframes trFsFailShatter {
+    0%   { transform: scale(1.12); filter: brightness(2.2) saturate(0.2); }
+    18%  { transform: translateX(-18px) rotate(-5deg) scale(0.96); filter: grayscale(0.85) brightness(0.55); }
+    36%  { transform: translateX(16px) rotate(4deg) scale(0.94); }
+    54%  { transform: translateX(-12px) rotate(-3deg) scale(0.93); }
+    72%  { transform: translateX(8px) rotate(2deg) scale(0.92); }
+    100% { transform: translateX(0) rotate(0deg) scale(0.92); filter: grayscale(0.75) brightness(0.62); }
+  }
+  .tr-fs-whiteout {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    background: radial-gradient(circle, #ffffff 0%, #fef08a 45%, #f472b6 85%, #ffffff 100%);
+    animation: trFsFlashOut 0.85s ease-out forwards;
+  }
+  .tr-fs-darkcrack {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.78) 0%, rgba(15, 23, 42, 0.85) 65%, #000000 100%);
+    animation: trFsFlashOut 0.85s ease-out forwards;
+  }
+  @keyframes trFsFlashOut {
+    0%   { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  .tr-fs-shockwave-ring {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    width: 140px;
+    height: 140px;
+    margin-left: -70px;
+    margin-top: -70px;
+    border-radius: 50%;
+    border: 5px solid #fde047;
+    box-shadow: 0 0 36px #fff, 0 0 60px #f472b6;
+    pointer-events: none;
+    z-index: 18;
+    animation: trFsShockExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes trFsShockExpand {
+    0%   { transform: scale(0.3); opacity: 1; }
+    100% { transform: scale(3.4); opacity: 0; }
+  }
+  .tr-fs-result-card {
+    position: relative;
+    z-index: 22;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 18px;
+    padding: 14px 16px;
+    text-align: center;
+    animation: bannerPop 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .tr-fs-result-card.win {
+    background: linear-gradient(145deg, rgba(88, 28, 135, 0.94), rgba(190, 24, 93, 0.92));
+    border: 2.5px solid #fde047;
+    box-shadow: 0 0 36px rgba(250, 204, 21, 0.9), 0 10px 30px rgba(0, 0, 0, 0.9);
+  }
+  .tr-fs-result-card.lose {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.97));
+    border: 2px solid #f87171;
+    box-shadow: 0 0 28px rgba(239, 68, 68, 0.55), 0 10px 30px rgba(0, 0, 0, 0.9);
+  }
   .party-mode-toggle-btn {
     padding: 5px 11px !important;
     font-size: 0.72rem !important;
@@ -8125,6 +8303,111 @@ html:fullscreen #app {
           playTone(659.25, 'triangle', 0.24, 0.12, 0.10);
         }
       },
+      pauseBgmForRitual() {
+        if (activeBgmEl && !activeBgmEl.paused) {
+          try { activeBgmEl.pause(); } catch (_) {}
+        }
+      },
+      resumeBgmAfterRitual() {
+        if (bgmEnabled && !document.hidden && currentBgmMode !== 'none') {
+          tryPlayActiveBgm();
+        }
+      },
+      startTranscendSuspenseBgm() {
+        if (!bgmEnabled || document.hidden) return () => {};
+        const c = ensureCtx();
+        if (!c) return () => {};
+        let stopped = false;
+        const timers = [];
+        const activeNodes = [];
+
+        // Deep ominous sub-bass drone rising in pitch & intensity over 2.6 seconds
+        const now = c.currentTime;
+        const droneOsc = c.createOscillator();
+        const droneSub = c.createOscillator();
+        const droneFilter = c.createBiquadFilter();
+        const droneGain = c.createGain();
+
+        droneOsc.type = 'sawtooth';
+        droneSub.type = 'sine';
+        droneOsc.frequency.setValueAtTime(55, now);
+        droneOsc.frequency.exponentialRampToValueAtTime(110, now + 2.6);
+        droneSub.frequency.setValueAtTime(41.2, now);
+        droneSub.frequency.exponentialRampToValueAtTime(82.4, now + 2.6);
+
+        droneFilter.type = 'lowpass';
+        droneFilter.frequency.setValueAtTime(140, now);
+        droneFilter.frequency.exponentialRampToValueAtTime(680, now + 2.6);
+
+        droneGain.gain.setValueAtTime(0.001, now);
+        droneGain.gain.linearRampToValueAtTime(0.16, now + 0.35);
+        droneGain.gain.linearRampToValueAtTime(0.24, now + 2.4);
+
+        droneOsc.connect(droneFilter);
+        droneSub.connect(droneFilter);
+        droneFilter.connect(droneGain);
+        droneGain.connect(c.destination);
+        droneOsc.start(now);
+        droneSub.start(now);
+        activeNodes.push(droneOsc, droneSub, droneGain);
+
+        // Accelerating heartbeat + metallic tick-tock tension pulses
+        const beatOffsets = [0.0, 0.48, 0.90, 1.26, 1.56, 1.82, 2.04, 2.22, 2.38, 2.50];
+        beatOffsets.forEach((sec, idx) => {
+          const tid = setTimeout(() => {
+            if (stopped || document.hidden) return;
+            const t = c.currentTime;
+            // Heartbeat thump
+            const hb = c.createOscillator();
+            const hbG = c.createGain();
+            hb.type = 'sine';
+            const f0 = 78 + idx * 5;
+            hb.frequency.setValueAtTime(f0, t);
+            hb.frequency.exponentialRampToValueAtTime(32, t + 0.14);
+            hbG.gain.setValueAtTime(0.26, t);
+            hbG.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+            hb.connect(hbG);
+            hbG.connect(c.destination);
+            hb.start(t);
+            hb.stop(t + 0.17);
+
+            // High-tension clock/crystal chime
+            const tk = c.createOscillator();
+            const tkG = c.createGain();
+            tk.type = 'triangle';
+            const chimeFreq = 880 * Math.pow(1.06, idx);
+            tk.frequency.setValueAtTime(chimeFreq, t + 0.04);
+            tkG.gain.setValueAtTime(0.075, t + 0.04);
+            tkG.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+            tk.connect(tkG);
+            tkG.connect(c.destination);
+            tk.start(t + 0.04);
+            tk.stop(t + 0.14);
+          }, Math.round(sec * 1000));
+          timers.push(tid);
+        });
+
+        return () => {
+          if (stopped) return;
+          stopped = true;
+          timers.forEach(clearTimeout);
+          try {
+            const tEnd = c.currentTime;
+            droneGain.gain.cancelScheduledValues(tEnd);
+            droneGain.gain.setValueAtTime(Math.max(0.001, droneGain.gain.value), tEnd);
+            droneGain.gain.exponentialRampToValueAtTime(0.0001, tEnd + 0.08);
+            droneOsc.stop(tEnd + 0.09);
+            droneSub.stop(tEnd + 0.09);
+          } catch (_) {}
+        };
+      },
+      transcendFailDramatic() {
+        if (!sfxEnabled || document.hidden) return;
+        playNoise(0.45, 0.22, 0.0, 420);
+        [293.66, 261.63, 220.00, 146.83].forEach((f, idx) => {
+          playTone(f, 'sawtooth', 0.34, 0.11, idx * 0.13, f * 0.86);
+        });
+      },
       transcend() {
         if (!playClip('upgrade', 0.95, 0.90)) {}
         playClip('gacha', 0.92, 1.08);
@@ -10900,79 +11183,173 @@ html:fullscreen #app {
     const btn = document.getElementById('btnStartTranscendRitual');
     if (btn) btn.disabled = true;
 
-    const ringEl = document.getElementById('transcendMagicRing');
-    const pedEl = document.getElementById('transcendHeroPedestal');
-    const stageEl = document.getElementById('transcendSanctuaryStage');
-    const statusTxt = document.getElementById('txtTranscendRitualStatus');
+    const appEl = document.getElementById('app');
+    let fsOverlay = null;
+    let stopSuspense = () => {};
 
-    if (ringEl) ringEl.classList.add('ritual-fast');
-    if (pedEl) pedEl.classList.add('ritual-charging');
-    if (statusTxt) {
-      statusTxt.style.color = '#fde047';
-      statusTxt.textContent = '✨ 천상의 별빛 마력이 제단에 응축되는 중...';
-    }
-    SFX.gachaCharge();
-    triggerHaptic([35, 30, 55]);
+    try {
+      // 1. Pause normal BGM & start suspense tension audio
+      if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
+      if (SFX.pauseBgmForRitual) SFX.pauseBgmForRitual();
+      stopSuspense = SFX.startTranscendSuspenseBgm ? SFX.startTranscendSuspenseBgm() : () => {};
 
-    await sleep(1350);
+      // 2. Build Fullscreen Transcendence Ritual Stage
+      fsOverlay = document.createElement('div');
+      fsOverlay.id = 'transcendFullscreenRitual';
+      fsOverlay.innerHTML = `
+        <div class="tr-fs-bg-aurora"></div>
+        <div class="tr-fs-energy-pillar"></div>
+        <div class="tr-fs-magic-circle-outer"></div>
+        <div class="tr-fs-magic-circle-inner"></div>
+        <div style="position:relative; z-index:10; text-align:center;">
+          <div style="display:inline-block; background:rgba(15,23,42,0.85); border:1.5px solid #f472b6; color:#fbcfe8; font-size:0.70rem; font-weight:900; padding:4px 14px; border-radius:99px; letter-spacing:1.2px;">
+            DIMENSIONAL TRANSCENDENCE RITUAL
+          </div>
+          <div style="font-size:1.22rem; font-weight:900; color:#fde047; margin-top:6px; text-shadow:0 2px 10px #000;">
+            ${h.name}
+          </div>
+        </div>
+        <div class="tr-fs-hero-stage">
+          <div id="trFsHeroWrap" class="tr-fs-hero-wrap is-charging">
+            ${renderCharacterArtSVG(h, 310, false, false)}
+          </div>
+        </div>
+        <div id="trFsBottomArea" style="position:relative; z-index:12; width:100%; max-width:390px;">
+          <div id="trFsStatusBanner" style="background:rgba(9,13,24,0.88); border:1.5px solid #fde047; border-radius:99px; padding:9px 18px; font-size:0.86rem; font-weight:900; color:#fef08a; box-shadow:0 0 22px rgba(250,204,21,0.45);">
+            ⏳ 차원의 경계가 흔들립니다... (초월 마력 동기화 중)
+          </div>
+        </div>
+      `;
+      if (appEl) appEl.appendChild(fsOverlay);
 
-    if (!save.transcendPity) save.transcendPity = {};
-    const curPity = save.transcendPity[id] || 0;
-    const isPityGuaranteed = (curPity + 1) >= TRANSCEND_PITY_MAX;
-    const success = isPityGuaranteed || (Math.random() < TRANSCEND_SUCCESS_RATE);
+      triggerHaptic([40, 80, 45, 70, 55, 60, 75]);
+      await sleep(1300);
 
-    save.transcendStones -= stoneCost;
-    if (ringEl) ringEl.classList.remove('ritual-fast');
-    if (pedEl) pedEl.classList.remove('ritual-charging');
-
-    if (success) {
-      save.transcendPity[id] = 0;
-      st.rarity = nextRar;
-      st.transcended = true;
-      st.awakenLv = RARITY_BASE_STARS[nextRar] || 6;
-      persist();
-      SFX.transcend();
-      if (VOICED_HERO_IDS.has(id)) GameVoice.playUlt(id, true);
-      triggerHaptic([70, 40, 120]);
-
-      if (stageEl) {
-        const flash = document.createElement('div');
-        flash.className = 'transcend-ritual-flash win';
-        stageEl.appendChild(flash);
-        const ban = document.createElement('div');
-        ban.className = 'transcend-result-banner win';
-        ban.textContent = isPityGuaranteed ? '★ 천장 확정! 6성(USR) 초월 성공! ★' : '🎉 11% 돌파! 6성(USR) 초월 대성공! 🎉';
-        stageEl.appendChild(ban);
-        setTimeout(() => { flash.remove(); ban.remove(); }, 1350);
+      const statusBanner = document.getElementById('trFsStatusBanner');
+      if (statusBanner) {
+        statusBanner.style.borderColor = '#f43f5e';
+        statusBanner.style.color = '#ffffff';
+        statusBanner.textContent = '🔥 한계 돌파 임계점 도달! 운명의 봉인이 열립니다...';
       }
-      if (pedEl) pedEl.classList.add('ritual-success');
-      await sleep(950);
-      transcendRitualBusy = false;
-      renderRosterGrid();
-      renderHomeLobby();
-      renderTranscendScreen();
-      toast(`🎉 [${h.name}] 6성 차원 초월 달성! 스탯 대폭 상승 & 초월 패시브 개방!`);
-    } else {
-      save.transcendPity[id] = curPity + 1;
-      persist();
-      SFX.invalid();
-      triggerHaptic([50, 40, 50]);
+      triggerFullAppShake(false, false);
+      await sleep(1300);
 
-      if (stageEl) {
-        const flash = document.createElement('div');
-        flash.className = 'transcend-ritual-flash lose';
-        stageEl.appendChild(flash);
-        const ban = document.createElement('div');
-        ban.className = 'transcend-result-banner lose';
-        ban.textContent = `초월 실패 · 초월 기운 누적 (${save.transcendPity[id]} / ${TRANSCEND_PITY_MAX}회)`;
-        stageEl.appendChild(ban);
-        setTimeout(() => { flash.remove(); ban.remove(); }, 1150);
+      // 3. Roll outcome & stop suspense track
+      stopSuspense();
+
+      if (!save.transcendPity) save.transcendPity = {};
+      const curPity = save.transcendPity[id] || 0;
+      const isPityGuaranteed = (curPity + 1) >= TRANSCEND_PITY_MAX;
+      const success = isPityGuaranteed || (Math.random() < TRANSCEND_SUCCESS_RATE);
+
+      save.transcendStones -= stoneCost;
+      const heroWrap = document.getElementById('trFsHeroWrap');
+      const bottomArea = document.getElementById('trFsBottomArea');
+
+      if (success) {
+        save.transcendPity[id] = 0;
+        st.rarity = nextRar;
+        st.transcended = true;
+        st.awakenLv = RARITY_BASE_STARS[nextRar] || 6;
+        persist();
+
+        const awakenedHero = getHeroStats(id);
+        SFX.transcend();
+        SFX.victory();
+        if (VOICED_HERO_IDS.has(id)) GameVoice.playUlt(id, true);
+        triggerHaptic([90, 40, 140, 40, 180]);
+        triggerFullAppShake(true, false);
+
+        if (fsOverlay) {
+          const whiteout = document.createElement('div');
+          whiteout.className = 'tr-fs-whiteout';
+          fsOverlay.appendChild(whiteout);
+
+          const ring1 = document.createElement('div');
+          ring1.className = 'tr-fs-shockwave-ring';
+          fsOverlay.appendChild(ring1);
+          setTimeout(() => {
+            if (!fsOverlay) return;
+            const ring2 = document.createElement('div');
+            ring2.className = 'tr-fs-shockwave-ring';
+            fsOverlay.appendChild(ring2);
+          }, 180);
+        }
+
+        if (heroWrap) {
+          heroWrap.className = 'tr-fs-hero-wrap is-success';
+          heroWrap.innerHTML = renderCharacterArtSVG(awakenedHero, 330, false, false);
+        }
+
+        if (bottomArea) {
+          bottomArea.innerHTML = `
+            <div class="tr-fs-result-card win">
+              <div style="font-size:0.72rem; font-weight:900; color:#fde047; letter-spacing:1px;">
+                ${isPityGuaranteed ? '★ 천장 확정 돌파 ★' : '✨ 6★ TRANSCENDENCE AWAKENED ✨'}
+              </div>
+              <div style="font-size:1.18rem; font-weight:900; color:#ffffff; margin:4px 0;">
+                🎉 6성 차원 초월 대성공! 🎉
+              </div>
+              <div style="font-size:0.74rem; color:#fbcfe8; font-weight:800; line-height:1.4;">
+                ${awakenedHero.transcendDesc}
+              </div>
+            </div>
+          `;
+        }
+
+        await sleep(2300);
+        if (fsOverlay) fsOverlay.remove();
+        if (SFX.resumeBgmAfterRitual) SFX.resumeBgmAfterRitual();
+        renderRosterGrid();
+        renderHomeLobby();
+        renderTranscendScreen();
+        toast(`🎉 [${awakenedHero.name}] 6성 차원 초월 달성! 스탯 대폭 상승 & 초월 패시브 개방!`);
+      } else {
+        save.transcendPity[id] = curPity + 1;
+        persist();
+
+        if (SFX.transcendFailDramatic) SFX.transcendFailDramatic();
+        else SFX.invalid();
+        triggerHaptic([60, 50, 90]);
+        triggerFullAppShake(false, true);
+
+        if (fsOverlay) {
+          const darkcrack = document.createElement('div');
+          darkcrack.className = 'tr-fs-darkcrack';
+          fsOverlay.appendChild(darkcrack);
+        }
+
+        if (heroWrap) {
+          heroWrap.className = 'tr-fs-hero-wrap is-fail';
+        }
+
+        if (bottomArea) {
+          bottomArea.innerHTML = `
+            <div class="tr-fs-result-card lose">
+              <div style="font-size:0.72rem; font-weight:900; color:#f87171; letter-spacing:1px;">
+                RITUAL DISRUPTED · 공명 붕괴
+              </div>
+              <div style="font-size:1.12rem; font-weight:900; color:#fca5a5; margin:4px 0;">
+                💥 초월 의식 실패...
+              </div>
+              <div style="font-size:0.74rem; color:#cbd5e1; font-weight:800;">
+                초월 기운 누적: <b style="color:#fde047;">${save.transcendPity[id]} / ${TRANSCEND_PITY_MAX}회</b> (20회 도달 시 100% 확정)
+              </div>
+            </div>
+          `;
+        }
+
+        await sleep(1850);
+        if (fsOverlay) fsOverlay.remove();
+        if (SFX.resumeBgmAfterRitual) SFX.resumeBgmAfterRitual();
+        renderTranscendScreen();
+        toast(`초월 실패... (${save.transcendPity[id]}/${TRANSCEND_PITY_MAX}회 천장 누적 · 20회 시 100% 확정)`);
       }
-      if (pedEl) pedEl.classList.add('ritual-fail');
-      await sleep(750);
+    } finally {
+      stopSuspense();
+      if (fsOverlay && fsOverlay.parentNode) fsOverlay.remove();
+      if (SFX.resumeBgmAfterRitual) SFX.resumeBgmAfterRitual();
       transcendRitualBusy = false;
-      renderTranscendScreen();
-      toast(`초월 실패... (${save.transcendPity[id]}/${TRANSCEND_PITY_MAX}회 천장 누적 · 20회 시 100% 확정)`);
     }
   };
 
