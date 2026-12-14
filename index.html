@@ -863,7 +863,7 @@
   #gachaAnimOverlay {
     position: absolute; inset: 0;
     background: url('images/ui/gacha_altar.webp') 50% 48% / cover no-repeat;
-    z-index: 48; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    z-index: 86; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
     padding: 46px 16px 52px 16px; text-align: center; overflow: hidden;
   }
   #gachaAnimOverlay.stage-zoom {
@@ -12488,6 +12488,10 @@
     const ring = document.getElementById('gachaLightningRing');
 
     // Pause tutorial spotlight overlay while gacha animation & card reveal stage are active
+    if (typeof tutActive !== 'undefined' && tutActive) {
+      const tutLayer = document.getElementById('tutorialGuideLayer');
+      if (tutLayer) tutLayer.classList.add('hidden');
+    }
 
     // Switch from lobby BGM to high-tension mystic altar gacha BGM!
     try { SFX.setBgm('gacha'); } catch (_) {}
@@ -17885,26 +17889,32 @@
 
     const layerRect = layerEl.getBoundingClientRect();
     if (targetEl) {
-      if (targetEl.scrollIntoView) {
-        try { targetEl.scrollIntoView({ block: 'center', behavior: 'instant' }); } catch (_) {}
+      const scrollParent = targetEl.closest('.scroll-area');
+      if (scrollParent) {
+        const spRect = scrollParent.getBoundingClientRect();
+        const elRect = targetEl.getBoundingClientRect();
+        if (elRect.top < spRect.top + 12 || elRect.bottom > spRect.bottom - 12) {
+          scrollParent.scrollTop += (elRect.top - spRect.top) - (spRect.height * 0.35);
+        }
       }
       const rect = targetEl.getBoundingClientRect();
       const inBounds = rect.width > 0 && rect.height > 0 && rect.bottom > layerRect.top && rect.top < layerRect.bottom;
       if (inBounds) {
-        const relLeft = rect.left - layerRect.left;
-        const relTop = rect.top - layerRect.top;
+        const relLeft = Math.max(2, rect.left - layerRect.left - 4);
+        const relTop = Math.max(2, rect.top - layerRect.top - 4);
+        const relRight = Math.min(layerRect.width - 2, rect.right - layerRect.left + 4);
+        const relBottom = Math.min(layerRect.height - 2, rect.bottom - layerRect.top + 4);
         const hole = {
-          left: relLeft - 4,
-          top: relTop - 4,
-          right: relLeft + rect.width + 4,
-          bottom: relTop + rect.height + 4
+          left: relLeft,
+          top: relTop,
+          right: relRight,
+          bottom: relBottom
         };
         ringEl.style.left = `${hole.left}px`;
         ringEl.style.top = `${hole.top}px`;
-        ringEl.style.width = `${rect.width + 8}px`;
-        ringEl.style.height = `${rect.height + 8}px`;
+        ringEl.style.width = `${Math.max(12, hole.right - hole.left)}px`;
+        ringEl.style.height = `${Math.max(12, hole.bottom - hole.top)}px`;
         ringEl.classList.remove('hidden');
-        // If it's a pure info step (like battle board explanation), block background taps so player uses the card button
         updateTutorialClickShield(layerRect, step.isInfoStep ? null : hole);
         return;
       }
@@ -17948,9 +17958,11 @@
     const gAnim = document.getElementById('gachaAnimOverlay');
     const gStage = document.getElementById('gachaStageModal');
     const mbModal = document.getElementById('mailboxModal');
+    const storyOv = document.getElementById('storySceneOverlay');
     if ((gAnim && !gAnim.classList.contains('hidden')) ||
         (gStage && !gStage.classList.contains('hidden')) ||
-        (mbModal && !mbModal.classList.contains('hidden'))) {
+        (mbModal && !mbModal.classList.contains('hidden')) ||
+        (storyOv && !storyOv.classList.contains('hidden'))) {
       layer.classList.add('hidden');
       return;
     }
@@ -17976,7 +17988,12 @@
     }
 
     requestAnimationFrame(() => {
-      setTimeout(() => positionTutorialSpotlight(step), 65);
+      positionTutorialSpotlight(step);
+      setTimeout(() => {
+        if (tutActive && getActiveTutorialSteps()[tutStepIdx] === step) {
+          positionTutorialSpotlight(step);
+        }
+      }, 140);
     });
   }
 
