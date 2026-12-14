@@ -7499,8 +7499,10 @@
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:4px; margin-bottom:6px;">
-        <button class="c-btn" type="button" style="padding:8px 6px; font-size:0.72rem;" onclick="closeModals(); playStoryById('prologue', true);">🎬 오프닝 스토리</button>
-        <button class="c-btn deck" type="button" style="padding:8px 6px; font-size:0.72rem;" onclick="closeModals(); startInteractiveTutorial(true);">🧭 튜토리얼 다시보기</button>
+        <button class="c-btn" type="button" style="padding:8px 6px; font-size:0.70rem;" onclick="closeModals(); playStoryById('prologue', true);">🎬 오프닝 스토리</button>
+        <button class="c-btn deck" type="button" style="padding:8px 6px; font-size:0.70rem;" onclick="closeModals(); startGuidedTrack('main', true);">🧭 소환·파티 튜토리얼</button>
+        <button class="c-btn subslot" type="button" style="padding:8px 6px; font-size:0.70rem;" onclick="closeModals(); startGuidedTrack('alchemy', true);">⚗️ 연성소 가이드</button>
+        <button class="c-btn awaken" type="button" style="padding:8px 6px; font-size:0.70rem;" onclick="closeModals(); startGuidedTrack('transcend', true);">🔥 초월 제단 가이드</button>
       </div>
       <button class="s-btn x5" type="button" style="width:100%; margin-top:2px; padding:10px;" onclick="closeModals()">설정 완료 (닫기)</button>
     </div>
@@ -14941,11 +14943,18 @@
     updateFeverHUD();
     updateTurnHUD();
     processTurnTickEffects(true);
+    if (typeof maybeStartBattleTutorial === 'function') {
+      maybeStartBattleTutorial();
+    }
 
     clearInterval(turnInterval);
     let lastTickMs = Date.now();
     turnInterval = setInterval(() => {
       if (!inBattle || !isMyTurn) return;
+      if (typeof tutActive !== 'undefined' && tutActive) {
+        lastTickMs = Date.now();
+        return;
+      }
       const nowMs = Date.now();
       const dtSec = Math.min(0.35, (nowMs - lastTickMs) / 1000);
       lastTickMs = nowMs;
@@ -16998,7 +17007,13 @@
         save.unlockGuideSeen[rule.guideKey] = true;
         persist(false);
         syncFeatureLockBadges();
-        playCustomStoryLines(`UNLOCK · ${rule.title}`, rule.lines);
+        playCustomStoryLines(`UNLOCK · ${rule.title}`, rule.lines, () => {
+          if (screenId === 'alchemyScreen' && typeof startGuidedTrack === 'function') {
+            startGuidedTrack('alchemy', false);
+          } else if (screenId === 'transcendScreen' && typeof startGuidedTrack === 'function') {
+            startGuidedTrack('transcend', false);
+          }
+        });
         return;
       }
     }
@@ -17243,59 +17258,144 @@
     activeStoryQueue = lines;
     activeStoryIdx = 0;
     activeStoryOnDone = onDone;
-    overlay.classList.remove('hidden');
-    renderCurrentStoryFrame();
-  }
-
-  window.playStoryById = function(storyId, forceReplay = false, onDone = null) {
-    const script = STORY_SCRIPTS[storyId];
-    if (!script) {
-      if (typeof onDone === 'function') onDone();
-      return;
-    }
-    if (!forceReplay && save.storySeen[storyId]) {
-      if (typeof onDone === 'function') onDone();
-      return;
-    }
-    save.storySeen[storyId] = true;
-    persist(false);
-    playCustomStoryLines(script.badge, script.lines, onDone);
-  };
-
-  // ---------------- 4-STEP INTERACTIVE SPOTLIGHT TUTORIAL ----------------
+    ov  // ---------------- MULTI-PAGE & BATTLE INTERACTIVE SPOTLIGHT TUTORIAL ----------------
   let tutActive = false;
+  let tutTrackKey = 'main';
   let tutStepIdx = 0;
 
-  const TUTORIAL_STEPS = [
-    {
-      targetId: 'btnNavGacha',
-      cardPos: 'pos-top',
-      badge: 'TUTORIAL 1/4 · 영웅 소환',
-      msg: '먼저 차원 균열에 맞설 동료를 소집해요! 빛나는 [영웅 소환] 버튼을 눌러 무료 소환권 20장으로 영웅을 뽑아보세요!',
-      waitScreen: 'shopScreen'
-    },
-    {
-      targetId: 'btnNavRoster',
-      cardPos: 'pos-top',
-      badge: 'TUTORIAL 2/4 · 파티 편성 & 강화',
-      msg: '좋아요! 이제 [캐릭터] 보관함으로 이동해 영웅을 레벨업하거나 메인·서브 덱에 편성하는 방법을 확인해 보세요!',
-      waitScreen: 'rosterScreen'
-    },
-    {
-      targetSelector: '.ms-quest-btn.single',
-      cardPos: 'pos-top',
-      badge: 'TUTORIAL 3/4 · 차원 퀘스트 출격',
-      msg: '준비 완료! 이제 [PLAY · 퀘스트] 버튼을 눌러 1장 스테이지로 출격하세요! 전투에서는 블록 3개를 드래그해 연결하면 공격합니다!',
-      waitScreen: 'campaignScreen'
-    },
-    {
-      targetSelector: '.map-node-btn.current .map-circle',
-      cardPos: 'pos-top',
-      badge: 'TUTORIAL 4/4 · 브리핑 완료 보상!',
-      msg: '완벽해요, 지휘관님! 튜토리얼 완료 보상으로 [차원석 100개 + 2,000 골드]를 지급해 드렸어요. 이제 1-1 스테이지부터 차원 붕괴를 막아주세요!',
-      isFinal: true
-    }
-  ];
+  if (!save.tutGuidesDone || typeof save.tutGuidesDone !== 'object') {
+    save.tutGuidesDone = {};
+  }
+
+  const TUTORIAL_TRACKS = {
+    main: [
+      {
+        screen: 'homeScreen',
+        targetId: 'btnNavGacha',
+        cardPos: 'pos-top',
+        badge: '소환 가이드 1/6 · 차원 소환 이동',
+        msg: '먼저 차원 균열에 맞설 동료를 소집해요! 아래 반짝이는 [영웅 소환] 탭을 누르거나 [다음 안내]를 터치해 소환 페이지로 이동하세요!',
+        waitScreen: 'shopScreen',
+        nextBtnLabel: '소환 페이지 이동 ▶'
+      },
+      {
+        screen: 'shopScreen',
+        targetId: 'btnGacha10',
+        cardPos: 'pos-top',
+        badge: '소환 가이드 2/6 · 10연속 영웅 소환',
+        msg: '여기가 차원 테마 소환장입니다! 무료 소환권 20장이 지급되어 있으니 [10연속 소환] 버튼을 눌러 새 영웅을 영입해 보세요!',
+        nextBtnLabel: '파티 편성 배우기 ▶'
+      },
+      {
+        screen: 'rosterScreen',
+        targetId: 'btnRosterTranscend',
+        targetSelector: '.party-mode-toggle-btn',
+        cardPos: 'pos-bottom',
+        badge: '파티 가이드 3/6 · 파티 편성 모드',
+        msg: '영입한 영웅은 [캐릭터] 보관함에서 확인합니다! 우측 상단 [⚔️ 파티 편성] 버튼을 누르면 메인 출격·서브 1·서브 2 슬롯에 영웅을 배치할 수 있어요!',
+        nextBtnLabel: '슬롯 배치 방법 ▶'
+      },
+      {
+        screen: 'rosterScreen',
+        targetId: 'squadOverviewBox',
+        cardPos: 'pos-bottom',
+        badge: '파티 가이드 4/6 · 메인 & 서브 시너지',
+        msg: '[메인 출격] 영웅은 직접 전투와 필살기를 사용하고, [서브 1·2] 영웅은 체력·공격력과 속성 링크 버프를 더해줍니다. 영웅 카드를 누르면 레벨업과 각성도 가능해요!',
+        nextBtnLabel: '퀘스트 출격 안내 ▶'
+      },
+      {
+        screen: 'homeScreen',
+        targetSelector: '.ms-quest-btn.single',
+        cardPos: 'pos-top',
+        badge: '출격 가이드 5/6 · 차원 퀘스트 입장',
+        msg: '이제 모험을 떠날 준비가 끝났어요! [PLAY · 퀘스트] 버튼을 눌러 첫 번째 스테이지로 이동해 퍼즐 전투 방법을 배워봅시다!',
+        waitScreen: 'campaignScreen',
+        nextBtnLabel: '스테이지 선택 이동 ▶'
+      },
+      {
+        screen: 'campaignScreen',
+        targetSelector: '.map-node-btn.current .map-circle',
+        cardPos: 'pos-top',
+        badge: '출격 가이드 6/6 · 브리핑 완료 보상!',
+        msg: '완료 보상으로 [차원석 100개 + 2,000 골드]를 드렸어요! 반짝이는 [1-1 스테이지] 노드를 누르면 실제 퍼즐 전투 튜토리얼이 시작됩니다!',
+        isFinal: true
+      }
+    ],
+    battle: [
+      {
+        screen: 'battleScreen',
+        targetId: 'puzzleGrid',
+        cardPos: 'pos-top',
+        badge: '퍼즐 전투 1/4 · 블록 드래그 & 3매치',
+        msg: '내 공격 턴입니다! 보드에서 같은 모양·속성 블록 3개 이상을 손가락으로 쭉 드래그해 연결하면 해당 속성 영웅이 적을 공격해요!',
+        nextBtnLabel: '제한시간·콤보 안내 ▶'
+      },
+      {
+        screen: 'battleScreen',
+        targetId: 'barTurnTimer',
+        cardPos: 'pos-bottom',
+        badge: '퍼즐 전투 2/4 · 제한 시간 & 연쇄 콤보',
+        msg: '상단 파란 게이지(10초)가 다 닳기 전까지 손을 떼고 다시 다른 블록을 연속으로 터뜨릴 수 있어요! 연쇄 콤보가 쌓일수록 공격력이 폭발합니다!',
+        nextBtnLabel: '필살기 & 피버 안내 ▶'
+      },
+      {
+        screen: 'battleScreen',
+        targetId: 'btnCastUlt',
+        cardPos: 'pos-top',
+        badge: '퍼즐 전투 3/4 · 필살기 & 피버 게이지',
+        msg: '블록을 터뜨리면 [MYTHIC FEVER]와 [STRIKE SHOT 필살기] 게이지가 차오릅니다! 100%가 되면 버튼을 눌러 강력한 궁극기를 발동하세요!',
+        nextBtnLabel: '실전 전투 시작! ⚔️'
+      },
+      {
+        screen: 'battleScreen',
+        targetId: 'arenaTop',
+        cardPos: 'pos-bottom',
+        badge: '퍼즐 전투 4/4 · 속성 상성 & 실전 개시!',
+        msg: '불 → 풀 → 물 → 불, 번개 ↔ 어둠 상성을 노리면 추가 피해가 들어갑니다! 이제 직접 블록을 드래그해 첫 몬스터를 격파해 보세요!',
+        isFinal: true
+      }
+    ],
+    alchemy: [
+      {
+        screen: 'alchemyScreen',
+        targetId: 'alchemyScreenBody',
+        cardPos: 'pos-bottom',
+        badge: '연성소 가이드 1/2 · 잉여 조각 변환',
+        msg: '축하합니다! [차원 조각 연성소]가 열렸어요. 최고 성급을 달성한 뒤 남는 잉여 영웅 조각을 이곳에서 상위 등급 조각으로 합성할 수 있습니다!',
+        nextBtnLabel: '초월석 연성 방법 ▶'
+      },
+      {
+        screen: 'alchemyScreen',
+        targetId: 'txtAlchemyStoneHeader',
+        cardPos: 'pos-bottom',
+        badge: '연성소 가이드 2/2 · 초월석 연성',
+        msg: '4성·5성 잉여 조각을 연성하면 최고 등급 돌파 재료인 [초월석]을 확정 획득할 수 있어요! 연성할 레시피의 [연성 실행] 버튼을 눌러 활용해 보세요!',
+        isFinal: true
+      }
+    ],
+    transcend: [
+      {
+        screen: 'transcendScreen',
+        targetId: 'transcendScreenBody',
+        cardPos: 'pos-bottom',
+        badge: '초월 가이드 1/2 · 6성 차원 초월 제단',
+        msg: '[차원 초월 제단]에 오신 것을 환영해요! 5성 SSR 영웅을 최고 각성(★5)까지 육성하면 이곳에서 6성 초월 등급으로 한계 돌파할 수 있습니다!',
+        nextBtnLabel: '초월석 사용법 ▶'
+      },
+      {
+        screen: 'transcendScreen',
+        targetId: 'txtTranscendStoneHeader',
+        cardPos: 'pos-bottom',
+        badge: '초월 가이드 2/2 · 초월석 투입 & 각성',
+        msg: '상단 보유 [초월석]을 소모해 초월 의식을 실행하면 영웅의 기본 능력치와 필살기 위력이 대폭 상승합니다. 주력 5성 영웅을 선택해 도전해 보세요!',
+        isFinal: true
+      }
+    ]
+  };
+
+  function getActiveTutorialSteps() {
+    return TUTORIAL_TRACKS[tutTrackKey] || TUTORIAL_TRACKS.main;
+  }
 
   function positionTutorialSpotlight(step) {
     const ringEl = document.getElementById('tutSpotlightRing');
@@ -17305,9 +17405,10 @@
     if (!ringEl || !fingerEl || !cardEl || !layerEl) return;
 
     cardEl.className = `tut-operator-card ${step.cardPos || 'pos-bottom'}`;
-    const targetEl = step.targetId
-      ? document.getElementById(step.targetId)
-      : (step.targetSelector ? document.querySelector(step.targetSelector) : null);
+    let targetEl = step.targetSelector ? document.querySelector(step.targetSelector) : null;
+    if (!targetEl && step.targetId) {
+      targetEl = document.getElementById(step.targetId);
+    }
 
     if (targetEl) {
       const layerRect = layerEl.getBoundingClientRect();
@@ -17332,20 +17433,33 @@
   }
 
   window.addEventListener('resize', () => {
-    if (tutActive && tutStepIdx < TUTORIAL_STEPS.length) {
-      positionTutorialSpotlight(TUTORIAL_STEPS[tutStepIdx]);
+    const steps = getActiveTutorialSteps();
+    if (tutActive && tutStepIdx < steps.length) {
+      positionTutorialSpotlight(steps[tutStepIdx]);
     }
   });
+
+  function ensureStepScreenVisible(step) {
+    if (!step || !step.screen) return;
+    const screenEl = document.getElementById(step.screen);
+    if (screenEl && screenEl.classList.contains('hidden')) {
+      if (step.screen === 'battleScreen') return;
+      openSubScreen(step.screen);
+    }
+  }
 
   function renderTutorialStep() {
     const layer = document.getElementById('tutorialGuideLayer');
     if (!layer) return;
-    if (!tutActive || tutStepIdx >= TUTORIAL_STEPS.length) {
+    const steps = getActiveTutorialSteps();
+    if (!tutActive || tutStepIdx >= steps.length) {
       tutActive = false;
       layer.classList.add('hidden');
       return;
     }
-    const step = TUTORIAL_STEPS[tutStepIdx];
+    const step = steps[tutStepIdx];
+    ensureStepScreenVisible(step);
+
     layer.classList.remove('hidden');
     document.getElementById('tutStepBadge').textContent = step.badge;
     document.getElementById('tutMessageTxt').textContent = step.msg;
@@ -17353,17 +17467,33 @@
     const actRow = document.getElementById('tutActionRow');
     if (actRow) {
       if (step.isFinal) {
-        actRow.innerHTML = `<button type="button" class="s-btn x5" style="padding:7px 16px; font-size:0.76rem; min-height:34px;" onclick="completeInteractiveTutorial()">보상 받고 모험 시작! 🎁</button>`;
+        const doneLabel = tutTrackKey === 'main'
+          ? '보상 받고 1-1 출격! 🎁'
+          : (tutTrackKey === 'battle' ? '퍼즐 전투 시작! ⚔️' : '확인 완료! ✔');
+        actRow.innerHTML = `<button type="button" class="s-btn x5" style="padding:7px 15px; font-size:0.75rem; min-height:34px;" onclick="completeInteractiveTutorial()">${doneLabel}</button>`;
       } else {
-        actRow.innerHTML = `<button type="button" class="c-btn" style="padding:5px 12px; font-size:0.70rem;" onclick="advanceTutorialStepManual()">다음 안내 ▶</button>`;
+        const btnTxt = step.nextBtnLabel || '다음 안내 ▶';
+        actRow.innerHTML = `<button type="button" class="c-btn" style="padding:5px 12px; font-size:0.70rem;" onclick="advanceTutorialStepManual()">${btnTxt}</button>`;
       }
     }
-    requestAnimationFrame(() => positionTutorialSpotlight(step));
+    requestAnimationFrame(() => {
+      setTimeout(() => positionTutorialSpotlight(step), 60);
+    });
   }
 
   window.advanceTutorialStepManual = function() {
     SFX.click();
+    const steps = getActiveTutorialSteps();
+    const curStep = steps[tutStepIdx];
     tutStepIdx++;
+    if (tutStepIdx >= steps.length) {
+      completeInteractiveTutorial();
+      return;
+    }
+    const nextStep = steps[tutStepIdx];
+    if (nextStep && nextStep.screen && (!curStep || curStep.screen !== nextStep.screen) && nextStep.screen !== 'battleScreen') {
+      openSubScreen(nextStep.screen);
+    }
     renderTutorialStep();
   };
 
@@ -17372,15 +17502,27 @@
     tutActive = false;
     const layer = document.getElementById('tutorialGuideLayer');
     if (layer) layer.classList.add('hidden');
-    if (!save.tutorialRewardClaimed) {
-      save.tutorialRewardClaimed = true;
-      save.gems = (save.gems || 0) + 100;
-      save.gold = (save.gold || 0) + 2000;
-      toast('🎉 튜토리얼 완료 보상! 차원석 +100개 & 2,000G 지급!');
+
+    if (tutTrackKey === 'main') {
+      if (!save.tutorialRewardClaimed) {
+        save.tutorialRewardClaimed = true;
+        save.gems = (save.gems || 0) + 100;
+        save.gold = (save.gold || 0) + 2000;
+        toast('🎉 튜토리얼 완료 보상! 차원석 +100개 & 2,000G 지급!');
+      }
+      save.tutorialDone = true;
+      save.tutGuidesDone.main = true;
+      persist();
+      const campEl = document.getElementById('campaignScreen');
+      if (campEl && !campEl.classList.contains('hidden')) {
+        renderCampaignScreen();
+      } else {
+        renderHomeLobby();
+      }
+    } else {
+      save.tutGuidesDone[tutTrackKey] = true;
+      persist(false);
     }
-    save.tutorialDone = true;
-    persist();
-    renderHomeLobby();
   };
 
   window.skipInteractiveTutorial = function() {
@@ -17388,26 +17530,79 @@
     tutActive = false;
     const layer = document.getElementById('tutorialGuideLayer');
     if (layer) layer.classList.add('hidden');
-    save.tutorialDone = true;
+    if (tutTrackKey === 'main') {
+      save.tutorialDone = true;
+    }
+    save.tutGuidesDone[tutTrackKey] = true;
     persist(false);
   };
 
-  window.startInteractiveTutorial = function(forceReplay = false) {
-    if (!forceReplay && save.tutorialDone) return;
-    goHome();
+  window.startGuidedTrack = function(trackKey = 'main', forceReplay = false) {
+    if (!TUTORIAL_TRACKS[trackKey]) trackKey = 'main';
+    if (!forceReplay) {
+      if (trackKey === 'main' && save.tutorialDone) return;
+      if (save.tutGuidesDone && save.tutGuidesDone[trackKey]) return;
+    }
+    tutTrackKey = trackKey;
     tutActive = true;
     tutStepIdx = 0;
+
+    const firstStep = TUTORIAL_TRACKS[trackKey][0];
+    if (firstStep && firstStep.screen && firstStep.screen !== 'battleScreen') {
+      const targetScreenEl = document.getElementById(firstStep.screen);
+      if (targetScreenEl && targetScreenEl.classList.contains('hidden')) {
+        openSubScreen(firstStep.screen);
+      }
+    }
     renderTutorialStep();
+  };
+
+  window.startInteractiveTutorial = function(forceReplay = false) {
+    startGuidedTrack('main', forceReplay);
+  };
+
+  window.maybeStartBattleTutorial = function() {
+    if (tutActive) return;
+    if (isMulti) return;
+    if (save.tutGuidesDone && save.tutGuidesDone.battle) return;
+    if ((save.maxClearedStage || 0) > 0) return;
+    if (activeBattleContext && activeBattleContext.mode === 'stage' && activeBattleContext.stageNo === 1) {
+      setTimeout(() => {
+        if (inBattle && !tutActive) {
+          startGuidedTrack('battle', false);
+        }
+      }, 280);
+    }
   };
 
   function onTutorialScreenChanged(screenId) {
     if (!tutActive) return;
-    const step = TUTORIAL_STEPS[tutStepIdx];
+    const steps = getActiveTutorialSteps();
+    const step = steps[tutStepIdx];
     if (step && step.waitScreen === screenId) {
       tutStepIdx++;
       setTimeout(() => {
         if (tutActive) {
-          if (tutStepIdx < TUTORIAL_STEPS.length && !TUTORIAL_STEPS[tutStepIdx].isFinal) {
+          renderTutorialStep();
+        }
+      }, 240);
+    }
+  }
+
+  function onEnterLobbyStoryAndTutorial() {
+    syncFeatureLockBadges();
+    if (!save.storySeen.prologue) {
+      playStoryById('prologue', false, () => {
+        if (!save.tutorialDone) {
+          startInteractiveTutorial(false);
+        }
+      });
+    } else if (!save.tutorialDone && (save.maxClearedStage || 0) === 0) {
+      startInteractiveTutorial(false);
+    }
+  }
+
+length && !TUTORIAL_STEPS[tutStepIdx].isFinal) {
             goHome();
           }
           renderTutorialStep();
