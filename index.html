@@ -5956,7 +5956,7 @@ html:fullscreen #app {
 .c-btn,
 .s-btn,
 .back-btn,
-.ms-floating-back-btn,
+.ms-floating-back-btn:not(.hidden),
 .gacha-tab-btn,
 .gacha-rate-btn,
 .btn-reveal-all,
@@ -8450,8 +8450,17 @@ html:fullscreen #app {
       if (navigator.virtualKeyboard && 'overlaysContent' in navigator.virtualKeyboard) {
         navigator.virtualKeyboard.overlaysContent = true;
       }
-      if (window.Android && typeof window.Android.hideSystemUI === 'function') {
-        window.Android.hideSystemUI();
+      // Android WebView / TWA / Capacitor / Cordova bridge hooks for sticky immersive mode
+      if (window.Android) {
+        if (typeof window.Android.hideSystemUI === 'function') window.Android.hideSystemUI();
+        if (typeof window.Android.enableImmersiveMode === 'function') window.Android.enableImmersiveMode();
+        if (typeof window.Android.setFullScreen === 'function') window.Android.setFullScreen(true);
+      }
+      if (window.StatusBar && typeof window.StatusBar.hide === 'function') {
+        window.StatusBar.hide();
+      }
+      if (window.NavigationBar && typeof window.NavigationBar.hide === 'function') {
+        window.NavigationBar.hide();
       }
       if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.hideSystemUI) {
         window.webkit.messageHandlers.hideSystemUI.postMessage(true);
@@ -10348,22 +10357,28 @@ html:fullscreen #app {
 
   function syncInGameBackButtons() {
     const splashEl = document.getElementById('titleSplashScreen');
-    const isSplash = splashEl && !splashEl.classList.contains('hidden');
+    const isSplash = !splashEl || !splashEl.classList.contains('hidden');
+    const storyEl = document.getElementById('storySceneOverlay');
+    const isStory = storyEl && !storyEl.classList.contains('hidden');
     const homeEl = document.getElementById('homeScreen');
     const isHome = homeEl && !homeEl.classList.contains('hidden');
-    const modalIds = ['gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal', 'endModal'];
+    const battleEl = document.getElementById('battleScreen');
+    const isBattleScreen = battleEl && !battleEl.classList.contains('hidden');
+
+    const modalIds = ['gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'mailboxModal', 'missionModal', 'gachaHistoryModal', 'gachaRatesModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal', 'endModal', 'mythicConfirmModal'];
     const anyModalOpen = modalIds.some(id => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden');
     });
 
-    const battleEl = document.getElementById('battleScreen');
-    const isBattleScreen = battleEl && !battleEl.classList.contains('hidden');
-    const showBack = !isSplash && !isBattleScreen && (!isHome || anyModalOpen);
+    const showBack = !isSplash && !isStory && !isBattleScreen && (!isHome || anyModalOpen);
     const topBack = document.getElementById('btnGlobalInGameBack');
     const floatBack = document.getElementById('btnFloatingInGameBack');
     if (topBack) topBack.classList.toggle('hidden', !showBack);
-    if (floatBack) floatBack.classList.toggle('hidden', !showBack);
+    if (floatBack) {
+      floatBack.classList.toggle('hidden', !showBack);
+      floatBack.style.display = showBack ? 'inline-flex' : 'none';
+    }
   }
   setInterval(syncInGameBackButtons, 250);
 
@@ -10386,6 +10401,7 @@ html:fullscreen #app {
 
   window.openSubScreen = function(id) {
     if (!checkFeatureUnlockGate(id)) return;
+    setTimeout(syncInGameBackButtons, 0);
     if (typeof GameVoice !== 'undefined' && GameVoice.stop) GameVoice.stop();
     ['homeScreen', 'campaignScreen', 'adventScreen', 'rosterScreen', 'transcendScreen', 'alchemyScreen', 'collectionScreen', 'shopScreen', 'battleScreen'].forEach(s => {
       const el = document.getElementById(s);
@@ -17194,6 +17210,13 @@ html:fullscreen #app {
   }, { passive: true });
   document.addEventListener('fullscreenchange', () => {
     pushNavGuardState(true);
+    if (!document.fullscreenElement) {
+      setTimeout(requestImmersiveModeSilent, 150);
+    }
+  });
+  window.addEventListener('focus', () => {
+    requestImmersiveModeSilent();
+    syncInGameBackButtons();
   });
 
   document.getElementById('btnResetGuestData').addEventListener('click', () => {
