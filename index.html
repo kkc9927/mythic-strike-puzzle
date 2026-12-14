@@ -17258,7 +17258,26 @@
     activeStoryQueue = lines;
     activeStoryIdx = 0;
     activeStoryOnDone = onDone;
-    ov  // ---------------- MULTI-PAGE & BATTLE INTERACTIVE SPOTLIGHT TUTORIAL ----------------
+    overlay.classList.remove('hidden');
+    renderCurrentStoryFrame();
+  }
+
+  window.playStoryById = function(storyId, forceReplay = false, onDone = null) {
+    const script = STORY_SCRIPTS[storyId];
+    if (!script) {
+      if (typeof onDone === 'function') onDone();
+      return;
+    }
+    if (!forceReplay && save.storySeen[storyId]) {
+      if (typeof onDone === 'function') onDone();
+      return;
+    }
+    save.storySeen[storyId] = true;
+    persist(false);
+    playCustomStoryLines(script.badge, script.lines, onDone);
+  };
+
+  // ---------------- MULTI-PAGE & BATTLE INTERACTIVE SPOTLIGHT TUTORIAL ----------------
   let tutActive = false;
   let tutTrackKey = 'main';
   let tutStepIdx = 0;
@@ -17274,7 +17293,7 @@
         targetId: 'btnNavGacha',
         cardPos: 'pos-top',
         badge: '소환 가이드 1/6 · 차원 소환 이동',
-        msg: '먼저 차원 균열에 맞설 동료를 소집해요! 아래 반짝이는 [영웅 소환] 탭을 누르거나 [다음 안내]를 터치해 소환 페이지로 이동하세요!',
+        msg: '먼저 차원 균열에 맞설 동료를 소집해요! 아래 반짝이는 [영웅 소환] 탭을 누르거나 [소환 페이지 이동]을 터치하세요!',
         waitScreen: 'shopScreen',
         nextBtnLabel: '소환 페이지 이동 ▶'
       },
@@ -17586,28 +17605,6 @@
           renderTutorialStep();
         }
       }, 240);
-    }
-  }
-
-  function onEnterLobbyStoryAndTutorial() {
-    syncFeatureLockBadges();
-    if (!save.storySeen.prologue) {
-      playStoryById('prologue', false, () => {
-        if (!save.tutorialDone) {
-          startInteractiveTutorial(false);
-        }
-      });
-    } else if (!save.tutorialDone && (save.maxClearedStage || 0) === 0) {
-      startInteractiveTutorial(false);
-    }
-  }
-
-length && !TUTORIAL_STEPS[tutStepIdx].isFinal) {
-            goHome();
-          }
-          renderTutorialStep();
-        }
-      }, 650);
     }
   }
 
