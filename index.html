@@ -6298,11 +6298,11 @@ html, body {
 }
 
 
-/* === [1인칭 거신/초월 레이드 전용 화면 비율 최적화 & 보드 1:1 정사각형 고정] === */
+/* === [1인칭 거신/초월 레이드 & 초월 캐릭터 화면 비율 최적화 (보드 침범 방지)] === */
 .arena-top.is-solo-raid {
-  height: 32dvh !important;
-  min-height: 196px !important;
-  max-height: 246px !important;
+  height: 27.5dvh !important;
+  min-height: 164px !important;
+  max-height: 208px !important;
   padding: 4px 8px 2px 8px !important;
   display: flex !important;
   flex-direction: column !important;
@@ -6329,8 +6329,8 @@ html, body {
   right: auto !important;
   bottom: 0 !important;
   margin-left: 0 !important;
-  width: 94% !important;
-  max-width: 440px !important;
+  width: 210px !important;
+  max-width: 210px !important;
   height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
@@ -6338,7 +6338,7 @@ html, body {
   justify-content: flex-end !important;
 }
 .arena-top.is-solo-raid #enemySdSprite {
-  width: 100% !important;
+  width: 210px !important;
   height: calc(100% - 16px) !important;
   min-height: 0 !important;
   display: flex !important;
@@ -6347,10 +6347,20 @@ html, body {
   overflow: hidden !important;
 }
 .arena-top.is-solo-raid #enemySdSprite img {
-  max-width: 100% !important;
-  max-height: 100% !important;
+  width: auto !important;
+  max-width: 190px !important;
+  max-height: 126px !important;
   object-fit: contain !important;
   object-position: center bottom !important;
+}
+/* 일반 전투에서도 초월 캐릭터가 상단 맵 영역을 벗어나 보드판을 침범하지 않도록 상한 제한 */
+.arena-top:not(.is-solo-raid) #allySdSprite .transcend-art-stage-wrap img,
+.arena-top:not(.is-solo-raid) #enemySdSprite .transcend-art-stage-wrap img {
+  max-height: 132px !important;
+  max-width: 148px !important;
+}
+.arena-top:not(.is-solo-raid) .transcend-art-stage-wrap::before {
+  inset: 4% !important;
 }
 .arena-top.is-solo-raid #enemyTurnBadge {
   flex: 0 0 auto !important;
@@ -6474,7 +6484,7 @@ html, body {
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">RIFT STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.05 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.06 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -9315,7 +9325,8 @@ html, body {
 
   function renderCharacterArtSVG(h, heightPx = 150, flipX = false, silhouette = false) {
     const isTr = !!h.transcended;
-    const scaleBoost = (h && HERO_ART_SCALE[h.id]) ? HERO_ART_SCALE[h.id] : 1.0;
+    const rawScaleBoost = (h && HERO_ART_SCALE[h.id]) ? HERO_ART_SCALE[h.id] : 1.0;
+    const scaleBoost = isTr ? Math.min(1.0, rawScaleBoost * 0.82) : rawScaleBoost;
     const adjHeightPx = Math.round(heightPx * scaleBoost);
     const flipStyle = flipX ? 'transform: scaleX(-1);' : '';
     const auraFilter = silhouette
@@ -15701,11 +15712,11 @@ html, body {
       document.getElementById('enemyTurnBadge').innerHTML = `💰 ${tier.label} 황금 거신골렘 (경감 ${Math.round(tier.dmgReduce * 100)}%)`;
     } else if (ctx.mode === 'transcend_raid') {
       document.getElementById('enemySdSprite').innerHTML = `
-        <div style="position:relative; width:100%; height:100%; display:flex; align-items:flex-end; justify-content:center; overflow:visible;">
-          <div style="position:absolute; bottom:2px; left:50%; transform:translateX(-50%); width:250px; height:36px; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(244,63,94,0.58) 0%, rgba(168,85,247,0.28) 55%, transparent 80%); pointer-events:none;"></div>
+        <div style="position:relative; width:100%; height:100%; display:flex; align-items:flex-end; justify-content:center; overflow:hidden;">
+          <div style="position:absolute; bottom:2px; left:50%; transform:translateX(-50%); width:165px; height:24px; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(244,63,94,0.58) 0%, rgba(168,85,247,0.28) 55%, transparent 80%); pointer-events:none;"></div>
           <img src="images/characters/lucifer_transcend_raid.webp"
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/characters/lucifer_transcend_raid.png';}else{this.onerror=null;this.src=EMBEDDED_FALLBACK_IMGS.luciferRaid;}"
-            style="width:100%; height:100%; max-width:100% !important; max-height:100% !important; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 6px 18px rgba(0,0,0,0.95)) drop-shadow(0 0 20px rgba(244,63,94,0.65)); display:block;" alt="6성 초월 루시퍼" />
+            style="width:auto !important; height:84% !important; max-width:190px !important; max-height:126px !important; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 4px 12px rgba(0,0,0,0.95)) drop-shadow(0 0 14px rgba(244,63,94,0.65)); display:block;" alt="6성 초월 루시퍼" />
         </div>`;
       document.getElementById('enemyTurnBadge').innerHTML = `💀 6성 초월 루시퍼 · 패턴 기믹 활성`;
     } else {
@@ -16349,6 +16360,7 @@ html, body {
     isMyTurn = false;
     sel = null;
     cleanupDragState();
+    try {
     while (resolving) await sleep(50);
 
     let unpetrified = 0;
@@ -16526,6 +16538,12 @@ html, body {
 
     await sleep(1650);
     startEnemyTurn();
+    } catch (err) {
+      console.error('[BattleRecovery] endMyTurnAndStrike error:', err);
+      if (inBattle && ally.hp > 0 && enemy.hp > 0) {
+        startEnemyTurn();
+      }
+    }
   }
 
   function startEnemyTurn() {
@@ -17052,6 +17070,7 @@ html, body {
 
   async function onEnemyTurnComplete(dmg, freezeCnt, isUlt, ultName, debuffTypeOverride = null, dotTypeOverride = null, atkDownPct = 0) {
     if (!inBattle) return;
+    try {
     clearInterval(turnInterval);
     clearEnemySpectatorState();
     isEnemyFeverActive = false;
@@ -17121,6 +17140,14 @@ html, body {
 
     await sleep(1650);
     startMyTurn();
+    } catch (err) {
+      console.error('[BattleRecovery] onEnemyTurnComplete error:', err);
+      if (inBattle && ally.hp > 0 && enemy.hp > 0) {
+        const maskEl = document.getElementById('boardLockMask');
+        if (maskEl) maskEl.classList.add('hidden');
+        startMyTurn();
+      }
+    }
   }
 
   // =========================================================================
@@ -18119,6 +18146,7 @@ html, body {
     const attackerOnLeft = isGuest2P ? !isAllyAttacking : isAllyAttacking;
     const atkHero = isAllyAttacking ? ally.hero : enemy.hero;
     const isLuciferAtk = !!(atkHero && atkHero.id === 'lucifer' && window.TranscendLuciferFX);
+    const isTrLucifer = !!(atkHero && atkHero.id === 'lucifer' && atkHero.transcended && window.TranscendLuciferFX);
 
     if (isLuciferAtk && !isUltMotion) {
       window.TranscendLuciferFX.playBasicAttack(isAllyAttacking, attackerOnLeft);
