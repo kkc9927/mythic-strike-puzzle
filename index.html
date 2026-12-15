@@ -6870,12 +6870,12 @@ html, body {
         <span style="font-size:0.58rem; opacity:0.88;">주간 5성 조각</span>
       </button>
       <button type="button" class="ev-tab-btn" id="evTabGold" onclick="selectEventDungeonTab('gold')">
-        <span>💰 골드 던전</span>
-        <span style="font-size:0.58rem; opacity:0.88;" id="txtEvTabGoldCount">일일 3/3회</span>
+        <span id="txtEvTabGoldTitle">💰 골드 던전</span>
+        <span style="font-size:0.58rem; opacity:0.88;" id="txtEvTabGoldCount">LV.5 해금</span>
       </button>
       <button type="button" class="ev-tab-btn" id="evTabTranscend" onclick="selectEventDungeonTab('transcend')">
-        <span>💀 초월 레이드</span>
-        <span style="font-size:0.58rem; opacity:0.88;">극악 · 초월석</span>
+        <span id="txtEvTabTranscendTitle">💀 초월 던전</span>
+        <span style="font-size:0.58rem; opacity:0.88;" id="txtEvTabTranscendSub">LV.10 해금</span>
       </button>
     </div>
     <div id="adventShowcaseBody" style="flex:1; position:relative; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; padding:10px;">
@@ -9804,24 +9804,24 @@ html, body {
     {
       key: 'easy', label: 'EASY', shortLabel: 'EASY · 황금 거신골렘',
       title: '황금 보물고 · EASY 황금 거신골렘',
-      epithet: '60초 타임어택 · 누적 데미지 × 18% 골드 획득',
-      maxHp: 45000, dmgReduce: 0.10, goldRatio: 0.18, stamCost: 10, firstClearGems: 20, firstClearGold: 2000,
+      epithet: '60초 타임어택 · 누적 데미지 × 15% 골드 획득',
+      maxHp: 45000, dmgReduce: 0.20, goldRatio: 0.15, stamCost: 10, firstClearGems: 20, firstClearGold: 2000,
       scale: 0.88, glowFilter: 'drop-shadow(0 0 18px rgba(250,204,21,0.75))',
       reqPrevKey: null
     },
     {
       key: 'normal', label: 'NORMAL', shortLabel: 'NORMAL · 중장갑 황금거신',
       title: '황금 보물고 · NORMAL 중장갑 황금거신',
-      epithet: '60초 타임어택 · 누적 데미지 × 24% 골드 획득',
-      maxHp: 150000, dmgReduce: 0.28, goldRatio: 0.24, stamCost: 10, firstClearGems: 20, firstClearGold: 5000,
+      epithet: '60초 타임어택 · 누적 데미지 × 20% 골드 획득',
+      maxHp: 150000, dmgReduce: 0.40, goldRatio: 0.20, stamCost: 10, firstClearGems: 20, firstClearGold: 5000,
       scale: 0.94, glowFilter: 'saturate(1.18) brightness(1.06) drop-shadow(0 0 24px #f59e0b)',
       reqPrevKey: 'easy'
     },
     {
       key: 'hard', label: 'HARD', shortLabel: 'HARD · 태초 황금거신',
       title: '황금 보물고 · HARD 태초 황금거신',
-      epithet: '60초 타임어택 · 누적 데미지 × 32% 골드 획득',
-      maxHp: 400000, dmgReduce: 0.45, goldRatio: 0.32, stamCost: 10, firstClearGems: 20, firstClearGold: 12000,
+      epithet: '60초 타임어택 · 누적 데미지 × 25% 골드 획득',
+      maxHp: 400000, dmgReduce: 0.60, goldRatio: 0.25, stamCost: 10, firstClearGems: 20, firstClearGold: 12000,
       scale: 1.00, glowFilter: 'saturate(1.32) brightness(1.12) drop-shadow(0 0 30px #fde047) drop-shadow(0 0 46px #ea580c)',
       reqPrevKey: 'normal'
     }
@@ -10693,7 +10693,7 @@ html, body {
         title: `강림 HARD 정복 · ${shortName}`,
         desc: `주간 강림 던전 [${shortName}] HARD 난이도 클리어`,
         cur: clearedHard, max: 1,
-        rewardGems: 200, rewardTickets: 5, rewardGold: 5000
+        rewardGems: 0, rewardTickets: 5, rewardGold: 0
       };
     });
 
@@ -10729,7 +10729,7 @@ html, body {
         title: '황금 보물고 정복자',
         desc: '골드 던전 EASY / NORMAL / HARD 모두 격파 클리어',
         cur: goldAllDone, max: 3,
-        rewardGems: 300, rewardTickets: 5, rewardGold: 15000
+        rewardGems: 0, rewardTickets: 5, rewardGold: 0
       },
       {
         id: 'ach_transcend_raid_5',
@@ -10898,7 +10898,11 @@ html, body {
     SFX.victory();
     persist();
     openMissionModal();
-    toast(`${count}개 보상 일괄 수령! (차원석 +${gSum}, 골드 +${goldSum.toLocaleString()})`);
+    const tParts = [];
+    if (gSum > 0) tParts.push(`차원석 +${gSum}`);
+    if (tSum > 0) tParts.push(`소환권 +${tSum}장`);
+    if (goldSum > 0) tParts.push(`골드 +${goldSum.toLocaleString()}`);
+    toast(`${count}개 보상 일괄 수령! (${tParts.join(', ')})`);
   };
 
   function persist(triggerCloud = true) {
@@ -11459,10 +11463,38 @@ html, body {
   let selectedGoldDungeonIdx = 0;
 
   window.selectEventDungeonTab = function(tabKey) {
+    const lv = save.accountLv || 1;
+    if (tabKey === 'gold' && lv < 5) {
+      SFX.invalid();
+      toast(`🔒 골드 던전은 계정 LV.5 달성 시 해금됩니다! (현재 LV.${lv})`);
+      return;
+    }
+    if (tabKey === 'transcend' && lv < 10) {
+      SFX.invalid();
+      toast(`🔒 초월 던전은 계정 LV.10 달성 시 해금됩니다! (현재 LV.${lv})`);
+      return;
+    }
     SFX.click();
     selectedEventDungeonTab = tabKey;
     if (tabKey === 'advent') adventStageView = 'list';
     renderAdventList();
+
+    if (tabKey === 'gold' && !save.unlockGuideSeen.first_enter_gold_dungeon) {
+      save.unlockGuideSeen.first_enter_gold_dungeon = true;
+      persist(false);
+      playCustomStoryLines('GUIDE · 황금 보물고', [
+        {
+          speaker: '오퍼레이터 루나', side: 'left', leftAnim: 'story-anim-slide-left',
+          bg: 'images/bg/bg_gold_raid.webp',
+          text: '지휘관님, [골드 던전]에 처음 오셨네요! 이곳의 황금 거신골렘은 공격하지 않으니 60초 동안 모든 화력을 쏟아부어 주세요!'
+        },
+        {
+          speaker: '오퍼레이터 루나', side: 'left', leftAnim: 'story-anim-bounce',
+          bg: 'images/bg/bg_gold_raid.webp',
+          text: '입힌 누적 데미지에 비례해 대량의 골드를 정산받으며, 제한시간 내 골렘을 완전히 격파하면 다음 난이도가 해금됩니다!'
+        }
+      ]);
+    }
   };
 
   window.enterAdventBossDetail = function(idx) {
@@ -11489,16 +11521,37 @@ html, body {
     if (!Array.isArray(save.adventCleared)) save.adventCleared = [];
     if (!save.goldDungeonCleared) save.goldDungeonCleared = {};
 
+    const curAccLv = save.accountLv || 1;
+    const isGoldUnlocked = curAccLv >= 5;
+    const isTrUnlocked = curAccLv >= 10;
+    if (selectedEventDungeonTab === 'gold' && !isGoldUnlocked) selectedEventDungeonTab = 'advent';
+    if (selectedEventDungeonTab === 'transcend' && !isTrUnlocked) selectedEventDungeonTab = 'advent';
+
     const usedGold = save.dailyGoldDungeonCount || 0;
     const remGold = Math.max(0, 3 - usedGold);
     const goldTix = save.goldDungeonTickets || 0;
+    const goldTabTitleEl = document.getElementById('txtEvTabGoldTitle');
     const goldTabCntEl = document.getElementById('txtEvTabGoldCount');
-    if (goldTabCntEl) goldTabCntEl.textContent = goldTix > 0 ? `일일 ${remGold}/3 · 티켓 ${goldTix}` : `일일 ${remGold}/3회`;
+    if (goldTabTitleEl) goldTabTitleEl.textContent = isGoldUnlocked ? '💰 골드 던전' : '🔒 골드 던전';
+    if (goldTabCntEl) {
+      goldTabCntEl.textContent = !isGoldUnlocked
+        ? 'LV.5 해금'
+        : (goldTix > 0 ? `일일 ${remGold}/3 · 티켓 ${goldTix}` : `일일 ${remGold}/3회`);
+    }
+
+    const trTabTitleEl = document.getElementById('txtEvTabTranscendTitle');
+    const trTabSubEl = document.getElementById('txtEvTabTranscendSub');
+    if (trTabTitleEl) trTabTitleEl.textContent = isTrUnlocked ? '💀 초월 던전' : '🔒 초월 던전';
+    if (trTabSubEl) trTabSubEl.textContent = isTrUnlocked ? '극악 · 초월석' : 'LV.10 해금';
 
     ['advent', 'gold', 'transcend'].forEach(tk => {
       const btnId = tk === 'advent' ? 'evTabAdvent' : (tk === 'gold' ? 'evTabGold' : 'evTabTranscend');
       const bEl = document.getElementById(btnId);
-      if (bEl) bEl.classList.toggle('active', selectedEventDungeonTab === tk);
+      if (bEl) {
+        bEl.classList.toggle('active', selectedEventDungeonTab === tk);
+        const locked = (tk === 'gold' && !isGoldUnlocked) || (tk === 'transcend' && !isTrUnlocked);
+        bEl.style.opacity = locked ? '0.62' : '1';
+      }
     });
 
     const tabsEl = document.getElementById('adventBossTabs');
@@ -11557,11 +11610,9 @@ html, body {
 
       dockEl.style.display = 'block';
       dockEl.innerHTML = `
-        <div style="font-size:0.69rem; color:#e2e8f0; line-height:1.45; margin-bottom:8px; text-align:left; background:rgba(15,23,42,0.78); border:1px solid #334155; border-radius:10px; padding:7px 10px;">
-          <div>• <b style="color:#fde047;">1인칭 거신 레이드:</b> 절벽 위 황금 거신골렘은 반격하지 않습니다.</div>
-          <div>• <b style="color:#38bdf8;">해금 규칙:</b> 제한시간 내 <b>황금 거신골렘 HP를 0으로 격파(완파)</b>해야 다음 난이도(NORMAL/HARD)가 해금됩니다!</div>
-          <div>• <b style="color:#4ade80;">골드 정산:</b> 누적 데미지 × <b>${Math.round(tier.goldRatio * 100)}%</b> 골드 획득 (완파 시 +20% 보너스)</div>
-          <div>• <b style="color:#f472b6;">첫 완파 보너스:</b> ${isTierCleared ? '<span style="color:#94a3b8;">수령 완료</span>' : `차원석 <b>+${tier.firstClearGems}개</b> &amp; 보너스 골드 <b>+${tier.firstClearGold.toLocaleString()}G</b>`}</div>
+        <div style="font-size:0.71rem; color:#e2e8f0; line-height:1.45; margin-bottom:8px; text-align:left; background:rgba(15,23,42,0.78); border:1px solid #334155; border-radius:10px; padding:7px 10px;">
+          <div>• <b>60초 타임어택:</b> 누적 데미지 × <b style="color:#4ade80;">${Math.round(tier.goldRatio * 100)}%</b> 골드 획득 (완파 시 다음 난이도 해금)</div>
+          <div>• <b>첫 완파 보상:</b> ${isTierCleared ? '<span style="color:#94a3b8;">수령 완료</span>' : `<span style="color:#fde047;">차원석 +${tier.firstClearGems}개 · 골드 +${tier.firstClearGold.toLocaleString()}G</span>`}</div>
         </div>
         ${!isTierUnlocked
           ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
@@ -11613,13 +11664,12 @@ html, body {
 
       dockEl.style.display = 'block';
       dockEl.innerHTML = `
-        <div style="font-size:0.69rem; color:#e2e8f0; line-height:1.45; margin-bottom:8px; text-align:left; background:rgba(15,23,42,0.82); border:1px solid #9f1239; border-radius:10px; padding:7px 10px;">
-          <div>• <b style="color:#fda4af;">보스 주기 패턴 (15초마다):</b> ① 초월 대낫 보드 가르기 참격 → ② 심연의 빙결·석화 → ③ 타락의 저주 디버프 투하</div>
-          <div>• <b style="color:#fde047;">파멸 낙인 기믹 (3초마다 1칸 낙하):</b> 보드 위에 💀 파멸 낙인 블럭이 <b>5개 누적</b>되면 즉시 초월 필살기 <b>[타락의 종언]</b> 발동!</div>
-          <div>• <b style="color:#f472b6;">토벌 보상:</b> ${save.transcendRaidCleared ? '반복 토벌 시 <b>초월석(22%)</b> · 극악 확률 <b>루시퍼 조각 1~3개(3%)</b> + 골드 6,500G' : '<b style="color:#fde047;">첫 토벌 확정: 차원석 +300개 &amp; 초월석 +1개!</b> (이후 확률 드롭)'}</div>
+        <div style="font-size:0.71rem; color:#e2e8f0; line-height:1.45; margin-bottom:8px; text-align:left; background:rgba(15,23,42,0.82); border:1px solid #9f1239; border-radius:10px; padding:7px 10px;">
+          <div>• <b style="color:#fda4af;">보스 기믹:</b> 15초마다 참격·저주 패턴 / 3초마다 💀 파멸 낙인 낙하 (5개 누적 시 필살기)</div>
+          <div>• <b style="color:#f472b6;">토벌 보상:</b> ${save.transcendRaidCleared ? '초월석 <b>22%</b> 확률 드롭 · 루시퍼 조각 <b>3%</b> · 골드 6,500G' : '첫 토벌 차원석 +300 &amp; 초월석 +1 (이후 초월석 22% 확률 드롭)'}</div>
         </div>
         <button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startTranscendRaid()">
-          ${ICO.flame} 극악 초월 레이드 도전 (행동력 ${cfg.stamCost} · 초월석 확정)
+          ${ICO.flame} 초월 던전 도전 (행동력 ${cfg.stamCost})
         </button>
       `;
       return;
@@ -14399,6 +14449,11 @@ html, body {
   };
 
   window.startGoldDungeon = function(tierKey) {
+    if ((save.accountLv || 1) < 5) {
+      SFX.invalid();
+      toast('🔒 골드 던전은 계정 LV.5 달성 시 해금됩니다!');
+      return;
+    }
     checkDailyReset();
     const hasTicket = (save.goldDungeonTickets || 0) > 0;
     if (!hasTicket && (save.dailyGoldDungeonCount || 0) >= 3) {
@@ -14422,6 +14477,11 @@ html, body {
   };
 
   window.startTranscendRaid = function() {
+    if ((save.accountLv || 1) < 10) {
+      SFX.invalid();
+      toast('🔒 초월 던전은 계정 LV.10 달성 시 해금됩니다!');
+      return;
+    }
     if (!spendStamina(TRANSCEND_RAID_CONFIG.stamCost)) return;
     beginMatch({ mode: 'transcend_raid' });
   };
@@ -19622,11 +19682,20 @@ html, body {
     },
     transcendScreen: {
       minLv: 5,
-      title: '차원 초월 제단 해금!',
+      title: '초월 제단 & 골드 던전 해금!',
       guideKey: 'unlock_transcend',
       lines: [
-        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '대단해요, 지휘관님! 계정 LV.5에 도달해 금기의 [차원 초월 제단]이 개방되었습니다!' },
-        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '최대 각성한 영웅과 초월석을 공명시키면 6성 초월 등급으로 한계 돌파해 전용 패시브와 오라를 얻게 돼요!' }
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '대단해요, 지휘관님! 계정 LV.5에 도달해 [차원 초월 제단]과 이벤트 던전의 [💰 골드 던전]이 개방되었습니다!' },
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '골드 던전에서 황금 거신골렘을 공략해 대량의 골드를 확보하고, 영웅을 한계 돌파시켜 보세요!' }
+      ]
+    },
+    transcendRaidTab: {
+      minLv: 10,
+      title: '극악 초월 던전 해금!',
+      guideKey: 'unlock_transcend_raid',
+      lines: [
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '지휘관님, 계정 LV.10 돌파를 축하드립니다! 이벤트 던전의 최상위 콘텐츠 [💀 초월 던전]이 해금되었어요!' },
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '6성 초월 루시퍼를 토벌하고 초월석을 획득해 최강의 파티를 완성해 보세요!' }
       ]
     }
   };
