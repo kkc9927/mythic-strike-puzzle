@@ -7053,6 +7053,7 @@
 
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="src/transcend_lucifer.css" />
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
 <div class="top-status-curtain" aria-hidden="true"></div>
@@ -8635,7 +8636,11 @@
       const heroImageTasks = [];
       HEROES.forEach(h => {
         heroImageTasks.push({ label: `일러스트: ${h.name}`, src: `images/characters/${h.id}_sprite.webp` });
-        // _transcend.webp 별도 파일 미사용 시 _sprite.webp 공유
+        if (h.id === 'lucifer') {
+          heroImageTasks.push({ label: `초월 대기: ${h.name}`, src: 'images/characters/lucifer_transcend.webp' });
+          heroImageTasks.push({ label: `초월 공격: ${h.name}`, src: 'images/characters/lucifer_transcend_attack.webp' });
+          heroImageTasks.push({ label: `초월 일러스트: ${h.name}`, src: 'images/characters/lucifer_transcend_illust.webp' });
+        }
         if (h.cutinFrames === 2) {
           heroImageTasks.push({ label: `필살기 컷인 1: ${h.name}`, src: `images/cutins/${h.id}_cutin_1.webp` });
           heroImageTasks.push({ label: `필살기 컷인 2: ${h.name}`, src: `images/cutins/${h.id}_cutin_2.webp` });
@@ -9801,7 +9806,7 @@
     wolf: 0.78
   };
 
-  function renderCharacterArtSVG(h, heightPx = 150, flipX = false, silhouette = false) {
+  function renderCharacterArtSVG(h, heightPx = 150, flipX = false, silhouette = false, useIllust = false) {
     const isTr = !!h.transcended;
     const scaleBoost = (h && HERO_ART_SCALE[h.id]) ? HERO_ART_SCALE[h.id] : 1.0;
     const adjHeightPx = Math.round(heightPx * scaleBoost);
@@ -9811,7 +9816,9 @@
       : (isTr
         ? 'brightness(1.08) saturate(1.18) drop-shadow(0 0 12px #ffffff) drop-shadow(0 0 22px #fde047) drop-shadow(0 0 34px #f472b6) drop-shadow(0 10px 16px rgba(0,0,0,0.92))'
         : 'drop-shadow(0 10px 16px rgba(0,0,0,0.88))');
-    const primarySrc = isTr ? `images/characters/${h.id}_transcend.webp` : `images/characters/${h.id}_sprite.webp`;
+    const primarySrc = isTr
+      ? (useIllust ? `images/characters/${h.id}_transcend_illust.webp` : `images/characters/${h.id}_transcend.webp`)
+      : `images/characters/${h.id}_sprite.webp`;
     const fallbackSvg = encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="52" fill="${h.sub}" stroke="${h.trim}" stroke-width="5"/>
@@ -9819,7 +9826,9 @@
       </svg>`
     );
     const onErr = isTr
-      ? `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';`
+      ? (useIllust
+          ? `this.onerror=function(){this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';};this.src='images/characters/${h.id}_transcend.webp';`
+          : `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';`)
       : `this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';`;
     const imgTag = `<img src="${primarySrc}" onload="calibrateSpriteCenter(this, '${h.id}', ${!!flipX})" onerror="${onErr}" decoding="async" style="height: ${adjHeightPx}px; width: auto; max-width: 96vw; object-fit: contain; filter: ${auraFilter}; ${flipStyle}" alt="" />`;
     return (isTr && !silhouette) ? `<span class="transcend-art-stage-wrap">${imgTag}</span>` : imgTag;
@@ -11227,7 +11236,7 @@
           <div class="lobby-carousel-item" id="lobbyCarouselItem_${i}" data-slot="${i}">
             <div class="carousel-talk-inner" id="lobbyCarouselTalk_${i}">
               <div class="carousel-breath-inner">
-                ${renderCharacterArtSVG(heroObj, 345, false)}
+                ${renderCharacterArtSVG(heroObj, 345, false, false, true)}
               </div>
             </div>
             <div class="carousel-role-chip ${isMain ? 'is-main' : ''}">${roleFull[i]}</div>
@@ -11754,7 +11763,7 @@
         const unlockNeed = RARITY_BASE_STARS[h.baseRarity] || 1;
         const isTranscendableHero = (h.baseRarity === 'SSR');
         const nextRar = getNextRarity(h.rarity);
-        const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
+        const stoneCost = (typeof TRANSCEND_STONE_COST === 'object' ? TRANSCEND_STONE_COST.SSR : TRANSCEND_STONE_COST) || 1;
         const canTranscend = !!owned && isTranscendableHero && isMaxStar && !!nextRar && (save.transcendStones || 0) >= stoneCost;
         const hpPct = Math.min(100, (h.hp / 16000) * 100);
         const atkPct = Math.min(100, (h.atk / 1800) * 100);
@@ -11783,7 +11792,7 @@
       <div class="ms-sheet-stage" style="background: ${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat;">
         <div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
         <div style="position:absolute; top:10px; right:12px; z-index:8;">${owned ? voiceBtnHtml : ''}</div>
-        <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned)}</div>
+        <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned, true)}</div>
         ${!owned ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:7; background:rgba(9,13,24,0.82); border:1.5px solid #64748b; color:#e2e8f0; font-size:0.76rem; font-weight:900; padding:5px 14px; border-radius:99px; pointer-events:none;">🔒 미해금 영웅</div>` : ''}
         <div style="position:absolute; bottom:8px; left:12px; z-index:6; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.65); padding:3px 8px; border-radius:99px;">
           <span style="background:${em.bg}; border:1.5px solid #fff; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:0.74rem;">${em.icon}</span>
@@ -12202,7 +12211,7 @@ ${owned && isTranscendableHero && isMaxStar && !h.transcended ? `
         </div>
 
         <div class="transcend-hero-pedestal" id="transcendHeroPedestal">
-          ${renderCharacterArtSVG(selHero, 195, false, !selOwned)}
+          ${renderCharacterArtSVG(selHero, 195, false, !selOwned, true)}
         </div>
 
         <div style="position:relative; z-index:5; background:rgba(9,13,24,0.86); border:1.5px solid rgba(250,204,21,0.55); border-radius:12px; padding:8px 10px;">
@@ -17035,6 +17044,9 @@ return `
               }
               cutin.classList.add('hidden');
               const spec = getScaledUltSpec(h);
+              if (h.id === 'lucifer' && h.transcended && window.TranscendLuciferFX) {
+                window.TranscendLuciferFX.playUltimateBlackhole(true);
+              }
               await playElementalUltVfx(h.elem || 'fire', true);
               const advUltBoss = (activeBattleContext.mode === 'advent') ? ADVENT_RAIDS.find(a => a.id === activeBattleContext.adventId) : null;
               const stgUltObj = (activeBattleContext.mode === 'stage') ? ALL_STAGES[(activeBattleContext.stageNo || 1) - 1] : null;
@@ -17162,6 +17174,10 @@ return `
             void attacker.offsetWidth;
             const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
             const attackerOnLeft = isGuest2P ? !isAllyAttacking : isAllyAttacking;
+            const atkHero = isAllyAttacking ? ally.hero : enemy.hero;
+            if (!isUltMotion && atkHero && atkHero.id === 'lucifer' && atkHero.transcended && window.TranscendLuciferFX) {
+              window.TranscendLuciferFX.playBasicAttack(isAllyAttacking, attackerOnLeft);
+            }
             if (isUltMotion && isAllyAttacking) {
               attacker.classList.add('ult-motion');
               await sleep(340);
@@ -19272,5 +19288,6 @@ return `
   runTitleResourcePatcher();
 })();
 </script>
+<script src="src/transcend_lucifer.js"></script>
 </body>
 </html>
