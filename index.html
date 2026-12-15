@@ -11559,6 +11559,17 @@ html, body {
     const dockEl = document.getElementById('adventActionDock');
     const titleEl = document.getElementById('txtEventHubTitle');
     const subBadgeEl = document.getElementById('txtEventHubSubBadge');
+    const showcaseBodyEl = document.getElementById('adventShowcaseBody');
+    const hubBgEl = showcaseBodyEl ? showcaseBodyEl.querySelector('.temple-stage-bg') : null;
+    if (hubBgEl) {
+      if (selectedEventDungeonTab === 'transcend') {
+        hubBgEl.style.opacity = '0.94';
+        hubBgEl.style.background = `linear-gradient(180deg, rgba(12, 6, 24, 0.35) 0%, rgba(16, 8, 32, 0.12) 48%, rgba(8, 5, 16, 0.85) 100%), url('images/bg/bg_transcend_raid.webp') center 34% / cover no-repeat, url('images/bg/bg_transcend_raid.png') center 34% / cover no-repeat, url('images/bg/bg_transcend.webp') center 34% / cover no-repeat`;
+      } else {
+        hubBgEl.style.opacity = '0.68';
+        hubBgEl.style.background = '';
+      }
+    }
 
     if (selectedEventDungeonTab === 'gold') {
       if (titleEl) titleEl.innerHTML = `${ICO.gold} 황금 골렘의 보물고`;
@@ -11646,14 +11657,14 @@ html, body {
         <div style="font-size:1.00rem; font-weight:900; color:#fff; text-shadow:0 2px 8px #000, 0 0 18px #f43f5e; margin-bottom:4px;">
           ${cfg.title} <span style="font-size:0.74rem; color:#fde047;">(LV.40 · 6성 초월)</span>
         </div>
-        <div style="position:relative; display:flex; align-items:center; justify-content:center; width:275px; height:242px; margin-bottom:2px;">
-          <div class="transcend-magic-ring" style="top:50%; width:232px; height:232px; margin-left:-116px; margin-top:-116px; border-color:rgba(253,224,71,0.92); box-shadow:0 0 34px rgba(250,204,21,0.82), inset 0 0 28px rgba(253,224,71,0.5);"></div>
-          <div style="position:absolute; bottom:6px; left:50%; transform:translateX(-50%); width:220px; height:36px; border-radius:50%; background:radial-gradient(ellipse, rgba(253,224,71,0.62) 0%, rgba(245,158,11,0.22) 60%, transparent 80%); pointer-events:none;"></div>
+        <div style="position:relative; display:flex; align-items:center; justify-content:center; width:340px; height:296px; margin-bottom:2px;">
+          <div class="transcend-magic-ring" style="top:50%; width:292px; height:292px; margin-left:-146px; margin-top:-146px; border-color:rgba(244,63,94,0.92); box-shadow:0 0 42px rgba(244,63,94,0.85), inset 0 0 32px rgba(168,85,247,0.65);"></div>
+          <div style="position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:276px; height:44px; border-radius:50%; background:radial-gradient(ellipse, rgba(244,63,94,0.68) 0%, rgba(168,85,247,0.32) 60%, transparent 80%); pointer-events:none;"></div>
           <div class="hero-float-box" style="margin-bottom:0; position:relative; z-index:4;">
-            <span class="transcend-art-stage-wrap" style="filter:drop-shadow(0 0 18px rgba(253,224,71,0.9)) drop-shadow(0 0 32px rgba(245,158,11,0.65));">
+            <span class="transcend-art-stage-wrap" style="filter:drop-shadow(0 0 22px rgba(244,63,94,0.92)) drop-shadow(0 0 38px rgba(168,85,247,0.75));">
               <img src="images/characters/lucifer_transcend.webp"
                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/characters/lucifer_sprite.webp';}else{this.onerror=null;this.src=EMBEDDED_FALLBACK_IMGS.luciferRaid;}"
-                style="height:234px; width:auto; max-width:265px; object-fit:contain;" alt="6성 초월 루시퍼" />
+                style="height:294px; width:auto; max-width:345px; object-fit:contain;" alt="6성 초월 루시퍼" />
             </span>
           </div>
         </div>
