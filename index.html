@@ -7494,10 +7494,12 @@ html, body {
           ? [
               resolveVoiceSrc(`Audio/voice_${heroId}_transcend_lobby.mp3`),
               resolveVoiceSrc(`Audio/voice_${heroId}_lobby.mp3`),
+              resolveVoiceSrc(`Audio/voice_${heroId}_lobby.mp3.mp3`),
               resolveVoiceSrc(`Audio/voice_${heroId}.mp3`)
             ]
           : [
               resolveVoiceSrc(`Audio/voice_${heroId}_lobby.mp3`),
+              resolveVoiceSrc(`Audio/voice_${heroId}_lobby.mp3.mp3`),
               resolveVoiceSrc(`Audio/voice_${heroId}.mp3`)
             ];
 
@@ -7777,8 +7779,11 @@ html, body {
         heroImageTasks.push({ label: `일러스트: ${h.name}`, src: `images/characters/${h.id}_sprite.webp` });
         if (h.id === 'lucifer') {
           heroImageTasks.push({ label: `6성 초월 스프라이트: ${h.name}`, src: `images/characters/lucifer_transcend.webp` });
+          heroImageTasks.push({ label: `6성 초월 공격 포즈: ${h.name}`, src: `images/characters/lucifer_transcend_attack.webp` });
           heroImageTasks.push({ label: `6성 초월 일러스트: ${h.name}`, src: `images/characters/lucifer_transcend_illust.webp` });
           heroImageTasks.push({ label: `6성 초월 궁극기 컷신: ${h.name}`, src: `images/cutins/transcend_lucifer_cutin.gif` });
+          heroImageTasks.push({ label: `6성 초월 블랙홀 VFX: ${h.name}`, src: `images/vfx/lucifer_transcend_blackhole.webp` });
+          heroImageTasks.push({ label: `6성 초월 참격 VFX: ${h.name}`, src: `images/vfx/lucifer_transcend_slash.webp` });
         }
         // _transcend.webp 별도 파일 미사용 시 _sprite.webp 공유
         if (h.cutinFrames === 2) {
@@ -19033,8 +19038,8 @@ html, body {
     cutinPoster: 'images/cutins/transcend_lucifer_poster.webp',
     cutinFallback1: 'images/cutins/lucifer_cutin_1.webp',
     cutinFallback2: 'images/cutins/lucifer_cutin_2.webp',
-    vfxBlackhole: 'images/vfx/transcend_lucifer_blackhole.webp',
-    vfxSlash: 'images/vfx/transcend_lucifer_slash.webp'
+    vfxBlackhole: 'images/vfx/lucifer_transcend_blackhole.webp',
+    vfxSlash: 'images/vfx/lucifer_transcend_slash.webp'
   };
 
   const preloaded = {};

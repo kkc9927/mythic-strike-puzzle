@@ -7,8 +7,8 @@
     cutinPoster: 'images/cutins/transcend_lucifer_poster.webp',
     cutinFallback1: 'images/cutins/lucifer_cutin_1.webp',
     cutinFallback2: 'images/cutins/lucifer_cutin_2.webp',
-    vfxBlackhole: 'images/vfx/transcend_lucifer_blackhole.webp',
-    vfxSlash: 'images/vfx/transcend_lucifer_slash.webp'
+    vfxBlackhole: 'images/vfx/lucifer_transcend_blackhole.webp',
+    vfxSlash: 'images/vfx/lucifer_transcend_slash.webp'
   };
 
   const preloaded = {};
