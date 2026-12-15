@@ -2,7 +2,7 @@
   "name": "RIFT STRIKE PUZZLE",
   "short_name": "RIFT STRIKE",
   "start_url": "./index.html",
-  "display": "fullscreen",
+  "display": "fullscreen-sticky",
   "orientation": "portrait",
   "background_color": "#090b10",
   "theme_color": "#090b10",
