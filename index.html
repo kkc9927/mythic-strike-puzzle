@@ -6017,6 +6017,51 @@ html, body {
   padding-bottom: max(22px, calc(14px + env(safe-area-inset-bottom, 0px))) !important;
 }
 
+
+/* ================= VER 6.60: UNIVERSAL SPECIAL BOMBS & SPAWN BOUNCE ================= */
+.tile.sp-line,
+.tile.sp-bomb,
+.tile.sp-nova {
+  padding: 1px !important;
+  overflow: visible !important;
+}
+.tile.sp-line {
+  background: radial-gradient(circle at 38% 32%, #fef9c3 0%, #f59e0b 55%, #b45309 100%) !important;
+  border: 2px solid #fef08a !important;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.9), inset 0 0 8px rgba(255, 255, 255, 0.85) !important;
+}
+.tile.sp-bomb {
+  background: radial-gradient(circle at 38% 32%, #ffe4e6 0%, #f43f5e 52%, #881337 100%) !important;
+  border: 2px solid #fecdd3 !important;
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.9), inset 0 0 8px rgba(255, 255, 255, 0.8) !important;
+}
+.tile.sp-nova {
+  background: conic-gradient(from 0deg, #f43f5e, #facc15, #4ade80, #38bdf8, #c084fc, #f43f5e) !important;
+  border: 2.5px solid #ffffff !important;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 26px rgba(244, 114, 182, 0.8) !important;
+}
+.sp-universal-svg {
+  width: 92% !important;
+  height: 92% !important;
+  display: block !important;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85)) !important;
+  animation: spIdleFloat 1.6s ease-in-out infinite alternate;
+}
+.tile.sp-spawn-bounce {
+  animation: spSpawnSpinBounce 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  z-index: 12 !important;
+}
+@keyframes spIdleFloat {
+  0%   { transform: scale(0.95) rotate(-3deg); }
+  100% { transform: scale(1.05) rotate(3deg); }
+}
+@keyframes spSpawnSpinBounce {
+  0%   { transform: scale(0.15) rotate(-180deg); filter: brightness(2.6); }
+  55%  { transform: scale(1.30) rotate(14deg); filter: brightness(1.65); }
+  80%  { transform: scale(0.92) rotate(-6deg); filter: brightness(1.2); }
+  100% { transform: scale(1.0) rotate(0deg); filter: brightness(1.0); }
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="src/transcend_lucifer.css" />
@@ -10976,12 +11021,10 @@ html, body {
       </div>
 
       <div class="ms-ability-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:#fde047; font-weight:900;">
-          <span>테마/유형: [${h.theme || '신화'}] ${h.cat}</span>
-          <span>${owned ? (isMaxStar ? `전체 별 각성 완료 (${h.starsVisual} · 보유 조각 ${h.shards}개)` : `각성 조각: ${h.shards} / ${shNeed}개 (${h.stars}/${h.maxStars}성)`) : `미보유 (해금 조각: ${unownedSh} / ${unlockNeed}개)`}</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:#fde047; font-weight:900; gap:6px;">
+          <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">[${h.theme || '신화'}] ${h.cat}</span>
+          <span style="white-space:nowrap; flex-shrink:0;">${owned ? (isMaxStar ? `각성 완료 · 조각 ${h.shards}개` : `각성 조각 ${h.shards}/${shNeed}개`) : `해금 조각 ${unownedSh}/${unlockNeed}개`}</span>
         </div>
-
-
 
         ${h.leaderName ? `
         <div class="ms-ab-box" style="border-color:#f59e0b; background:linear-gradient(160deg, #271a0c, #0d1018);">
@@ -10990,29 +11033,20 @@ html, body {
         </div>` : ''}
 
         <div class="ms-ab-box support-box">
-          <div><span class="ms-ab-tag" style="background:${h.transcended ? '#9333ea' : '#0284c7'};">${h.transcended ? '6성 초월 서브 스킬' : '서브 편성 스킬'}</span><strong style="font-size:0.76rem; color:#7dd3fc;">${h.subDesc}</strong></div>
+          <div><span class="ms-ab-tag" style="background:${h.transcended ? '#9333ea' : '#0284c7'};">${h.transcended ? '초월 서브 스킬' : '서브 편성 스킬'}</span><strong style="font-size:0.76rem; color:#7dd3fc;">${h.subDesc}</strong></div>
         </div>
 
         <div class="ms-ab-box">
           <div style="margin-bottom:3px;">
-            <span class="ms-ab-tag" style="background:${h.hasUlt ? '#be185d' : '#475569'};">스트라이크 샷</span>
+            <span class="ms-ab-tag" style="background:${h.hasUlt ? '#be185d' : '#475569'};">${h.transcended ? '초월 스트라이크 샷' : '스트라이크 샷'}</span>
             <strong style="font-size:0.78rem; color:${h.hasUlt ? '#fde047' : '#94a3b8'};">${h.ult}</strong>
             ${cutinBadge}
           </div>
-          <div style="font-size:0.72rem; color:#cbd5e1;">${h.ultDesc}</div>
-          ${h.hasUlt ? `<div style="font-size:0.68rem; color:#38bdf8; font-weight:900; margin-top:4px; background:rgba(2,132,199,0.16); border:1px solid rgba(56,189,248,0.35); border-radius:6px; padding:3px 7px;">
-            ★ 현재 각성(${h.stars}/${h.maxStars}성) 효과: ${getScaledUltSummaryText(h)}
-          </div>` : ''}
-          <div style="font-size:0.66rem; color:#fda4af; font-weight:800; margin-top:4px; line-height:1.45;">
-            · 속성 기본 (3콤보): ${
-              h.elem === 'fire' ? '🔥 적에게 화상 1턴 부여' :
-              (h.elem === 'ice' ? '❄ 적 보드 빙결 1칸 부여' :
-              (h.elem === 'leaf' ? '☠ 적 보드 독 블록 1칸 부여' :
-              (h.elem === 'bolt' ? '⚡ 적 보드 전기 블록 1칸 부여' :
-              '🌑 적 보드 블라인드 1칸 부여')))
-            }<br/>
-            <span style="color:#93c5fd;">· 공통 연쇄 보너스: 5콤보(게이지+10%) · 7콤보(방해+1·특수블록+1) · 9콤보(피버+2·방해+1) · 10콤보+(최종피해+10%·방해+1)</span>
-          </div>
+          ${h.hasUlt ? `
+            <div style="font-size:0.72rem; color:${h.transcended ? '#fde047' : '#cbd5e1'}; font-weight:${h.transcended ? '800' : '600'}; line-height:1.45;">
+              ${h.transcended ? getScaledUltSummaryText(h) : `${h.ultDesc}<div style="font-size:0.68rem; color:#38bdf8; font-weight:900; margin-top:4px; background:rgba(2,132,199,0.16); border:1px solid rgba(56,189,248,0.35); border-radius:6px; padding:3px 7px;">★ 현재 효과: ${getScaledUltSummaryText(h)}</div>`}
+            </div>
+          ` : `<div style="font-size:0.72rem; color:#94a3b8;">${h.ultDesc}</div>`}
         </div>
 
         <div style="display:flex; gap:5px; margin-top:2px;">
@@ -13725,7 +13759,91 @@ html, body {
       startLoop();
     }
 
-    return { resetChainAnchor, burstMatch, burstFeverSupernova };
+    function spawnSpecialVfx(r, c, kind = 'line') {
+      ensureCanvas();
+      const pt = getTileCenter(r, c);
+      if (!pt) return;
+
+      const SPECIAL_PALETTES = {
+        line:   ['#ffffff', '#fef08a', '#facc15', '#38bdf8'],
+        bomb:   ['#ffffff', '#ffe4e6', '#fb7185', '#f43f5e'],
+        nova:   ['#ffffff', '#fde047', '#f472b6', '#38bdf8', '#4ade80', '#c084fc'],
+        debuff: ['#ffffff', '#fca5a5', '#c084fc', '#fb923c']
+      };
+      const pal = SPECIAL_PALETTES[kind] || SPECIAL_PALETTES.line;
+
+      // 1) Energy Condensation: 2 contracting magic rings pulling inward toward tile center
+      rings.push({
+        x: pt.x, y: pt.y,
+        r: 44, vr: -2.45,
+        life: 0.95, decay: 0.055,
+        lw: 3.4,
+        color: pal[1]
+      });
+      rings.push({
+        x: pt.x, y: pt.y,
+        r: 28, vr: -1.55,
+        life: 0.90, decay: 0.055,
+        lw: 2.6,
+        color: pal[2]
+      });
+
+      // 2) Impact Burst: Expanding dual shockwave rings + horizontal/vertical cross beams
+      rings.push({
+        x: pt.x, y: pt.y,
+        r: 5, vr: kind === 'nova' ? 4.4 : 3.5,
+        life: 1.0, decay: 0.044,
+        lw: kind === 'nova' ? 5.2 : 4.0,
+        color: pal[0]
+      });
+      rings.push({
+        x: pt.x, y: pt.y,
+        r: 10, vr: kind === 'nova' ? 3.1 : 2.3,
+        life: 0.95, decay: 0.040,
+        lw: 3.0,
+        color: pal[2]
+      });
+
+      beams.push({
+        x: pt.x, y: pt.y,
+        len: kind === 'nova' ? 175 : (kind === 'bomb' ? 140 : 125),
+        thick: kind === 'nova' ? 9 : 6.5,
+        life: 1.0,
+        color: pal[0]
+      });
+      beams.push({
+        x: pt.x, y: pt.y,
+        len: kind === 'nova' ? 120 : 90,
+        thick: 4,
+        life: 0.92,
+        color: pal[2]
+      });
+
+      // 3) High-density Star & Heart Crystal Particles
+      const pCount = kind === 'nova' ? 24 : 16;
+      for (let k = 0; k < pCount; k++) {
+        const ang = (Math.PI * 2 * k) / pCount + (Math.random() * 0.25);
+        const spd = 2.0 + Math.random() * (kind === 'nova' ? 4.8 : 3.6);
+        particles.push({
+          x: pt.x, y: pt.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.5,
+          gravity: 0.04,
+          size: (kind === 'nova' ? 5.6 : 4.6) + Math.random() * 2.4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.30,
+          life: 1.05,
+          decay: 0.028 + Math.random() * 0.015,
+          star: k % 2 === 0,
+          heart: k % 2 === 1,
+          color: pal[k % pal.length]
+        });
+      }
+
+      startLoop();
+    }
+
+    return { resetChainAnchor, burstMatch, burstFeverSupernova, spawnSpecialVfx };
   })();
 
   function updateFeverHUD() {
@@ -13937,14 +14055,27 @@ html, body {
         const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
         const nextCls = ['tile', spCls, isPop ? 'pop' : '', dbCls].filter(Boolean).join(' ');
         if (tileEl.className !== nextCls) tileEl.className = nextCls;
-        const img = tileEl.firstElementChild;
-        if (img && img.tagName === 'IMG') {
-          if (img.dataset.orbType !== t) {
-            img.dataset.orbType = t;
-            img.src = `images/icons/orb_${t}.webp`;
+        if (spKind) {
+          const spHtml = spKind === 'line'
+            ? `<svg class="sp-universal-svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" fill="rgba(254,240,138,0.28)" stroke="#fff" stroke-width="2.5"/><polygon points="36 8 16 34 31 34 27 56 48 28 33 28 36 8" fill="#ffffff" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/></svg>`
+            : (spKind === 'bomb'
+              ? `<svg class="sp-universal-svg" viewBox="0 0 64 64" fill="none"><circle cx="30" cy="36" r="18" fill="#1e1b4b" stroke="#ffffff" stroke-width="3"/><circle cx="24" cy="30" r="5" fill="#fda4af" opacity="0.85"/><path d="M40 22 L48 13" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><polygon points="50 6 52 12 58 14 52 16 50 22 48 16 42 14 48 12" fill="#fef08a"/></svg>`
+              : `<svg class="sp-universal-svg" viewBox="0 0 64 64" fill="none"><polygon points="32 5 39 24 59 32 39 40 32 59 25 40 5 32 25 24" fill="#ffffff" stroke="#701a75" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" fill="#fde047" stroke="#ec4899" stroke-width="2.5"/></svg>`);
+          if (tileEl.dataset.spKind !== spKind) {
+            tileEl.dataset.spKind = spKind;
+            tileEl.innerHTML = spHtml;
           }
         } else {
-          tileEl.innerHTML = renderCuteBlockSVG(t);
+          tileEl.dataset.spKind = '';
+          const img = tileEl.firstElementChild;
+          if (img && img.tagName === 'IMG') {
+            if (img.dataset.orbType !== t) {
+              img.dataset.orbType = t;
+              img.src = `images/icons/orb_${t}.webp`;
+            }
+          } else {
+            tileEl.innerHTML = renderCuteBlockSVG(t);
+          }
         }
       }
     } else {
@@ -13997,10 +14128,30 @@ html, body {
         cell.isNew = false;
 
         let spCls = '';
-        let spBadge = '';
-        if (cell.special === 'line') { spCls = 'sp-line'; spBadge = `<span class="sp-tag">${ICO.bolt}</span>`; }
-        else if (cell.special === 'bomb') { spCls = 'sp-bomb'; spBadge = `<span class="sp-tag">${ICO.bomb}</span>`; }
-        else if (cell.special === 'nova') { spCls = 'sp-nova'; spBadge = `<span class="sp-tag">${ICO.nova}</span>`; }
+        let spSvg = '';
+        if (cell.special === 'line') {
+          spCls = 'sp-line';
+          spSvg = `<svg class="sp-universal-svg" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="24" fill="rgba(254,240,138,0.28)" stroke="#fff" stroke-width="2.5"/>
+            <polygon points="36 8 16 34 31 34 27 56 48 28 33 28 36 8" fill="#ffffff" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>`;
+        } else if (cell.special === 'bomb') {
+          spCls = 'sp-bomb';
+          spSvg = `<svg class="sp-universal-svg" viewBox="0 0 64 64" fill="none">
+            <circle cx="30" cy="36" r="18" fill="#1e1b4b" stroke="#ffffff" stroke-width="3"/>
+            <circle cx="24" cy="30" r="5" fill="#fda4af" opacity="0.85"/>
+            <path d="M40 22 L48 13" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="50 6 52 12 58 14 52 16 50 22 48 16 42 14 48 12" fill="#fef08a"/>
+          </svg>`;
+        } else if (cell.special === 'nova') {
+          spCls = 'sp-nova';
+          spSvg = `<svg class="sp-universal-svg" viewBox="0 0 64 64" fill="none">
+            <polygon points="32 5 39 24 59 32 39 40 32 59 25 40 5 32 25 24" fill="#ffffff" stroke="#701a75" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="32" cy="32" r="9" fill="#fde047" stroke="#ec4899" stroke-width="2.5"/>
+          </svg>`;
+        }
+        const spBounceCls = cell.justSpawnedSpecial ? 'sp-spawn-bounce' : '';
+        cell.justSpawnedSpecial = false;
 
         const debuffCls = [
           cell.frozen ? 'frozen' : '',
@@ -14010,10 +14161,11 @@ html, body {
           cell.debuff === 'shock' ? 'debuff-shock' : '',
           cell.debuff === 'poison' ? 'debuff-poison' : ''
         ].filter(Boolean).join(' ');
-        const fvBadge = (isFeverActive && !cell.debuff && !cell.frozen && (r + c) % 3 === 0) ? `<span class="fever-x3-badge">x3</span>` : '';
+        const fvBadge = (isFeverActive && !cell.debuff && !cell.frozen && !cell.special && (r + c) % 3 === 0) ? `<span class="fever-x3-badge">x3</span>` : '';
         const blindTurnTag = cell.debuff === 'blind' ? `<span style="position:absolute;bottom:2px;right:4px;font-size:0.56rem;font-weight:900;color:#94a3b8;z-index:5;pointer-events:none;">${cell.blindTurns || 2}T</span>` : '';
-        html += `<div class="tile ${spCls} ${dropCls} ${isSel ? 'sel' : ''} ${isPop ? 'pop' : ''} ${debuffCls}"
-          data-r="${r}" data-c="${c}">${fvBadge}${renderCuteBlockSVG(cell.type)}${spBadge}${blindTurnTag}</div>`;
+        const coreVisual = cell.special ? spSvg : renderCuteBlockSVG(cell.type);
+        html += `<div class="tile ${spCls} ${spBounceCls} ${dropCls} ${isSel ? 'sel' : ''} ${isPop ? 'pop' : ''} ${debuffCls}"
+          data-r="${r}" data-c="${c}">${fvBadge}${coreVisual}${blindTurnTag}</div>`;
       }
     }
     el.innerHTML = html;
@@ -14236,7 +14388,7 @@ html, body {
       for (let c = 0; c < COLS; c++) {
         const a = grid[r][c];
         if (!canTileSwap(a)) continue;
-        if (a.special === 'nova') return true;
+        if (a.special) return true;
 
         const dirs = [[0, 1], [1, 0]];
         for (const [dr, dc] of dirs) {
@@ -14244,7 +14396,7 @@ html, body {
           if (nr >= ROWS || nc >= COLS) continue;
           const b = grid[nr][nc];
           if (!canTileSwap(b)) continue;
-          if (b.special === 'nova') return true;
+          if (b.special) return true;
           if (a.type === b.type) continue;
 
           grid[r][c] = b;
@@ -14303,10 +14455,45 @@ html, body {
   }
 
   function isTileMatchable(cell) {
-    return !!cell && cell.debuff !== 'petrified';
+    return !!cell && cell.debuff !== 'petrified' && !cell.special;
   }
 
-  function detectMatches() {
+  function expandSpecialDetonations(matchedSet, boardGrid = grid) {
+    const queue = Array.from(matchedSet);
+    while (queue.length > 0) {
+      const key = queue.pop();
+      const [mr, mc] = key.split(',').map(Number);
+      const cell = boardGrid[mr] && boardGrid[mr][mc];
+      if (!cell || !cell.special) continue;
+      if (cell.special === 'line') {
+        for (let i = 0; i < COLS; i++) {
+          if (boardGrid[mr][i] && !matchedSet.has(`${mr},${i}`)) { matchedSet.add(`${mr},${i}`); queue.push(`${mr},${i}`); }
+        }
+        for (let i = 0; i < ROWS; i++) {
+          if (boardGrid[i][mc] && !matchedSet.has(`${i},${mc}`)) { matchedSet.add(`${i},${mc}`); queue.push(`${i},${mc}`); }
+        }
+      } else if (cell.special === 'bomb') {
+        for (let rr = mr - 1; rr <= mr + 1; rr++) {
+          for (let cc = mc - 1; cc <= mc + 1; cc++) {
+            if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && boardGrid[rr][cc] && !matchedSet.has(`${rr},${cc}`)) {
+              matchedSet.add(`${rr},${cc}`); queue.push(`${rr},${cc}`);
+            }
+          }
+        }
+      } else if (cell.special === 'nova') {
+        const targetType = cell.novaTargetType || cell.type;
+        for (let rr = 0; rr < ROWS; rr++) {
+          for (let cc = 0; cc < COLS; cc++) {
+            if (boardGrid[rr][cc] && boardGrid[rr][cc].type === targetType && !matchedSet.has(`${rr},${cc}`)) {
+              matchedSet.add(`${rr},${cc}`); queue.push(`${rr},${cc}`);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  function detectMatches(boardGrid = grid) {
     const matched = new Set();
     const specialSpawns = [];
     const matchedColors = [];
@@ -14314,15 +14501,15 @@ html, body {
     for (let r = 0; r < ROWS; r++) {
       let c = 0;
       while (c < COLS) {
-        if (!isTileMatchable(grid[r][c])) { c++; continue; }
+        if (!isTileMatchable(boardGrid[r][c])) { c++; continue; }
         let end = c + 1;
-        while (end < COLS && isTileMatchable(grid[r][end]) && grid[r][end].type === grid[r][c].type) end++;
+        while (end < COLS && isTileMatchable(boardGrid[r][end]) && boardGrid[r][end].type === boardGrid[r][c].type) end++;
         const len = end - c;
         if (len >= 3) {
-          matchedColors.push(grid[r][c].type);
+          matchedColors.push(boardGrid[r][c].type);
           for (let k = c; k < end; k++) matched.add(`${r},${k}`);
-          if (len === 4) specialSpawns.push({ r, c: c + 1, spType: 'line', color: grid[r][c].type });
-          else if (len >= 5) specialSpawns.push({ r, c: c + 2, spType: 'nova', color: grid[r][c].type });
+          if (len === 4) specialSpawns.push({ r, c: c + 1, spType: 'line', color: boardGrid[r][c].type });
+          else if (len >= 5) specialSpawns.push({ r, c: c + 2, spType: 'nova', color: boardGrid[r][c].type });
         }
         c = end;
       }
@@ -14331,54 +14518,26 @@ html, body {
     for (let c = 0; c < COLS; c++) {
       let r = 0;
       while (r < ROWS) {
-        if (!isTileMatchable(grid[r][c])) { r++; continue; }
+        if (!isTileMatchable(boardGrid[r][c])) { r++; continue; }
         let end = r + 1;
-        while (end < ROWS && isTileMatchable(grid[end][c]) && grid[end][c].type === grid[r][c].type) end++;
+        while (end < ROWS && isTileMatchable(boardGrid[end][c]) && boardGrid[end][c].type === boardGrid[r][c].type) end++;
         const len = end - r;
         if (len >= 3) {
-          matchedColors.push(grid[r][c].type);
+          matchedColors.push(boardGrid[r][c].type);
           for (let k = r; k < end; k++) {
             if (matched.has(`${k},${c}`) && len >= 3) {
-              specialSpawns.push({ r: k, c, spType: 'bomb', color: grid[r][c].type });
+              specialSpawns.push({ r: k, c, spType: 'bomb', color: boardGrid[r][c].type });
             }
             matched.add(`${k},${c}`);
           }
-          if (len === 4) specialSpawns.push({ r: r + 1, c, spType: 'line', color: grid[r][c].type });
-          else if (len >= 5) specialSpawns.push({ r: r + 2, c, spType: 'nova', color: grid[r][c].type });
+          if (len === 4) specialSpawns.push({ r: r + 1, c, spType: 'line', color: boardGrid[r][c].type });
+          else if (len >= 5) specialSpawns.push({ r: r + 2, c, spType: 'nova', color: boardGrid[r][c].type });
         }
         r = end;
       }
     }
 
-    const queue = Array.from(matched);
-    while (queue.length > 0) {
-      const key = queue.pop();
-      const [mr, mc] = key.split(',').map(Number);
-      const cell = grid[mr][mc];
-      if (!cell || !cell.special) continue;
-      if (cell.special === 'line') {
-        for (let i = 0; i < COLS; i++) {
-          if (grid[mr][i] && !matched.has(`${mr},${i}`)) { matched.add(`${mr},${i}`); queue.push(`${mr},${i}`); }
-        }
-      } else if (cell.special === 'bomb') {
-        for (let rr = mr - 1; rr <= mr + 1; rr++) {
-          for (let cc = mc - 1; cc <= mc + 1; cc++) {
-            if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && grid[rr][cc] && !matched.has(`${rr},${cc}`)) {
-              matched.add(`${rr},${cc}`); queue.push(`${rr},${cc}`);
-            }
-          }
-        }
-      } else if (cell.special === 'nova') {
-        for (let rr = 0; rr < ROWS; rr++) {
-          for (let cc = 0; cc < COLS; cc++) {
-            if (grid[rr][cc] && grid[rr][cc].type === cell.type && !matched.has(`${rr},${cc}`)) {
-              matched.add(`${rr},${cc}`); queue.push(`${rr},${cc}`);
-            }
-          }
-        }
-      }
-    }
-
+    expandSpecialDetonations(matched, boardGrid);
     return { matched, specialSpawns, matchedColors };
   }
 
@@ -14396,19 +14555,22 @@ html, body {
     }
 
     let forcedMatch = null;
-    if (tA.special === 'nova' && tB) {
-      forcedMatch = new Set([`${r2},${c2}`]);
-      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        if (grid[r][c] && grid[r][c].type === tB.type) forcedMatch.add(`${r},${c}`);
+    if ((tA && tA.special) || (tB && tB.special)) {
+      forcedMatch = new Set();
+      if (tA && tA.special) {
+        if (tA.special === 'nova' && tB) tA.novaTargetType = tB.type;
+        forcedMatch.add(`${r2},${c2}`);
       }
-    } else if (tB.special === 'nova' && tA) {
-      forcedMatch = new Set([`${r1},${c1}`]);
-      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        if (grid[r][c] && grid[r][c].type === tA.type) forcedMatch.add(`${r},${c}`);
+      if (tB && tB.special) {
+        if (tB.special === 'nova' && tA) tB.novaTargetType = tA.type;
+        forcedMatch.add(`${r1},${c1}`);
       }
+      const baseChain = detectMatches();
+      baseChain.matched.forEach(k => forcedMatch.add(k));
+      expandSpecialDetonations(forcedMatch, grid);
     }
 
-    let res = forcedMatch ? { matched: forcedMatch, specialSpawns: [], matchedColors: [tA.type] } : detectMatches();
+    let res = forcedMatch ? { matched: forcedMatch, specialSpawns: [], matchedColors: [(tB && tB.type) || (tA && tA.type) || 'fire'] } : detectMatches();
     if (res.matched.size === 0) {
       SFX.invalid();
       await sleep(190);
@@ -14552,7 +14714,8 @@ html, body {
       }
       for (const sp of res.specialSpawns) {
         if (!grid[sp.r][sp.c]) {
-          grid[sp.r][sp.c] = { type: sp.color, special: sp.spType, frozen: false, isNew: true };
+          grid[sp.r][sp.c] = { type: sp.color, special: sp.spType, frozen: false, isNew: true, justSpawnedSpecial: true };
+          PuzzleVFX.spawnSpecialVfx(sp.r, sp.c, sp.spType);
         }
       }
 
@@ -15030,6 +15193,7 @@ html, body {
     lastEnemyBoardSyncSeq = -1;
     clearInterval(turnInterval);
     clearInterval(enemySpecTimer);
+    enemySpecTimer = null;
 
     document.getElementById('boardLockMask').classList.add('hidden');
     document.getElementById('txtTurnOwner').innerHTML = `${ICO.shield} 상대방의 퍼즐 턴! 실시간 보드 관전 중`;
@@ -15037,9 +15201,25 @@ html, body {
     document.getElementById('allyTurnBadge').textContent = '방어 관전';
     document.getElementById('enemyTurnBadge').innerHTML = `${ICO.sword} 퍼즐 조작 중`;
 
-    const chars = ['F', 'I', 'L', 'B', 'D'];
-    let simBoard = Array.from({ length: ROWS * COLS }, () => chars[Math.floor(Math.random() * chars.length)]);
-    let simDebuffs = Array(ROWS * COLS).fill('');
+    const enemyExtraTime = (enemy.links && enemy.links.extraTime) ? enemy.links.extraTime : 0;
+    const simSec = +(BASE_TURN_SEC + enemyExtraTime).toFixed(1);
+    let eSec = simSec;
+
+    // Build an authentic 6x6 AI board without pre-existing 3-matches
+    const aiBoard = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        let t;
+        do {
+          t = TILES[Math.floor(Math.random() * TILES.length)].id;
+        } while (
+          (c >= 2 && aiBoard[r][c - 1].type === t && aiBoard[r][c - 2].type === t) ||
+          (r >= 2 && aiBoard[r - 1][c].type === t && aiBoard[r - 2][c].type === t)
+        );
+        aiBoard[r][c] = { type: t, special: null, frozen: false, debuff: null };
+      }
+    }
+
     const eDb = enemy.boardDebuffs || {};
     const flatIndices = Array.from({ length: ROWS * COLS }, (_, idx) => idx);
     for (let i = flatIndices.length - 1; i > 0; i--) {
@@ -15051,19 +15231,126 @@ html, body {
     ['frozen', 'petrified', 'burn', 'poison', 'shock', 'blind'].forEach(kind => {
       const cnt = eDb[kind] || 0;
       for (let k = 0; k < cnt && cursor < flatIndices.length; k++) {
-        simDebuffs[flatIndices[cursor++]] = kind;
+        const idx = flatIndices[cursor++];
+        const rr = (idx / COLS) | 0;
+        const cc = idx % COLS;
+        if (kind === 'frozen') aiBoard[rr][cc].frozen = true;
+        else aiBoard[rr][cc].debuff = kind;
         totalEnemyDebuffTiles++;
       }
     });
+
+    function serializeAiBoard() {
+      let bStr = '';
+      let sStr = '';
+      const dbArr = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const cell = aiBoard[r][c];
+          bStr += cell ? (TYPE_TO_CHAR[cell.type] || 'F') : 'F';
+          sStr += (cell && SPEC_TO_CODE[cell.special]) ? SPEC_TO_CODE[cell.special] : '_';
+          dbArr.push(cell ? (cell.frozen ? 'frozen' : (cell.debuff || '')) : '');
+        }
+      }
+      return { bStr, sStr, dbArr };
+    }
+
+    function ensureAiBoardPlayable() {
+      for (let tries = 0; tries < 20; tries++) {
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const a = aiBoard[r][c];
+            if (!canTileSwap(a)) continue;
+            if (a.special) return true;
+            for (const [dr, dc] of [[0, 1], [1, 0]]) {
+              const nr = r + dr, nc = c + dc;
+              if (nr >= ROWS || nc >= COLS) continue;
+              const b = aiBoard[nr][nc];
+              if (!canTileSwap(b)) continue;
+              if (b.special) return true;
+              if (a.type === b.type) continue;
+              aiBoard[r][c] = b; aiBoard[nr][nc] = a;
+              const ok = detectMatches(aiBoard).matched.size > 0;
+              aiBoard[r][c] = a; aiBoard[nr][nc] = b;
+              if (ok) return true;
+            }
+          }
+        }
+        // Shuffle non-petrified tiles without creating immediate 3-matches
+        const pool = [];
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (aiBoard[r][c] && aiBoard[r][c].debuff !== 'petrified') pool.push(aiBoard[r][c]);
+          }
+        }
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        let pIdx = 0;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (aiBoard[r][c] && aiBoard[r][c].debuff !== 'petrified') {
+              aiBoard[r][c] = pool[pIdx++];
+            }
+          }
+        }
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (aiBoard[r][c].debuff === 'petrified') continue;
+            while (
+              (c >= 2 && aiBoard[r][c].type === aiBoard[r][c - 1].type && aiBoard[r][c].type === aiBoard[r][c - 2].type) ||
+              (r >= 2 && aiBoard[r][c].type === aiBoard[r - 1][c].type && aiBoard[r][c].type === aiBoard[r - 2][c].type)
+            ) {
+              aiBoard[r][c].type = TILES[Math.floor(Math.random() * TILES.length)].id;
+            }
+          }
+        }
+      }
+      return false;
+    }
+
+    function findBestAiSwap() {
+      const candidates = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const a = aiBoard[r][c];
+          if (!canTileSwap(a)) continue;
+          for (const [dr, dc] of [[0, 1], [1, 0]]) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= ROWS || nc >= COLS) continue;
+            const b = aiBoard[nr][nc];
+            if (!canTileSwap(b)) continue;
+            if (a.special || b.special) {
+              candidates.push({ r1: r, c1: c, r2: nr, c2: nc, score: 12 });
+              continue;
+            }
+            if (a.type === b.type) continue;
+            aiBoard[r][c] = b; aiBoard[nr][nc] = a;
+            const mRes = detectMatches(aiBoard);
+            aiBoard[r][c] = a; aiBoard[nr][nc] = b;
+            if (mRes.matched.size > 0) {
+              candidates.push({ r1: r, c1: c, r2: nr, c2: nc, score: mRes.matched.size });
+            }
+          }
+        }
+      }
+      if (candidates.length === 0) return null;
+      candidates.sort((x, y) => y.score - x.score);
+      const topSlice = candidates.slice(0, Math.min(3, candidates.length));
+      return topSlice[Math.floor(Math.random() * topSlice.length)];
+    }
 
     let simCombo = 0;
     let simDmg = 0;
     enemyTurnScoreDmg = 0;
     updateTurnHUD();
     let aiPoisonTriggered = false;
-    let aiShockDrainedSec = 0;
     updateFeverHUD();
-    renderEnemySpectatorBoard(simBoard.join(''), [], 0, 0, simDebuffs);
+
+    ensureAiBoardPlayable();
+    const initSnap = serializeAiBoard();
+    renderEnemySpectatorBoard(initSnap.bStr, [], 0, 0, initSnap.dbArr, initSnap.sStr);
     processTurnTickEffects(false);
     if (enemy.hp <= 0) {
       setTimeout(() => finishBattle(true), 450);
@@ -15071,82 +15358,157 @@ html, body {
     }
 
     if (!isMulti) {
-      enemySpecTimer = setInterval(() => {
-        if (!inBattle || isMyTurn) {
-          clearInterval(enemySpecTimer);
-          return;
-        }
-        const hinderFactor = Math.max(0.45, 1 - totalEnemyDebuffTiles * 0.08);
-        simCombo++;
-        const popCount = 3 + Math.floor(Math.random() * 4);
-        const popKeys = [];
-        const startR = Math.floor(Math.random() * (ROWS - 1));
-        const startC = Math.floor(Math.random() * (COLS - 2));
-        for (let k = 0; k < popCount; k++) {
-          const rr = (startR + Math.floor(k / 3)) % ROWS;
-          const cc = (startC + (k % 3)) % COLS;
-          const fIdx = rr * COLS + cc;
-          const curDb = simDebuffs[fIdx];
-          if (curDb === 'petrified') continue;
-          if (curDb === 'frozen') {
-            simDebuffs[fIdx] = '';
-            if (eDb.frozen > 0) eDb.frozen--;
+      (async function runRealisticAiLoop() {
+        await sleep(520);
+        while (inBattle && !isMyTurn && eSec > 0.35 && enemy.hp > 0) {
+          ensureAiBoardPlayable();
+          const move = findBestAiSwap();
+          if (!move) {
+            await sleep(300);
             continue;
           }
-          if (curDb === 'burn') {
-            simDebuffs[fIdx] = '';
-            if (eDb.burn > 0) eDb.burn--;
-            if (enemy.hp > 0) {
-              const bDmg = Math.max(70, Math.round(ally.atk * 0.48));
-              enemy.hp = Math.max(0, enemy.hp - bDmg);
-              spawnUnitTickVisual(false, 'burn', `🔥 -${bDmg}`);
-              SFX.specialBomb();
-              toast(`🔥 적 보드 화염 블록 폭발! 즉시 -${bDmg} 화염 피해!`);
+
+          // Perform swap on AI board & show immediately
+          const tA = aiBoard[move.r1][move.c1];
+          const tB = aiBoard[move.r2][move.c2];
+          aiBoard[move.r1][move.c1] = tB;
+          aiBoard[move.r2][move.c2] = tA;
+
+          const sSwap = serializeAiBoard();
+          renderEnemySpectatorBoard(sSwap.bStr, [], simCombo, simDmg, sSwap.dbArr, sSwap.sStr);
+          await sleep(220);
+          if (!inBattle || isMyTurn || eSec <= 0) break;
+
+          let forcedMatch = null;
+          if ((tA && tA.special) || (tB && tB.special)) {
+            forcedMatch = new Set();
+            if (tA && tA.special) {
+              if (tA.special === 'nova' && tB) tA.novaTargetType = tB.type;
+              forcedMatch.add(`${move.r2},${move.c2}`);
             }
-          } else if (curDb === 'poison') {
-            simDebuffs[fIdx] = '';
-            if (eDb.poison > 0) eDb.poison--;
-            if (!aiPoisonTriggered && enemy.hp > 0) {
-              aiPoisonTriggered = true;
-              const pInfo = applyCharDot(enemy, 'poison', ally.atk, 3);
-              if (pInfo) toast(`☠ 상대가 독 블록을 터뜨려 3턴 맹독 감염 (-${pInfo.dmg}/턴)!`);
+            if (tB && tB.special) {
+              if (tB.special === 'nova' && tA) tB.novaTargetType = tA.type;
+              forcedMatch.add(`${move.r1},${move.c1}`);
             }
-          } else if (curDb === 'shock') {
-            simDebuffs[fIdx] = '';
-            if (eDb.shock > 0) eDb.shock--;
-            aiShockDrainedSec += 0.5;
-            toast(`⚡ 상대 전기 블록 폭발! 상대 제한시간 -0.5초 감소!`);
-          } else if (curDb === 'blind') {
-            simDebuffs[fIdx] = '';
-            if (eDb.blind > 0) eDb.blind--;
+            const chainM = detectMatches(aiBoard);
+            chainM.matched.forEach(k => forcedMatch.add(k));
+            expandSpecialDetonations(forcedMatch, aiBoard);
           }
-          popKeys.push(`${rr},${cc}`);
-          simBoard[fIdx] = chars[Math.floor(Math.random() * chars.length)];
-        }
-        if ((enemy.silenceTurns || 0) <= 0) {
-          const aiGain = simCombo >= 2 ? 2 : 1;
-          enemyFeverCharge = Math.min(16, enemyFeverCharge + aiGain);
-          if (enemyFeverCharge >= 16 && !isEnemyFeverActive) {
-            isEnemyFeverActive = true;
+
+          let mRes = forcedMatch ? { matched: forcedMatch, specialSpawns: [] } : detectMatches(aiBoard);
+
+          // Resolve every match & cascade on AI board so no unpopped 3-matches ever remain
+          while (mRes.matched.size > 0 && inBattle && !isMyTurn) {
+            simCombo++;
+            const popKeys = Array.from(mRes.matched);
+            const hinderFactor = Math.max(0.55, 1 - totalEnemyDebuffTiles * 0.06);
+
+            // Show popping animation on the exact matched tiles
+            const sPop = serializeAiBoard();
+            renderEnemySpectatorBoard(sPop.bStr, popKeys, simCombo, simDmg, sPop.dbArr, sPop.sStr);
+            SFX.match(Math.min(5, simCombo));
+            if (mRes.matched.size >= 6) SFX.specialBomb();
+            await sleep(260);
+            if (!inBattle || isMyTurn) break;
+
+            // Process debuffs & clear matched cells
+            for (const key of popKeys) {
+              const [pr, pc] = key.split(',').map(Number);
+              const cell = aiBoard[pr][pc];
+              if (!cell) continue;
+              if (cell.debuff === 'burn') {
+                if (eDb.burn > 0) eDb.burn--;
+                if (enemy.hp > 0) {
+                  const bDmg = Math.max(70, Math.round(ally.atk * 0.48));
+                  enemy.hp = Math.max(0, enemy.hp - bDmg);
+                  spawnUnitTickVisual(false, 'burn', `🔥 -${bDmg}`);
+                  SFX.specialBomb();
+                  toast(`🔥 적 보드 화염 블록 폭발! 즉시 -${bDmg} 화염 피해!`);
+                }
+              } else if (cell.debuff === 'poison') {
+                if (eDb.poison > 0) eDb.poison--;
+                if (!aiPoisonTriggered && enemy.hp > 0) {
+                  aiPoisonTriggered = true;
+                  const pInfo = applyCharDot(enemy, 'poison', ally.atk, 3);
+                  if (pInfo) toast(`☠ 상대가 독 블록을 터뜨려 3턴 맹독 감염 (-${pInfo.dmg}/턴)!`);
+                }
+              } else if (cell.debuff === 'shock') {
+                if (eDb.shock > 0) eDb.shock--;
+                eSec = Math.max(0, eSec - 0.5);
+                toast(`⚡ 상대 전기 블록 폭발! 상대 제한시간 -0.5초 감소!`);
+              } else if (cell.debuff === 'blind') {
+                if (eDb.blind > 0) eDb.blind--;
+              }
+
+              // Thaw adjacent frozen tiles
+              [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => {
+                const nr = pr + dr, nc = pc + dc;
+                if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && aiBoard[nr][nc] && !mRes.matched.has(`${nr},${nc}`)) {
+                  if (aiBoard[nr][nc].frozen) {
+                    aiBoard[nr][nc].frozen = false;
+                    if (eDb.frozen > 0) eDb.frozen--;
+                  }
+                }
+              });
+
+              aiBoard[pr][pc] = null;
+            }
+
+            // Spawn any 4/5-match special tiles on AI board
+            for (const sp of (mRes.specialSpawns || [])) {
+              if (!aiBoard[sp.r][sp.c]) {
+                aiBoard[sp.r][sp.c] = { type: sp.color, special: sp.spType, frozen: false, debuff: null };
+              }
+            }
+
+            // Gravity drop & refill empty cells
+            for (let c = 0; c < COLS; c++) {
+              const survivors = [];
+              for (let r = ROWS - 1; r >= 0; r--) {
+                if (aiBoard[r][c]) survivors.push(aiBoard[r][c]);
+              }
+              while (survivors.length < ROWS) {
+                survivors.push({ type: TILES[Math.floor(Math.random() * TILES.length)].id, special: null, frozen: false, debuff: null });
+              }
+              for (let r = ROWS - 1, idx = 0; r >= 0; r--, idx++) {
+                aiBoard[r][c] = survivors[idx];
+              }
+            }
+
+            if ((enemy.silenceTurns || 0) <= 0) {
+              const aiGain = simCombo >= 2 ? 2 : 1;
+              enemyFeverCharge = Math.min(16, enemyFeverCharge + aiGain);
+              if (enemyFeverCharge >= 16 && !isEnemyFeverActive) {
+                isEnemyFeverActive = true;
+              }
+            }
+            updateFeverHUD();
+            const aiFeverMult = isEnemyFeverActive ? 1.55 : 1.0;
+            simDmg += Math.round(enemy.atk * (0.14 + popKeys.length * 0.045) * (1 + (simCombo - 1) * 0.25) * hinderFactor * aiFeverMult);
+            updateBattleBars();
+
+            const sAfterDrop = serializeAiBoard();
+            renderEnemySpectatorBoard(sAfterDrop.bStr, [], simCombo, simDmg, sAfterDrop.dbArr, sAfterDrop.sStr);
+            await sleep(240);
+
+            mRes = detectMatches(aiBoard);
           }
+
+          await sleep(340);
         }
-        updateFeverHUD();
-        const aiFeverMult = isEnemyFeverActive ? 1.55 : 1.0;
-        simDmg += Math.round(enemy.atk * (0.24 + simCombo * 0.11) * hinderFactor * aiFeverMult);
-        SFX.match(Math.min(4, simCombo));
-        updateBattleBars();
-        renderEnemySpectatorBoard(simBoard.join(''), popKeys, simCombo, simDmg, simDebuffs);
-      }, 820);
+      })();
     }
 
-    const simSec = isMulti ? 10.0 : Math.max(1.8, 3.6 - (eDb.shock || 0) * 0.35);
-    let eSec = simSec;
+    let lastAiTickMs = Date.now();
     turnInterval = setInterval(() => {
       if (!inBattle || isMyTurn) return;
-      eSec = Math.max(0, eSec - 0.1 - (aiShockDrainedSec > 0 ? 0.25 : 0));
-      if (aiShockDrainedSec > 0) aiShockDrainedSec = Math.max(0, aiShockDrainedSec - 0.25);
+      const nowMs = Date.now();
+      const dtSec = Math.min(0.35, (nowMs - lastAiTickMs) / 1000);
+      lastAiTickMs = nowMs;
+
+      eSec = Math.max(0, eSec - dtSec);
       document.getElementById('txtTurnClock').textContent = `${eSec.toFixed(1)}s`;
-      document.getElementById('barTurnTimer').style.width = `${(eSec / simSec) * 100}%`;
+      document.getElementById('barTurnTimer').style.width = `${Math.min(100, (eSec / simSec) * 100)}%`;
 
       if (eSec <= 0 && !isMulti) {
         clearInterval(turnInterval);
@@ -15209,7 +15571,6 @@ html, body {
           enemyDebuffType = 'blind';
           if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
         } else {
-          // Chapter-scaled stage gimmicks so higher chapters demand active purification & board management
           if (eElem === 'fire') {
             debuffCnt = isUlt ? Math.max(2, chCurve.hazardCnt) : (curStageObj && curStageObj.chIdx >= 2 ? 1 : 0);
             enemyDebuffType = 'burn';
@@ -15250,6 +15611,8 @@ html, body {
           grid[rr][cc].blindTurns = 2;
         }
       }
+      grid[rr][cc].justSpawnedSpecial = true;
+      if (isMyTurn) PuzzleVFX.spawnSpecialVfx(rr, cc, 'debuff');
     });
     return chosen.length;
   }
@@ -16092,6 +16455,8 @@ html, body {
           const [sr, sc] = cands[ptr++];
           grid[sr][sc].special = sp.spType;
           grid[sr][sc].isNew = true;
+          grid[sr][sc].justSpawnedSpecial = true;
+          PuzzleVFX.spawnSpecialVfx(sr, sc, sp.spType);
         }
       });
     }
@@ -16743,8 +17108,11 @@ html, body {
     }
     const chosen = cands.slice(0, count);
     chosen.forEach(([rr, cc], idx) => {
-      grid[rr][cc].special = (idx % 2 === 0) ? 'line' : 'bomb';
+      const spType = (idx % 2 === 0) ? 'line' : 'bomb';
+      grid[rr][cc].special = spType;
       grid[rr][cc].isNew = true;
+      grid[rr][cc].justSpawnedSpecial = true;
+      PuzzleVFX.spawnSpecialVfx(rr, cc, spType);
     });
     renderPuzzleBoard();
     return chosen.length;
