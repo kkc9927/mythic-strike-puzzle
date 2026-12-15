@@ -10,7 +10,7 @@
   const ASSETS = {
     idle: 'images/characters/lucifer_transcend.webp',
     attack: 'images/characters/lucifer_transcend_attack.webp',
-    cutinGif: 'images/cutins/transcend_lucifer_cutin.gif',
+    cutinVideo: 'images/cutins/transcend_lucifer_cutin.mp4',
     cutinPoster: 'images/cutins/transcend_lucifer_poster.webp',
     vfxBlackhole: 'images/vfx/transcend_lucifer_blackhole.webp',
     vfxSlash: 'images/vfx/transcend_lucifer_slash.webp'
@@ -256,36 +256,51 @@
       }, 780);
     },
 
-    playUltimateCutin(ultTitle, ultDesc) {
+    playUltimateCutin(ultTitle, ultDesc, useTempFlip = true) {
       return new Promise((resolve) => {
         const appEl = document.getElementById('app');
         if (!appEl) return resolve();
 
         const modal = document.createElement('div');
         modal.id = 'transcendLuciferCutinModal';
-        const gifUrl = `${ASSETS.cutinGif}?t=${Date.now()}`;
         modal.innerHTML = `
           <div class="transcend-lucifer-cutin-box">
-            <img class="transcend-lucifer-cutin-gif" src="${gifUrl}" onerror="this.onerror=null;this.src='${ASSETS.cutinPoster}';" alt="" />
+            <video id="trLuciferCutinVid" src="${ASSETS.cutinVideo}" poster="${ASSETS.cutinPoster}" autoplay muted playsinline class="${useTempFlip ? 'flip-temp-fix' : ''}"></video>
             <div class="transcend-lucifer-cutin-caption">
-              <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT STRIKE SHOT!!</div>
-              <div style="font-size:1.02rem; font-weight:900;">${ultTitle}</div>
-              <div style="font-size:0.66rem; color:#fbcfe8;">${ultDesc}</div>
+              <div style="font-size:0.62rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT STRIKE SHOT!!</div>
+              <div style="font-size:0.96rem; font-weight:900;">${ultTitle}</div>
+              <div style="font-size:0.64rem; color:#fbcfe8;">${ultDesc}</div>
             </div>
           </div>
         `;
         appEl.appendChild(modal);
 
+        const vid = modal.querySelector('video');
+        if (vid) {
+          vid.playbackRate = 1.5;
+          vid.onloadedmetadata = () => { vid.playbackRate = 1.5; };
+          vid.onerror = () => {
+            const box = modal.querySelector('.transcend-lucifer-cutin-box');
+            vid.remove();
+            const fallback = document.createElement('img');
+            fallback.src = ASSETS.cutinPoster;
+            box.insertBefore(fallback, box.firstChild);
+          };
+        }
+
         let done = false;
         const finish = () => {
           if (done) return;
           done = true;
+          if (vid) {
+            try { vid.pause(); } catch (_) {}
+          }
           modal.remove();
           resolve();
         };
 
-        // GIF 1회 재생 길이(3.0s)에 맞춰 자동 종료
-        setTimeout(finish, 3050);
+        if (vid) vid.onended = finish;
+        setTimeout(finish, 4200);
       });
     },
 
