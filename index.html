@@ -6159,21 +6159,32 @@ html, body {
   animation: adventPulse 1.1s infinite;
 }
 .tile.debuff-doom {
-  animation: doomSealPulse 0.75s ease-in-out infinite alternate !important;
-  border: 2.5px solid #f43f5e !important;
-  box-shadow: inset 0 0 14px rgba(244, 63, 94, 0.95), 0 0 14px rgba(225, 29, 72, 0.95) !important;
+  animation: doomSealPulse 0.8s ease-in-out infinite alternate !important;
+  border: 3px solid #ff2a55 !important;
+  box-shadow: inset 0 0 0 2px #fde047, inset 0 0 10px rgba(255, 42, 85, 0.85), 0 0 12px rgba(255, 42, 85, 0.95) !important;
+}
+.tile.debuff-doom .orb-tile-img {
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 4px rgba(255, 42, 85, 0.7)) !important;
 }
 .tile.debuff-doom::after {
   content: '💀';
   position: absolute;
-  inset: -1px;
+  top: -3px;
+  right: -3px;
+  width: 18px;
+  height: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
-  background: radial-gradient(circle, rgba(244, 63, 94, 0.35) 0%, rgba(76, 5, 25, 0.78) 100%);
-  border-radius: 12px;
+  font-size: 0.68rem;
+  line-height: 1;
+  background: radial-gradient(circle, #9f1239 0%, #4c0519 100%);
+  border: 1.5px solid #fda4af;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+  border-radius: 50%;
   pointer-events: none;
+  z-index: 7;
 }
 @keyframes doomSealPulse {
   0%   { transform: scale(0.96); filter: brightness(1.0); }
@@ -6437,17 +6448,17 @@ html, body {
   margin-top: -4px !important;
 }
 .arena-top.is-transcend-raid #enemySdUnit {
-  width: 204px !important;
-  max-width: 204px !important;
+  width: 236px !important;
+  max-width: 236px !important;
   justify-content: center !important;
 }
 .arena-top.is-transcend-raid #enemySdSprite {
-  width: 204px !important;
-  height: 152px !important;
-  overflow: visible !important;
+  width: 236px !important;
+  height: 164px !important;
+  overflow: hidden !important;
 }
 .arena-top.is-transcend-raid #enemySdSprite img {
-  width: 206px !important;
+  width: 232px !important;
   height: auto !important;
   max-width: none !important;
   max-height: none !important;
@@ -10014,7 +10025,7 @@ html, body {
     epithet: '극악 1인칭 레이드 · 파멸의 블럭 5개 누적 & 3초 카운트 필살기',
     maxHp: 650000,
     atk: 9800,
-    dmgReduce: 0.35,
+    dmgReduce: 0.70,
     stamCost: 10,
     timeLimitSec: 120.0,
     firstClearGems: 300,
@@ -16194,13 +16205,14 @@ html, body {
       document.getElementById('enemyTurnBadge').innerHTML = `💰 ${tier.label} 황금 거신골렘 (경감 ${Math.round(tier.dmgReduce * 100)}%)`;
     } else if (ctx.mode === 'transcend_raid') {
       document.getElementById('enemySdSprite').innerHTML = `
-        <div style="position:relative; width:196px; height:152px; display:flex; align-items:flex-start; justify-content:center; overflow:hidden; margin:0 auto;">
-          <div style="position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:165px; height:22px; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(244,63,94,0.72) 0%, rgba(168,85,247,0.38) 55%, transparent 80%); pointer-events:none;"></div>
-          <img src="images/characters/lucifer_transcend.webp?v=42"
+        <div style="position:relative; width:236px; height:164px; display:flex; align-items:flex-start; justify-content:center; overflow:hidden; margin:0 auto; -webkit-mask-image:radial-gradient(ellipse 88% 86% at 50% 38%, #000 56%, transparent 98%); mask-image:radial-gradient(ellipse 88% 86% at 50% 38%, #000 56%, transparent 98%);">
+          <div style="position:absolute; inset:0; background:radial-gradient(circle at 50% 42%, rgba(244,63,94,0.34) 0%, rgba(147,51,234,0.24) 48%, transparent 74%); mix-blend-mode:screen; pointer-events:none; z-index:1;"></div>
+          <img src="images/characters/lucifer_transcend.webp?v=50"
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/characters/lucifer_sprite.webp';}else{this.onerror=null;this.src=EMBEDDED_FALLBACK_IMGS.luciferRaid;}"
-            style="width:206px !important; height:auto !important; max-width:none !important; max-height:none !important; object-fit:cover; object-position:center 6%; transform:translateY(-8px); -webkit-mask-image:linear-gradient(180deg, #000 76%, transparent 100%); mask-image:linear-gradient(180deg, #000 76%, transparent 100%); filter:drop-shadow(0 6px 14px rgba(0,0,0,0.95)) drop-shadow(0 0 18px rgba(244,63,94,0.85)); display:block;" alt="6성 초월 루시퍼" />
+            style="position:relative; z-index:2; width:232px !important; height:auto !important; max-width:none !important; max-height:none !important; object-fit:cover; object-position:center 4%; transform:translateY(-10px); -webkit-mask-image:linear-gradient(180deg, #000 48%, rgba(0,0,0,0.72) 72%, transparent 98%); mask-image:linear-gradient(180deg, #000 48%, rgba(0,0,0,0.72) 72%, transparent 98%); filter:saturate(1.12) contrast(1.06) drop-shadow(0 4px 16px rgba(15,5,28,0.92)) drop-shadow(0 0 22px rgba(244,63,94,0.72)); display:block;" alt="6성 초월 루시퍼" />
+          <div style="position:absolute; left:0; right:0; bottom:0; height:42px; background:linear-gradient(180deg, transparent 0%, rgba(18,7,32,0.85) 100%); pointer-events:none; z-index:3;"></div>
         </div>`;
-      document.getElementById('enemyTurnBadge').innerHTML = `💀 6성 초월 루시퍼 · 15초 패턴 · 파멸 5스택`;
+      document.getElementById('enemyTurnBadge').innerHTML = `💀 6성 초월 루시퍼 · 피해감소 70% · 파멸 5스택`;
     } else {
       document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 174, !isGuest2P);
     }
@@ -19537,25 +19549,15 @@ html, body {
 
   let currentRewardChestItems = [];
 
+  const REWARD_CHEST_DATA_URI = "data:image/webp;base64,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";
+
   function renderChestSvgIcon(tierCls = '') {
-    const bodyGrad = tierCls === 'tier-prism'
-      ? ['#ec4899', '#7e22ce', '#facc15']
-      : (tierCls === 'tier-gold' ? ['#f59e0b', '#b45309', '#fef08a'] : ['#3b82f6', '#1e3a8a', '#fde047']);
-    return `
-      <svg viewBox="0 0 64 64" width="48" height="48" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,0.85));">
-        <defs>
-          <linearGradient id="cg_${tierCls || 'std'}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${bodyGrad[0]}"/>
-            <stop offset="100%" stop-color="${bodyGrad[1]}"/>
-          </linearGradient>
-        </defs>
-        <rect x="8" y="24" width="48" height="30" rx="6" fill="url(#cg_${tierCls || 'std'})" stroke="${bodyGrad[2]}" stroke-width="3"/>
-        <path d="M8 26 C8 14, 56 14, 56 26 Z" fill="${bodyGrad[0]}" stroke="${bodyGrad[2]}" stroke-width="3"/>
-        <rect x="6" y="25" width="52" height="5" rx="2" fill="${bodyGrad[2]}"/>
-        <rect x="26" y="21" width="12" height="14" rx="3" fill="#fef08a" stroke="#78350f" stroke-width="2"/>
-        <circle cx="32" cy="28" r="2.2" fill="#78350f"/>
-      </svg>
-    `;
+    const glowStyle = tierCls === 'tier-prism'
+      ? 'filter: hue-rotate(24deg) saturate(1.28) drop-shadow(0 0 12px rgba(244,114,182,0.95)) drop-shadow(0 4px 8px rgba(0,0,0,0.9));'
+      : (tierCls === 'tier-gold'
+          ? 'filter: hue-rotate(-28deg) saturate(1.22) brightness(1.08) drop-shadow(0 0 11px rgba(250,204,21,0.95)) drop-shadow(0 4px 8px rgba(0,0,0,0.9));'
+          : 'filter: drop-shadow(0 0 9px rgba(168,85,247,0.75)) drop-shadow(0 4px 8px rgba(0,0,0,0.9));');
+    return `<img src="images/ui/reward_chest.webp?v=50" onerror="this.onerror=null;this.src=REWARD_CHEST_DATA_URI;" style="width:62px; height:62px; object-fit:contain; ${glowStyle}" alt="보물상자" />`;
   }
 
   function renderRewardItemCard(iconHtml, label, valueText, tierCls = '', tagText = '', delayIdx = 0) {
