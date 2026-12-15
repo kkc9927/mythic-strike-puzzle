@@ -6298,11 +6298,11 @@ html, body {
 }
 
 
-/* === [1인칭 거신/초월 레이드 & 초월 캐릭터 화면 비율 최적화 (보드 침범 방지)] === */
+/* === [1인칭 거신/초월 레이드 전용 화면 비율 최적화 & 보드 1:1 정사각형 고정] === */
 .arena-top.is-solo-raid {
-  height: 27.5dvh !important;
-  min-height: 164px !important;
-  max-height: 208px !important;
+  height: 28dvh !important;
+  min-height: 168px !important;
+  max-height: 214px !important;
   padding: 4px 8px 2px 8px !important;
   display: flex !important;
   flex-direction: column !important;
@@ -6329,8 +6329,8 @@ html, body {
   right: auto !important;
   bottom: 0 !important;
   margin-left: 0 !important;
-  width: 210px !important;
-  max-width: 210px !important;
+  width: 240px !important;
+  max-width: 240px !important;
   height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
@@ -6338,7 +6338,7 @@ html, body {
   justify-content: flex-end !important;
 }
 .arena-top.is-solo-raid #enemySdSprite {
-  width: 210px !important;
+  width: 240px !important;
   height: calc(100% - 16px) !important;
   min-height: 0 !important;
   display: flex !important;
@@ -6348,19 +6348,23 @@ html, body {
 }
 .arena-top.is-solo-raid #enemySdSprite img {
   width: auto !important;
-  max-width: 190px !important;
-  max-height: 126px !important;
+  max-width: 220px !important;
+  max-height: 145px !important;
   object-fit: contain !important;
   object-position: center bottom !important;
 }
-/* 일반 전투에서도 초월 캐릭터가 상단 맵 영역을 벗어나 보드판을 침범하지 않도록 상한 제한 */
-.arena-top:not(.is-solo-raid) #allySdSprite .transcend-art-stage-wrap img,
-.arena-top:not(.is-solo-raid) #enemySdSprite .transcend-art-stage-wrap img {
-  max-height: 132px !important;
-  max-width: 148px !important;
+/* 초월 레이드 적 보스(6성 초월 루시퍼) 전용 크기 대폭 축소 (배경 일식 마법진·하단 보드 침범 방지) */
+.arena-top.is-transcend-raid #enemySdUnit {
+  width: 156px !important;
+  max-width: 156px !important;
 }
-.arena-top:not(.is-solo-raid) .transcend-art-stage-wrap::before {
-  inset: 4% !important;
+.arena-top.is-transcend-raid #enemySdSprite {
+  width: 156px !important;
+}
+.arena-top.is-transcend-raid #enemySdSprite img {
+  width: auto !important;
+  max-width: 146px !important;
+  max-height: 102px !important;
 }
 .arena-top.is-solo-raid #enemyTurnBadge {
   flex: 0 0 auto !important;
@@ -6484,7 +6488,7 @@ html, body {
     <div class="splash-emblem-box">
       <div class="splash-sub-badge">STARLIGHT ARCADE PUZZLE RPG</div>
       <div class="splash-main-logo">RIFT STRIKE<br/>PUZZLE</div>
-      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.06 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:5px;">Ver 2.07 · 모바일 캐주얼 아케이드 퍼즐 RPG</div>
     </div>
 
     <div class="splash-hero-showcase" id="splashShowcaseArea">
@@ -9325,8 +9329,7 @@ html, body {
 
   function renderCharacterArtSVG(h, heightPx = 150, flipX = false, silhouette = false) {
     const isTr = !!h.transcended;
-    const rawScaleBoost = (h && HERO_ART_SCALE[h.id]) ? HERO_ART_SCALE[h.id] : 1.0;
-    const scaleBoost = isTr ? Math.min(1.0, rawScaleBoost * 0.82) : rawScaleBoost;
+    const scaleBoost = (h && HERO_ART_SCALE[h.id]) ? HERO_ART_SCALE[h.id] : 1.0;
     const adjHeightPx = Math.round(heightPx * scaleBoost);
     const flipStyle = flipX ? 'transform: scaleX(-1);' : '';
     const auraFilter = silhouette
@@ -11403,14 +11406,14 @@ html, body {
         <div style="font-size:1.00rem; font-weight:900; color:#fff; text-shadow:0 2px 8px #000, 0 0 18px #f43f5e; margin-bottom:4px;">
           ${cfg.title} <span style="font-size:0.74rem; color:#fde047;">(LV.40 · 6성 초월)</span>
         </div>
-        <div style="position:relative; display:flex; align-items:center; justify-content:center; width:240px; height:216px; margin-bottom:2px;">
-          <div class="transcend-magic-ring" style="top:50%; width:206px; height:206px; margin-left:-103px; margin-top:-103px; border-color:rgba(253,224,71,0.88); box-shadow:0 0 34px rgba(250,204,21,0.75), inset 0 0 28px rgba(253,224,71,0.45);"></div>
-          <div style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%); width:195px; height:36px; border-radius:50%; background:radial-gradient(ellipse, rgba(253,224,71,0.55) 0%, rgba(245,158,11,0.18) 60%, transparent 80%); pointer-events:none;"></div>
+        <div style="position:relative; display:flex; align-items:center; justify-content:center; width:176px; height:156px; margin-bottom:2px;">
+          <div class="transcend-magic-ring" style="top:50%; width:150px; height:150px; margin-left:-75px; margin-top:-75px; border-color:rgba(253,224,71,0.88); box-shadow:0 0 26px rgba(250,204,21,0.75), inset 0 0 22px rgba(253,224,71,0.45);"></div>
+          <div style="position:absolute; bottom:6px; left:50%; transform:translateX(-50%); width:145px; height:26px; border-radius:50%; background:radial-gradient(ellipse, rgba(253,224,71,0.55) 0%, rgba(245,158,11,0.18) 60%, transparent 80%); pointer-events:none;"></div>
           <div class="hero-float-box" style="margin-bottom:0; position:relative; z-index:4;">
-            <span class="transcend-art-stage-wrap" style="filter:drop-shadow(0 0 18px rgba(253,224,71,0.85)) drop-shadow(0 0 32px rgba(245,158,11,0.55));">
+            <span class="transcend-art-stage-wrap" style="filter:drop-shadow(0 0 14px rgba(253,224,71,0.85)) drop-shadow(0 0 24px rgba(245,158,11,0.55));">
               <img src="images/characters/lucifer_transcend.webp"
                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/characters/lucifer_sprite.webp';}else{this.onerror=null;this.src=EMBEDDED_FALLBACK_IMGS.luciferRaid;}"
-                style="height:215px; width:auto; max-width:92vw; object-fit:contain;" alt="6성 초월 루시퍼" />
+                style="height:148px; width:auto; max-width:165px; object-fit:contain;" alt="6성 초월 루시퍼" />
             </span>
           </div>
         </div>
@@ -15713,10 +15716,10 @@ html, body {
     } else if (ctx.mode === 'transcend_raid') {
       document.getElementById('enemySdSprite').innerHTML = `
         <div style="position:relative; width:100%; height:100%; display:flex; align-items:flex-end; justify-content:center; overflow:hidden;">
-          <div style="position:absolute; bottom:2px; left:50%; transform:translateX(-50%); width:165px; height:24px; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(244,63,94,0.58) 0%, rgba(168,85,247,0.28) 55%, transparent 80%); pointer-events:none;"></div>
+          <div style="position:absolute; bottom:2px; left:50%; transform:translateX(-50%); width:130px; height:20px; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(244,63,94,0.58) 0%, rgba(168,85,247,0.28) 55%, transparent 80%); pointer-events:none;"></div>
           <img src="images/characters/lucifer_transcend_raid.webp"
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/characters/lucifer_transcend_raid.png';}else{this.onerror=null;this.src=EMBEDDED_FALLBACK_IMGS.luciferRaid;}"
-            style="width:auto !important; height:84% !important; max-width:190px !important; max-height:126px !important; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 4px 12px rgba(0,0,0,0.95)) drop-shadow(0 0 14px rgba(244,63,94,0.65)); display:block;" alt="6성 초월 루시퍼" />
+            style="width:auto !important; height:74% !important; max-width:146px !important; max-height:102px !important; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.95)) drop-shadow(0 0 12px rgba(244,63,94,0.65)); display:block;" alt="6성 초월 루시퍼" />
         </div>`;
       document.getElementById('enemyTurnBadge').innerHTML = `💀 6성 초월 루시퍼 · 패턴 기믹 활성`;
     } else {
@@ -16890,8 +16893,9 @@ html, body {
     }
 
     let lastAiTickMs = Date.now();
+    let enemyTurnCompleted = false;
     turnInterval = setInterval(() => {
-      if (!inBattle || isMyTurn) return;
+      if (!inBattle || isMyTurn || enemyTurnCompleted) return;
       const nowMs = Date.now();
       const dtSec = Math.min(0.35, (nowMs - lastAiTickMs) / 1000);
       lastAiTickMs = nowMs;
@@ -16901,7 +16905,9 @@ html, body {
       document.getElementById('barTurnTimer').style.width = `${Math.min(100, (eSec / simSec) * 100)}%`;
 
       if (eSec <= 0 && !isMulti) {
+        enemyTurnCompleted = true;
         clearInterval(turnInterval);
+        turnInterval = null;
         if (enemy.boardDebuffs && enemy.boardDebuffs.petrified) {
           enemy.boardDebuffs.petrified = 0;
         }
@@ -17070,83 +17076,114 @@ html, body {
 
   async function onEnemyTurnComplete(dmg, freezeCnt, isUlt, ultName, debuffTypeOverride = null, dotTypeOverride = null, atkDownPct = 0) {
     if (!inBattle) return;
-    try {
-    clearInterval(turnInterval);
-    clearEnemySpectatorState();
-    isEnemyFeverActive = false;
-    enemyFeverCharge = 0;
-    isFeverActive = false;
-    const gridElClean = document.getElementById('puzzleGrid');
-    if (gridElClean) gridElClean.classList.remove('fever-board-active');
-    const auraFrameClean = document.getElementById('screenFeverAuraFrame');
-    if (auraFrameClean) auraFrameClean.classList.add('hidden');
-    renderPuzzleBoard();
-    updateFeverHUD();
+    let damageApplied = false;
+    let turnHandedOver = false;
 
-    document.getElementById('boardLockMask').classList.remove('hidden');
-    document.getElementById('boardLockMask').innerHTML = `${ICO.sword} ${enemy.name}의 공격 발동!`;
-    const aiPreLine = isUlt
-      ? `각오해라! 필살기 [${ultName || '궁극기'}] 발동 직전!`
-      : `${enemy.name}의 일격이 날아온다! (${dmg.toLocaleString()} 피해 예고)`;
-    showBossDialogueBanner(`⚔️ ${enemy.name} · 공격 예고`, aiPreLine, isUlt);
-    await sleep(1250);
-    if (!inBattle) return;
-
-    if (isUlt && enemy.hero) {
-      GameVoice.playUlt(enemy.hero.id, !!enemy.hero.transcended);
-      if (enemy.hero.id === 'medusa') SFX.medusaSnakePetrify();
-      if (enemy.hero.id === 'lucifer' && enemy.hero.transcended && window.TranscendLuciferFX) {
-        window.TranscendLuciferFX.playUltimateBlackhole(false);
-      }
-      await playElementalUltVfx(enemy.hero.elem || 'dark', false);
-    }
-    const _pRed = Math.min(0.40, (ally.links && ally.links.dmgReduce) ? ally.links.dmgReduce : 0);
-    const _sRed = (ally.shieldTurns > 0 && ally.shieldReducePct > 0) ? ally.shieldReducePct : 0;
-    const _totRedPct = Math.round(Math.min(0.65, _pRed + _sRed) * 100);
-    const hitLabel = isUlt
-      ? `${ultName} -${dmg}${_totRedPct > 0 ? ` (🛡️-${_totRedPct}%)` : ''}`
-      : `-${dmg}${_totRedPct > 0 ? ` (🛡️-${_totRedPct}%)` : ''}`;
-    await animateStrike(false, dmg, hitLabel, isUlt);
-    ally.hp = Math.max(0, ally.hp - dmg);
-    updateBattleBars();
-
-    if (dotTypeOverride === 'burn' && ally.hp > 0) {
-      const bInfo = applyCharDot(ally, 'burn', enemy.atk, 2);
+    const applyEnemyHitAndDebuffs = () => {
+      if (damageApplied || !inBattle) return;
+      damageApplied = true;
+      ally.hp = Math.max(0, ally.hp - dmg);
       updateBattleBars();
-      if (bInfo) toast(`상대 화염 공격! 🔥 화상 부여 (2턴간 매 턴 -${bInfo.dmg})!`);
-    }
-    if (atkDownPct > 0 && ally.hp > 0) {
-      applyUnitAtkDown(ally, atkDownPct, 1);
-      toast(`🌑 상대 암흑 공격! 다음 턴 내 공격력 -${Math.round(atkDownPct * 100)}% 저하!`);
-    }
 
-    if (freezeCnt > 0) {
-      const kind = debuffTypeOverride !== undefined ? debuffTypeOverride : (ELEM_DEFAULT_DEBUFF[enemy.hero?.elem] || null);
-      if (kind) {
-        const applied = applyDebuffToBoard(freezeCnt, kind);
-        renderPuzzleBoard();
-        if (applied > 0) {
-          const lbl = DEBUFF_LABELS[kind] || kind;
-          toast(`상대 공격! ${lbl} ${applied}칸 부여!`);
+      if (dotTypeOverride === 'burn' && ally.hp > 0) {
+        const bInfo = applyCharDot(ally, 'burn', enemy.atk, 2);
+        updateBattleBars();
+        if (bInfo) toast(`상대 화염 공격! 🔥 화상 부여 (2턴간 매 턴 -${bInfo.dmg})!`);
+      }
+      if (atkDownPct > 0 && ally.hp > 0) {
+        applyUnitAtkDown(ally, atkDownPct, 1);
+        toast(`🌑 상대 암흑 공격! 다음 턴 내 공격력 -${Math.round(atkDownPct * 100)}% 저하!`);
+      }
+      if (freezeCnt > 0 && ally.hp > 0) {
+        const kind = debuffTypeOverride !== undefined ? debuffTypeOverride : (ELEM_DEFAULT_DEBUFF[enemy.hero?.elem] || null);
+        if (kind) {
+          const applied = applyDebuffToBoard(freezeCnt, kind);
+          renderPuzzleBoard();
+          if (applied > 0) {
+            const lbl = DEBUFF_LABELS[kind] || kind;
+            toast(`상대 공격! ${lbl} ${applied}칸 부여!`);
+          }
         }
       }
-    }
+    };
 
-    if (ally.hp <= 0) {
-      await sleep(550);
-      finishBattle(false);
-      return;
-    }
+    const handOverToPlayerTurn = () => {
+      if (turnHandedOver || !inBattle) return;
+      turnHandedOver = true;
+      clearTimeout(hardWatchdog);
+      applyEnemyHitAndDebuffs();
+      if (ally.hp <= 0) {
+        finishBattle(false);
+        return;
+      }
+      const maskEl = document.getElementById('boardLockMask');
+      if (maskEl) maskEl.classList.add('hidden');
+      startMyTurn();
+    };
 
-    await sleep(1650);
-    startMyTurn();
+    // Hard 4.8s watchdog guarantees enemy turn NEVER permanently freezes the puzzle board
+    const hardWatchdog = setTimeout(() => {
+      if (!turnHandedOver && inBattle && !isMyTurn) {
+        console.warn('[BattleWatchdog] Forced recovery to player turn after enemy attack timeout');
+        handOverToPlayerTurn();
+      }
+    }, 4800);
+
+    try {
+      clearInterval(turnInterval);
+      turnInterval = null;
+      clearEnemySpectatorState();
+      isEnemyFeverActive = false;
+      enemyFeverCharge = 0;
+      isFeverActive = false;
+      const gridElClean = document.getElementById('puzzleGrid');
+      if (gridElClean) gridElClean.classList.remove('fever-board-active');
+      const auraFrameClean = document.getElementById('screenFeverAuraFrame');
+      if (auraFrameClean) auraFrameClean.classList.add('hidden');
+      renderPuzzleBoard();
+      updateFeverHUD();
+
+      document.getElementById('boardLockMask').classList.remove('hidden');
+      document.getElementById('boardLockMask').innerHTML = `${ICO.sword} ${enemy.name}의 공격 발동!`;
+      const aiPreLine = isUlt
+        ? `각오해라! 필살기 [${ultName || '궁극기'}] 발동 직전!`
+        : `${enemy.name}의 일격이 날아온다! (${dmg.toLocaleString()} 피해 예고)`;
+      showBossDialogueBanner(`⚔️ ${enemy.name} · 공격 예고`, aiPreLine, isUlt);
+      await sleep(1100);
+      if (!inBattle || turnHandedOver) { clearTimeout(hardWatchdog); return; }
+
+      if (isUlt && enemy.hero) {
+        GameVoice.playUlt(enemy.hero.id, !!enemy.hero.transcended);
+        if (enemy.hero.id === 'medusa') SFX.medusaSnakePetrify();
+        if (enemy.hero.id === 'lucifer' && enemy.hero.transcended && window.TranscendLuciferFX) {
+          window.TranscendLuciferFX.playUltimateBlackhole(false);
+        }
+        await playElementalUltVfx(enemy.hero.elem || 'dark', false);
+      }
+      if (!inBattle || turnHandedOver) { clearTimeout(hardWatchdog); return; }
+
+      const _pRed = Math.min(0.40, (ally.links && ally.links.dmgReduce) ? ally.links.dmgReduce : 0);
+      const _sRed = (ally.shieldTurns > 0 && ally.shieldReducePct > 0) ? ally.shieldReducePct : 0;
+      const _totRedPct = Math.round(Math.min(0.65, _pRed + _sRed) * 100);
+      const hitLabel = isUlt
+        ? `${ultName} -${dmg}${_totRedPct > 0 ? ` (🛡️-${_totRedPct}%)` : ''}`
+        : `-${dmg}${_totRedPct > 0 ? ` (🛡️-${_totRedPct}%)` : ''}`;
+      await animateStrike(false, dmg, hitLabel, isUlt);
+      if (!inBattle || turnHandedOver) { clearTimeout(hardWatchdog); return; }
+
+      applyEnemyHitAndDebuffs();
+
+      if (ally.hp <= 0) {
+        await sleep(500);
+        handOverToPlayerTurn();
+        return;
+      }
+
+      await sleep(1250);
+      handOverToPlayerTurn();
     } catch (err) {
       console.error('[BattleRecovery] onEnemyTurnComplete error:', err);
-      if (inBattle && ally.hp > 0 && enemy.hp > 0) {
-        const maskEl = document.getElementById('boardLockMask');
-        if (maskEl) maskEl.classList.add('hidden');
-        startMyTurn();
-      }
+      handOverToPlayerTurn();
     }
   }
 
@@ -19166,7 +19203,23 @@ html, body {
     finishBattle(false);
   });
 
-  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+  function sleep(ms) {
+    return new Promise(resolve => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(t1);
+        clearInterval(tPoll);
+        resolve();
+      };
+      const endAt = Date.now() + Math.max(0, ms);
+      const t1 = setTimeout(finish, ms);
+      const tPoll = setInterval(() => {
+        if (Date.now() >= endAt) finish();
+      }, 60);
+    });
+  }
 
   ['pointerdown', 'touchstart', 'click'].forEach(evtName => {
     document.addEventListener(evtName, () => {
