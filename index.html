@@ -5973,11 +5973,79 @@ html:fullscreen #app {
 .gacha-tab-btn {
   flex-direction: column !important;
 }
+
+/* ================= VER 6.50: DYNAMIC VIEWPORT FIT & ANDROID NAV-BAR SAFE MARGIN ================= */
+html, body {
+  width: 100vw !important;
+  height: 100dvh !important;
+  height: var(--app-real-vh, 100dvh) !important;
+  min-height: 0 !important;
+  max-height: var(--app-real-vh, 100dvh) !important;
+}
+#app {
+  height: 100dvh !important;
+  height: var(--app-real-vh, 100dvh) !important;
+  min-height: 0 !important;
+  max-height: var(--app-real-vh, 100dvh) !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px) !important;
+}
+.arena-top {
+  height: 29.5% !important;
+  min-height: 158px !important;
+  max-height: 235px !important;
+}
+.board-container {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  padding: 4px 8px 8px 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.puzzle-board-ornament-wrap {
+  width: min(88vw, 376px, calc(100% - 4px)) !important;
+  height: min(88vw, 376px, calc(100% - 4px)) !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+}
+.lobby-dock {
+  padding-bottom: max(12px, calc(8px + env(safe-area-inset-bottom, 0px))) !important;
+}
+.scroll-area {
+  padding-bottom: max(22px, calc(14px + env(safe-area-inset-bottom, 0px))) !important;
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="src/transcend_lucifer.css" />
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
+<script>
+(function syncRealAppViewportHeight() {
+  function applyRealHeight() {
+    try {
+      var vv = window.visualViewport;
+      var h = (vv && vv.height) ? vv.height : window.innerHeight;
+      if (h && h > 200) {
+        document.documentElement.style.setProperty('--app-real-vh', h + 'px');
+      }
+      window.scrollTo(0, 0);
+    } catch (_) {}
+  }
+  applyRealHeight();
+  window.addEventListener('resize', applyRealHeight, { passive: true });
+  window.addEventListener('orientationchange', function() {
+    setTimeout(applyRealHeight, 80);
+    setTimeout(applyRealHeight, 300);
+  }, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', applyRealHeight, { passive: true });
+    window.visualViewport.addEventListener('scroll', applyRealHeight, { passive: true });
+  }
+})();
+</script>
 <div class="top-status-curtain" aria-hidden="true"></div>
 <div class="bottom-nav-curtain" aria-hidden="true"></div>
 <div id="portraitGuard">
