@@ -11,13 +11,7 @@
       "src": "images/icons/app_icon_rsp.webp",
       "sizes": "512x512",
       "type": "image/webp",
-      "purpose": "any"
-    },
-    {
-      "src": "images/icons/app_icon_rsp.webp",
-      "sizes": "512x512",
-      "type": "image/webp",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
