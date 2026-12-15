@@ -274,6 +274,9 @@
   }
 
   window.TranscendLuciferFX = {
+    spawnBoardSlash(x, y, scale = 1.85, angleDeg = -26) {
+      spawnTranscendLuciferSlash(x, y, scale, angleDeg);
+    },
     playBasicAttack(isAllyAttacking, attackerOnLeft) {
       const spriteWrap = document.getElementById(isAllyAttacking ? 'allySdSprite' : 'enemySdSprite');
       const unitEl = document.getElementById(isAllyAttacking ? 'allySdUnit' : 'enemySdUnit');
