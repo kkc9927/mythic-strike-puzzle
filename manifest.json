@@ -2,7 +2,7 @@
   "name": "RIFT STRIKE PUZZLE",
   "short_name": "RIFT STRIKE",
   "start_url": "./index.html",
-  "display": "fullscreen-sticky",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#090b10",
   "theme_color": "#090b10",
@@ -11,7 +11,19 @@
       "src": "images/icons/app_icon_rsp.webp",
       "sizes": "512x512",
       "type": "image/webp",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/app_icon_rsp.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/app_icon_rsp.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
