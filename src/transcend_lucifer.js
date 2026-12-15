@@ -1,41 +1,25 @@
-/**
- * [RIFT STRIKE PUZZLE · 6성 초월 루시퍼 전용 공격 모션 & 임팩트 VFX 모듈]
- * 사용 에셋:
- *  - images/characters/lucifer_transcend.webp        : 인게임 전투 대기 & 보관함 아이콘
- *  - images/characters/lucifer_transcend_attack.webp : 일반 공격 모션 시 일시 전환
- *  - images/characters/lucifer_transcend_illust.webp : 보관함 상세 / 메인 로비 / 초월 제단 일러스트
- *  - images/vfx/lucifer_transcend_slash.webp         : 일반 공격 적중 참격 임팩트 이펙트
- *  - images/vfx/lucifer_transcend_blackhole.webp     : 스트라이크 샷 적중 블랙홀 폭발 이펙트
- */
+
 (function() {
   const ASSETS = {
     idle: 'images/characters/lucifer_transcend.webp',
     attack: 'images/characters/lucifer_transcend_attack.webp',
-    illust: 'images/characters/lucifer_transcend_illust.webp',
-    vfxSlash: 'images/vfx/lucifer_transcend_slash.webp',
-    vfxBlackhole: 'images/vfx/lucifer_transcend_blackhole.webp'
+    cutinGif: 'images/cutins/transcend_lucifer_cutin.gif',
+    cutinPoster: 'images/cutins/transcend_lucifer_poster.webp',
+    cutinFallback1: 'images/cutins/lucifer_cutin_1.webp',
+    cutinFallback2: 'images/cutins/lucifer_cutin_2.webp',
+    vfxBlackhole: 'images/vfx/transcend_lucifer_blackhole.webp',
+    vfxSlash: 'images/vfx/transcend_lucifer_slash.webp'
   };
 
   const preloaded = {};
+  const loadedOk = {};
   Object.entries(ASSETS).forEach(([k, src]) => {
     const im = new Image();
+    im.onload = () => { loadedOk[k] = true; };
+    im.onerror = () => { loadedOk[k] = false; };
     im.src = src;
     preloaded[k] = im;
   });
-
-  function getReadySlashImg() {
-    if (preloaded.vfxSlash && preloaded.vfxSlash.complete && preloaded.vfxSlash.naturalWidth > 0) {
-      return preloaded.vfxSlash;
-    }
-    return null;
-  }
-
-  function getReadyBlackholeImg() {
-    if (preloaded.vfxBlackhole && preloaded.vfxBlackhole.complete && preloaded.vfxBlackhole.naturalWidth > 0) {
-      return preloaded.vfxBlackhole;
-    }
-    return null;
-  }
 
   let vfxCanvas = null;
   let vfxCtx = null;
@@ -96,45 +80,59 @@
       }
 
       if (ef.type === 'slash') {
-        const slashImg = getReadySlashImg();
-        if (slashImg) {
-          const size = 245 * ef.scale * (0.78 + p * 0.42);
-          vfxCtx.save();
-          vfxCtx.translate(ef.x, ef.y);
-          vfxCtx.rotate(ef.angle + p * 0.25);
-          vfxCtx.globalAlpha = Math.sin((1 - p) * Math.PI * 0.88);
-          vfxCtx.drawImage(slashImg, -size / 2, -size / 2, size, size);
+        const size = 250 * ef.scale * (0.78 + p * 0.42);
+        const alpha = Math.sin((1 - p) * Math.PI * 0.88);
+        vfxCtx.save();
+        vfxCtx.translate(ef.x, ef.y);
+        vfxCtx.rotate(ef.angle + p * 0.25);
+        vfxCtx.globalAlpha = alpha;
+        if (loadedOk.vfxSlash && preloaded.vfxSlash && preloaded.vfxSlash.complete) {
+          vfxCtx.drawImage(preloaded.vfxSlash, -size / 2, -size / 2, size, size);
           vfxCtx.globalCompositeOperation = 'lighter';
           vfxCtx.scale(0.84, 0.84);
-          vfxCtx.drawImage(slashImg, -size / 2, -size / 2, size, size);
-          vfxCtx.restore();
+          vfxCtx.drawImage(preloaded.vfxSlash, -size / 2, -size / 2, size, size);
+        } else {
+          // Procedural crimson-violet crescent scythe slash fallback
+          vfxCtx.globalCompositeOperation = 'lighter';
+          const grad = vfxCtx.createLinearGradient(-size * 0.65, 0, size * 0.65, 0);
+          grad.addColorStop(0, 'rgba(168,85,247,0)');
+          grad.addColorStop(0.3, '#e879f9');
+          grad.addColorStop(0.5, '#ffffff');
+          grad.addColorStop(0.7, '#f43f5e');
+          grad.addColorStop(1, 'rgba(244,63,94,0)');
+          vfxCtx.strokeStyle = grad;
+          vfxCtx.lineWidth = 22 * (1 - p * 0.55);
+          vfxCtx.lineCap = 'round';
+          vfxCtx.beginPath();
+          vfxCtx.arc(0, 28, size * 0.48, -Math.PI * 0.82, -Math.PI * 0.18);
+          vfxCtx.stroke();
         }
+        vfxCtx.restore();
       } else if (ef.type === 'blackhole') {
-        const bhImg = getReadyBlackholeImg();
-        if (bhImg) {
-          let baseSize = 250;
-          let alpha = 1;
-          if (p < 0.72) {
-            const t = p / 0.72;
-            baseSize = 110 + Math.sin(t * Math.PI * 0.65) * 205;
-            alpha = Math.min(1, t * 2.5);
-          } else {
-            if (!ef.detonated) {
-              ef.detonated = true;
-              flashAlpha = 0.62;
-              spawnTranscendLuciferSlash(ef.x, ef.y, 1.25, -24);
-              spawnTranscendLuciferSlash(ef.x, ef.y, 1.25, 34);
-            }
-            const bt = (p - 0.72) / 0.28;
-            baseSize = 300 + bt * 185;
-            alpha = 1 - bt;
+        let baseSize = 260;
+        let alpha = 1;
+        if (p < 0.72) {
+          const t = p / 0.72;
+          baseSize = 110 + Math.sin(t * Math.PI * 0.65) * 210;
+          alpha = Math.min(1, t * 2.5);
+        } else {
+          if (!ef.detonated) {
+            ef.detonated = true;
+            flashAlpha = 0.62;
+            spawnTranscendLuciferSlash(ef.x, ef.y, 1.25, -24);
+            spawnTranscendLuciferSlash(ef.x, ef.y, 1.25, 34);
           }
+          const bt = (p - 0.72) / 0.28;
+          baseSize = 310 + bt * 190;
+          alpha = 1 - bt;
+        }
 
+        if (loadedOk.vfxBlackhole && preloaded.vfxBlackhole && preloaded.vfxBlackhole.complete) {
           vfxCtx.save();
           vfxCtx.translate(ef.x, ef.y);
           vfxCtx.rotate(-ef.life * 0.06);
           vfxCtx.globalAlpha = alpha * 0.88;
-          vfxCtx.drawImage(bhImg, -baseSize * 0.56, -baseSize * 0.56, baseSize * 1.12, baseSize * 1.12);
+          vfxCtx.drawImage(preloaded.vfxBlackhole, -baseSize * 0.56, -baseSize * 0.56, baseSize * 1.12, baseSize * 1.12);
           vfxCtx.restore();
 
           vfxCtx.save();
@@ -142,7 +140,32 @@
           vfxCtx.rotate(ef.life * 0.11);
           vfxCtx.globalCompositeOperation = 'lighter';
           vfxCtx.globalAlpha = alpha;
-          vfxCtx.drawImage(bhImg, -baseSize / 2, -baseSize / 2, baseSize, baseSize);
+          vfxCtx.drawImage(preloaded.vfxBlackhole, -baseSize / 2, -baseSize / 2, baseSize, baseSize);
+          vfxCtx.restore();
+        } else {
+          // Procedural eclipse singularity blackhole fallback
+          const r = baseSize * 0.44;
+          vfxCtx.save();
+          vfxCtx.translate(ef.x, ef.y);
+          vfxCtx.globalAlpha = alpha;
+          const aura = vfxCtx.createRadialGradient(0, 0, r * 0.18, 0, 0, r);
+          aura.addColorStop(0, '#020005');
+          aura.addColorStop(0.38, '#090114');
+          aura.addColorStop(0.58, '#9333ea');
+          aura.addColorStop(0.76, '#f43f5e');
+          aura.addColorStop(1, 'rgba(244,63,94,0)');
+          vfxCtx.fillStyle = aura;
+          vfxCtx.beginPath();
+          vfxCtx.arc(0, 0, r, 0, Math.PI * 2);
+          vfxCtx.fill();
+
+          vfxCtx.rotate(ef.life * 0.12);
+          vfxCtx.strokeStyle = '#fde047';
+          vfxCtx.lineWidth = 3.5;
+          vfxCtx.setLineDash([14, 10]);
+          vfxCtx.beginPath();
+          vfxCtx.arc(0, 0, r * 0.68, 0, Math.PI * 2);
+          vfxCtx.stroke();
           vfxCtx.restore();
         }
       }
@@ -255,27 +278,61 @@
       const spriteWrap = document.getElementById(isAllyAttacking ? 'allySdSprite' : 'enemySdSprite');
       const unitEl = document.getElementById(isAllyAttacking ? 'allySdUnit' : 'enemySdUnit');
       const imgEl = spriteWrap ? spriteWrap.querySelector('img') : null;
-      const prevSrc = imgEl ? imgEl.getAttribute('src') : ASSETS.idle;
+      const prevSrc = imgEl ? imgEl.src : ASSETS.idle;
 
       if (unitEl) {
         unitEl.classList.remove('sd-idle', 'atk-r', 'atk-l', 'transcend-lucifer-atk-r', 'transcend-lucifer-atk-l');
         void unitEl.offsetWidth;
         unitEl.classList.add(attackerOnLeft ? 'transcend-lucifer-atk-r' : 'transcend-lucifer-atk-l');
       }
-      if (imgEl) {
-        setTimeout(() => {
-          imgEl.src = ASSETS.attack;
-        }, 140);
+      if (imgEl && loadedOk.attack !== false) {
+        setTimeout(() => { imgEl.src = ASSETS.attack; }, 140);
       }
       setTimeout(() => {
         const pt = getUnitCenterInApp(isAllyAttacking ? 'enemySdUnit' : 'allySdUnit');
         spawnTranscendLuciferSlash(pt.x, pt.y, 1.05, attackerOnLeft ? -22 : 22);
       }, 310);
-      if (imgEl) {
-        setTimeout(() => {
-          imgEl.src = prevSrc || ASSETS.idle;
-        }, 780);
-      }
+      setTimeout(() => {
+        if (imgEl) imgEl.src = prevSrc;
+      }, 780);
+    },
+
+    playUltimateCutin(ultTitle, ultDesc) {
+      return new Promise((resolve) => {
+        const appEl = document.getElementById('app');
+        if (!appEl) return resolve();
+
+        const oldModal = document.getElementById('transcendLuciferCutinModal');
+        if (oldModal) oldModal.remove();
+
+        const modal = document.createElement('div');
+        modal.id = 'transcendLuciferCutinModal';
+        const gifUrl = `${ASSETS.cutinGif}?t=${Date.now()}`;
+        modal.innerHTML = `
+          <div class="transcend-lucifer-cutin-box">
+            <img class="transcend-lucifer-cutin-gif" src="${gifUrl}"
+              onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${ASSETS.cutinPoster}';}else{this.onerror=null;this.src='${ASSETS.cutinFallback2}';}"
+              alt="" />
+            <div class="transcend-lucifer-cutin-caption">
+              <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT STRIKE SHOT!!</div>
+              <div style="font-size:1.02rem; font-weight:900;">${ultTitle}</div>
+              <div style="font-size:0.66rem; color:#fbcfe8;">${ultDesc}</div>
+            </div>
+          </div>
+        `;
+        appEl.appendChild(modal);
+
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (modal.parentNode) modal.remove();
+          resolve();
+        };
+
+        // GIF 1회 재생 길이(3.0s)에 맞춰 자동 종료
+        setTimeout(finish, 3050);
+      });
     },
 
     playUltimateBlackhole(isAllyAttacking) {
