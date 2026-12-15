@@ -285,7 +285,8 @@
         void unitEl.offsetWidth;
         unitEl.classList.add(attackerOnLeft ? 'transcend-lucifer-atk-r' : 'transcend-lucifer-atk-l');
       }
-      if (imgEl && loadedOk.attack !== false) {
+      const isRaidBossImg = imgEl && imgEl.src && imgEl.src.includes('lucifer_transcend_raid');
+      if (imgEl && !isRaidBossImg && loadedOk.attack !== false) {
         setTimeout(() => { imgEl.src = ASSETS.attack; }, 140);
       }
       setTimeout(() => {
