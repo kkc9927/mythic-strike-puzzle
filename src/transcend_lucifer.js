@@ -285,7 +285,7 @@
         void unitEl.offsetWidth;
         unitEl.classList.add(attackerOnLeft ? 'transcend-lucifer-atk-r' : 'transcend-lucifer-atk-l');
       }
-      const isRaidBossImg = imgEl && imgEl.src && imgEl.src.includes('lucifer_transcend_raid');
+      const isRaidBossImg = !!(window.activeBattleContext && window.activeBattleContext.mode === 'transcend_raid') || (imgEl && imgEl.src && imgEl.src.includes('lucifer_transcend_raid'));
       if (imgEl && !isRaidBossImg && loadedOk.attack !== false) {
         setTimeout(() => { imgEl.src = ASSETS.attack; }, 140);
       }
@@ -317,7 +317,6 @@
             <div class="transcend-lucifer-cutin-caption">
               <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT STRIKE SHOT!!</div>
               <div style="font-size:1.02rem; font-weight:900;">${ultTitle}</div>
-              <div style="font-size:0.66rem; color:#fbcfe8;">${ultDesc}</div>
             </div>
           </div>
         `;
