@@ -6273,6 +6273,30 @@ html, body {
   z-index: 36;
 }
 
+
+@keyframes boardRaidSlashShake {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  15% { transform: translate(-8px, 6px) scale(0.985); }
+  35% { transform: translate(8px, -5px) scale(0.99); }
+  55% { transform: translate(-6px, -3px); }
+  75% { transform: translate(5px, 3px); }
+}
+.puzzle-grid.board-raid-slash-hit {
+  animation: boardRaidSlashShake 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.arena-top.is-solo-raid #enemySdUnit {
+  width: 265px !important;
+  bottom: -2px !important;
+}
+.arena-top.is-solo-raid #enemySdSprite {
+  width: 265px !important;
+  height: 196px !important;
+}
+.arena-top.is-solo-raid #enemySdSprite img {
+  max-height: 196px !important;
+  max-width: 265px !important;
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -9482,27 +9506,27 @@ html, body {
 
   const GOLD_DUNGEON_TIERS = [
     {
-      key: 'easy', label: '하급 (초급)', shortLabel: '하급 · 황금 골렘',
-      title: '황금 보물고 · 하급 거대 골렘',
+      key: 'easy', label: 'EASY', shortLabel: 'EASY · 황금 거신골렘',
+      title: '황금 보물고 · EASY 황금 거신골렘',
       epithet: '30초 타임어택 · 누적 데미지 × 18% 골드 획득',
       maxHp: 45000, dmgReduce: 0.10, goldRatio: 0.18, stamCost: 10, firstClearGems: 20, firstClearGold: 2000,
-      scale: 1.05, glowFilter: 'sepia(0.85) saturate(2.6) brightness(1.15) drop-shadow(0 0 18px #facc15)',
+      scale: 1.0, glowFilter: 'drop-shadow(0 0 18px rgba(250,204,21,0.75))',
       reqPrevKey: null
     },
     {
-      key: 'normal', label: '중급 (정예)', shortLabel: '중급 · 중장갑 골렘',
-      title: '황금 보물고 · 중급 중장갑 골렘',
+      key: 'normal', label: 'NORMAL', shortLabel: 'NORMAL · 중장갑 황금거신',
+      title: '황금 보물고 · NORMAL 중장갑 황금거신',
       epithet: '30초 타임어택 · 누적 데미지 × 24% 골드 획득',
       maxHp: 150000, dmgReduce: 0.28, goldRatio: 0.24, stamCost: 10, firstClearGems: 20, firstClearGold: 5000,
-      scale: 1.22, glowFilter: 'sepia(0.9) saturate(3.4) hue-rotate(-8deg) brightness(1.2) drop-shadow(0 0 26px #f59e0b)',
+      scale: 1.06, glowFilter: 'saturate(1.18) brightness(1.06) drop-shadow(0 0 24px #f59e0b)',
       reqPrevKey: 'easy'
     },
     {
-      key: 'hard', label: '상급 (거신)', shortLabel: '상급 · 태초 황금거신',
-      title: '황금 보물고 · 상급 태초 황금거신',
+      key: 'hard', label: 'HARD', shortLabel: 'HARD · 태초 황금거신',
+      title: '황금 보물고 · HARD 태초 황금거신',
       epithet: '30초 타임어택 · 누적 데미지 × 32% 골드 획득',
       maxHp: 400000, dmgReduce: 0.45, goldRatio: 0.32, stamCost: 10, firstClearGems: 20, firstClearGold: 12000,
-      scale: 1.38, glowFilter: 'sepia(0.95) saturate(4.2) hue-rotate(-14deg) brightness(1.28) drop-shadow(0 0 34px #fde047) drop-shadow(0 0 54px #ea580c)',
+      scale: 1.12, glowFilter: 'saturate(1.32) brightness(1.12) drop-shadow(0 0 30px #fde047) drop-shadow(0 0 46px #ea580c)',
       reqPrevKey: 'normal'
     }
   ];
@@ -9521,7 +9545,7 @@ html, body {
     firstClearStones: 1,
     repeatStoneChance: 0.22,
     luciferShardChance: 0.03,
-    gimmickDesc: '루시퍼가 [💀 파멸 낙인 블럭] 2칸을 투하합니다! 8초 안에 인접 매칭으로 모두 깨지 못하면 즉사급 초월 필살기 [타락의 종언]을 발동합니다!'
+    gimmickDesc: '루시퍼가 [💀 파멸 낙인 블럭] 2칸을 투하합니다! 10초 안에 인접 매칭으로 모두 깨지 못하면 즉사급 초월 필살기 [타락의 종언]을 발동합니다!'
   };
 
   const ARENA_TIERS = [
@@ -10356,9 +10380,26 @@ html, body {
   function getAchievementList() {
     const ownedCount = Object.keys(save.owned).length;
     const totalAwakenStars = Object.keys(save.owned).reduce((acc, k) => acc + (save.owned[k].awakenLv || 0), 0);
-    const adventUniqueClears = Array.isArray(save.adventCleared) ? save.adventCleared.length : 0;
-    const goldTiersCleared = save.goldDungeonCleared ? Object.keys(save.goldDungeonCleared).length : 0;
-    const trRaidDone = save.transcendRaidCleared ? 1 : 0;
+    const adventClearedArr = Array.isArray(save.adventCleared) ? save.adventCleared : [];
+    const goldClearedObj = save.goldDungeonCleared || {};
+    const goldAllDone = (goldClearedObj.easy && goldClearedObj.normal && goldClearedObj.hard) ? 3 :
+      ((goldClearedObj.easy ? 1 : 0) + (goldClearedObj.normal ? 1 : 0) + (goldClearedObj.hard ? 1 : 0));
+    const trRaidClears = save.totalTranscendRaidClears || (save.transcendRaidCleared ? 1 : 0);
+
+    const adventHardAchs = ALL_WEEKLY_ADVENT_POOL.map(adv => {
+      const h = HEROES.find(x => x.id === adv.heroId) || HEROES[0];
+      const shortName = h.name.split(' ').pop();
+      const clearedHard = adventClearedArr.includes(`${adv.id}__hard`) ? 1 : 0;
+      return {
+        id: `ach_advent_hard_${adv.heroId}`,
+        cat: 'ach',
+        title: `강림 HARD 정복 · ${shortName}`,
+        desc: `주간 강림 던전 [${shortName}] HARD 난이도 클리어`,
+        cur: clearedHard, max: 1,
+        rewardGems: 200, rewardTickets: 5, rewardGold: 5000
+      };
+    });
+
     return [
       {
         id: 'ach_stage10',
@@ -10384,37 +10425,30 @@ html, body {
         cur: save.maxClearedStage, max: 50,
         rewardGems: 800, rewardTickets: 10, rewardGold: 8000
       },
-      {
-        id: 'ach_advent_1',
-        cat: 'ach',
-        title: '강림의 도전자 (강림 첫 토벌)',
-        desc: '이벤트 던전 - 주간 강림 던전 1회 클리어',
-        cur: Math.max(adventUniqueClears, save.totalAdventClears || 0), max: 1,
-        rewardGems: 200, rewardTickets: 3, rewardGold: 3000
-      },
-      {
-        id: 'ach_advent_5',
-        cat: 'ach',
-        title: '신격 사냥꾼 (강림 5단계 정복)',
-        desc: '주간 강림 던전 서로 다른 스테이지/난이도 5종 클리어',
-        cur: adventUniqueClears, max: 5,
-        rewardGems: 450, rewardTickets: 5, rewardGold: 7000
-      },
+      ...adventHardAchs,
       {
         id: 'ach_gold_all',
         cat: 'ach',
-        title: '황금 보물고 정복자 (하·중·상 올클리어)',
-        desc: '골드 던전 하급 · 중급 · 상급 난이도 모두 클리어',
-        cur: goldTiersCleared, max: 3,
-        rewardGems: 350, rewardTickets: 4, rewardGold: 15000
+        title: '황금 보물고 정복자',
+        desc: '골드 던전 EASY / NORMAL / HARD 모두 격파 클리어',
+        cur: goldAllDone, max: 3,
+        rewardGems: 300, rewardTickets: 5, rewardGold: 15000
       },
       {
-        id: 'ach_transcend_raid',
+        id: 'ach_transcend_raid_5',
         cat: 'ach',
-        title: '초월의 시련 돌파 (극악 루시퍼 토벌)',
-        desc: '이벤트 던전 - 극악 초월 레이드 1회 토벌',
-        cur: trRaidDone, max: 1,
-        rewardGems: 600, rewardTickets: 8, rewardGold: 20000
+        title: '초월의 시련 돌파 (5회 토벌)',
+        desc: '이벤트 던전 - 극악 초월 레이드 누적 5회 토벌',
+        cur: trRaidClears, max: 5,
+        rewardGems: 400, rewardTickets: 5, rewardGold: 15000
+      },
+      {
+        id: 'ach_transcend_raid_10',
+        cat: 'ach',
+        title: '타락의 지배자 (초월 레이드 10회)',
+        desc: '이벤트 던전 - 극악 초월 레이드 누적 10회 토벌',
+        cur: trRaidClears, max: 10,
+        rewardGems: 700, rewardTickets: 5, rewardGold: 30000
       },
       {
         id: 'ach_collect10',
@@ -11118,6 +11152,7 @@ html, body {
 
   let selectedAdventIdx = 0;
   let selectedAdventDiff = 'normal';
+  let adventStageView = 'list'; // 'list' (배너 목록 선택) | 'detail' (난이도 선택 및 입장)
 
   function getAdventClearKey(adventId, diffKey) {
     return `${adventId}__${diffKey}`;
@@ -11129,6 +11164,20 @@ html, body {
   window.selectEventDungeonTab = function(tabKey) {
     SFX.click();
     selectedEventDungeonTab = tabKey;
+    if (tabKey === 'advent') adventStageView = 'list';
+    renderAdventList();
+  };
+
+  window.enterAdventBossDetail = function(idx) {
+    SFX.click();
+    selectedAdventIdx = idx;
+    adventStageView = 'detail';
+    renderAdventList();
+  };
+
+  window.backToAdventBannerList = function() {
+    SFX.click();
+    adventStageView = 'list';
     renderAdventList();
   };
 
@@ -11164,11 +11213,11 @@ html, body {
       if (titleEl) titleEl.innerHTML = `${ICO.gold} 황금 골렘의 보물고`;
       if (subBadgeEl) subBadgeEl.textContent = `남은 횟수 ${remGold}/3회`;
 
-      const golemHero = HEROES.find(x => x.id === 'golem') || HEROES[0];
       const tier = GOLD_DUNGEON_TIERS[selectedGoldDungeonIdx] || GOLD_DUNGEON_TIERS[0];
       const isTierUnlocked = !tier.reqPrevKey || !!save.goldDungeonCleared[tier.reqPrevKey];
       const isTierCleared = !!save.goldDungeonCleared[tier.key];
 
+      tabsEl.style.display = 'grid';
       tabsEl.style.gridTemplateColumns = 'repeat(3, 1fr)';
       tabsEl.innerHTML = GOLD_DUNGEON_TIERS.map((gt, idx) => {
         const unlocked = !gt.reqPrevKey || !!save.goldDungeonCleared[gt.reqPrevKey];
@@ -11182,7 +11231,7 @@ html, body {
             opacity:${unlocked ? '1' : '0.55'};
             color:#fff; text-align:center;
           ">
-            <div style="font-size:0.70rem; font-weight:900; color:${active ? '#fef08a' : '#e2e8f0'};">
+            <div style="font-size:0.74rem; font-weight:900; color:${active ? '#fef08a' : '#e2e8f0'};">
               ${!unlocked ? '🔒 ' : ''}${gt.label} ${cleared ? ICO.check : ''}
             </div>
             <div style="font-size:0.56rem; color:#fde68a; font-weight:800;">딜×${Math.round(gt.goldRatio * 100)}% 골드</div>
@@ -11190,30 +11239,32 @@ html, body {
         `;
       }).join('');
 
+      stageEl.style.justifyContent = 'center';
       stageEl.innerHTML = `
-        <div style="text-align:center; margin-bottom:2px; background:rgba(9,13,24,0.78); border:1px solid #facc15; border-radius:99px; padding:3px 14px;">
+        <div style="text-align:center; margin-bottom:2px; background:rgba(9,13,24,0.82); border:1px solid #facc15; border-radius:99px; padding:3px 14px;">
           <span style="font-size:0.64rem; color:#fde047; font-weight:900;">${tier.epithet}</span>
         </div>
-        <div style="font-size:1.02rem; font-weight:900; color:#fff; text-shadow:0 2px 8px #000, 0 0 16px rgba(250,204,21,0.75); margin-bottom:2px;">
+        <div style="font-size:1.00rem; font-weight:900; color:#fff; text-shadow:0 2px 8px #000, 0 0 16px rgba(250,204,21,0.75); margin-bottom:2px;">
           ${tier.title}
         </div>
         <div class="hero-float-box" style="margin-bottom:0; transform:scale(${tier.scale}); filter:${tier.glowFilter};">
-          ${renderCharacterArtSVG(golemHero, 210, false)}
+          <img src="images/characters/golden_golem_sprite.webp" style="height:208px; width:auto; max-width:92vw; object-fit:contain;" alt="황금 거신골렘" />
         </div>
-        <div style="font-size:0.72rem; font-weight:900; color:#fde68a; background:rgba(15,23,42,0.86); border:1px solid rgba(250,204,21,0.45); padding:4px 12px; border-radius:99px; margin-top:8px;">
-          MAX HP ${tier.maxHp.toLocaleString()} · 피해 경감 ${Math.round(tier.dmgReduce * 100)}% · 무공격 샌드백
+        <div style="font-size:0.70rem; font-weight:900; color:#fde68a; background:rgba(15,23,42,0.88); border:1px solid rgba(250,204,21,0.45); padding:4px 12px; border-radius:99px; margin-top:4px;">
+          MAX HP ${tier.maxHp.toLocaleString()} · 피해 경감 ${Math.round(tier.dmgReduce * 100)}% · 완파 시 다음 난이도 해금
         </div>
       `;
 
+      dockEl.style.display = 'block';
       dockEl.innerHTML = `
-        <div style="font-size:0.70rem; color:#e2e8f0; line-height:1.45; margin-bottom:8px; text-align:left; background:rgba(15,23,42,0.75); border:1px solid #334155; border-radius:10px; padding:7px 10px;">
-          <div>• <b style="color:#fde047;">30초 실시간 레이드:</b> 정면의 황금 골렘은 반격하지 않습니다.</div>
-          <div>• <b style="color:#38bdf8;">실시간 디버프/도트 누적:</b> 화상·독 도트는 즉시 매초 피해를 입히며(2턴=10초, 3턴=15초) 모든 디버프가 중첩 표시됩니다.</div>
-          <div>• <b style="color:#4ade80;">정산 공식:</b> 30초 누적 데미지 × <b>${Math.round(tier.goldRatio * 100)}%</b> 골드 획득 (격파 시 +20% 보너스)</div>
-          <div>• <b style="color:#f472b6;">첫 클리어 보너스:</b> ${isTierCleared ? '<span style="color:#94a3b8;">수령 완료</span>' : `차원석 <b>+${tier.firstClearGems}개</b> &amp; 보너스 골드 <b>+${tier.firstClearGold.toLocaleString()}G</b>`}</div>
+        <div style="font-size:0.69rem; color:#e2e8f0; line-height:1.45; margin-bottom:8px; text-align:left; background:rgba(15,23,42,0.78); border:1px solid #334155; border-radius:10px; padding:7px 10px;">
+          <div>• <b style="color:#fde047;">1인칭 거신 레이드:</b> 절벽 위 황금 거신골렘은 반격하지 않습니다.</div>
+          <div>• <b style="color:#38bdf8;">해금 규칙:</b> 제한시간 내 <b>황금 거신골렘 HP를 0으로 격파(완파)</b>해야 다음 난이도(NORMAL/HARD)가 해금됩니다!</div>
+          <div>• <b style="color:#4ade80;">골드 정산:</b> 누적 데미지 × <b>${Math.round(tier.goldRatio * 100)}%</b> 골드 획득 (완파 시 +20% 보너스)</div>
+          <div>• <b style="color:#f472b6;">첫 완파 보너스:</b> ${isTierCleared ? '<span style="color:#94a3b8;">수령 완료</span>' : `차원석 <b>+${tier.firstClearGems}개</b> &amp; 보너스 골드 <b>+${tier.firstClearGold.toLocaleString()}G</b>`}</div>
         </div>
         ${!isTierUnlocked
-          ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? '하급' : '중급'}) 클리어 후 해금됩니다</button>`
+          ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
           : `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" ${remGold <= 0 ? 'disabled' : ''} onclick="startGoldDungeon('${tier.key}')">
               ${ICO.gold} ${tier.label} 입장 (행동력 ${tier.stamCost} · 오늘 ${remGold}/3회 남음)
              </button>`
@@ -11226,36 +11277,39 @@ html, body {
       if (titleEl) titleEl.innerHTML = `${ICO.stone} 초월 극악 레이드`;
       if (subBadgeEl) subBadgeEl.textContent = `초월석 ${save.transcendStones || 0}개 보유`;
 
-      const baseLuc = HEROES.find(x => x.id === 'lucifer') || HEROES[0];
-      const trLuc = { ...baseLuc, transcended: true };
       const cfg = TRANSCEND_RAID_CONFIG;
 
+      tabsEl.style.display = 'grid';
       tabsEl.style.gridTemplateColumns = '1fr';
       tabsEl.innerHTML = `
         <div style="grid-column:1 / -1; background:linear-gradient(90deg, rgba(136,19,55,0.9), rgba(76,29,149,0.9)); border:1.5px solid #f43f5e; border-radius:11px; padding:6px 10px; text-align:center; font-size:0.72rem; font-weight:900; color:#fecdd3;">
-          ⚠️ 1인칭 보스 레이드 · 보스 패턴 &amp; 파멸 낙인 해제 기믹 던전
+          ⚠️ 1인칭 초월 보스 레이드 · 보스 참격 패턴 &amp; 파멸 낙인 기믹 던전
         </div>
       `;
 
+      stageEl.style.justifyContent = 'center';
       stageEl.innerHTML = `
         <div style="text-align:center; margin-bottom:2px; background:rgba(9,13,24,0.82); border:1px solid #f43f5e; border-radius:99px; padding:3px 14px;">
           <span style="font-size:0.64rem; color:#fda4af; font-weight:900;">${cfg.epithet}</span>
         </div>
-        <div style="font-size:1.02rem; font-weight:900; color:#fff; text-shadow:0 2px 8px #000, 0 0 18px #f43f5e; margin-bottom:2px;">
+        <div style="font-size:1.00rem; font-weight:900; color:#fff; text-shadow:0 2px 8px #000, 0 0 18px #f43f5e; margin-bottom:4px;">
           ${cfg.title} <span style="font-size:0.74rem; color:#fde047;">(LV.40 · 6성 초월)</span>
         </div>
-        <div class="hero-float-box" style="margin-bottom:0;">
-          ${renderCharacterArtSVG(trLuc, 225, false)}
+        <div class="hero-float-box" style="margin-bottom:2px;">
+          <div style="width:176px; height:216px; border-radius:18px; overflow:hidden; border:2.5px solid #f43f5e; box-shadow:0 0 26px rgba(244,63,94,0.75), 0 0 42px rgba(168,85,247,0.55); position:relative; background:#090b10;">
+            <img src="images/characters/lucifer_transcend_illust.webp" style="width:100%; height:100%; object-fit:cover; object-position:center 16%;" alt="6성 초월 루시퍼" />
+          </div>
         </div>
         <div style="font-size:0.72rem; font-weight:900; color:#fecdd3; background:rgba(15,23,42,0.86); border:1px solid rgba(244,63,94,0.55); padding:4px 12px; border-radius:99px; margin-top:4px;">
           HP ${cfg.maxHp.toLocaleString()} · ATK ${cfg.atk.toLocaleString()} · 제한시간 ${cfg.timeLimitSec}초
         </div>
       `;
 
+      dockEl.style.display = 'block';
       dockEl.innerHTML = `
         <div style="font-size:0.69rem; color:#e2e8f0; line-height:1.45; margin-bottom:8px; text-align:left; background:rgba(15,23,42,0.82); border:1px solid #9f1239; border-radius:10px; padding:7px 10px;">
-          <div>• <b style="color:#fda4af;">보스 주기 패턴 (11초마다):</b> ① 암흑 참격 강타 → ② 저주 디버프 투하 → ③ <b style="color:#fde047;">파멸 낙인 블럭(💀)</b> 소환</div>
-          <div>• <b style="color:#fde047;">기믹 파훼 필수:</b> 💀 블럭 2칸을 <b>8초 내</b> 인접 매칭으로 파괴하지 못하면 즉사급 초월 필살기 <b>[타락의 종언]</b> 발동!</div>
+          <div>• <b style="color:#fda4af;">보스 주기 패턴 (13초마다):</b> ① 암흑 참격(퍼즐판 직격) → ② 저주 디버프 투하 → ③ <b style="color:#fde047;">파멸 낙인 블럭(💀)</b> 소환</div>
+          <div>• <b style="color:#fde047;">기믹 파훼 필수:</b> 💀 블럭 2칸을 <b>10초 내</b> 인접 매칭으로 파괴하지 못하면 즉사급 초월 필살기 <b>[타락의 종언]</b> 발동!</div>
           <div>• <b style="color:#f472b6;">토벌 보상:</b> ${save.transcendRaidCleared ? '반복 토벌 시 <b>초월석(22%)</b> · 극악 확률 <b>루시퍼 조각 1~3개(3%)</b> + 골드 6,500G' : '<b style="color:#fde047;">첫 토벌 확정: 차원석 +300개 &amp; 초월석 +1개!</b> (이후 확률 드롭)'}</div>
         </div>
         <button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startTranscendRaid()">
@@ -11265,10 +11319,69 @@ html, body {
       return;
     }
 
-    // Default Tab 1: Weekly Advent Dungeons
+    // Default Tab 1: Weekly Advent Dungeons (Step 1: Banner Selection -> Step 2: Difficulty Selection)
     if (titleEl) titleEl.innerHTML = `${ICO.flame} 주간 강림 조각 던전`;
-    if (subBadgeEl) subBadgeEl.textContent = '주간 로테이션 · 첫클 +10';
+    if (subBadgeEl) subBadgeEl.textContent = '주간 로테이션 2종 · 배너 선택';
 
+    if (adventStageView === 'list') {
+      tabsEl.style.display = 'none';
+      dockEl.style.display = 'none';
+      stageEl.style.justifyContent = 'flex-start';
+      stageEl.innerHTML = `
+        <div style="width:100%; display:flex; flex-direction:column; gap:10px; overflow-y:auto; padding:2px 2px 10px 2px;">
+          <div style="background:rgba(15,23,42,0.86); border:1px solid rgba(250,204,21,0.45); border-radius:10px; padding:6px 10px; font-size:0.70rem; color:#fde68a; font-weight:900; text-align:center;">
+            🔥 이번 주 오픈된 강림 보스 배너를 터치하여 난이도를 선택하세요!
+          </div>
+          ${ADVENT_RAIDS.map((item, idx) => {
+            const bh = HEROES.find(x => x.id === item.heroId) || HEROES[0];
+            const itemOwned = !!save.owned[item.heroId];
+            const reqUnlock = RARITY_BASE_STARS[bh.rarity] || item.needShards;
+            const itemSh = itemOwned ? (save.owned[item.heroId].shards || 0) : (save.unownedShards[item.heroId] || 0);
+            const hardDone = save.adventCleared.includes(getAdventClearKey(item.id, 'hard'));
+            const normDone = save.adventCleared.includes(getAdventClearKey(item.id, 'normal'));
+            const easyDone = save.adventCleared.includes(getAdventClearKey(item.id, 'easy'));
+            return `
+              <div onclick="enterAdventBossDetail(${idx})" style="
+                position:relative; width:100%; aspect-ratio:16 / 9; border-radius:16px; overflow:hidden; cursor:pointer;
+                border:2px solid ${hardDone ? '#4ade80' : '#facc15'};
+                box-shadow:0 8px 22px rgba(0,0,0,0.88), 0 0 16px rgba(250,204,21,0.28);
+                background:#0f172a; flex-shrink:0;
+              ">
+                <img src="images/banners/advent_${item.heroId}.webp" style="width:100%; height:100%; object-fit:cover; display:block;" alt="${item.title}" />
+                <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(6,8,18,0.92) 0%, rgba(6,8,18,0.68) 46%, rgba(6,8,18,0.08) 100%);"></div>
+                <div style="position:absolute; inset:0; padding:11px 13px; display:flex; flex-direction:column; justify-content:space-between; text-align:left;">
+                  <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                    <span style="background:rgba(190,24,93,0.92); border:1px solid #f9a8d4; color:#fff; font-size:0.60rem; font-weight:900; padding:2px 8px; border-radius:99px;">
+                      WEEKLY ADVENT · ${bh.starsDisp}
+                    </span>
+                    ${hardDone ? `<span style="background:rgba(6,78,59,0.92); border:1px solid #4ade80; color:#86efac; font-size:0.58rem; font-weight:900; padding:2px 7px; border-radius:99px;">HARD 정복완료</span>` : ''}
+                  </div>
+                  <div style="max-width:62%;">
+                    <div style="font-size:1.06rem; font-weight:900; color:#fde047; text-shadow:0 2px 6px #000; line-height:1.2;">${item.title}</div>
+                    <div style="font-size:0.65rem; color:#e2e8f0; font-weight:800; margin-top:3px;">
+                      ${itemOwned ? `보유 각성 조각: ${itemSh}개` : `해금 조각: ${itemSh} / ${reqUnlock}개`}
+                    </div>
+                    <div style="display:flex; gap:4px; margin-top:5px;">
+                      <span style="font-size:0.56rem; font-weight:900; padding:1px 6px; border-radius:6px; background:${easyDone ? 'rgba(22,163,74,0.85)' : 'rgba(15,23,42,0.82)'}; border:1px solid ${easyDone ? '#86efac' : '#475569'}; color:#fff;">EASY ${easyDone ? '✔' : ''}</span>
+                      <span style="font-size:0.56rem; font-weight:900; padding:1px 6px; border-radius:6px; background:${normDone ? 'rgba(2,132,199,0.85)' : 'rgba(15,23,42,0.82)'}; border:1px solid ${normDone ? '#7dd3fc' : '#475569'}; color:#fff;">NORMAL ${normDone ? '✔' : ''}</span>
+                      <span style="font-size:0.56rem; font-weight:900; padding:1px 6px; border-radius:6px; background:${hardDone ? 'rgba(225,29,72,0.88)' : 'rgba(15,23,42,0.82)'}; border:1px solid ${hardDone ? '#fda4af' : '#475569'}; color:#fff;">HARD ${hardDone ? '✔' : ''}</span>
+                    </div>
+                  </div>
+                  <div>
+                    <span style="display:inline-flex; align-items:center; gap:4px; background:linear-gradient(90deg,#f59e0b,#ea580c); border:1.5px solid #fef08a; color:#fff; font-size:0.68rem; font-weight:900; padding:4px 12px; border-radius:99px; box-shadow:0 3px 10px rgba(0,0,0,0.85);">
+                      던전 입장 및 난이도 선택 ▶
+                    </span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      return;
+    }
+
+    // Step 2: Selected Advent Boss Difficulty Screen
     const adv = ADVENT_RAIDS[selectedAdventIdx] || ADVENT_RAIDS[0];
     const diff = ADVENT_DIFFS[selectedAdventDiff] || ADVENT_DIFFS.normal;
     const h = HEROES.find(x => x.id === adv.heroId) || HEROES[0];
@@ -11281,46 +11394,31 @@ html, body {
     const dropPct = Math.round(diff.shardChance * 100);
     const isFirstCleared = save.adventCleared.includes(getAdventClearKey(adv.id, diff.key));
 
-    tabsEl.style.gridTemplateColumns = `repeat(${ADVENT_RAIDS.length}, 1fr)`;
-    tabsEl.innerHTML = ADVENT_RAIDS.map((item, idx) => {
-      const bh = HEROES.find(x => x.id === item.heroId) || HEROES[0];
-      const itemOwned = !!save.owned[item.heroId];
-      const itemSh = itemOwned ? (save.owned[item.heroId].shards || 0) : (save.unownedShards[item.heroId] || 0);
-      const active = idx === selectedAdventIdx;
-      return `
-        <button onclick="selectAdventBoss(${idx})" style="
-          display:flex; align-items:center; gap:6px; padding:6px 8px; border-radius:12px; cursor:pointer;
-          background:${active ? 'linear-gradient(135deg, rgba(190,24,93,0.92), rgba(76,29,149,0.92))' : 'rgba(15,23,42,0.82)'};
-          border:${active ? '2px solid #fde047' : '1.5px solid #475569'};
-          box-shadow:${active ? '0 0 14px rgba(250,204,21,0.5)' : 'none'};
-          color:#fff; text-align:left;
-        ">
-          <div style="width:30px; height:30px; border-radius:8px; overflow:hidden; flex-shrink:0; border:1px solid rgba(255,255,255,0.35);">
-            ${renderMSBoxPortraitSVG(bh)}
-          </div>
-          <div style="overflow:hidden;">
-            <div style="font-size:0.68rem; font-weight:900; color:${active ? '#fde047' : '#e2e8f0'}; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${bh.name.split(' ').pop()}</div>
-            <div style="font-size:0.56rem; color:#fbcfe8; font-weight:800;">조각 ${itemSh}개</div>
-          </div>
+    tabsEl.style.display = 'grid';
+    tabsEl.style.gridTemplateColumns = '1fr';
+    tabsEl.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(15,23,42,0.88); border:1px solid #475569; border-radius:11px; padding:5px 10px;">
+        <button type="button" onclick="backToAdventBannerList()" style="background:linear-gradient(90deg,#334155,#1e293b); border:1.5px solid #94a3b8; color:#f8fafc; border-radius:99px; padding:4px 11px; font-size:0.70rem; font-weight:900; cursor:pointer;">
+          ◀ 강림 배너 목록
         </button>
-      `;
-    }).join('');
-
-    stageEl.innerHTML = `
-      <div style="text-align:center; margin-bottom:2px; background:rgba(9,13,24,0.72); border:1px solid rgba(250,204,21,0.45); border-radius:99px; padding:3px 14px;">
-        <span style="font-size:0.64rem; color:#f472b6; font-weight:900;">${adv.epithet}</span>
+        <span style="font-size:0.70rem; font-weight:900; color:#f472b6;">${adv.epithet}</span>
       </div>
+    `;
+
+    stageEl.style.justifyContent = 'center';
+    stageEl.innerHTML = `
       <div style="font-size:1.05rem; font-weight:900; color:#fff; text-shadow:0 2px 8px #000, 0 0 16px rgba(244,114,182,0.65); margin-bottom:2px;">
         ${adv.title} <span style="font-size:0.74rem; color:#fde047;">(${h.starsDisp})</span>
       </div>
       <div class="hero-float-box" style="margin-bottom:0;">
-        ${renderCharacterArtSVG(h, 225, true)}
+        ${renderCharacterArtSVG(h, 215, true)}
       </div>
-      <div style="font-size:0.74rem; font-weight:900; color:#fde68a; background:rgba(15,23,42,0.82); border:1px solid rgba(250,204,21,0.4); padding:4px 12px; border-radius:99px; margin-top:4px;">
-        HP ${estHp.toLocaleString()} · ATK ${estAtk.toLocaleString()}
+      <div style="font-size:0.74rem; font-weight:900; color:#fde68a; background:rgba(15,23,42,0.84); border:1px solid rgba(250,204,21,0.45); padding:4px 12px; border-radius:99px; margin-top:4px;">
+        [${diff.label}] HP ${estHp.toLocaleString()} · ATK ${estAtk.toLocaleString()}
       </div>
     `;
 
+    dockEl.style.display = 'block';
     dockEl.innerHTML = `
       <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:8px;">
         ${['easy', 'normal', 'hard'].map(dk => {
@@ -11333,7 +11431,7 @@ html, body {
               padding:6px 4px; border-radius:10px; cursor:pointer; text-align:center;
               background:${isSel ? 'linear-gradient(180deg, rgba(30,41,59,0.98), rgba(15,23,42,0.98))' : 'rgba(15,23,42,0.65)'};
               border:${isSel ? `2px solid ${colMap[dk]}` : '1px solid #334155'};
-              color:${isSel ? colMap[dk] : '#94a3b8'}; font-weight:900; font-size:0.72rem;
+              color:${isSel ? colMap[dk] : '#94a3b8'}; font-weight:900; font-size:0.74rem;
             ">
               <div>${dObj.label} ${dCleared ? ICO.check : ''}</div>
               <div style="font-size:0.58rem; color:#cbd5e1; margin-top:1px;">조각 ${Math.round(dObj.shardChance * 100)}%</div>
@@ -11355,8 +11453,9 @@ html, body {
           ${ICO.sword} ${diff.label} 도전 (행동력 ${adv.stamCost} · 조각 ${dropPct}%)
         </button>
         ${!isOwned && curShards >= reqUnlock
-          ? `<button class="c-btn deck" style="flex:1;" onclick="unlockHeroWithShards('${adv.heroId}', ${reqUnlock})">조각 해금</button>`
-          : ''}
+          ? `<button class="c-btn deck" style="flex:1; padding:10px 6px; font-size:0.78rem;" onclick="unlockHeroWithShards('${adv.heroId}', ${reqUnlock})">조각 해금!</button>`
+          : ''
+        }
       </div>
     `;
   }
@@ -15127,6 +15226,7 @@ html, body {
   }
 
   async function executeSwap(r1, c1, r2, c2) {
+    try {
     resolving = true;
     swipeChainCount = 0;
     PuzzleVFX.resetChainAnchor();
@@ -15337,6 +15437,10 @@ html, body {
     await ensurePlayableBoard(false);
     resolving = false;
     updateTurnHUD();
+  
+    } finally {
+      resolving = false;
+    }
   }
 
   function beginMatch(ctx, p2pEnemy = null, presetDice = null) {
@@ -15465,11 +15569,11 @@ html, body {
     document.getElementById('allySdSprite').innerHTML = renderCharacterArtSVG(ally.hero, 174, isGuest2P);
     if (ctx.mode === 'gold_dungeon') {
       const tier = GOLD_DUNGEON_TIERS.find(t => t.key === ctx.tierKey) || GOLD_DUNGEON_TIERS[0];
-      document.getElementById('enemySdSprite').innerHTML = `<div style="transform:scale(${tier.scale}); transform-origin:bottom center; filter:${tier.glowFilter};">${renderCharacterArtSVG(enemy.hero, 188, false)}</div>`;
-      document.getElementById('enemyTurnBadge').innerHTML = `💰 보물 골렘 (경감 ${Math.round(tier.dmgReduce * 100)}%)`;
+      document.getElementById('enemySdSprite').innerHTML = `<div style="transform:scale(${tier.scale}); transform-origin:bottom center; filter:${tier.glowFilter};"><img src="images/characters/golden_golem_sprite.webp" style="height:192px; width:auto; max-width:255px; object-fit:contain; object-position:bottom center;" alt="황금 거신골렘" /></div>`;
+      document.getElementById('enemyTurnBadge').innerHTML = `💰 ${tier.label} 황금 거신골렘 (경감 ${Math.round(tier.dmgReduce * 100)}%)`;
     } else if (ctx.mode === 'transcend_raid') {
-      document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 192, false);
-      document.getElementById('enemyTurnBadge').innerHTML = `💀 6성 초월 보스 · 패턴 기믹 활성`;
+      document.getElementById('enemySdSprite').innerHTML = `<div style="width:154px; height:186px; border-radius:16px; overflow:hidden; border:2.5px solid #f43f5e; box-shadow:0 0 22px rgba(244,63,94,0.85), 0 0 38px rgba(168,85,247,0.65); background:#090b10;"><img src="images/characters/lucifer_transcend_illust.webp" style="width:100%; height:100%; object-fit:cover; object-position:center 15%;" alt="6성 초월 루시퍼" /></div>`;
+      document.getElementById('enemyTurnBadge').innerHTML = `💀 6성 초월 루시퍼 · 패턴 기믹 활성`;
     } else {
       document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 174, !isGuest2P);
     }
@@ -15572,7 +15676,7 @@ html, body {
   let soloRaidTotalDealt = 0;
   let soloRaidPatternCount = 0;
   let soloDoomDeadlineMs = 0;
-  let soloDoomTotalMs = 8000;
+  let soloDoomTotalMs = 10000;
 
   function isSoloRaidMode() {
     return activeBattleContext && (activeBattleContext.mode === 'gold_dungeon' || activeBattleContext.mode === 'transcend_raid');
@@ -15715,38 +15819,113 @@ html, body {
     banner.textContent = `💀 파멸 낙인 ${doomCnt}칸 남음! ${remSec.toFixed(1)}초 내 인접 매칭으로 파괴!`;
   }
 
+  function showBossDialogueBanner(speaker, lineText, isUlt = false) {
+    const arena = document.getElementById('arenaTop');
+    if (!arena) return;
+    const old = arena.querySelector('.boss-dialogue-callout');
+    if (old) old.remove();
+    const box = document.createElement('div');
+    box.className = 'boss-dialogue-callout';
+    box.style.cssText = `
+      position:absolute; top:48px; left:50%; transform:translateX(-50%); z-index:26;
+      width:90%; max-width:390px;
+      background:${isUlt ? 'linear-gradient(90deg, rgba(136,19,55,0.96), rgba(76,29,149,0.96))' : 'rgba(10,13,26,0.94)'};
+      border:2px solid ${isUlt ? '#fde047' : '#f43f5e'};
+      border-radius:12px; padding:6px 12px; text-align:center;
+      box-shadow:0 6px 20px rgba(0,0,0,0.92), 0 0 16px ${isUlt ? 'rgba(250,204,21,0.75)' : 'rgba(244,63,94,0.55)'};
+      pointer-events:none; animation:bannerPop 0.25s ease-out;
+    `;
+    box.innerHTML = `
+      <div style="font-size:0.60rem; font-weight:900; color:${isUlt ? '#fde047' : '#fda4af'}; letter-spacing:0.5px;">${speaker}</div>
+      <div style="font-size:0.78rem; font-weight:900; color:#ffffff; margin-top:1px; text-shadow:0 1px 4px #000;">"${lineText}"</div>
+    `;
+    arena.appendChild(box);
+    setTimeout(() => { if (box.parentNode) box.remove(); }, isUlt ? 3400 : 2800);
+  }
+
+  function triggerBoardRaidSlashImpact(isUlt = false) {
+    const boardContainer = document.getElementById('boardContainer');
+    const gridEl = document.getElementById('puzzleGrid');
+    if (!boardContainer) return;
+
+    if (gridEl) {
+      gridEl.classList.remove('board-raid-slash-hit');
+      void gridEl.offsetWidth;
+      gridEl.classList.add('board-raid-slash-hit');
+      setTimeout(() => gridEl.classList.remove('board-raid-slash-hit'), 550);
+    }
+
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:35; overflow:hidden;';
+    const angles = isUlt ? [-34, 34, -8] : [-28, 26];
+    angles.forEach((ang, idx) => {
+      const blade = document.createElement('div');
+      blade.style.cssText = `
+        position:absolute; top:50%; left:50%;
+        width:${isUlt ? '130%' : '115%'}; height:${isUlt ? '22px' : '15px'};
+        border-radius:99px;
+        background:linear-gradient(90deg, transparent 0%, #c084fc 18%, #ffffff 50%, #f43f5e 82%, transparent 100%);
+        box-shadow:0 0 24px #f43f5e, 0 0 42px #a855f7;
+        transform:translate(-50%, -50%) rotate(${ang}deg) scaleX(0.1);
+        opacity:0;
+        transition:transform 0.22s cubic-bezier(0.16,1,0.3,1) ${idx * 75}ms, opacity 0.28s ease ${idx * 75}ms;
+      `;
+      overlay.appendChild(blade);
+      requestAnimationFrame(() => {
+        blade.style.opacity = '1';
+        blade.style.transform = `translate(-50%, -50%) rotate(${ang}deg) scaleX(1.05)`;
+      });
+    });
+
+    const flash = document.createElement('div');
+    flash.style.cssText = `
+      position:absolute; inset:0;
+      background:radial-gradient(circle, rgba(255,255,255,0.68) 0%, rgba(244,63,94,0.35) 55%, transparent 85%);
+      opacity:1; transition:opacity 0.38s ease-out;
+    `;
+    overlay.appendChild(flash);
+    requestAnimationFrame(() => { flash.style.opacity = '0'; });
+
+    boardContainer.appendChild(overlay);
+    setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 620);
+  }
+
   async function executeTranscendRaidBossPattern() {
     if (!inBattle || activeBattleContext.mode !== 'transcend_raid' || enemy.hp <= 0) return;
     soloRaidPatternCount++;
     const step = ((soloRaidPatternCount - 1) % 3) + 1;
 
     if (step === 1) {
-      // Pattern 1: Heavy Dark Slash
+      // Pattern 1: Heavy Dark Slash directly onto player's puzzle board!
+      showBossDialogueBanner('💀 6성 초월 루시퍼 · 암흑 참격', '어둠의 칼날에 베여 산산조각 나라!', false);
       const atkDownMult = (enemy.atkDownTurns > 0 && enemy.atkDownPct > 0) ? Math.max(0.55, 1 - enemy.atkDownPct) : 1.0;
       const red = Math.min(0.65, (ally.links.dmgReduce || 0) + (ally.shieldTurns > 0 ? ally.shieldReducePct : 0));
       const dmg = Math.max(250, Math.round(enemy.atk * 0.62 * atkDownMult * (1 - red)));
+      triggerBoardRaidSlashImpact(false);
       await animateStrike(false, dmg, `암흑 참격 -${dmg.toLocaleString()}`, false, 'dark');
       ally.hp = Math.max(0, ally.hp - dmg);
       updateBattleBars();
-      toast(`⚔️ 초월 루시퍼의 암흑 참격! 아군 -${dmg.toLocaleString()} 피해!`);
+      toast(`⚔️ 초월 루시퍼: "어둠의 칼날에 베여 산산조각 나라!" (-${dmg.toLocaleString()})`);
       if (ally.hp <= 0) {
         clearInterval(turnInterval);
         finishBattle(false);
       }
     } else if (step === 2) {
       // Pattern 2: Curse Debuff Drop (Blind + Poison blocks)
+      showBossDialogueBanner('🌑 6성 초월 루시퍼 · 타락의 저주', '시야를 가리고 맹독에 잠식되어라!', false);
       applyDebuffToBoard(2, 'blind');
       applyDebuffToBoard(1, 'poison');
       SFX.specialBomb();
-      toast(`🌑 초월 루시퍼 저주 투하! 블라인드 2칸 + 맹독 1칸 부여!`);
+      toast(`🌑 초월 루시퍼: "시야를 가리고 맹독에 잠식되어라!" (블라인드 2 + 맹독 1)`);
     } else {
       // Pattern 3: Doom Seal Gimmick (2 Doom blocks must be cleared within 8s or Ult triggers!)
+      showBossDialogueBanner('💀 6성 초월 루시퍼 · 파멸 낙인', '10초 안에 낙인을 부수지 못하면… 종언을 맞이할 것이다!', false);
       applyDebuffToBoard(2, 'doom');
-      soloDoomTotalMs = 8000;
+      soloDoomTotalMs = 10000;
       soloDoomDeadlineMs = Date.now() + soloDoomTotalMs;
       SFX.ult();
       updateSoloDoomBanner();
-      toast(`💀 [기믹 발동] 파멸 낙인 블럭 2칸 출현! 8초 내 인접 매칭으로 파괴하세요!`);
+      toast(`💀 초월 루시퍼: "10초 안에 낙인을 부수지 못하면… 종언을 맞이할 것이다!"`);
     }
   }
 
@@ -15764,6 +15943,8 @@ html, body {
     updateSoloDoomBanner();
     renderPuzzleBoard();
 
+    showBossDialogueBanner('💥 6성 초월 루시퍼 · 타락의 종언', '진정한 힘이란… 어둠 속에서 피어나는 법이지. 타락의 종언!', true);
+
     isCutscenePlaying = true;
     try {
       GameVoice.playUlt('lucifer', true);
@@ -15778,10 +15959,11 @@ html, body {
 
     const red = Math.min(0.55, (ally.links.dmgReduce || 0) + (ally.shieldTurns > 0 ? ally.shieldReducePct : 0));
     const doomDmg = Math.max(1200, Math.round(enemy.atk * 1.65 * (1 - red)));
+    triggerBoardRaidSlashImpact(true);
     await animateStrike(false, doomDmg, `타락의 종언 -${doomDmg.toLocaleString()}`, true, 'dark');
     ally.hp = Math.max(0, ally.hp - doomDmg);
     updateBattleBars();
-    toast(`💥 파멸 낙인 해제 실패! 초월 필살기 [타락의 종언] -${doomDmg.toLocaleString()} 피해!`);
+    toast(`💥 초월 필살기 [타락의 종언] 직격! -${doomDmg.toLocaleString()} 피해!`);
     if (ally.hp <= 0) {
       clearInterval(turnInterval);
       finishBattle(false);
@@ -15878,7 +16060,7 @@ html, body {
         }
       }
 
-      // Transcendence Raid periodic boss pattern (every 11s) & Doom Seal timer check
+      // Transcendence Raid periodic boss pattern (every 13s) & Doom Seal timer check
       if (!isGold) {
         if (soloDoomDeadlineMs > 0) {
           const remDoom = countDoomTilesOnBoard();
@@ -15895,7 +16077,7 @@ html, body {
         }
 
         patternSecAccum += dtSec;
-        if (patternSecAccum >= 11.0 && !resolving && soloDoomDeadlineMs <= 0) {
+        if (patternSecAccum >= 13.0 && !resolving && soloDoomDeadlineMs <= 0) {
           patternSecAccum = 0;
           executeTranscendRaidBossPattern();
         }
@@ -18557,37 +18739,43 @@ html, body {
       if (activeBattleContext.mode === 'gold_dungeon') {
         const tier = GOLD_DUNGEON_TIERS.find(t => t.key === activeBattleContext.tierKey) || GOLD_DUNGEON_TIERS[0];
         if (!save.goldDungeonCleared) save.goldDungeonCleared = {};
+        const brokeGolem = enemy.hp <= 0;
         const wasClearedBefore = !!save.goldDungeonCleared[tier.key];
-        save.goldDungeonCleared[tier.key] = true;
-        save.totalGoldDungeonClears = (save.totalGoldDungeonClears || 0) + 1;
+        if (brokeGolem) {
+          save.goldDungeonCleared[tier.key] = true;
+          save.totalGoldDungeonClears = (save.totalGoldDungeonClears || 0) + 1;
+        }
 
-        const firstGoldGems = wasClearedBefore ? 0 : (tier.firstClearGems || 20);
-        const firstGoldBonus = wasClearedBefore ? 0 : (tier.firstClearGold || 2000);
+        const firstGoldGems = (brokeGolem && !wasClearedBefore) ? (tier.firstClearGems || 20) : 0;
+        const firstGoldBonus = (brokeGolem && !wasClearedBefore) ? (tier.firstClearGold || 2000) : 0;
         if (firstGoldGems > 0) save.gems += firstGoldGems;
         if (firstGoldBonus > 0) save.gold += firstGoldBonus;
 
-        const brokeGolem = enemy.hp <= 0;
         const clearBonusMult = brokeGolem ? 1.20 : 1.00;
         const earnedGold = Math.max(500, Math.round(soloRaidTotalDealt * tier.goldRatio * clearBonusMult * goldMult));
         save.gold += earnedGold;
         const rankedUp = grantAccountExp(140);
 
-        title.textContent = brokeGolem ? `황금 골렘 완파! (보너스 +20%)` : `골드 던전 정산 완료!`;
+        title.textContent = brokeGolem ? `황금 거신골렘 완파! (보너스 +20%)` : `골드 던전 정산 완료! (미완파)`;
         if (subEl) subEl.textContent = `[${tier.label}] 30초 누적 데미지 정산 결과`;
 
         if (firstGoldGems > 0) {
-          rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '첫 클리어 보너스', `+${firstGoldGems}개`, 'tier-gold', 'FIRST CLEAR', 0));
+          rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '첫 완파 보너스', `+${firstGoldGems}개`, 'tier-gold', 'FIRST CLEAR', 0));
         }
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '총 누적 데미지', `${soloRaidTotalDealt.toLocaleString()}`, 'tier-prism', `배율 ×${Math.round(tier.goldRatio * 100)}%`, 1));
-        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '획득 골드', `+${(earnedGold + firstGoldBonus).toLocaleString()} G`, 'tier-gold', firstGoldBonus > 0 ? '첫클 보너스 포함' : (brokeGolem ? '완파 +20%' : '정산 완료'), 2));
+        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '획득 골드', `+${(earnedGold + firstGoldBonus).toLocaleString()} G`, 'tier-gold', firstGoldBonus > 0 ? '첫완파 보너스 포함' : (brokeGolem ? '완파 +20%' : '정산 완료'), 2));
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+140 EXP`, '', `LV.${save.accountLv}`, 3));
 
         extraHtml = `<div style="background:linear-gradient(90deg,rgba(120,53,15,0.9),rgba(180,83,9,0.9)); border:1.5px solid #fde047; border-radius:12px; padding:8px; font-size:0.74rem; font-weight:900; color:#fef08a;">
           💰 누적 데미지 <b>${soloRaidTotalDealt.toLocaleString()}</b> × ${Math.round(tier.goldRatio * 100)}%${brokeGolem ? ' × 1.2(완파)' : ''} = <b>+${earnedGold.toLocaleString()} 골드</b> 획득!
         </div>`;
-        if (!wasClearedBefore && tier.key !== 'hard') {
+        if (brokeGolem && !wasClearedBefore && tier.key !== 'hard') {
           extraHtml += `<div style="margin-top:6px; background:rgba(30,58,138,0.88); border:1.5px solid #38bdf8; border-radius:10px; padding:6px; font-size:0.72rem; font-weight:900; color:#bae6fd;">
-            🔓 다음 난이도 [${tier.key === 'easy' ? '중급 (정예)' : '상급 (거신)'}] 던전이 해금되었습니다!
+            🔓 황금 거신골렘 격파 성공! 다음 난이도 [${tier.key === 'easy' ? 'NORMAL' : 'HARD'}] 던전이 해금되었습니다!
+          </div>`;
+        } else if (!brokeGolem && !wasClearedBefore && tier.key !== 'hard') {
+          extraHtml += `<div style="margin-top:6px; background:rgba(51,65,85,0.88); border:1.5px solid #94a3b8; border-radius:10px; padding:6px; font-size:0.72rem; font-weight:900; color:#e2e8f0;">
+            💡 골렘 HP를 0으로 완파하면 다음 난이도 [${tier.key === 'easy' ? 'NORMAL' : 'HARD'}]가 해금됩니다!
           </div>`;
         }
         if (rankedUp) {
