@@ -9724,8 +9724,8 @@ html, body {
     const heroRef = HEROES.find(h => h.id === bossId) || HEROES[0];
     const baseHpCurve = 3200 + i * 500 + Math.pow(i, 1.62) * 85;
     const baseAtkCurve = 340 + i * 30 + Math.pow(i, 1.48) * 7.5;
-    const hp = Math.round(baseHpCurve * curve.hpMult * (isBoss ? 1.42 : 1.0));
-    const atk = Math.round(baseAtkCurve * curve.atkMult * (isBoss ? 1.28 : 1.0));
+    const hp = Math.round(baseHpCurve * curve.hpMult * (isBoss ? 1.42 : 1.0) * 1.10);
+    const atk = Math.round(baseAtkCurve * curve.atkMult * (isBoss ? 1.28 : 1.0) * 1.10);
     const dmgReduce = +(curve.armor + (isBoss ? 0.04 : 0)).toFixed(2);
     const shardChance = isBoss ? 0.08 : 0.04;
     const gems = isBoss ? 10 : 5;
@@ -9804,7 +9804,7 @@ html, body {
     {
       key: 'easy', label: 'EASY', shortLabel: 'EASY · 황금 거신골렘',
       title: '황금 보물고 · EASY 황금 거신골렘',
-      epithet: '120초 타임어택 · 누적 데미지 × 18% 골드 획득',
+      epithet: '60초 타임어택 · 누적 데미지 × 18% 골드 획득',
       maxHp: 45000, dmgReduce: 0.10, goldRatio: 0.18, stamCost: 10, firstClearGems: 20, firstClearGold: 2000,
       scale: 0.88, glowFilter: 'drop-shadow(0 0 18px rgba(250,204,21,0.75))',
       reqPrevKey: null
@@ -9812,7 +9812,7 @@ html, body {
     {
       key: 'normal', label: 'NORMAL', shortLabel: 'NORMAL · 중장갑 황금거신',
       title: '황금 보물고 · NORMAL 중장갑 황금거신',
-      epithet: '120초 타임어택 · 누적 데미지 × 24% 골드 획득',
+      epithet: '60초 타임어택 · 누적 데미지 × 24% 골드 획득',
       maxHp: 150000, dmgReduce: 0.28, goldRatio: 0.24, stamCost: 10, firstClearGems: 20, firstClearGold: 5000,
       scale: 0.94, glowFilter: 'saturate(1.18) brightness(1.06) drop-shadow(0 0 24px #f59e0b)',
       reqPrevKey: 'easy'
@@ -9820,7 +9820,7 @@ html, body {
     {
       key: 'hard', label: 'HARD', shortLabel: 'HARD · 태초 황금거신',
       title: '황금 보물고 · HARD 태초 황금거신',
-      epithet: '120초 타임어택 · 누적 데미지 × 32% 골드 획득',
+      epithet: '60초 타임어택 · 누적 데미지 × 32% 골드 획득',
       maxHp: 400000, dmgReduce: 0.45, goldRatio: 0.32, stamCost: 10, firstClearGems: 20, firstClearGold: 12000,
       scale: 1.00, glowFilter: 'saturate(1.32) brightness(1.12) drop-shadow(0 0 30px #fde047) drop-shadow(0 0 46px #ea580c)',
       reqPrevKey: 'normal'
@@ -9831,17 +9831,17 @@ html, body {
     id: 'tr_raid_lucifer',
     heroId: 'lucifer',
     title: '6성 초월 · 타락한 새벽별 루시퍼',
-    epithet: '극악 1인칭 레이드 · 저주 낙인 블럭 해제 기믹',
+    epithet: '극악 1인칭 레이드 · 파멸 낙인 5스택 & 15초 참격 기믹',
     maxHp: 420000,
     atk: 9800,
     dmgReduce: 0.32,
     stamCost: 10,
-    timeLimitSec: 300.0,
+    timeLimitSec: 120.0,
     firstClearGems: 300,
     firstClearStones: 1,
     repeatStoneChance: 0.22,
     luciferShardChance: 0.03,
-    gimmickDesc: '루시퍼가 [💀 파멸 낙인 블럭] 2칸을 투하합니다! 10초 안에 인접 매칭으로 모두 깨지 못하면 즉사급 초월 필살기 [타락의 종언]을 발동합니다!'
+    gimmickDesc: '3초마다 [💀 파멸 낙인 블럭]이 1칸씩 떨어지며 보드에 5개가 쌓이면 초월 필살기 [타락의 종언]이 발동합니다!'
   };
 
   const ARENA_TIERS = [
@@ -9889,6 +9889,7 @@ html, body {
     dailyBattleWins: 0,
     dailyGachaCount: 0,
     dailyGoldDungeonCount: 0,
+    goldDungeonTickets: 0,
     goldDungeonCleared: {},
     transcendRaidCleared: false,
     claimedMissions: {},
@@ -11490,8 +11491,9 @@ html, body {
 
     const usedGold = save.dailyGoldDungeonCount || 0;
     const remGold = Math.max(0, 3 - usedGold);
+    const goldTix = save.goldDungeonTickets || 0;
     const goldTabCntEl = document.getElementById('txtEvTabGoldCount');
-    if (goldTabCntEl) goldTabCntEl.textContent = `일일 ${remGold}/3회`;
+    if (goldTabCntEl) goldTabCntEl.textContent = goldTix > 0 ? `일일 ${remGold}/3 · 티켓 ${goldTix}` : `일일 ${remGold}/3회`;
 
     ['advent', 'gold', 'transcend'].forEach(tk => {
       const btnId = tk === 'advent' ? 'evTabAdvent' : (tk === 'gold' ? 'evTabGold' : 'evTabTranscend');
@@ -11507,7 +11509,7 @@ html, body {
 
     if (selectedEventDungeonTab === 'gold') {
       if (titleEl) titleEl.innerHTML = `${ICO.gold} 황금 골렘의 보물고`;
-      if (subBadgeEl) subBadgeEl.textContent = `남은 횟수 ${remGold}/3회`;
+      if (subBadgeEl) subBadgeEl.textContent = `일일 ${remGold}/3회 · 입장권 ${goldTix}장`;
 
       const tier = GOLD_DUNGEON_TIERS[selectedGoldDungeonIdx] || GOLD_DUNGEON_TIERS[0];
       const isTierUnlocked = !tier.reqPrevKey || !!save.goldDungeonCleared[tier.reqPrevKey];
@@ -11563,8 +11565,8 @@ html, body {
         </div>
         ${!isTierUnlocked
           ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
-          : `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" ${remGold <= 0 ? 'disabled' : ''} onclick="startGoldDungeon('${tier.key}')">
-              ${ICO.gold} ${tier.label} 입장 (행동력 ${tier.stamCost} · 오늘 ${remGold}/3회 남음)
+          : `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" ${(remGold <= 0 && goldTix <= 0) ? 'disabled' : ''} onclick="startGoldDungeon('${tier.key}')">
+              ${ICO.gold} ${tier.label} 입장 (${goldTix > 0 ? `입장권 1장 사용 · 보유 ${goldTix}장` : `행동력 ${tier.stamCost} · 오늘 ${remGold}/3회 남음`})
              </button>`
         }
       `;
@@ -11612,8 +11614,8 @@ html, body {
       dockEl.style.display = 'block';
       dockEl.innerHTML = `
         <div style="font-size:0.69rem; color:#e2e8f0; line-height:1.45; margin-bottom:8px; text-align:left; background:rgba(15,23,42,0.82); border:1px solid #9f1239; border-radius:10px; padding:7px 10px;">
-          <div>• <b style="color:#fda4af;">보스 주기 패턴 (13초마다):</b> ① 암흑 참격(퍼즐판 직격) → ② 저주 디버프 투하 → ③ <b style="color:#fde047;">파멸 낙인 블럭(💀)</b> 소환</div>
-          <div>• <b style="color:#fde047;">기믹 파훼 필수:</b> 💀 블럭 2칸을 <b>10초 내</b> 인접 매칭으로 파괴하지 못하면 즉사급 초월 필살기 <b>[타락의 종언]</b> 발동!</div>
+          <div>• <b style="color:#fda4af;">보스 주기 패턴 (15초마다):</b> ① 초월 대낫 보드 가르기 참격 → ② 심연의 빙결·석화 → ③ 타락의 저주 디버프 투하</div>
+          <div>• <b style="color:#fde047;">파멸 낙인 기믹 (3초마다 1칸 낙하):</b> 보드 위에 💀 파멸 낙인 블럭이 <b>5개 누적</b>되면 즉시 초월 필살기 <b>[타락의 종언]</b> 발동!</div>
           <div>• <b style="color:#f472b6;">토벌 보상:</b> ${save.transcendRaidCleared ? '반복 토벌 시 <b>초월석(22%)</b> · 극악 확률 <b>루시퍼 조각 1~3개(3%)</b> + 골드 6,500G' : '<b style="color:#fde047;">첫 토벌 확정: 차원석 +300개 &amp; 초월석 +1개!</b> (이후 확률 드롭)'}</div>
         </div>
         <button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startTranscendRaid()">
@@ -14398,8 +14400,9 @@ html, body {
 
   window.startGoldDungeon = function(tierKey) {
     checkDailyReset();
-    if ((save.dailyGoldDungeonCount || 0) >= 3) {
-      toast('오늘 골드 던전 입장 횟수(3회)를 모두 사용했습니다!');
+    const hasTicket = (save.goldDungeonTickets || 0) > 0;
+    if (!hasTicket && (save.dailyGoldDungeonCount || 0) >= 3) {
+      toast('오늘 골드 던전 입장 횟수(3회) 및 입장권을 모두 사용했습니다!');
       return;
     }
     const tier = GOLD_DUNGEON_TIERS.find(t => t.key === tierKey) || GOLD_DUNGEON_TIERS[0];
@@ -14407,8 +14410,13 @@ html, body {
       toast('이전 난이도를 먼저 클리어해야 해금됩니다!');
       return;
     }
-    if (!spendStamina(tier.stamCost)) return;
-    save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
+    if (hasTicket) {
+      save.goldDungeonTickets = Math.max(0, (save.goldDungeonTickets || 0) - 1);
+      toast(`🎫 골드 던전 입장권 1장 사용! (남은 입장권: ${save.goldDungeonTickets}장)`);
+    } else {
+      if (!spendStamina(tier.stamCost)) return;
+      save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
+    }
     persist();
     beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
   };
@@ -14915,7 +14923,7 @@ html, body {
     }
     isFeverActive = true;
     if (isSoloRaidMode()) {
-      const raidCap = (activeBattleContext.mode === 'gold_dungeon') ? 120.0 : TRANSCEND_RAID_CONFIG.timeLimitSec;
+      const raidCap = (activeBattleContext.mode === 'gold_dungeon') ? 60.0 : TRANSCEND_RAID_CONFIG.timeLimitSec;
       turnTimeLeft = Math.min(raidCap, turnTimeLeft + 3.0);
     } else {
       const totalSec = +(BASE_TURN_SEC + (ally.links.extraTime || 0)).toFixed(1);
@@ -15914,7 +15922,7 @@ html, body {
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/characters/lucifer_sprite.webp';}else{this.onerror=null;this.src=EMBEDDED_FALLBACK_IMGS.luciferRaid;}"
             style="width:206px !important; height:auto !important; max-width:none !important; max-height:none !important; object-fit:cover; object-position:center 6%; transform:translateY(-8px); -webkit-mask-image:linear-gradient(180deg, #000 76%, transparent 100%); mask-image:linear-gradient(180deg, #000 76%, transparent 100%); filter:drop-shadow(0 6px 14px rgba(0,0,0,0.95)) drop-shadow(0 0 18px rgba(244,63,94,0.85)); display:block;" alt="6성 초월 루시퍼" />
         </div>`;
-      document.getElementById('enemyTurnBadge').innerHTML = `💀 6성 초월 루시퍼 · 20초 패턴 활성`;
+      document.getElementById('enemyTurnBadge').innerHTML = `💀 6성 초월 루시퍼 · 15초 패턴 · 파멸 5스택`;
     } else {
       document.getElementById('enemySdSprite').innerHTML = renderCharacterArtSVG(enemy.hero, 174, !isGuest2P);
     }
@@ -16232,17 +16240,20 @@ html, body {
     if (!arena) return;
     let banner = arena.querySelector('.solo-gimmick-banner');
     const doomCnt = countDoomTilesOnBoard();
-    if (doomCnt <= 0 || soloDoomDeadlineMs <= 0) {
+    if (doomCnt <= 0) {
       if (banner) banner.remove();
       return;
     }
-    const remSec = Math.max(0, (soloDoomDeadlineMs - Date.now()) / 1000);
     if (!banner) {
       banner = document.createElement('div');
       banner.className = 'solo-gimmick-banner';
       arena.appendChild(banner);
     }
-    banner.textContent = `💀 파멸 낙인 ${doomCnt}칸 남음! ${remSec.toFixed(1)}초 내 인접 매칭으로 파괴!`;
+    banner.style.borderColor = doomCnt >= 4 ? '#f43f5e' : '#fde047';
+    banner.style.background = doomCnt >= 4
+      ? 'linear-gradient(90deg, rgba(185,28,28,0.96), rgba(127,29,29,0.96))'
+      : 'linear-gradient(90deg, rgba(127,29,29,0.92), rgba(88,28,135,0.92))';
+    banner.textContent = `💀 파멸 낙인 스택: ${doomCnt} / 5 (5개 누적 시 즉사 필살기 발동!)`;
   }
 
   function showBossDialogueBanner(speaker, lineText, isUlt = false) {
@@ -16272,6 +16283,7 @@ html, body {
   function triggerBoardRaidSlashImpact(isUlt = false) {
     const boardContainer = document.getElementById('boardContainer');
     const gridEl = document.getElementById('puzzleGrid');
+    const appEl = document.getElementById('app');
     if (!boardContainer) return;
 
     if (gridEl) {
@@ -16281,54 +16293,78 @@ html, body {
       setTimeout(() => gridEl.classList.remove('board-raid-slash-hit'), 550);
     }
 
+    // Trigger Transcendence Lucifer's canvas scythe slash directly across the center of the puzzle board!
+    if (appEl && window.TranscendLuciferFX && typeof window.TranscendLuciferFX.spawnBoardSlash === 'function') {
+      const aRect = appEl.getBoundingClientRect();
+      const bRect = boardContainer.getBoundingClientRect();
+      const cx = (bRect.left - aRect.left) + bRect.width * 0.5;
+      const cy = (bRect.top - aRect.top) + bRect.height * 0.5;
+      window.TranscendLuciferFX.spawnBoardSlash(cx, cy, isUlt ? 2.15 : 1.85, -26);
+      setTimeout(() => {
+        window.TranscendLuciferFX.spawnBoardSlash(cx, cy, isUlt ? 2.15 : 1.75, 28);
+      }, 95);
+    }
+
     const overlay = document.createElement('div');
     overlay.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:35; overflow:hidden;';
-    const angles = isUlt ? [-34, 34, -8] : [-28, 26];
+    const angles = isUlt ? [-34, 34, -8] : [-32, 30];
     angles.forEach((ang, idx) => {
       const blade = document.createElement('div');
       blade.style.cssText = `
         position:absolute; top:50%; left:50%;
-        width:${isUlt ? '130%' : '115%'}; height:${isUlt ? '22px' : '15px'};
+        width:${isUlt ? '145%' : '136%'}; height:${isUlt ? '28px' : '22px'};
         border-radius:99px;
-        background:linear-gradient(90deg, transparent 0%, #c084fc 18%, #ffffff 50%, #f43f5e 82%, transparent 100%);
-        box-shadow:0 0 24px #f43f5e, 0 0 42px #a855f7;
-        transform:translate(-50%, -50%) rotate(${ang}deg) scaleX(0.1);
+        background:linear-gradient(90deg, transparent 0%, #a855f7 14%, #ffffff 50%, #f43f5e 86%, transparent 100%);
+        box-shadow:0 0 28px #f43f5e, 0 0 52px #a855f7, 0 0 14px #fff;
+        transform:translate(-50%, -50%) rotate(${ang}deg) scaleX(0.08);
         opacity:0;
-        transition:transform 0.22s cubic-bezier(0.16,1,0.3,1) ${idx * 75}ms, opacity 0.28s ease ${idx * 75}ms;
+        transition:transform 0.20s cubic-bezier(0.16,1,0.3,1) ${idx * 80}ms, opacity 0.30s ease ${idx * 80}ms;
       `;
       overlay.appendChild(blade);
       requestAnimationFrame(() => {
         blade.style.opacity = '1';
-        blade.style.transform = `translate(-50%, -50%) rotate(${ang}deg) scaleX(1.05)`;
+        blade.style.transform = `translate(-50%, -50%) rotate(${ang}deg) scaleX(1.12)`;
       });
     });
+
+    const crackLine = document.createElement('div');
+    crackLine.style.cssText = `
+      position:absolute; top:50%; left:50%;
+      width:140%; height:4px;
+      background:linear-gradient(90deg, transparent, #fff, #fde047, #fff, transparent);
+      box-shadow:0 0 18px #fff, 0 0 32px #f43f5e;
+      transform:translate(-50%, -50%) rotate(-32deg);
+      opacity:0.95; transition:opacity 0.45s ease-out;
+    `;
+    overlay.appendChild(crackLine);
+    requestAnimationFrame(() => { crackLine.style.opacity = '0'; });
 
     const flash = document.createElement('div');
     flash.style.cssText = `
       position:absolute; inset:0;
-      background:radial-gradient(circle, rgba(255,255,255,0.68) 0%, rgba(244,63,94,0.35) 55%, transparent 85%);
-      opacity:1; transition:opacity 0.38s ease-out;
+      background:radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(244,63,94,0.42) 55%, transparent 85%);
+      opacity:1; transition:opacity 0.40s ease-out;
     `;
     overlay.appendChild(flash);
     requestAnimationFrame(() => { flash.style.opacity = '0'; });
 
     boardContainer.appendChild(overlay);
-    setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 620);
+    setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 680);
   }
 
   async function executeTranscendRaidBossPattern() {
     if (!inBattle || activeBattleContext.mode !== 'transcend_raid' || enemy.hp <= 0) return;
     soloRaidPatternCount++;
-    const step = ((soloRaidPatternCount - 1) % 4) + 1;
+    const step = ((soloRaidPatternCount - 1) % 3) + 1;
 
     if (step === 1) {
-      // Pattern 1: Heavy Dark Slash (Direct Normal/Heavy Attack)
-      showBossDialogueBanner('⚔️ 6성 초월 루시퍼 · 암흑 참격', '어둠의 칼날에 베여 산산조각 나라!', false);
+      // Pattern 1: Transcendence Lucifer Scythe Slash slicing across the puzzle board!
+      showBossDialogueBanner('⚔️ 6성 초월 루시퍼 · 차원 절단 참격', '어둠의 대낫에 베여 보드째 산산조각 나라!', false);
       const atkDownMult = (enemy.atkDownTurns > 0 && enemy.atkDownPct > 0) ? Math.max(0.55, 1 - enemy.atkDownPct) : 1.0;
       const red = Math.min(0.65, (ally.links.dmgReduce || 0) + (ally.shieldTurns > 0 ? ally.shieldReducePct : 0));
       const dmg = Math.max(250, Math.round(enemy.atk * 0.64 * atkDownMult * (1 - red)));
-      triggerBoardRaidSlashImpact(false);
-      await animateStrike(false, dmg, `암흑 참격 -${dmg.toLocaleString()}`, false, 'dark');
+      setTimeout(() => triggerBoardRaidSlashImpact(false), 290);
+      await animateStrike(false, dmg, `차원 절단 참격 -${dmg.toLocaleString()}`, false, 'dark');
       ally.hp = Math.max(0, ally.hp - dmg);
       updateBattleBars();
       if (ally.hp <= 0) {
@@ -16342,21 +16378,13 @@ html, body {
       applyDebuffToBoard(1, 'petrified');
       SFX.iceBreak();
       triggerHaptic([50, 30, 70]);
-    } else if (step === 3) {
-      // Pattern 3: Curse Debuff Drop (Blind + Poison blocks + Light Slash)
+    } else {
+      // Pattern 3: Curse Debuff Drop (Blind + Poison blocks + Slash)
       showBossDialogueBanner('🌑 6성 초월 루시퍼 · 타락의 저주', '시야를 가리고 맹독에 잠식되어라!', false);
       applyDebuffToBoard(2, 'blind');
       applyDebuffToBoard(2, 'poison');
       SFX.specialBomb();
       triggerHaptic([60, 40, 80]);
-    } else {
-      // Pattern 4: Doom Seal Gimmick (2 Doom blocks must be cleared within 10s or Ult triggers!)
-      showBossDialogueBanner('💀 6성 초월 루시퍼 · 파멸 낙인', '10초 안에 낙인을 부수지 못하면… 종언을 맞이할 것이다!', true);
-      applyDebuffToBoard(2, 'doom');
-      soloDoomTotalMs = 10000;
-      soloDoomDeadlineMs = Date.now() + soloDoomTotalMs;
-      SFX.ult();
-      updateSoloDoomBanner();
     }
   }
 
@@ -16380,7 +16408,7 @@ html, body {
     try {
       GameVoice.playUlt('lucifer', true);
       if (window.TranscendLuciferFX) {
-        await window.TranscendLuciferFX.playUltimateCutin('타락의 종언 (기믹 실패)', '파멸 낙인 해제 실패! 초월 필살기 발동!', false);
+        await window.TranscendLuciferFX.playUltimateCutin('타락의 종언 (기믹 실패)', '파멸 낙인 5개 누적! 초월 필살기 발동!', false);
         window.TranscendLuciferFX.playUltimateBlackhole(false);
       }
       await playElementalUltVfx('dark', false);
@@ -16423,13 +16451,13 @@ html, body {
     turnAtkDownPct = 0;
 
     const isGold = ctx.mode === 'gold_dungeon';
-    const totalSec = isGold ? 120.0 : TRANSCEND_RAID_CONFIG.timeLimitSec;
+    const totalSec = isGold ? 60.0 : TRANSCEND_RAID_CONFIG.timeLimitSec;
     turnTimeLeft = totalSec;
 
     document.getElementById('boardLockMask').classList.add('hidden');
     document.getElementById('txtTurnOwner').textContent = isGold
-      ? '💰 120초 황금 골렘 타임어택! 제한시간 내 최대한 파괴하세요!'
-      : '💀 1인칭 초월 레이드! 보스 패턴 & 파멸 낙인을 파훼하세요!';
+      ? '💰 60초 황금 골렘 타임어택! 제한시간 내 최대한 파괴하세요!'
+      : '💀 1인칭 초월 레이드! 3초마다 낙하하는 파멸 낙인(5개 시 필살기)을 파훼하세요!';
     document.getElementById('txtTurnOwner').style.color = isGold ? '#fde047' : '#fda4af';
 
     renderPuzzleBoard();
@@ -16441,6 +16469,7 @@ html, body {
     let lastTickMs = Date.now();
     let dotSecAccum = 0;
     let patternSecAccum = 0;
+    let doomDropSecAccum = 0;
     let soloPatternTelegraphed = false;
 
     turnInterval = setInterval(() => {
@@ -16502,36 +16531,37 @@ html, body {
         }
       }
 
-      // Transcendence Raid periodic boss pattern (every 20s, 3s prior red vignette + alarm + boss dialogue)
+      // Transcendence Raid: Doom Seal drops every 3s (5 stacks = Ult), Boss pattern every 15s
       if (!isGold) {
-        if (soloDoomDeadlineMs > 0) {
-          const remDoom = countDoomTilesOnBoard();
-          if (remDoom <= 0) {
-            soloDoomDeadlineMs = 0;
+        if (!resolving) {
+          doomDropSecAccum += dtSec;
+          if (doomDropSecAccum >= 3.0) {
+            doomDropSecAccum -= 3.0;
+            applyDebuffToBoard(1, 'doom');
+            const curDoom = countDoomTilesOnBoard();
             updateSoloDoomBanner();
-            toast('✨ 파멸 낙인 해제 성공! 루시퍼의 초월 필살기를 저지했습니다!');
-          } else if (nowMs >= soloDoomDeadlineMs) {
-            triggerTranscendRaidDoomUlt();
-            return;
+            if (curDoom >= 5) {
+              triggerTranscendRaidDoomUlt();
+              return;
+            }
           } else {
             updateSoloDoomBanner();
           }
         }
 
         patternSecAccum += dtSec;
-        if (patternSecAccum >= 17.0 && !soloPatternTelegraphed && !resolving && soloDoomDeadlineMs <= 0) {
+        if (patternSecAccum >= 12.0 && !soloPatternTelegraphed && !resolving) {
           soloPatternTelegraphed = true;
-          const nextStep = (soloRaidPatternCount % 4) + 1;
+          const nextStep = (soloRaidPatternCount % 3) + 1;
           const warnLines = {
-            1: ['⚠️ 3초 후 · 암흑 대낫 강타 예고!', '"목숨이 아깝다면 지금 당장 방어 태세를 갖춰라!"'],
+            1: ['⚠️ 3초 후 · 차원 절단 참격 예고!', '"목숨이 아깝다면 지금 당장 방어 태세를 갖춰라!"'],
             2: ['⚠️ 3초 후 · 심연의 빙결 봉쇄 예고!', '"얼어붙은 차원 속에서 발버둥 쳐보아라!"'],
-            3: ['⚠️ 3초 후 · 타락의 맹독 안개 예고!', '"시야를 잃고 맹독에 서서히 잠식되어라!"'],
-            4: ['⚠️ 3초 후 · 파멸 낙인 투하 예고!', '"10초 안에 낙인을 부수지 못하면… 종언을 맞이할 것이다!"']
+            3: ['⚠️ 3초 후 · 타락의 맹독 안개 예고!', '"시야를 잃고 맹독에 서서히 잠식되어라!"']
           };
           const [sp, ln] = warnLines[nextStep];
-          triggerSoloPatternWarningVignette(sp, ln, nextStep === 4);
+          triggerSoloPatternWarningVignette(sp, ln, false);
         }
-        if (patternSecAccum >= 20.0 && !resolving && soloDoomDeadlineMs <= 0) {
+        if (patternSecAccum >= 15.0 && !resolving) {
           patternSecAccum = 0;
           soloPatternTelegraphed = false;
           clearSoloPatternWarningVignette();
@@ -18482,6 +18512,9 @@ html, body {
 
     if (isLuciferAtk && !isUltMotion) {
       window.TranscendLuciferFX.playBasicAttack(isAllyAttacking, attackerOnLeft);
+      if (!isAllyAttacking && activeBattleContext && activeBattleContext.mode === 'transcend_raid') {
+        setTimeout(() => triggerBoardRaidSlashImpact(false), 310);
+      }
       await sleep(330);
     } else if (isUltMotion && isAllyAttacking) {
       attacker.classList.add('ult-motion');
@@ -20102,6 +20135,14 @@ html, body {
       body: '차원 균열 방위본부에 합류하신 것을 환영합니다! 전력 보강을 위한 무료 소환권 20장과 차원석 300개를 보내드립니다.',
       expiresText: '상시 수령 가능',
       rewards: { tickets: 20, gems: 300 }
+    },
+    {
+      id: 'gold_dungeon_ticket_gift_v42',
+      sender: '황금 보물고 관리단',
+      title: '💰 골드 던전 입장권 3장 특별 지급!',
+      body: '황금 거신골렘의 보물고에 즉시 입장할 수 있는 [골드 던전 입장권 3장]을 우편으로 보내드립니다! (일일 횟수와 무관하게 추가 입장 가능)',
+      expiresText: '상시 수령 가능',
+      rewards: { goldTickets: 3 }
     }
   ];
 
@@ -20179,6 +20220,10 @@ html, body {
       save.transcendStones = (save.transcendStones || 0) + Number(rew.stones);
       gained.push(`초월석 +${rew.stones}개`);
     }
+    if (rew.goldTickets && rew.goldTickets > 0) {
+      save.goldDungeonTickets = (save.goldDungeonTickets || 0) + Number(rew.goldTickets);
+      gained.push(`골드던전 입장권 +${rew.goldTickets}장`);
+    }
     if (rew.stamina && rew.stamina > 0) {
       save.stamina = (save.stamina || 0) + Number(rew.stamina);
       gained.push(`행동력 +${rew.stamina}`);
@@ -20190,6 +20235,7 @@ html, body {
     if (!rew || typeof rew !== 'object') return '';
     const chips = [];
     if (rew.tickets > 0) chips.push(`<span class="mail-rew-chip">${ICO.ticket} 소환권 ×${rew.tickets}</span>`);
+    if (rew.goldTickets > 0) chips.push(`<span class="mail-rew-chip">${ICO.gold} 골드던전 입장권 ×${rew.goldTickets}</span>`);
     if (rew.gems > 0) chips.push(`<span class="mail-rew-chip">${ICO.gem} 차원석 ×${Number(rew.gems).toLocaleString()}</span>`);
     if (rew.gold > 0) chips.push(`<span class="mail-rew-chip">${ICO.gold} 골드 ×${Number(rew.gold).toLocaleString()}</span>`);
     if (rew.stones > 0) chips.push(`<span class="mail-rew-chip">${ICO.stone} 초월석 ×${rew.stones}</span>`);
@@ -20279,17 +20325,18 @@ html, body {
   window.claimAllMailboxItems = function() {
     const unclaimed = getAllMailboxItems().filter(m => !save.claimedMails[m.id]);
     if (unclaimed.length === 0) return;
-    let totTickets = 0, totGems = 0, totGold = 0, totStones = 0, totStam = 0;
+    let totTickets = 0, totGoldTickets = 0, totGems = 0, totGold = 0, totStones = 0, totStam = 0;
     unclaimed.forEach(m => {
       save.claimedMails[m.id] = Date.now();
       const r = m.rewards || {};
       totTickets += Number(r.tickets || 0);
+      totGoldTickets += Number(r.goldTickets || 0);
       totGems += Number(r.gems || 0);
       totGold += Number(r.gold || 0);
       totStones += Number(r.stones || 0);
       totStam += Number(r.stamina || 0);
     });
-    const gained = grantMailRewards({ tickets: totTickets, gems: totGems, gold: totGold, stones: totStones, stamina: totStam });
+    const gained = grantMailRewards({ tickets: totTickets, goldTickets: totGoldTickets, gems: totGems, gold: totGold, stones: totStones, stamina: totStam });
     SFX.victory();
     persist();
     syncMailboxBadge();
