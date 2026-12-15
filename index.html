@@ -9806,7 +9806,7 @@
     wolf: 0.78
   };
 
-  function renderCharacterArtSVG(h, heightPx = 150, flipX = false, silhouette = false, useIllust = false) {
+  function renderCharacterArtSVG(h, heightPx = 150, flipX = false, silhouette = false) {
     const isTr = !!h.transcended;
     const scaleBoost = (h && HERO_ART_SCALE[h.id]) ? HERO_ART_SCALE[h.id] : 1.0;
     const adjHeightPx = Math.round(heightPx * scaleBoost);
@@ -9816,9 +9816,7 @@
       : (isTr
         ? 'brightness(1.08) saturate(1.18) drop-shadow(0 0 12px #ffffff) drop-shadow(0 0 22px #fde047) drop-shadow(0 0 34px #f472b6) drop-shadow(0 10px 16px rgba(0,0,0,0.92))'
         : 'drop-shadow(0 10px 16px rgba(0,0,0,0.88))');
-    const primarySrc = isTr
-      ? (useIllust ? `images/characters/${h.id}_transcend_illust.webp` : `images/characters/${h.id}_transcend.webp`)
-      : `images/characters/${h.id}_sprite.webp`;
+    const primarySrc = isTr ? `images/characters/${h.id}_transcend.webp` : `images/characters/${h.id}_sprite.webp`;
     const fallbackSvg = encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="52" fill="${h.sub}" stroke="${h.trim}" stroke-width="5"/>
@@ -9826,9 +9824,7 @@
       </svg>`
     );
     const onErr = isTr
-      ? (useIllust
-          ? `this.onerror=function(){this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';};this.src='images/characters/${h.id}_transcend.webp';`
-          : `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';`)
+      ? `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';`
       : `this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';`;
     const imgTag = `<img src="${primarySrc}" onload="calibrateSpriteCenter(this, '${h.id}', ${!!flipX})" onerror="${onErr}" decoding="async" style="height: ${adjHeightPx}px; width: auto; max-width: 96vw; object-fit: contain; filter: ${auraFilter}; ${flipStyle}" alt="" />`;
     return (isTr && !silhouette) ? `<span class="transcend-art-stage-wrap">${imgTag}</span>` : imgTag;
@@ -11236,7 +11232,7 @@
           <div class="lobby-carousel-item" id="lobbyCarouselItem_${i}" data-slot="${i}">
             <div class="carousel-talk-inner" id="lobbyCarouselTalk_${i}">
               <div class="carousel-breath-inner">
-                ${renderCharacterArtSVG(heroObj, 345, false, false, true)}
+                ${renderCharacterArtSVG(heroObj, 345, false)}
               </div>
             </div>
             <div class="carousel-role-chip ${isMain ? 'is-main' : ''}">${roleFull[i]}</div>
@@ -11789,10 +11785,10 @@
         </div>
       </div>
 
-      <div class="ms-sheet-stage" style="background: ${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat;">
+      <div class="ms-sheet-stage" style="background: ${(h.id === 'lucifer' && h.transcended) ? `radial-gradient(circle at 50% 45%, rgba(15,10,28,0.12) 0%, rgba(9,11,18,0.72) 100%), url('images/characters/lucifer_transcend_illust.webp') center 28%/cover no-repeat` : `${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat`};">
         <div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
         <div style="position:absolute; top:10px; right:12px; z-index:8;">${owned ? voiceBtnHtml : ''}</div>
-        <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned, true)}</div>
+        <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned)}</div>
         ${!owned ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:7; background:rgba(9,13,24,0.82); border:1.5px solid #64748b; color:#e2e8f0; font-size:0.76rem; font-weight:900; padding:5px 14px; border-radius:99px; pointer-events:none;">🔒 미해금 영웅</div>` : ''}
         <div style="position:absolute; bottom:8px; left:12px; z-index:6; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.65); padding:3px 8px; border-radius:99px;">
           <span style="background:${em.bg}; border:1.5px solid #fff; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:0.74rem;">${em.icon}</span>
@@ -12211,7 +12207,7 @@ ${owned && isTranscendableHero && isMaxStar && !h.transcended ? `
         </div>
 
         <div class="transcend-hero-pedestal" id="transcendHeroPedestal">
-          ${renderCharacterArtSVG(selHero, 195, false, !selOwned, true)}
+          ${renderCharacterArtSVG(selHero, 195, false, !selOwned)}
         </div>
 
         <div style="position:relative; z-index:5; background:rgba(9,13,24,0.86); border:1.5px solid rgba(250,204,21,0.55); border-radius:12px; padding:8px 10px;">
