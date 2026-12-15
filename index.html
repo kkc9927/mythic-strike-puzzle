@@ -7053,7 +7053,6 @@
 
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="src/transcend_lucifer.css" />
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
 <div class="top-status-curtain" aria-hidden="true"></div>
@@ -9798,7 +9797,7 @@
 
   const HERO_ART_SCALE = {
     michael: 1.24,
-    lucifer: 1.15,
+    lucifer: 1.22,
     wolf: 0.78
   };
 
@@ -11755,7 +11754,7 @@
         const unlockNeed = RARITY_BASE_STARS[h.baseRarity] || 1;
         const isTranscendableHero = (h.baseRarity === 'SSR');
         const nextRar = getNextRarity(h.rarity);
-        const stoneCost = (typeof TRANSCEND_STONE_COST === 'object' ? TRANSCEND_STONE_COST.SSR : TRANSCEND_STONE_COST) || 1;
+        const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
         const canTranscend = !!owned && isTranscendableHero && isMaxStar && !!nextRar && (save.transcendStones || 0) >= stoneCost;
         const hpPct = Math.min(100, (h.hp / 16000) * 100);
         const atkPct = Math.min(100, (h.atk / 1800) * 100);
@@ -17016,9 +17015,7 @@ return `
               void stripBox.offsetWidth;
               cutin.style.animation = '';
               stripBox.style.animation = '';
-              if (h.id === 'lucifer' && h.transcended && window.TranscendLuciferFX) {
-                await window.TranscendLuciferFX.playUltimateCutin(h.ult, h.ultDesc, true);
-              } else if (h.cutinFrames === 2) {
+              if (h.cutinFrames === 2) {
                 stripBox.classList.add('ssr-tier');
                 document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR MYTHIC STRIKE!!';
                 bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin_1.webp" class="cutin-strip-img" alt="" />`;
@@ -17038,9 +17035,6 @@ return `
               }
               cutin.classList.add('hidden');
               const spec = getScaledUltSpec(h);
-              if (h.id === 'lucifer' && h.transcended && window.TranscendLuciferFX) {
-                window.TranscendLuciferFX.playUltimateBlackhole(true);
-              }
               await playElementalUltVfx(h.elem || 'fire', true);
               const advUltBoss = (activeBattleContext.mode === 'advent') ? ADVENT_RAIDS.find(a => a.id === activeBattleContext.adventId) : null;
               const stgUltObj = (activeBattleContext.mode === 'stage') ? ALL_STAGES[(activeBattleContext.stageNo || 1) - 1] : null;
@@ -17168,10 +17162,6 @@ return `
             void attacker.offsetWidth;
             const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
             const attackerOnLeft = isGuest2P ? !isAllyAttacking : isAllyAttacking;
-            const atkHero = isAllyAttacking ? ally.hero : enemy.hero;
-            if (!isUltMotion && atkHero && atkHero.id === 'lucifer' && atkHero.transcended && window.TranscendLuciferFX) {
-              window.TranscendLuciferFX.playBasicAttack(isAllyAttacking, attackerOnLeft);
-            }
             if (isUltMotion && isAllyAttacking) {
               attacker.classList.add('ult-motion');
               await sleep(340);
@@ -19282,6 +19272,5 @@ return `
   runTitleResourcePatcher();
 })();
 </script>
-<script src="src/transcend_lucifer.js"></script>
 </body>
 </html>
