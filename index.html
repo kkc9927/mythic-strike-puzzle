@@ -7195,7 +7195,7 @@ html, body {
       <div class="battle-huds">
         <div class="b-hud-card" id="allyHudCard">
           <div class="b-hud-row">
-            <span id="bAllyName" style="color:#4ade80;">우리엘</span>
+            <span id="bAllyName" style="color:#4ade80;">우리엘</span><span id="bHpModeBadge" style="font-size:0.54rem; color:#fde047; margin-left:3px;"></span>
             <span id="bAllyHpTxt">2500/2500</span>
           </div>
           <div class="hp-track"><div class="hp-fill ally" id="bAllyHpBar" style="width:100%"></div></div>
@@ -8081,14 +8081,21 @@ html, body {
         }
       }, { once: true });
 
-      audio.play().catch(() => {
-        if (fallbackPath) {
-          audio.src = fallbackPath;
-          audio.play().catch(onFinish);
-        } else {
-          onFinish();
+      try {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            if (fallbackPath) {
+              audio.src = fallbackPath;
+              audio.play().catch(onFinish);
+            } else {
+              onFinish();
+            }
+          });
         }
-      });
+      } catch (_) {
+        onFinish();
+      }
 
       return true;
     }
@@ -9936,7 +9943,7 @@ html, body {
   const ADVENT_DIFFS = {
     easy:   { key: 'easy',   label: 'EASY',   hpMult: 1.45, atkMult: 1.45, dmgReduce: 0.25, shardChance: 0.15, freezeBonus: 2, firstClearGems: 20, goldMult: 1.0 },
     normal: { key: 'normal', label: 'NORMAL', hpMult: 2.55, atkMult: 2.25, dmgReduce: 0.35, shardChance: 0.25, freezeBonus: 3, firstClearGems: 20, goldMult: 1.4 },
-    hard:   { key: 'hard',   label: 'HARD',   hpMult: 4.60, atkMult: 3.70, dmgReduce: 0.45, shardChance: 0.50, freezeBonus: 4, firstClearGems: 20, goldMult: 2.2 }
+    hard:   { key: 'hard',   label: 'HARD',   hpMult: 4.60, atkMult: 3.33, dmgReduce: 0.45, shardChance: 0.50, freezeBonus: 4, firstClearGems: 20, goldMult: 2.2 }
   };
 
   const ALL_WEEKLY_ADVENT_POOL = [
@@ -14090,6 +14097,13 @@ html, body {
     mpHeartbeatTimer = null;
     clearTimeout(mpQuickMatchTimeout);
     mpQuickMatchTimeout = null;
+    if (typeof pendingBoardTimer !== 'undefined' && pendingBoardTimer) {
+      clearTimeout(pendingBoardTimer);
+      pendingBoardTimer = null;
+    }
+    if (typeof latestPendingBoardArgs !== 'undefined') {
+      latestPendingBoardArgs = null;
+    }
 
     if (mpRoomRef) {
       try { mpRoomRef.off(); } catch (_) {}
@@ -14497,8 +14511,8 @@ html, body {
         return;
       }
 
-      mpRoomState = val;
       if (!inBattle && !mpMatchStartedLock) {
+        mpRoomState = val;
         updateWaitingRoomUI(val);
       }
     });
@@ -14506,20 +14520,23 @@ html, body {
     roomRef.child('liveBoard').on('value', snap => {
       const lb = snap.val();
       if (!lb || lb.senderSid === sessionPlayerId) return;
-      if (typeof lb.seq === 'number' && lb.seq <= lastEnemyBoardSyncSeq) return;
-      if (typeof lb.seq === 'number') lastEnemyBoardSyncSeq = lb.seq;
-      if (inBattle && isMulti && !isMyTurn) {
-        if (typeof lb.feverCharge === 'number') enemyFeverCharge = lb.feverCharge;
-        if (typeof lb.isFever === 'boolean') isEnemyFeverActive = lb.isFever;
-        updateFeverHUD();
-        const dbList = [];
-        if (typeof lb.debuffStr === 'string') {
-          for (let i = 0; i < lb.debuffStr.length; i++) {
-            dbList.push(CODE_TO_DEBUFF[lb.debuffStr[i]] || '');
-          }
-        }
-        renderEnemySpectatorBoard(lb.boardStr, lb.popKeys || [], lb.combo || 1, lb.scoreDmg || 0, dbList, lb.specStr || '');
+      if (!inBattle || !isMulti || isMyTurn) return;
+      if (typeof lb.turnEpoch === 'number' && lb.turnEpoch < mpTurnEpoch) return;
+      if (typeof lb.seq === 'number') {
+        if (lb.seq <= lastEnemyBoardSyncSeq) return;
+        lastEnemyBoardSyncSeq = lb.seq;
       }
+      if (typeof lb.boardStr !== 'string' || lb.boardStr.length < ROWS * COLS) return;
+      if (typeof lb.feverCharge === 'number') enemyFeverCharge = lb.feverCharge;
+      if (typeof lb.isFever === 'boolean') isEnemyFeverActive = lb.isFever;
+      updateFeverHUD();
+      const dbList = [];
+      if (typeof lb.debuffStr === 'string') {
+        for (let i = 0; i < lb.debuffStr.length; i++) {
+          dbList.push(CODE_TO_DEBUFF[lb.debuffStr[i]] || '');
+        }
+      }
+      renderEnemySpectatorBoard(lb.boardStr, lb.popKeys || [], lb.combo || 1, lb.scoreDmg || 0, dbList, lb.specStr || '');
     });
 
     roomRef.child('actions').on('child_added', snap => {
@@ -15446,14 +15463,25 @@ window.startTranscendRaid = function() {
 
   let myBoardSyncSeq = 0;
   let lastEnemyBoardSyncSeq = -1;
+  let mpTurnEpoch = 0;
+  let lastBoardWriteAt = 0;
+  let pendingBoardTimer = null;
+  let latestPendingBoardArgs = null;
 
-  function broadcastMyBoardSnapshot(popKeys, combo, scoreDmg, forceImmediate = false) {
-    if (!isMulti || !mpRoomRef || !mpRoomRole) return;
+  function flushBoardSnapshotNow(popKeys, combo, scoreDmg) {
+    if (!isMulti || !mpRoomRef || !mpRoomRole || !inBattle) return;
+    if (pendingBoardTimer) {
+      clearTimeout(pendingBoardTimer);
+      pendingBoardTimer = null;
+    }
+    latestPendingBoardArgs = null;
     const now = Date.now();
+    lastBoardWriteAt = now;
     myBoardSyncSeq++;
     const snap = serializeCurrentGrid();
     mpRoomRef.child('liveBoard').set({
       seq: myBoardSyncSeq,
+      turnEpoch: mpTurnEpoch,
       boardStr: snap.boardStr,
       debuffStr: snap.debuffStr,
       specStr: snap.specStr,
@@ -15465,6 +15493,30 @@ window.startTranscendRaid = function() {
       senderSid: sessionPlayerId,
       ts: now
     }).catch(() => {});
+  }
+
+  function broadcastMyBoardSnapshot(popKeys, combo, scoreDmg, forceImmediate = false) {
+    if (!isMulti || !mpRoomRef || !mpRoomRole || !inBattle) return;
+    const minIntervalMs = 140;
+    const elapsed = Date.now() - lastBoardWriteAt;
+    if (forceImmediate || elapsed >= minIntervalMs) {
+      flushBoardSnapshotNow(popKeys, combo, scoreDmg);
+      return;
+    }
+    latestPendingBoardArgs = {
+      popKeys: (popKeys || []).slice(0, 36),
+      combo: combo || 0,
+      scoreDmg: scoreDmg || 0
+    };
+    if (!pendingBoardTimer) {
+      pendingBoardTimer = setTimeout(() => {
+        pendingBoardTimer = null;
+        if (latestPendingBoardArgs && inBattle && isMulti) {
+          const args = latestPendingBoardArgs;
+          flushBoardSnapshotNow(args.popKeys, args.combo, args.scoreDmg);
+        }
+      }, Math.max(20, minIntervalMs - elapsed));
+    }
   }
 
   function renderEnemySpectatorBoard(boardStr, popKeys = [], combo = 1, estDmg = 0, enemyDebuffList = [], specStr = '') {
@@ -16203,6 +16255,10 @@ window.startTranscendRaid = function() {
     const pvpAtkScale = isPvpMatch ? 0.78 : 1.0;
     const myMatchHp = Math.round(build.totalHp * pvpHpScale);
     const myMatchAtk = Math.round(build.totalAtk * pvpAtkScale);
+    const hpBadgeEl = document.getElementById('bHpModeBadge');
+    if (hpBadgeEl) {
+      hpBadgeEl.textContent = isPvpMatch ? '[대전x2.55]' : '[일반x1.0]';
+    }
 
     ally = {
       hero: build.main,
@@ -17064,6 +17120,7 @@ window.startTranscendRaid = function() {
 
   function startMyTurn() {
     if (!inBattle) return;
+    mpTurnEpoch++;
     isMyTurn = true;
     sel = null;
     turnScoreDmg = 0;
@@ -17386,6 +17443,7 @@ window.startTranscendRaid = function() {
 
   function startEnemyTurn() {
     if (!inBattle) return;
+    mpTurnEpoch++;
     applyPreEnemyTurnBlindPassive();
     isMyTurn = false;
     lastEnemyBoardSyncSeq = -1;
@@ -18803,32 +18861,30 @@ window.startTranscendRaid = function() {
     document.getElementById('cutinTitle').textContent = `${h.ult}!`;
     // cutinDesc hidden to keep HP bar visible
 
-    cutin.style.animation = 'none';
-    stripBox.style.animation = 'none';
-    void stripBox.offsetWidth;
-    cutin.style.animation = '';
-    stripBox.style.animation = '';
-
     if (h.id === 'lucifer' && h.transcended && window.TranscendLuciferFX) {
       await window.TranscendLuciferFX.playUltimateCutin(h.ult, h.ultDesc, true);
     } else if (h.cutinFrames === 2) {
       stripBox.classList.add('ssr-tier');
       document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR RIFT STRIKE!!';
-      bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin_1.webp" class="cutin-strip-img" alt="" />`;
+      bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin_1.webp" class="cutin-strip-img" decoding="sync" loading="eager" alt="" />`;
       cutin.classList.remove('hidden');
+      void cutin.offsetWidth;
+      void stripBox.offsetWidth;
 
       await sleep(680);
 
       bannerContent.innerHTML = `
-        <img src="images/cutins/${h.id}_cutin_2.webp" class="cutin-strip-img frame2-burst" alt="" />
+        <img src="images/cutins/${h.id}_cutin_2.webp" class="cutin-strip-img frame2-burst" decoding="sync" loading="eager" alt="" />
         <div class="cutin-flash-bang"></div>
       `;
       await sleep(1040);
     } else {
       stripBox.classList.remove('ssr-tier');
       document.getElementById('cutinTierTag').textContent = 'OVERDRIVE!!';
-      bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin.webp" class="cutin-strip-img" alt="" />`;
+      bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin.webp" class="cutin-strip-img" decoding="sync" loading="eager" alt="" />`;
       cutin.classList.remove('hidden');
+      void cutin.offsetWidth;
+      void stripBox.offsetWidth;
 
       await sleep(1650);
     }
