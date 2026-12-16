@@ -9436,7 +9436,7 @@ html, body {
       sub: '#4c1d95', trim: '#e11d48', hasUlt: true, cutinFrames: 2,
       leaderName: '타락의 낙인', leaderDesc: '적 보드 디버프 1칸당 내 공격력 +7% & 4콤보 이상 시 피해량 10% 흡혈',
       leaderMod: { atkPerEnemyDebuff: 0.07, lifestealCombo4: 0.10 },
-      ult: '타락의 종언', ultDesc: '암흑 참격 + 적 공격력 25% 저하 + 블라인드 3칸 부여 (적 제압·폭딜형)',
+      ult: '타락의 종언', ultDesc: '암흑 참격 + 적 공격력 25% 저하 + 암흑 3칸 부여 (적 제압·폭딜형)',
       transcendDesc: '새벽별의 패왕 각성: 암속 데미지 +35% & 전투 시작 게이지 +15%', transcendMod: { elemBonus: { dark: 0.35 }, initUlt: 15 },
       subDesc: '암속 데미지 +16% & 4콤보 이상 시 피해량 5% 흡혈', subMod: { elemBonus: { dark: 0.16 }, lifestealCombo4: 0.05 } },
 
@@ -9476,7 +9476,7 @@ html, body {
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
       leaderName: '명계의 심판', leaderDesc: '적 HP 50% 이하 시 최종 데미지 +24% 처형 & 적 공격력 12% 상시 약화',
       leaderMod: { executeDmgPct: 0.24, enemyAtkWeaken: 0.12 },
-      ult: '타르타로스 심연', ultDesc: '심연 강타(고배율) + 적 보드 블라인드 3칸 부여 (적 제압·폭딜형)',
+      ult: '타르타로스 심연', ultDesc: '심연 강타(고배율) + 적 보드 암흑 3칸 부여 (적 제압·폭딜형)',
       transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 처형 데미지 +15%', transcendMod: { elemBonus: { dark: 0.30 }, executeDmgPct: 0.15 },
       subDesc: '암속 데미지 +16% & 적 HP 50% 이하 시 데미지 +12%', subMod: { elemBonus: { dark: 0.16 }, executeDmgPct: 0.12 } },
 
@@ -9980,7 +9980,7 @@ html, body {
       id: 'adv_lucifer', heroId: 'lucifer', title: '타락한 새벽별 루시퍼',
       epithet: '주간 강림 · 5성 SSR 루시퍼 조각 던전',
       baseHp: 125000, baseAtk: 4800, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1950, exp: 330, stamCost: 8,
-      gimmick: '타락 낙인 결계(난이도별 25/35/45% 경감) + 블라인드 & 공격력 약화'
+      gimmick: '타락 낙인 결계(난이도별 25/35/45% 경감) + 암흑 & 공격력 약화'
     }
   ];
 
@@ -10725,7 +10725,7 @@ html, body {
     const effName = isLuciferTr ? '패왕 각성: 새벽별의 지배자 루시퍼' : base.name;
     const effLeaderName = isLuciferTr ? '새벽별의 패왕: 영겁의 낙인' : base.leaderName;
     const effLeaderDesc = isLuciferTr
-      ? '디버프 칸당 공격력 +10% · 4콤보 흡혈 15% · 적 턴 시작 대기 직전 1칸 블라인드(카운터 갱신)'
+      ? '적 디버프 칸당 공격력 +10% · 4콤보시 흡혈 15% · 적 턴 시작 시 블록1개를 암흑블록'
       : base.leaderDesc;
     const effLeaderMod = isLuciferTr
       ? { atkPerEnemyDebuff: 0.10, lifestealCombo4: 0.15, preEnemyTurnBlind: 1 }
@@ -17196,7 +17196,7 @@ window.startTranscendRaid = function() {
     if (unpetrified > 0 || unblinded > 0) {
       renderPuzzleBoard();
       if (unblinded > 0) {
-        toast(`🌑 암흑(블라인드) 효과 종료! 블록 ${unblinded}칸 시야 복구`);
+        toast(`🌑 암흑 효과 종료! 블록 ${unblinded}칸 시야 복구`);
       }
     }
 
@@ -17380,7 +17380,7 @@ window.startTranscendRaid = function() {
     }
     if (changed > 0) {
       renderPuzzleBoard();
-      toast(`🌑 새벽별의 패왕: 영겁의 낙인! 블라인드 ${changed}칸 변환 (카운터 2T 갱신)`);
+      toast(`🌑 새벽별의 패왕: 영겁의 낙인! 적 턴 시작 시 블록 ${changed}개를 암흑블록으로 변경 (카운터 갱신)`);
     }
   }
 
@@ -18039,7 +18039,7 @@ window.startTranscendRaid = function() {
       silenceTurns: 1,
       boardMode: null,
       transcendName: '새벽별의 패왕: 영겁의 낙인',
-      transcendSummary: '디버프 칸당 공격력 +10% · 4콤보 흡혈 15% · 적 턴 시작 대기 직전 1칸 블라인드(카운터 갱신)',
+      transcendSummary: '적 디버프 칸당 공격력 +10% · 4콤보시 흡혈 15% · 적 턴 시작 시 블록1개를 암흑블록',
       mod: { elemBonus: { dark: 0.45 }, initUlt: 25, extraDebuff: 2, lifestealOnCombo: 0.08, atkPerEnemyDebuff: 0.10, lifestealCombo4: 0.15, preEnemyTurnBlind: 1 },
       subTranscendDesc: '암속 데미지 +28% & 4콤보 이상 시 피해량 10% 흡혈 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { dark: 0.28 }, lifestealCombo4: 0.10 }
@@ -18068,7 +18068,7 @@ window.startTranscendRaid = function() {
       missingHpBonusMax: 0.45,
       boardMode: null,
       transcendName: '명왕 각성: 심연의 절대군주',
-      transcendSummary: '암속 피해 +42% · 팀 공격력 +15% · 3콤보 시 블라인드 +2칸 & 전기 정화',
+      transcendSummary: '암속 피해 +42% · 팀 공격력 +15% · 3콤보 시 암흑 +2칸 & 전기 정화',
       mod: { elemBonus: { dark: 0.42 }, atkMult: 0.15, extraDebuff: 2, purifyOnCombo: 'shock' },
       subTranscendDesc: '암속 데미지 +24% & 적 HP 50% 이하 시 결정타 +18% (6성 초월 강화)',
       subTranscendMod: { elemBonus: { dark: 0.24 }, executeDmgPct: 0.18 }
@@ -18219,7 +18219,7 @@ window.startTranscendRaid = function() {
     if (s.healPct > 0) parts.push(`HP회복 ${Math.round(s.healPct * 100)}%`);
     if (s.hotPct > 0) parts.push(`도트힐 ${Math.round(s.hotPct * 100)}%/턴`);
     if (s.debuffType && s.debuffCount > 0) {
-      const dbNames = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '블라인드' };
+      const dbNames = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑' };
       parts.push(`${dbNames[s.debuffType] || s.debuffType} ${s.debuffCount}칸`);
     }
     if (s.petrifyExtra > 0) parts.push(`석화 ${s.petrifyExtra}칸`);
@@ -18243,7 +18243,7 @@ window.startTranscendRaid = function() {
   const DEBUFF_LABELS = {
     burn:      '🔥 화염폭탄 (폭발 시 즉시 화염 피해·수속 정화)',
     frozen:    '❄ 빙결 (이동불가·목속 정화)',
-    blind:     '🌑 블라인드 (색상 은폐·빛속 정화)',
+    blind:     '🌑 암흑 (색상 은폐·빛속 정화)',
     petrified: '🗿 석화 (1턴간 파괴불가 방해블록)',
     shock:     '⚡ 전기 블록 (폭발 시 시간 -0.5초·암속 정화)',
     poison:    '☠ 독 블록 (폭발 시 3턴 독 도트·화염 정화)'
@@ -18866,7 +18866,7 @@ window.startTranscendRaid = function() {
     if (spec.purifyKind) {
       const didPurify = purifySpecificDebuff(spec.purifyKind, 99);
       if (didPurify) {
-        const pLabels = { poison: '독 정화', burn: '화상 해제', frozen: '빙결 정화', blind: '블라인드 정화', shock: '전기 정화' };
+        const pLabels = { poison: '독 정화', burn: '화상 해제', frozen: '빙결 정화', blind: '암흑 정화', shock: '전기 정화' };
         purifiedMsg = pLabels[spec.purifyKind] || '정화';
       }
     }
@@ -18953,7 +18953,7 @@ window.startTranscendRaid = function() {
     if (purifiedMsg) extraNotes.push(purifiedMsg);
     if (spec.dotType === 'burn') extraNotes.push('화상 2턴');
     if (ultDebuff && ultDebuffCnt > 0) {
-      const dbShort = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '블라인드', petrified: '석화' }[ultDebuff] || ultDebuff;
+      const dbShort = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑', petrified: '석화' }[ultDebuff] || ultDebuff;
       extraNotes.push(`적 ${dbShort} ${ultDebuffCnt}칸`);
     }
     if (petrifyCnt > 0) extraNotes.push(`적 석화 ${petrifyCnt}칸`);
@@ -19255,7 +19255,7 @@ window.startTranscendRaid = function() {
     const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
     const enemyOnRight = !isGuest2P;
     if (arena && ((kind && count > 0) || petrifyExtra > 0)) {
-      const iconMap = { burn: '🔥 화염폭탄', frozen: '❄ 빙결', poison: '☠ 독블록', shock: '⚡ 전기블록', blind: '🌑 블라인드', petrified: '🗿 석화' };
+      const iconMap = { burn: '🔥 화염폭탄', frozen: '❄ 빙결', poison: '☠ 독블록', shock: '⚡ 전기블록', blind: '🌑 암흑', petrified: '🗿 석화' };
       const parts = [];
       if (kind && count > 0) parts.push(`${iconMap[kind] || kind} +${count}칸`);
       if (petrifyExtra > 0) parts.push(`🗿 석화 +${petrifyExtra}칸`);
@@ -19464,7 +19464,7 @@ window.startTranscendRaid = function() {
       } else if (elem === 'dark') {
         turnDebuffType = 'blind';
         turnFreezeSend = Math.max(turnFreezeSend, 1 + bonusTiles);
-        notes.push(`🌑 블라인드 ${turnFreezeSend}칸`);
+        notes.push(`🌑 암흑 ${turnFreezeSend}칸`);
       }
 
       // 2. 3-Combo Hero Signature Passives (Zeus, Poseidon Sub, Raphael, Hephaestus)
