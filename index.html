@@ -7118,7 +7118,7 @@ html, body {
     <div class="scroll-area" id="alchemyScreenBody"></div>
   </div>
 
-  <!-- ================= 4-C. MYTHIC COLLECTION & RESONANCE SCREEN ================= -->
+  <!-- ================= 4-C. RIFT COLLECTION & RESONANCE SCREEN ================= -->
   <div id="collectionScreen" class="sub-screen hidden">
     <div class="sub-header">
       <button class="back-btn" onclick="goHome()">◀ 홈</button>
@@ -7245,7 +7245,7 @@ html, body {
           <div class="tg-fill-bg fever-bg" id="barFeverFill" style="width:0%"></div>
           <div class="tg-content">
             <div class="tg-top-row">
-              <span class="tg-badge">🔥 MYTHIC FEVER</span>
+              <span class="tg-badge">🔥 RIFT FEVER</span>
               <span class="tg-pct" id="txtFeverPct">0%</span>
             </div>
             <div class="tg-main-lbl" id="txtFeverLabel">연쇄 충전 (0/16)</div>
@@ -7258,7 +7258,7 @@ html, body {
           <div class="tg-ready-aura" id="ultReadyAura"></div>
           <div class="tg-content">
             <div class="tg-top-row">
-              <span class="tg-badge">⚡ STRIKE SHOT</span>
+              <span class="tg-badge">⚡ OVERDRIVE</span>
               <span class="tg-pct" id="txtUltPct">0%</span>
             </div>
             <div class="tg-main-lbl" id="txtUltTitle">필살기 충전 중</div>
@@ -7275,7 +7275,7 @@ html, body {
       <div class="board-lock-mask hidden" id="boardLockMask">상대방의 퍼즐 턴 진행 중...</div>
     </div>
 
-    <!-- ELEMENTAL FULL-SCREEN STRIKE SHOT VFX STAGE -->
+    <!-- ELEMENTAL FULL-SCREEN OVERDRIVE VFX STAGE -->
     <div id="elemUltStage" class="hidden"></div>
 
     <!-- HORIZONTAL SKILL CUT-IN -->
@@ -7283,7 +7283,7 @@ html, body {
       <div class="cutin-strip-box" id="cutinStripBox">
         <div id="cutinBannerContent" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
         <div class="cutin-label-bar">
-          <div id="cutinTierTag" style="font-size:0.68rem; font-weight:900; color:#fde047; letter-spacing:1px;">STRIKE SHOT!!</div>
+          <div id="cutinTierTag" style="font-size:0.68rem; font-weight:900; color:#fde047; letter-spacing:1px;">OVERDRIVE!!</div>
           <div id="cutinTitle" style="font-size:1.15rem; font-weight:900; color:#fff; text-shadow:0 2px 6px #000;">필살기 발동!</div>
           <div id="cutinDesc" style="display:none !important;"></div>
         </div>
@@ -7611,7 +7611,7 @@ html, body {
     </div>
   </div>
 
-  <!-- CUSTOM MYTHIC CONFIRM DIALOG -->
+  <!-- CUSTOM RIFT CONFIRM DIALOG -->
   <div id="mythicConfirmModal" class="modal-overlay hidden" style="z-index:60;">
     <div class="modal-box" style="max-width:340px;">
       <div id="mythicConfirmTitle" style="font-size:1.04rem; font-weight:900; color:#fde047; margin-bottom:8px;">확인</div>
@@ -7634,7 +7634,7 @@ html, body {
 (() => {
 
   // =========================================================================
-  // 0-D. MYTHIC VECTOR ICONS, STAR PIPS & CUSTOM CONFIRM HELPER
+  // 0-D. RIFT VECTOR ICONS, STAR PIPS & CUSTOM CONFIRM HELPER
   // =========================================================================
   const ICO = {
     gold:   `<img src="images/icons/ico_gold.webp" class="rpg-ico" alt="" />`,
@@ -8266,27 +8266,27 @@ html, body {
     // Rich showcase sequence alternating full-body hero awakening & dramatic strike-shot cut-in art
     const showcaseSlides = [
       { type: 'sprite', id: 'uriel',    src: 'images/characters/uriel_sprite.webp',    title: 'SSR · 심판의 대천사 우리엘' },
-      { type: 'cutin',  id: 'uriel',    src: 'images/cutins/uriel_cutin_2.webp',   title: 'STRIKE SHOT · 태양의 심판검' },
+      { type: 'cutin',  id: 'uriel',    src: 'images/cutins/uriel_cutin_2.webp',   title: 'OVERDRIVE · 태양의 심판검' },
       { type: 'sprite', id: 'zeus',     src: 'images/characters/zeus_sprite.webp',     title: 'SSR · 천공의 패왕 제우스' },
-      { type: 'cutin',  id: 'zeus',     src: 'images/cutins/zeus_cutin_2.webp',    title: 'STRIKE SHOT · 케라우노스 천벌' },
+      { type: 'cutin',  id: 'zeus',     src: 'images/cutins/zeus_cutin_2.webp',    title: 'OVERDRIVE · 케라우노스 천벌' },
       { type: 'sprite', id: 'athena',   src: 'images/characters/athena_sprite.webp',   title: 'SSR · 전쟁의 여신 아테나' },
-      { type: 'cutin',  id: 'athena',   src: 'images/cutins/athena_cutin_2.webp',  title: 'STRIKE SHOT · 이지스의 성광' },
+      { type: 'cutin',  id: 'athena',   src: 'images/cutins/athena_cutin_2.webp',  title: 'OVERDRIVE · 이지스의 성광' },
       { type: 'sprite', id: 'hades',    src: 'images/characters/hades_sprite.webp',    title: 'SSR · 명계의 지배자 하데스' },
-      { type: 'cutin',  id: 'hades',    src: 'images/cutins/hades_cutin_2.webp',   title: 'STRIKE SHOT · 타르타로스 심연' },
+      { type: 'cutin',  id: 'hades',    src: 'images/cutins/hades_cutin_2.webp',   title: 'OVERDRIVE · 타르타로스 심연' },
       { type: 'sprite', id: 'poseidon', src: 'images/characters/poseidon_sprite.webp', title: 'SSR · 대해의 지배자 포세이돈' },
-      { type: 'cutin',  id: 'poseidon', src: 'images/cutins/poseidon_cutin_2.webp',title: 'STRIKE SHOT · 트라이던트 대격류' },
+      { type: 'cutin',  id: 'poseidon', src: 'images/cutins/poseidon_cutin_2.webp',title: 'OVERDRIVE · 트라이던트 대격류' },
       { type: 'sprite', id: 'apollo',   src: 'images/characters/apollo_sprite.webp',   title: 'SR · 태양의 신 아폴론' },
-      { type: 'cutin',  id: 'apollo',   src: 'images/cutins/apollo_cutin.webp',    title: 'STRIKE SHOT · 헬리오스 플레어' },
+      { type: 'cutin',  id: 'apollo',   src: 'images/cutins/apollo_cutin.webp',    title: 'OVERDRIVE · 헬리오스 플레어' },
       { type: 'sprite', id: 'artemis',  src: 'images/characters/artemis_sprite.webp',  title: 'SR · 달빛 사냥꾼 아르테미스' },
-      { type: 'cutin',  id: 'artemis',  src: 'images/cutins/artemis_cutin.webp',   title: 'STRIKE SHOT · 은빛 유성우' },
+      { type: 'cutin',  id: 'artemis',  src: 'images/cutins/artemis_cutin.webp',   title: 'OVERDRIVE · 은빛 유성우' },
       { type: 'sprite', id: 'lucifer',  src: 'images/characters/lucifer_sprite.webp',  title: 'SSR · 타락한 새벽별 루시퍼' },
-      { type: 'cutin',  id: 'lucifer',  src: 'images/cutins/lucifer_cutin_2.webp', title: 'STRIKE SHOT · 타락의 종언' },
+      { type: 'cutin',  id: 'lucifer',  src: 'images/cutins/lucifer_cutin_2.webp', title: 'OVERDRIVE · 타락의 종언' },
       { type: 'sprite', id: 'michael',  src: 'images/characters/michael_sprite.webp',  title: 'SSR · 천상의 대천사 미카엘' },
-      { type: 'cutin',  id: 'michael',  src: 'images/cutins/michael_cutin_2.webp', title: 'STRIKE SHOT · 천상의 성창 심판' },
+      { type: 'cutin',  id: 'michael',  src: 'images/cutins/michael_cutin_2.webp', title: 'OVERDRIVE · 천상의 성창 심판' },
       { type: 'sprite', id: 'raphael',  src: 'images/characters/raphael_sprite.webp',  title: 'SR · 치유의 대천사 라파엘' },
-      { type: 'cutin',  id: 'raphael',  src: 'images/cutins/raphael_cutin_2.webp', title: 'STRIKE SHOT · 생명의 수룡 파동' },
+      { type: 'cutin',  id: 'raphael',  src: 'images/cutins/raphael_cutin_2.webp', title: 'OVERDRIVE · 생명의 수룡 파동' },
       { type: 'sprite', id: 'medusa',   src: 'images/characters/medusa_sprite.webp',   title: 'SR · 저주받은 고르곤 메두사' },
-      { type: 'cutin',  id: 'medusa',   src: 'images/cutins/medusa_cutin.webp',    title: 'STRIKE SHOT · 석화의 마안' }
+      { type: 'cutin',  id: 'medusa',   src: 'images/cutins/medusa_cutin.webp',    title: 'OVERDRIVE · 석화의 마안' }
     ];
 
     let loadingStarted = false;
@@ -9931,53 +9931,53 @@ html, body {
 
   // Advent Dungeons drop 5-star (SSR) hero shards — equal 5-star tier baseline across Athena, Zeus, and Hades!
   const ADVENT_DIFFS = {
-    easy:   { key: 'easy',   label: 'EASY',   hpMult: 1.00, atkMult: 1.15, shardChance: 0.15, freezeBonus: 1, firstClearGems: 20, goldMult: 1.0 },
-    normal: { key: 'normal', label: 'NORMAL', hpMult: 1.75, atkMult: 1.70, shardChance: 0.25, freezeBonus: 2, firstClearGems: 20, goldMult: 1.4 },
-    hard:   { key: 'hard',   label: 'HARD',   hpMult: 3.25, atkMult: 2.85, shardChance: 0.50, freezeBonus: 3, firstClearGems: 20, goldMult: 2.2 }
+    easy:   { key: 'easy',   label: 'EASY',   hpMult: 1.45, atkMult: 1.45, dmgReduce: 0.25, shardChance: 0.15, freezeBonus: 2, firstClearGems: 20, goldMult: 1.0 },
+    normal: { key: 'normal', label: 'NORMAL', hpMult: 2.55, atkMult: 2.25, dmgReduce: 0.35, shardChance: 0.25, freezeBonus: 3, firstClearGems: 20, goldMult: 1.4 },
+    hard:   { key: 'hard',   label: 'HARD',   hpMult: 4.60, atkMult: 3.70, dmgReduce: 0.45, shardChance: 0.50, freezeBonus: 4, firstClearGems: 20, goldMult: 2.2 }
   };
 
   const ALL_WEEKLY_ADVENT_POOL = [
     {
       id: 'adv_athena', heroId: 'athena', title: '전쟁의 여신 아테나',
       epithet: '주간 강림 · 5성 SSR 아테나 조각 던전',
-      baseHp: 78000, baseAtk: 3250, dmgReduce: 0.25, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
-      gimmick: '성광 결계(피해 25% 경감) + 매 턴 빙결·석화 봉인'
+      baseHp: 115000, baseAtk: 4400, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      gimmick: '성광 결계(난이도별 25/35/45% 경감) + 매 턴 강화 빙결·석화 봉인'
     },
     {
       id: 'adv_zeus', heroId: 'zeus', title: '천공의 패왕 제우스',
       epithet: '주간 강림 · 5성 SSR 제우스 조각 던전',
-      baseHp: 78000, baseAtk: 3250, dmgReduce: 0.25, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
-      gimmick: '천공 결계(피해 25% 경감) + 매 턴 전기·석화 압박'
+      baseHp: 115000, baseAtk: 4450, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      gimmick: '천공 결계(난이도별 25/35/45% 경감) + 매 턴 고압 전기·석화 압박'
     },
     {
       id: 'adv_hades', heroId: 'hades', title: '명계왕 하데스',
       epithet: '주간 강림 · 5성 SSR 하데스 조각 던전',
-      baseHp: 78000, baseAtk: 3250, dmgReduce: 0.25, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
-      gimmick: '명계 결계(피해 25% 경감) + 매 턴 암흑·석화 봉인'
+      baseHp: 115000, baseAtk: 4450, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      gimmick: '명계 결계(난이도별 25/35/45% 경감) + 매 턴 심연 암흑·석화 봉인'
     },
     {
       id: 'adv_poseidon', heroId: 'poseidon', title: '대해의 지배자 포세이돈',
       epithet: '주간 강림 · 5성 SSR 포세이돈 조각 던전',
-      baseHp: 82000, baseAtk: 3300, dmgReduce: 0.25, shardChance: 0.40, needShards: 5, gold: 1850, exp: 310, stamCost: 8,
-      gimmick: '심해 결계(피해 25% 경감) + 매 턴 빙결 해일 봉쇄'
+      baseHp: 120000, baseAtk: 4550, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1850, exp: 310, stamCost: 8,
+      gimmick: '심해 결계(난이도별 25/35/45% 경감) + 매 턴 빙결 해일 봉쇄'
     },
     {
       id: 'adv_uriel', heroId: 'uriel', title: '심판의 대천사 우리엘',
       epithet: '주간 강림 · 5성 SSR 우리엘 조각 던전',
-      baseHp: 80000, baseAtk: 3350, dmgReduce: 0.25, shardChance: 0.40, needShards: 5, gold: 1850, exp: 310, stamCost: 8,
-      gimmick: '성화 결계(피해 25% 경감) + 매 턴 화염폭탄 투하'
+      baseHp: 118000, baseAtk: 4600, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1850, exp: 310, stamCost: 8,
+      gimmick: '성화 결계(난이도별 25/35/45% 경감) + 매 턴 업화 폭탄 투하'
     },
     {
       id: 'adv_michael', heroId: 'michael', title: '천상의 대천사 미카엘',
       epithet: '주간 강림 · 5성 SSR 미카엘 조각 던전',
-      baseHp: 83000, baseAtk: 3400, dmgReduce: 0.26, shardChance: 0.40, needShards: 5, gold: 1900, exp: 320, stamCost: 8,
-      gimmick: '천상 성창 결계(피해 26% 경감) + 연쇄 화염폭탄 기폭'
+      baseHp: 122000, baseAtk: 4700, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1900, exp: 320, stamCost: 8,
+      gimmick: '천상 성창 결계(난이도별 25/35/45% 경감) + 연쇄 화염폭탄 기폭'
     },
     {
       id: 'adv_lucifer', heroId: 'lucifer', title: '타락한 새벽별 루시퍼',
       epithet: '주간 강림 · 5성 SSR 루시퍼 조각 던전',
-      baseHp: 85000, baseAtk: 3450, dmgReduce: 0.26, shardChance: 0.40, needShards: 5, gold: 1950, exp: 330, stamCost: 8,
-      gimmick: '타락 낙인 결계(피해 26% 경감) + 블라인드 & 공격력 약화'
+      baseHp: 125000, baseAtk: 4800, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1950, exp: 330, stamCost: 8,
+      gimmick: '타락 낙인 결계(난이도별 25/35/45% 경감) + 블라인드 & 공격력 약화'
     }
   ];
 
@@ -10040,7 +10040,7 @@ html, body {
     { id: 'silver',  name: '실버',     icon: '<img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" />', minRp: 1200, promoGems: 150 },
     { id: 'gold',    name: '골드',     icon: '<img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" />', minRp: 1500, promoGems: 300 },
     { id: 'diamond', name: '다이아',   icon: '<img src="images/icons/ico_stone.webp" class="rpg-ico" alt="" />', minRp: 1900, promoGems: 500 },
-    { id: 'olympus', name: '미식(MYTHIC)', icon: '<img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" />', minRp: 2400, promoGems: 1000 }
+    { id: 'olympus', name: '리프트(RIFT)', icon: '<img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" />', minRp: 2400, promoGems: 1000 }
   ];
 
   const ASYNC_RIVAL_NAMES = [
@@ -11985,8 +11985,8 @@ html, body {
       <div class="hero-float-box" style="margin-bottom:0;">
         ${renderCharacterArtSVG(h, 215, true)}
       </div>
-      <div style="font-size:0.74rem; font-weight:900; color:#fde68a; background:rgba(15,23,42,0.84); border:1px solid rgba(250,204,21,0.45); padding:4px 12px; border-radius:99px; margin-top:4px;">
-        [${diff.label}] HP ${estHp.toLocaleString()} · ATK ${estAtk.toLocaleString()}
+      <div style="font-size:0.72rem; font-weight:900; color:#fde68a; background:rgba(15,23,42,0.84); border:1px solid rgba(250,204,21,0.45); padding:4px 12px; border-radius:99px; margin-top:4px;">
+        [${diff.label}] HP ${estHp.toLocaleString()} · ATK ${estAtk.toLocaleString()} · 결계 ${Math.round((diff.dmgReduce ?? adv.dmgReduce) * 100)}%
       </div>
     `;
 
@@ -12006,7 +12006,7 @@ html, body {
               color:${isSel ? colMap[dk] : '#94a3b8'}; font-weight:900; font-size:0.74rem;
             ">
               <div>${dObj.label} ${dCleared ? ICO.check : ''}</div>
-              <div style="font-size:0.58rem; color:#cbd5e1; margin-top:1px;">조각 ${Math.round(dObj.shardChance * 100)}%</div>
+              <div style="font-size:0.56rem; color:#cbd5e1; margin-top:1px;">결계 ${Math.round((dObj.dmgReduce ?? adv.dmgReduce) * 100)}% · 조각 ${Math.round(dObj.shardChance * 100)}%</div>
             </button>
           `;
         }).join('')}
@@ -13369,7 +13369,7 @@ html, body {
 
     animOv.classList.remove('stage-zoom');
     core.className = 'altar-energy-core core-normal';
-    hdr.textContent = 'MYTHIC ALTAR';
+    hdr.textContent = 'RIFT ALTAR';
     rarBan.classList.add('hidden');
     ring.classList.add('hidden');
     subMsg.classList.add('is-prompt-pulse');
@@ -14137,7 +14137,7 @@ html, body {
         <span style="font-size:0.70rem; color:#4ade80; font-weight:900;">${save.arenaStreak > 0 ? `${ICO.flame} ${save.arenaStreak}연승 중!` : '연승 도전!'}</span>
       </div>
       <div style="font-size:0.65rem; color:#94a3b8; margin-top:3px;">
-        ${nextTier ? `다음 승급 [${nextTier.icon} ${nextTier.name}]: ${nextTier.minRp} RP (승급 보상 ${ICO.gem}+${nextTier.promoGems})` : `${ICO.crown} 최고 등급 미식(MYTHIC) 달성!`}
+        ${nextTier ? `다음 승급 [${nextTier.icon} ${nextTier.name}]: ${nextTier.minRp} RP (승급 보상 ${ICO.gem}+${nextTier.promoGems})` : `${ICO.crown} 최고 등급 리프트(RIFT) 달성!`}
       </div>
       <div class="arena-mission-bar">
         <span>일일 아레나 3판 참여 (${Math.min(3, save.dailyPvpCount)}/3)</span>
@@ -15192,7 +15192,7 @@ html, body {
   window.activateManualFever = function() {
     if (!inBattle) return;
     if (isFeverActive) {
-      toast('현재 MYTHIC FEVER 폭주 중입니다! (연쇄 데미지 x1.65 & 시간 +3초)');
+      toast('현재 RIFT FEVER 폭주 중입니다! (연쇄 데미지 x1.65 & 시간 +3초)');
       return;
     }
     toast(`연쇄 콤보로 피버 게이지 100% 도달 시 즉시 발동! (${feverChainCharge}/16)`);
@@ -15245,7 +15245,7 @@ html, body {
       battleEl.appendChild(ov);
       setTimeout(() => ov.remove(), 1450);
     }
-    toast('🔥 MYTHIC FEVER 발동! (연쇄 데미지 증폭 & 제한시간 +3.0초)!');
+    toast('🔥 RIFT FEVER 발동! (연쇄 데미지 증폭 & 제한시간 +3.0초)!');
   }
 
   let ally = { hero: null, hp: 2500, maxHp: 2500, atk: 120, ult: 0, links: null };
@@ -16138,7 +16138,8 @@ html, body {
       const eh = HEROES.find(x => x.id === adv.heroId) || HEROES[2];
       const aHp = Math.round(adv.baseHp * dObj.hpMult);
       const aAtk = Math.round(adv.baseAtk * dObj.atkMult);
-      enemy = { hero: eh, name: `[${dObj.label}] ${eh.name.split(' ').pop()}`, hp: aHp, maxHp: aHp, atk: aAtk, ult: 0, dots: [], hots: [], lifestealTurns: 0, lifestealRatio: 0, boardDebuffs: {} };
+      const aReduce = (typeof dObj.dmgReduce === 'number') ? dObj.dmgReduce : (adv.dmgReduce || 0);
+      enemy = { hero: eh, name: `[${dObj.label}] ${eh.name.split(' ').pop()}`, hp: aHp, maxHp: aHp, atk: aAtk, ult: 0, dmgReduce: aReduce, dots: [], hots: [], lifestealTurns: 0, lifestealRatio: 0, boardDebuffs: {} };
     } else {
       const st = ALL_STAGES[ctx.stageNo - 1] || ALL_STAGES[0];
       const eh = HEROES.find(x => x.id === st.bossId) || HEROES[0];
@@ -17095,7 +17096,7 @@ html, body {
     }
     const advBossObj = (activeBattleContext.mode === 'advent') ? ADVENT_RAIDS.find(a => a.id === activeBattleContext.adventId) : null;
     const stgObj = (activeBattleContext.mode === 'stage') ? ALL_STAGES[(activeBattleContext.stageNo || 1) - 1] : null;
-    let enemyArmorReduce = advBossObj ? (advBossObj.dmgReduce || 0) : (stgObj ? (stgObj.dmgReduce || 0) : 0);
+    let enemyArmorReduce = (typeof enemy.dmgReduce === 'number') ? enemy.dmgReduce : (advBossObj ? (advBossObj.dmgReduce || 0) : (stgObj ? (stgObj.dmgReduce || 0) : 0));
     // Artemis Leader/Sub: Armor penetration on 4+ combo
     if (maxTurnChain >= 4 && ally.links && ally.links.armorPierceCombo4 > 0) {
       enemyArmorReduce = Math.max(0, enemyArmorReduce * (1 - ally.links.armorPierceCombo4));
@@ -17847,7 +17848,7 @@ html, body {
   }
 
   // =========================================================================
-  // 9. TIER-DIFFERENTIATED SKILL CUT-IN & ELEMENTAL FULL-SCREEN STRIKE SHOT ENGINE
+  // 9. TIER-DIFFERENTIATED SKILL CUT-IN & ELEMENTAL FULL-SCREEN OVERDRIVE ENGINE
   // =========================================================================
   // Base (0-awakening) Strike Shot specs: intentionally lowered at 0★, scaling up with every awakening star!
   const TRANSCEND_OVERHAUL_KIT = {
@@ -18626,7 +18627,7 @@ html, body {
       await window.TranscendLuciferFX.playUltimateCutin(h.ult, h.ultDesc, true);
     } else if (h.cutinFrames === 2) {
       stripBox.classList.add('ssr-tier');
-      document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR MYTHIC STRIKE!!';
+      document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR RIFT STRIKE!!';
       bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin_1.webp" class="cutin-strip-img" alt="" />`;
       cutin.classList.remove('hidden');
 
@@ -18639,7 +18640,7 @@ html, body {
       await sleep(1040);
     } else {
       stripBox.classList.remove('ssr-tier');
-      document.getElementById('cutinTierTag').textContent = 'STRIKE SHOT!!';
+      document.getElementById('cutinTierTag').textContent = 'OVERDRIVE!!';
       bannerContent.innerHTML = `<img src="images/cutins/${h.id}_cutin.webp" class="cutin-strip-img" alt="" />`;
       cutin.classList.remove('hidden');
 
@@ -19493,7 +19494,7 @@ html, body {
       callout.className = 'ss-ready-callout';
       callout.innerHTML = `
         <div class="ss-ready-ring"></div>
-        <div class="ss-ready-pill">⚡ STRIKE SHOT READY! · ${heroObj ? heroObj.ult : '필살기 충전 완료'}</div>
+        <div class="ss-ready-pill">⚡ OVERDRIVE READY! · ${heroObj ? heroObj.ult : '필살기 충전 완료'}</div>
       `;
       arenaEl.appendChild(callout);
       setTimeout(() => { if (callout.parentNode) callout.remove(); }, 1350);
@@ -19573,7 +19574,7 @@ html, body {
   function renderSingleRewardSlotHtml(item, idx) {
     if (!item.opened) {
       return `
-        <div class="reward-chest-slot" id="rewardChestSlot_${idx}" style="animation-delay:${idx * 0.08}s;" onclick="openSingleRewardChest(${idx})">
+        <div class="reward-chest-slot" id="rewardChestSlot_${idx}" style="animation-delay:${idx * 0.08}s;" onclick="openAllRewardChests()">
           <div class="reward-chest-closed ${item.tierCls}">
             ${renderChestSvgIcon(item.tierCls)}
             <span class="chest-tap-pill">TOUCH!</span>
@@ -19624,7 +19625,7 @@ html, body {
     currentRewardChestItems.forEach((item, idx) => {
       if (!item.opened && !item.opening) {
         anyClosed = true;
-        setTimeout(() => openSingleRewardChest(idx), idx * 90);
+        setTimeout(() => openSingleRewardChest(idx), idx * 45);
       }
     });
     if (!anyClosed) {
@@ -19682,7 +19683,6 @@ html, body {
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_crown.webp" alt="" />`, '레이팅 점수', `+${rpGain} RP`, 'tier-gold', `${save.arenaRp} RP`, 0));
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '차원석', `+${rGems}개`, 'tier-prism', '승리 보상', 1));
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '골드', `+${rGold.toLocaleString()}`, '', '', 2));
-        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+110 EXP`, '', `LV.${save.accountLv}`, 3));
 
         if (newTierIdx > save.highestTierIdx) {
           save.highestTierIdx = newTierIdx;
@@ -19708,7 +19708,6 @@ html, body {
         if (subEl) subEl.textContent = '아쉽게 패배했습니다 · 참가 위로 보상 지급';
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_crown.webp" alt="" />`, '레이팅 변동', `-${rpLoss} RP`, '', `${save.arenaRp} RP`, 0));
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '참가 골드', `+180G`, '', '', 1));
-        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '경험치', `+35 EXP`, '', '', 2));
         desc.innerHTML = '영웅을 강화하거나 서포트 덱 조합을 변경해 다시 도전해 보세요!';
       }
       cleanupMultiplayerRoom(true);
@@ -19741,7 +19740,6 @@ html, body {
         }
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '총 누적 데미지', `${soloRaidTotalDealt.toLocaleString()}`, 'tier-prism', `배율 ×${Math.round(tier.goldRatio * 100)}%`, 1));
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '획득 골드', `+${(earnedGold + firstGoldBonus).toLocaleString()} G`, 'tier-gold', firstGoldBonus > 0 ? '첫완파 보너스 포함' : (brokeGolem ? '완파 +20%' : '정산 완료'), 2));
-        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+140 EXP`, '', `LV.${save.accountLv}`, 3));
 
         extraHtml = `<div style="background:linear-gradient(90deg,rgba(120,53,15,0.9),rgba(180,83,9,0.9)); border:1.5px solid #fde047; border-radius:12px; padding:8px; font-size:0.74rem; font-weight:900; color:#fef08a;">
           💰 누적 데미지 <b>${soloRaidTotalDealt.toLocaleString()}</b> × ${Math.round(tier.goldRatio * 100)}%${brokeGolem ? ' × 1.2(완파)' : ''} = <b>+${earnedGold.toLocaleString()} 골드</b> 획득!
@@ -19845,7 +19843,6 @@ html, body {
           rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '첫 클리어 보너스', `+${bonusGems}개`, 'tier-gold', 'FIRST CLEAR', 0));
         }
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '획득 골드', `+${rGold.toLocaleString()}`, '', '', 1));
-        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+${adv.exp} EXP`, '', `LV.${save.accountLv}`, 2));
         if (gotShard) {
           const portraitHtml = `<div style="width:46px; height:46px; border-radius:10px; overflow:hidden; border:2px solid #f472b6;">${renderMSBoxPortraitSVG(h)}</div>`;
           rewardCards.push(renderRewardItemCard(portraitHtml, `${h.name.split(' ').pop()} 조각`, `+1개`, 'tier-prism', `5★ SSR 드랍!`, 3));
@@ -19888,7 +19885,6 @@ html, body {
           rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '첫클 차원석', `+${rGems}개`, 'tier-gold', 'FIRST CLEAR', 0));
         }
         rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '전투 골드', `+${rGold.toLocaleString()}`, '', '', 1));
-        rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '계정 경험치', `+${st.exp} EXP`, '', `LV.${save.accountLv}`, 2));
 
         if (gotShard) {
           const isSr = enemyHero.rarity === 'SR';
@@ -19923,7 +19919,6 @@ html, body {
       title.textContent = '퀘스트 실패...';
       if (subEl) subEl.textContent = '전투 패배 · 최소 참가 보상 지급';
       rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gold.webp" alt="" />`, '위로 골드', `+100G`, '', '', 0));
-      rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_sword.webp" alt="" />`, '경험치', `+15 EXP`, '', '', 1));
       desc.innerHTML = `내 캐릭터에서 영웅을 강화하거나 서포트 덱을 재편성해 보세요!`;
     }
 
@@ -20906,7 +20901,7 @@ html, body {
         targetId: 'btnCastUlt',
         cardPos: 'pos-top',
         badge: '퍼즐 전투 2/3 · 필살기 & 피버 게이지',
-        msg: '블록을 터뜨려 게이지가 100%가 되면 [STRIKE SHOT]과 [MYTHIC FEVER] 버튼을 눌러 필살기를 발동할 수 있어요!',
+        msg: '블록을 터뜨려 게이지가 100%가 되면 [OVERDRIVE]과 [RIFT FEVER] 버튼을 눌러 필살기를 발동할 수 있어요!',
         isInfoStep: true,
         nextBtnLabel: '다음 ▶'
       },
@@ -21629,7 +21624,7 @@ html, body {
               onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${ASSETS.cutinPoster}';}else{this.onerror=null;this.src='${ASSETS.cutinFallback2}';}"
               alt="" />
             <div class="transcend-lucifer-cutin-caption">
-              <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT STRIKE SHOT!!</div>
+              <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT OVERDRIVE!!</div>
               <div style="font-size:1.02rem; font-weight:900;">${ultTitle}</div>
             </div>
           </div>
