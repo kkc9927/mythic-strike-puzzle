@@ -3185,7 +3185,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     if (typeof SFX !== 'undefined' && SFX.isMuted && SFX.isMuted()) return;
 
     const nowMs = Date.now();
-    const minGapMs = combo >= 6 ? 340 : 210;
+    const minGapMs = combo >= 6 ? 480 : 340;
     if ((nowMs - lastComboSpokenAt) < minGapMs && combo < 10) {
       return;
     }
@@ -3326,7 +3326,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     clearTimeout(comboPopupHideTimer);
     comboPopupHideTimer = setTimeout(() => {
       if (wrap) wrap.style.display = 'none';
-    }, 1050);
+    }, 1250);
   }
 
   // =========================================================================
@@ -5048,6 +5048,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
   const HERO_ART_SCALE = {
     michael: 1.24,
     lucifer: 1.22,
+    zeus: 1.22,
     wolf: 0.78
   };
 
@@ -5095,10 +5096,14 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       : (isTr
         ? `radial-gradient(circle at 50% 35%, rgba(254,240,138,0.65), rgba(147,51,234,0.55) 60%, rgba(9,11,18,0.92) 100%), url('${tb.img}') center/cover no-repeat`
         : `${tb.grad}, url('${tb.img}') center/cover no-repeat`);
-    const zoomPct = (h && HERO_ART_SCALE[h.id] && HERO_ART_SCALE[h.id] > 1) ? Math.round(132 * (1 + (HERO_ART_SCALE[h.id] - 1) * 0.65)) : 132;
+    const isTranscendZeus = !!(h && h.id === 'zeus' && isTr);
+    const zoomPct = isTranscendZeus
+      ? 162
+      : ((h && HERO_ART_SCALE[h.id] && HERO_ART_SCALE[h.id] > 1) ? Math.round(132 * (1 + (HERO_ART_SCALE[h.id] - 1) * 0.65)) : 132);
     const imgFilter = locked ? 'brightness(0) contrast(1.2) opacity(0.82)' : 'none';
+    const objPos = isTranscendZeus ? 'center 12%' : 'center 14%';
     return `<div style="width:100%; height:100%; background:${bgStyle}; background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
-      <img src="${primarySrc}" onerror="${onErr}" decoding="async" style="width:${zoomPct}%; height:${zoomPct}%; object-fit:cover; object-position:center 14%; filter:${imgFilter};" alt="" />
+      <img src="${primarySrc}" onerror="${onErr}" decoding="async" style="width:${zoomPct}%; height:${zoomPct}%; object-fit:cover; object-position:${objPos}; filter:${imgFilter};" alt="" />
       ${locked ? `<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.15rem; font-weight:900; color:rgba(226,232,240,0.65); text-shadow:0 2px 6px #000; pointer-events:none;">?</div>` : ''}
     </div>`;
   }
@@ -14430,6 +14435,15 @@ window.startTranscendRaid = function() {
 
     if (h.id === 'lucifer' && h.transcended && window.TranscendLuciferFX) {
       await window.TranscendLuciferFX.playUltimateCutin(h.ult, h.ultDesc, true);
+    } else if (h.id === 'zeus' && h.transcended) {
+      stripBox.classList.add('ssr-tier');
+      document.getElementById('cutinTierTag').textContent = 'USR TRANSCENDENT STRIKE!!';
+      const zGif = `images/cutins/transcend_zeus_cutin.gif?t=${Date.now()}`;
+      bannerContent.innerHTML = `<img src="${zGif}" onerror="this.onerror=null;this.src='images/cutins/zeus_cutin_2.webp';" class="cutin-strip-img frame2-burst" decoding="sync" loading="eager" alt="" />`;
+      cutin.classList.remove('hidden');
+      void cutin.offsetWidth;
+      void stripBox.offsetWidth;
+      await sleep(2400);
     } else if (h.cutinFrames === 2) {
       stripBox.classList.add('ssr-tier');
       document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR RIFT STRIKE!!';
@@ -14663,6 +14677,30 @@ window.startTranscendRaid = function() {
         setTimeout(() => triggerBoardRaidSlashImpact(false), 310);
       }
       await sleep(330);
+    } else if (atkHero && atkHero.id === 'zeus' && atkHero.transcended) {
+      // 6성 초월 제우스 전용 공격 연출: 본체 부유 유지 + 금빛·청백 뇌창 투사체 사출
+      attacker.classList.add('ult-motion');
+      const vfxStage = document.getElementById('elemUltStage') || arena;
+      if (vfxStage) {
+        vfxStage.classList.remove('hidden');
+        for (let sIdx = 0; sIdx < 5; sIdx++) {
+          setTimeout(() => {
+            const spear = document.createElement('div');
+            spear.className = 'ult-bolt-strike';
+            const baseLeft = attackerOnLeft ? (26 + sIdx * 9) : (74 - sIdx * 9);
+            spear.style.left = `${Math.max(12, Math.min(88, baseLeft))}%`;
+            spear.innerHTML = `<svg viewBox="0 0 120 260" width="100%" height="100%" fill="none"><polygon points="62,4 36,125 64,122 44,254 88,108 58,112 82,4" fill="#fef08a" stroke="#38bdf8" stroke-width="3"/></svg>`;
+            vfxStage.appendChild(spear);
+            setTimeout(() => spear.remove(), 560);
+          }, sIdx * 65);
+        }
+        setTimeout(() => {
+          if (vfxStage && vfxStage.id === 'elemUltStage' && vfxStage.children.length === 0) {
+            vfxStage.classList.add('hidden');
+          }
+        }, 720);
+      }
+      await sleep(280);
     } else if (isUltMotion && isAllyAttacking) {
       attacker.classList.add('ult-motion');
       if (isTrLucifer) window.TranscendLuciferFX.playUltimateBlackhole(true);
