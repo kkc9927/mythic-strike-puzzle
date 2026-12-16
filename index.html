@@ -14837,11 +14837,17 @@ html, body {
         }
         save.gems -= rechargeGemCost;
         save.dailyGoldDungeonCount = Math.max(0, (save.dailyGoldDungeonCount || 3) - 1);
+        if (!spendStamina(tier.stamCost)) {
+          save.gems += rechargeGemCost;
+          save.dailyGoldDungeonCount = Math.min(3, (save.dailyGoldDungeonCount || 0) + 1);
+          return;
+        }
+        save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
         persist();
         updateHUD();
         SFX.upgrade();
-        toast('⚡ 골드 던전 1회 충전 완료!');
-        renderAdventList();
+        toast('⚡ 골드 던전 충전 완료! 바로 입장합니다.');
+        beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
       }
     );
   };
@@ -15020,8 +15026,8 @@ window.startTranscendRaid = function() {
           ctx.fillRect(bm.x - thick / 2, bm.y - bm.len / 2, thick, bm.len);
         }
 
-        if (particles.length > 75) particles.splice(0, particles.length - 75);
-        if (rings.length > 18) rings.splice(0, rings.length - 18);
+        if (particles.length > 36) particles.splice(0, particles.length - 36);
+        if (rings.length > 10) rings.splice(0, rings.length - 10);
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx;
@@ -15094,13 +15100,15 @@ window.startTranscendRaid = function() {
         const elem = (cell && cell.type) ? cell.type : 'fire';
         const pal = (feverOn || combo >= 4) ? ELEM_PALETTE.rainbow : (ELEM_PALETTE[elem] || ELEM_PALETTE.fire);
 
-        rings.push({
-          x: pt.x, y: pt.y,
-          r: 6, vr: feverOn ? 3.4 : 2.5,
-          life: 0.95, decay: 0.055,
-          lw: feverOn ? 4.5 : 3.0,
-          color: pal[1]
-        });
+        if (matchedSet.size <= 8 || cnt % 2 === 1) {
+          rings.push({
+            x: pt.x, y: pt.y,
+            r: 6, vr: feverOn ? 3.4 : 2.5,
+            life: 0.95, decay: 0.075,
+            lw: feverOn ? 4.0 : 2.5,
+            color: pal[1]
+          });
+        }
 
         if ((cell && cell.special) || combo >= 5) {
           beams.push({
@@ -15112,7 +15120,8 @@ window.startTranscendRaid = function() {
           });
         }
 
-        const pCount = Math.min(7, (feverOn ? 5 : 3) + Math.floor(combo * 0.4));
+        const burstScale = matchedSet.size >= 10 ? 0.45 : (matchedSet.size >= 6 ? 0.7 : 1.0);
+        const pCount = Math.max(1, Math.min(4, Math.round(((feverOn ? 3 : 2) + Math.floor(combo * 0.25)) * burstScale)));
         for (let k = 0; k < pCount; k++) {
           const ang = (Math.PI * 2 * k) / pCount + (Math.random() * 0.45);
           const spd = (feverOn ? 3.2 : 2.2) + Math.random() * 3.8;
@@ -15640,15 +15649,18 @@ window.startTranscendRaid = function() {
       renderStatusPills('bAllyStatusRow', ally);
     }
 
-    el.querySelectorAll('.tile').forEach(node => {
-      node.addEventListener('pointerdown', (ev) => {
+    if (!el.dataset.boundGridDelegation) {
+      el.dataset.boundGridDelegation = '1';
+      el.addEventListener('pointerdown', (ev) => {
         if (!inBattle || !isMyTurn || resolving) return;
+        const node = ev.target && ev.target.closest ? ev.target.closest('.tile') : null;
+        if (!node || !el.contains(node)) return;
         ev.preventDefault();
         const r = parseInt(node.dataset.r, 10);
         const c = parseInt(node.dataset.c, 10);
         startTileDrag(r, c, ev, node);
       });
-    });
+    }
   }
 
   let dragState = null;
@@ -16125,7 +16137,7 @@ window.startTranscendRaid = function() {
       if (isMulti) {
         broadcastMyBoardSnapshot(Array.from(res.matched), swipeChainCount, turnScoreDmg);
       }
-      await sleep(swipeChainCount >= 6 ? 480 : 350);
+      await sleep(swipeChainCount >= 6 ? 180 : 120);
 
       let thawedCount = 0;
       let poppedPoisonCount = 0;
@@ -16206,7 +16218,7 @@ window.startTranscendRaid = function() {
       if (isMulti) {
         broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg);
       }
-      await sleep(340);
+      await sleep(110);
       res = detectMatches();
     }
 
@@ -17624,7 +17636,7 @@ window.startTranscendRaid = function() {
 
           const sSwap = serializeAiBoard();
           renderEnemySpectatorBoard(sSwap.bStr, [], simCombo, simDmg, sSwap.dbArr, sSwap.sStr);
-          await sleep(340);
+          await sleep(110);
           if (!inBattle || isMyTurn || eSec <= 0) break;
 
           let forcedMatch = null;
@@ -17748,7 +17760,7 @@ window.startTranscendRaid = function() {
 
             const sAfterDrop = serializeAiBoard();
             renderEnemySpectatorBoard(sAfterDrop.bStr, [], simCombo, simDmg, sAfterDrop.dbArr, sAfterDrop.sStr);
-            await sleep(340);
+            await sleep(110);
 
             mRes = detectMatches(aiBoard);
           }
@@ -19068,7 +19080,7 @@ window.startTranscendRaid = function() {
     } else if (isUltMotion && isAllyAttacking) {
       attacker.classList.add('ult-motion');
       if (isTrLucifer) window.TranscendLuciferFX.playUltimateBlackhole(true);
-      await sleep(340);
+      await sleep(110);
     } else {
       attacker.classList.add(attackerOnLeft ? 'atk-r' : 'atk-l');
       if (isTrLucifer && isUltMotion) window.TranscendLuciferFX.playUltimateBlackhole(isAllyAttacking);
