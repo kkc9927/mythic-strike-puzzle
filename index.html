@@ -7940,7 +7940,10 @@ html, body {
 
     if (combo >= 3) {
       speakCutePuyoCombo(combo);
-      triggerHaptic(combo >= 5 ? [45, 25, 75] : 32);
+      const isTargetComboVib = [3, 5, 7, 8, 9].includes(combo) || combo >= 10;
+      if (isTargetComboVib) {
+        triggerHaptic(combo >= 9 ? [60, 25, 95, 25, 110] : (combo >= 5 ? [45, 25, 75] : 35));
+      }
     }
 
     const tierCls = combo >= 5 ? 'combo-tier-5' : (combo === 4 ? 'combo-tier-4' : (combo === 3 ? 'combo-tier-3' : 'combo-tier-2'));
@@ -9995,24 +9998,24 @@ html, body {
     {
       key: 'easy', label: 'EASY', shortLabel: 'EASY · 황금 거신골렘',
       title: '황금 보물고 · EASY 황금 거신골렘',
-      epithet: '60초 타임어택 · 누적 데미지 × 15% 골드 획득',
-      maxHp: 45000, dmgReduce: 0.20, goldRatio: 0.15, stamCost: 10, firstClearGems: 20, firstClearGold: 2000,
+      epithet: '60초 타임어택 · 누적 데미지 × 13.5% 골드 획득',
+      maxHp: 45000, dmgReduce: 0.20, goldRatio: 0.135, stamCost: 10, firstClearGems: 20, firstClearGold: 2000,
       scale: 0.88, glowFilter: 'drop-shadow(0 0 18px rgba(250,204,21,0.75))',
       reqPrevKey: null
     },
     {
       key: 'normal', label: 'NORMAL', shortLabel: 'NORMAL · 중장갑 황금거신',
       title: '황금 보물고 · NORMAL 중장갑 황금거신',
-      epithet: '60초 타임어택 · 누적 데미지 × 20% 골드 획득',
-      maxHp: 150000, dmgReduce: 0.40, goldRatio: 0.20, stamCost: 10, firstClearGems: 20, firstClearGold: 5000,
+      epithet: '60초 타임어택 · 누적 데미지 × 18% 골드 획득',
+      maxHp: 150000, dmgReduce: 0.40, goldRatio: 0.18, stamCost: 10, firstClearGems: 20, firstClearGold: 5000,
       scale: 0.94, glowFilter: 'saturate(1.18) brightness(1.06) drop-shadow(0 0 24px #f59e0b)',
       reqPrevKey: 'easy'
     },
     {
       key: 'hard', label: 'HARD', shortLabel: 'HARD · 태초 황금거신',
       title: '황금 보물고 · HARD 태초 황금거신',
-      epithet: '60초 타임어택 · 누적 데미지 × 25% 골드 획득',
-      maxHp: 400000, dmgReduce: 0.60, goldRatio: 0.25, stamCost: 10, firstClearGems: 20, firstClearGold: 12000,
+      epithet: '60초 타임어택 · 누적 데미지 × 22.5% 골드 획득',
+      maxHp: 400000, dmgReduce: 0.60, goldRatio: 0.225, stamCost: 10, firstClearGems: 20, firstClearGold: 12000,
       scale: 1.00, glowFilter: 'saturate(1.32) brightness(1.12) drop-shadow(0 0 30px #fde047) drop-shadow(0 0 46px #ea580c)',
       reqPrevKey: 'normal'
     }
@@ -10024,7 +10027,7 @@ html, body {
     title: '6성 초월 · 타락한 새벽별 루시퍼',
     epithet: '극악 1인칭 레이드 · 파멸의 블럭 5개 누적 & 3초 카운트 필살기',
     maxHp: 650000,
-    atk: 9800,
+    atk: 11270,
     dmgReduce: 0.70,
     stamCost: 10,
     timeLimitSec: 120.0,
@@ -10633,10 +10636,58 @@ html, body {
     };
   }
 
-  function getNextRarity(curRar) {
-    if (curRar === 'SSR') return 'USR';
+  function getNextRarity(curRar, baseRarity = null) {
+    if (curRar === 'SR') return 'SSR';
+    if (curRar === 'SSR' && baseRarity !== 'SR') return 'USR';
     return null;
   }
+
+
+  function isPromotedSrHero(heroObjOrId) {
+    const id = typeof heroObjOrId === 'string' ? heroObjOrId : (heroObjOrId && heroObjOrId.id);
+    const base = id ? HEROES.find(x => x.id === id) : null;
+    const st = id ? save.owned[id] : null;
+    const effRar = (typeof heroObjOrId === 'object' && heroObjOrId && heroObjOrId.rarity)
+      ? heroObjOrId.rarity
+      : (st && st.rarity ? st.rarity : (base ? base.rarity : null));
+    const baseRar = (typeof heroObjOrId === 'object' && heroObjOrId && heroObjOrId.baseRarity)
+      ? heroObjOrId.baseRarity
+      : (base ? base.rarity : null);
+    return baseRar === 'SR' && effRar === 'SSR';
+  }
+
+  window.performSrToSsrTranscend = function(id) {
+    const st = save.owned[id];
+    if (!st) return;
+    const h = getHeroStats(id);
+    if (h.baseRarity !== 'SR') {
+      toast('태생 4성(SR) 영웅만 5성 초월이 가능합니다!');
+      return;
+    }
+    if (h.rarity !== 'SR') {
+      toast('이미 5성(SSR)으로 초월된 영웅입니다!');
+      return;
+    }
+    if (h.stars < h.maxStars) {
+      toast('먼저 4성 풀각성을 완료해 주세요!');
+      return;
+    }
+    const cost = 1;
+    if ((save.transcendStones || 0) < cost) {
+      toast(`초월석이 부족합니다! (필요: 초월석 ${cost}개)`);
+      return;
+    }
+    save.transcendStones = (save.transcendStones || 0) - cost;
+    st.rarity = 'SSR';
+    st.transcended = false;
+    st.awakenLv = 0;
+    persist();
+    renderRosterGrid();
+    renderHomeLobby();
+    openHeroDetail(id);
+    SFX.transcend();
+    toast(`✨ [${h.name}] 5성(SSR) 초월 완료! (5성 기준 5각성 가능 · 각성 재료: 초월석)`);
+  };
 
   function formatStarBar(filledStars, totalStars) {
     const t = Math.max(1, Math.min(6, totalStars));
@@ -10797,7 +10848,25 @@ html, body {
       applyMod(main.transcendMod);
     }
 
-    [sub1, sub2].forEach(s => applyMod(s.subMod));
+    [sub1, sub2].forEach(s => {
+      if (!s || !s.subMod) return;
+      const awSubBoost = 1 + Math.max(0, s.stars || 0) * 0.05;
+      const scaledSubMod = {};
+      Object.entries(s.subMod).forEach(([k, v]) => {
+        if (typeof v === 'number') {
+          scaledSubMod[k] = +(v * awSubBoost).toFixed(4);
+        } else if (v && typeof v === 'object' && !Array.isArray(v)) {
+          const inner = {};
+          Object.entries(v).forEach(([ik, iv]) => {
+            inner[ik] = typeof iv === 'number' ? +(iv * awSubBoost).toFixed(4) : iv;
+          });
+          scaledSubMod[k] = inner;
+        } else {
+          scaledSubMod[k] = v;
+        }
+      });
+      applyMod(scaledSubMod);
+    });
 
     const colRes = getCollectionResonanceStats();
     links.comboBonus += colRes.comboBonusPct;
@@ -12215,12 +12284,15 @@ html, body {
     const sqIdx = save.squad.indexOf(id);
     const lvCost = h.lv * 150;
     const isMaxStar = h.stars >= h.maxStars;
-    const shNeed = SHARDS_PER_STAR;
+    const isPromotedSr = isPromotedSrHero(h);
+    const shNeed = isPromotedSr ? 1 : SHARDS_PER_STAR;
+    const curAwakenMat = isPromotedSr ? (save.transcendStones || 0) : (h.shards || 0);
     const unownedSh = save.unownedShards[id] || 0;
     const unlockNeed = RARITY_BASE_STARS[h.baseRarity] || 1;
     const isTranscendableHero = (h.baseRarity === 'SSR');
-    const nextRar = getNextRarity(h.rarity);
-    const stoneCost = TRANSCEND_STONE_COST.SSR || 8;
+    const canSrToSsrTranscend = !!owned && h.baseRarity === 'SR' && h.rarity === 'SR' && isMaxStar;
+    const nextRar = getNextRarity(h.rarity, h.baseRarity);
+    const stoneCost = TRANSCEND_STONE_COST || 1;
     const canTranscend = !!owned && isTranscendableHero && isMaxStar && !!nextRar && (save.transcendStones || 0) >= stoneCost;
 
     const hpPct = Math.min(100, (h.hp / 16000) * 100);
@@ -12319,8 +12391,10 @@ html, body {
           ${!owned
             ? `<button class="c-btn deck" onclick="unlockHeroWithShards('${id}', ${unlockNeed}); openHeroDetail('${id}');" ${unownedSh < unlockNeed ? 'disabled' : ''}>조각 해금 (${unownedSh}/${unlockNeed}개)</button>`
             : (!isMaxStar
-                ? `<button class="c-btn awaken" onclick="doAwaken('${id}')" ${h.shards < shNeed ? 'disabled' : ''}>각성 (${shNeed}조각 → ${h.stars + 1}/${h.maxStars}성)</button>`
-                : `<button class="c-btn awaken" disabled>${h.maxStars}성 각성 완료</button>`)}
+                ? `<button class="c-btn awaken" onclick="doAwaken('${id}')" ${curAwakenMat < shNeed ? 'disabled' : ''}>각성 (${isPromotedSr ? `초월석 ${shNeed}개` : `${shNeed}조각`} → ${h.stars + 1}/${h.maxStars}성)</button>`
+                : (canSrToSsrTranscend
+                    ? `<button class="c-btn awaken" onclick="performSrToSsrTranscend('${id}')" ${(save.transcendStones || 0) < 1 ? 'disabled' : ''}>✨ 5성 초월 (초월석 1개)</button>`
+                    : `<button class="c-btn awaken" disabled>${isPromotedSr ? `${h.maxStars}성 각성 완료 (5성 상한)` : `${h.maxStars}성 각성 완료`}</button>`))}
         </div>
         ${owned && isMaxStar ? `
           <div style="background:rgba(15,23,42,0.9); border:1.5px solid #f59e0b; border-radius:10px; padding:7px 9px; margin-top:3px; text-align:left;">
@@ -12523,9 +12597,21 @@ html, body {
       toast('이미 모든 별 각성을 완료했습니다!');
       return;
     }
-    const need = SHARDS_PER_STAR;
-    if ((st.shards || 0) < need) { toast(`각성 조각이 부족합니다! (필요: ${need}개)`); return; }
-    st.shards -= need;
+    const useStoneAwaken = isPromotedSrHero(h);
+    const need = useStoneAwaken ? 1 : SHARDS_PER_STAR;
+    if (useStoneAwaken) {
+      if ((save.transcendStones || 0) < need) {
+        toast(`초월석이 부족합니다! (5성 각성 필요: 초월석 ${need}개)`);
+        return;
+      }
+      save.transcendStones -= need;
+    } else {
+      if ((st.shards || 0) < need) {
+        toast(`각성 조각이 부족합니다! (필요: ${need}개)`);
+        return;
+      }
+      st.shards -= need;
+    }
     st.awakenLv = h.stars + 1;
     persist();
     renderRosterGrid();
@@ -15901,8 +15987,8 @@ html, body {
 
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
-      const baseChainMult = 1 + (c * 0.34 + c * c * 0.09) * chainScale;
-      const mult = +(baseChainMult * (isFeverActive ? 1.65 : 1.0)).toFixed(2);
+      const baseChainMult = 1 + (c * 0.28 + c * c * 0.055) * chainScale;
+      const mult = +(baseChainMult * (isFeverActive ? 1.50 : 1.0)).toFixed(2);
 
       let elemMult = 1.0;
       if (res.matchedColors && res.matchedColors.length > 0) {
@@ -15947,9 +16033,7 @@ html, body {
       if (swipeChainCount >= 2) {
         showBoardComboPopup(swipeChainCount, mult);
       }
-      if (swipeChainCount >= 3) {
-        triggerHaptic(Math.min(90, 22 + swipeChainCount * 9));
-      }
+      // Combo haptics handled cleanly on 3, 5, 7, 8, 9, and 10+ combos
       if (res.matched.size >= 6) SFX.specialBomb();
       renderPuzzleBoard(res.matched);
       updateTurnHUD();
@@ -16501,7 +16585,9 @@ html, body {
   function updateSoloUrgentCountdown(remSec) {
     const appEl = document.getElementById('app');
     if (!appEl) return;
-    if (remSec > 10.0 || remSec <= 0) {
+    const isGoldMode = !!(activeBattleContext && activeBattleContext.mode === 'gold_dungeon');
+    const thresholdSec = isGoldMode ? 5.0 : 10.0;
+    if (remSec > thresholdSec || remSec <= 0) {
       const vig = appEl.querySelector('.solo-urgent-vignette');
       if (vig) vig.remove();
       const cd = appEl.querySelector('.solo-final-countdown');
@@ -16516,17 +16602,21 @@ html, body {
       appEl.appendChild(vig);
     }
     const secInt = Math.ceil(remSec);
-    if (secInt !== lastSoloCountdownInt && secInt >= 1 && secInt <= 10) {
+    if (secInt !== lastSoloCountdownInt && secInt >= 1 && secInt <= thresholdSec) {
       lastSoloCountdownInt = secInt;
       SFX.click();
-      triggerHaptic(secInt <= 3 ? 55 : 28);
+      if (isGoldMode) {
+        triggerHaptic(secInt <= 2 ? [55, 20, 75] : 45);
+      } else {
+        triggerHaptic(secInt <= 3 ? 55 : 28);
+      }
       let cd = appEl.querySelector('.solo-final-countdown');
       if (!cd) {
         cd = document.createElement('div');
         cd.className = 'solo-final-countdown';
         appEl.appendChild(cd);
       }
-      cd.innerHTML = `<div class="cd-sub">TIME LIMIT</div><div class="cd-num">${secInt}</div>`;
+      cd.innerHTML = `<div class="cd-sub">${isGoldMode ? 'GOLD RUSH' : 'TIME LIMIT'}</div><div class="cd-num">${secInt}</div>`;
       cd.classList.remove('cd-pop');
       void cd.offsetWidth;
       cd.classList.add('cd-pop');
@@ -16799,13 +16889,14 @@ html, body {
       turnTimeLeft = Math.max(0, turnTimeLeft - dtSec);
       const clockEl = document.getElementById('txtTurnClock');
       const barEl = document.getElementById('barTurnTimer');
+      const urgentThreshold = isGold ? 5.0 : 10.0;
       if (clockEl) {
         clockEl.textContent = `⏱ ${turnTimeLeft.toFixed(1)}s`;
-        clockEl.classList.toggle('is-urgent-clock', turnTimeLeft <= 10.0 && turnTimeLeft > 0);
+        clockEl.classList.toggle('is-urgent-clock', turnTimeLeft <= urgentThreshold && turnTimeLeft > 0);
       }
       if (barEl) {
         barEl.style.width = `${Math.min(100, (turnTimeLeft / totalSec) * 100)}%`;
-        barEl.classList.toggle('is-urgent-bar', turnTimeLeft <= 10.0 && turnTimeLeft > 0);
+        barEl.classList.toggle('is-urgent-bar', turnTimeLeft <= urgentThreshold && turnTimeLeft > 0);
       }
       updateSoloUrgentCountdown(turnTimeLeft);
 
@@ -17062,8 +17153,8 @@ html, body {
       const count = leftover.matched.size;
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
-      const baseChainMult = 1 + (c * 0.34 + c * c * 0.09) * chainScale;
-      const mult = +(baseChainMult * (isFeverActive ? 1.65 : 1.0)).toFixed(2);
+      const baseChainMult = 1 + (c * 0.28 + c * c * 0.055) * chainScale;
+      const mult = +(baseChainMult * (isFeverActive ? 1.50 : 1.0)).toFixed(2);
       const addDmg = Math.round(ally.atk * (0.16 + count * 0.065) * mult);
       turnScoreDmg += addDmg;
       SFX.match(swipeChainCount);
@@ -18601,7 +18692,7 @@ html, body {
     updateTurnHUD();
 
     SFX.ult();
-    triggerHaptic(45);
+    triggerHaptic(h.transcended ? [80, 35, 120, 35, 160] : [55, 25, 95]);
     GameVoice.playUlt(h.id, !!h.transcended);
     if (h.id === 'medusa') {
       SFX.medusaSnakePetrify();
@@ -20463,7 +20554,10 @@ html, body {
         void bgEl.offsetWidth;
         bgEl.classList.add('sky-tear-shake');
         SFX.specialBomb();
-        triggerHaptic([55, 30, 85]);
+        triggerHaptic([65, 30, 95]);
+      } else if (line.comicSfx || line.flash) {
+        SFX.click();
+        triggerHaptic([45, 25, 70]);
       } else {
         SFX.click();
       }
