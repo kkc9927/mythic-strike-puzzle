@@ -2089,6 +2089,21 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
   #homeScreen .ms-nav-grid,
 #homeScreen .ms-nav-grid.four-col { gap: 7px !important; }
   #homeScreen .ms-nav-grid.four-col .ms-nav-btn { min-height: 52px !important; padding: 5px 3px 7px 3px !important; margin: 1px !important; }
+
+  /* === [파티 1/2/3 프리셋 & 출격 전 파티 확인 팝업 스타일] === */
+  .party-preset-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px; }
+  .party-preset-tab { padding: 6px 4px; border-radius: 10px; background: #0b0e17; border: 1.5px solid #334155; color: #94a3b8; font-size: 0.68rem; font-weight: 900; cursor: pointer; text-align: center; transition: all 0.14s ease; }
+  .party-preset-tab.active { background: linear-gradient(135deg, #0284c7, #1e3a8a); border-color: #7dd3fc; color: #ffffff; box-shadow: 0 0 12px rgba(56, 189, 248, 0.45); }
+  .prebattle-modal-box { width: 100%; max-width: 425px; background: linear-gradient(170deg, #171c2e 0%, #0d101b 100%); border: 2px solid #facc15; border-radius: 20px; padding: 15px 14px; text-align: center; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.94), 0 0 24px rgba(250, 204, 21, 0.25); position: relative; }
+  .prebattle-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0; }
+  .prebattle-slot-card { background: #0a0d16; border: 2px solid #475569; border-radius: 14px; padding: 8px 5px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; position: relative; transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+  .prebattle-slot-card:active { transform: scale(0.95); }
+  .prebattle-slot-card.is-leader { border-color: #fde047; background: linear-gradient(180deg, rgba(120, 53, 15, 0.45), #0a0d16 70%); box-shadow: 0 0 14px rgba(250, 204, 21, 0.35); }
+  .prebattle-slot-card.is-sub { border-color: #38bdf8; }
+  .prebattle-slot-card.is-selected-swap { border-color: #f472b6 !important; box-shadow: 0 0 18px rgba(244, 114, 182, 0.85) !important; transform: scale(1.03); }
+  .prebattle-picker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 215px; overflow-y: auto; padding: 6px; margin-top: 8px; background: #070910; border: 1.5px solid #334155; border-radius: 12px; }
+  .prebattle-footer-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 </head>
@@ -2928,7 +2943,12 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
   </div>
 
   <!-- CUSTOM RIFT CONFIRM DIALOG -->
-  <div id="mythicConfirmModal" class="modal-overlay hidden" style="z-index:60;">
+    <!-- PRE-BATTLE PARTY CONFIRMATION & QUICK SWAP POPUP -->
+  <div id="preBattlePartyModal" class="modal-overlay hidden" style="z-index:56;">
+    <div class="prebattle-modal-box" id="preBattlePartyBox"></div>
+  </div>
+
+<div id="mythicConfirmModal" class="modal-overlay hidden" style="z-index:60;">
     <div class="modal-box" style="max-width:340px;">
       <div id="mythicConfirmTitle" style="font-size:1.04rem; font-weight:900; color:#fde047; margin-bottom:8px;">확인</div>
       <div id="mythicConfirmBody" style="font-size:0.80rem; color:#cbd5e1; line-height:1.5; margin-bottom:16px;"></div>
@@ -5266,43 +5286,43 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     {
       id: 'adv_athena', heroId: 'athena', title: '전쟁의 여신 아테나',
       epithet: '주간 강림 · 5성 SSR 아테나 조각 던전',
-      baseHp: 72000, baseAtk: 2850, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      baseHp: 72000, baseAtk: 2850, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 150, stamCost: 8,
       gimmick: '성광 결계(난이도별 15/25/35% 경감) + 매 턴 강화 빙결 봉인'
     },
     {
       id: 'adv_zeus', heroId: 'zeus', title: '천공의 패왕 제우스',
       epithet: '주간 강림 · 5성 SSR 제우스 조각 던전',
-      baseHp: 74000, baseAtk: 2900, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      baseHp: 74000, baseAtk: 2900, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 150, stamCost: 8,
       gimmick: '천공 결계(난이도별 15/25/35% 경감) + 매 턴 고압 전기·빙결 압박'
     },
     {
       id: 'adv_hades', heroId: 'hades', title: '명계왕 하데스',
       epithet: '주간 강림 · 5성 SSR 하데스 조각 던전',
-      baseHp: 74000, baseAtk: 2900, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      baseHp: 74000, baseAtk: 2900, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 150, stamCost: 8,
       gimmick: '명계 결계(난이도별 15/25/35% 경감) + 매 턴 심연 암흑·빙결 봉인'
     },
     {
       id: 'adv_poseidon', heroId: 'poseidon', title: '대해의 지배자 포세이돈',
       epithet: '주간 강림 · 5성 SSR 포세이돈 조각 던전',
-      baseHp: 120000, baseAtk: 4550, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1850, exp: 310, stamCost: 8,
+      baseHp: 120000, baseAtk: 4550, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1850, exp: 155, stamCost: 8,
       gimmick: '심해 결계(난이도별 25/35/45% 경감) + 매 턴 빙결 해일 봉쇄'
     },
     {
       id: 'adv_uriel', heroId: 'uriel', title: '심판의 대천사 우리엘',
       epithet: '주간 강림 · 5성 SSR 우리엘 조각 던전',
-      baseHp: 118000, baseAtk: 4600, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1850, exp: 310, stamCost: 8,
+      baseHp: 118000, baseAtk: 4600, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1850, exp: 155, stamCost: 8,
       gimmick: '성화 결계(난이도별 25/35/45% 경감) + 매 턴 업화 폭탄 투하'
     },
     {
       id: 'adv_michael', heroId: 'michael', title: '천상의 대천사 미카엘',
       epithet: '주간 강림 · 5성 SSR 미카엘 조각 던전',
-      baseHp: 122000, baseAtk: 4700, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1900, exp: 320, stamCost: 8,
+      baseHp: 122000, baseAtk: 4700, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1900, exp: 160, stamCost: 8,
       gimmick: '천상 성창 결계(난이도별 25/35/45% 경감) + 연쇄 화염폭탄 기폭'
     },
     {
       id: 'adv_lucifer', heroId: 'lucifer', title: '타락한 새벽별 루시퍼',
       epithet: '주간 강림 · 5성 SSR 루시퍼 조각 던전',
-      baseHp: 125000, baseAtk: 4800, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1950, exp: 330, stamCost: 8,
+      baseHp: 125000, baseAtk: 4800, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1950, exp: 165, stamCost: 8,
       gimmick: '타락 낙인 결계(난이도별 25/35/45% 경감) + 암흑 & 공격력 약화'
     }
   ];
@@ -5422,6 +5442,12 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     },
     unownedShards: {},
     gachaHistory: [],
+    activePartyIdx: 0,
+    parties: [
+      ['goblin', 'slime', 'golem'],
+      ['goblin', 'slime', 'golem'],
+      ['goblin', 'slime', 'golem']
+    ],
     squad: ['goblin', 'slime', 'golem']
   };
 
@@ -5432,6 +5458,23 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       if (p && p.owned && Array.isArray(p.squad)) {
         save = { ...save, ...p };
         if (!save.unownedShards) save.unownedShards = {};
+        if (!Array.isArray(save.parties) || save.parties.length < 3) {
+          const baseSq = Array.isArray(save.squad) && save.squad.length === 3 ? [...save.squad] : ['goblin', 'slime', 'golem'];
+          save.parties = [
+            [...baseSq],
+            [...baseSq],
+            [...baseSq]
+          ];
+        } else {
+          save.parties = [0, 1, 2].map(idx => {
+            const arr = Array.isArray(save.parties[idx]) && save.parties[idx].length === 3 ? [...save.parties[idx]] : [...save.squad];
+            return arr.map(hid => (save.owned && save.owned[hid]) ? hid : (Object.keys(save.owned || {})[0] || 'goblin'));
+          });
+        }
+        if (typeof save.activePartyIdx !== 'number' || save.activePartyIdx < 0 || save.activePartyIdx > 2) {
+          save.activePartyIdx = 0;
+        }
+        save.squad = [...save.parties[save.activePartyIdx]];
         if (!save.accountLv) save.accountLv = 1;
         if (typeof save.accountExp !== 'number') save.accountExp = 0;
         if (typeof save.stamina !== 'number') save.stamina = getMaxStamina();
@@ -7135,7 +7178,9 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     const goldTabCntEl = document.getElementById('txtEvTabGoldCount');
     if (goldTabTitleEl) goldTabTitleEl.textContent = isGoldUnlocked ? '💰 골드 던전' : '🔒 골드 던전';
     if (goldTabCntEl) {
-      goldTabCntEl.textContent = !isGoldUnlocked ? 'LV.5 해금' : `입장권 ${goldTix}장`;
+      goldTabCntEl.textContent = !isGoldUnlocked
+        ? 'LV.5 해금'
+        : (goldTix > 0 ? `일일 ${remGold}/3 · 티켓 ${goldTix}` : `일일 ${remGold}/3회`);
     }
 
     const trTabTitleEl = document.getElementById('txtEvTabTranscendTitle');
@@ -7172,7 +7217,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
 
     if (selectedEventDungeonTab === 'gold') {
       if (titleEl) titleEl.innerHTML = `${ICO.gold} 황금 골렘의 보물고`;
-      if (subBadgeEl) subBadgeEl.textContent = `보유 입장권 ${goldTix}장`;
+      if (subBadgeEl) subBadgeEl.textContent = `일일 ${remGold}/3회 · 입장권 ${goldTix}장`;
 
       const tier = GOLD_DUNGEON_TIERS[selectedGoldDungeonIdx] || GOLD_DUNGEON_TIERS[0];
       const isTierUnlocked = !tier.reqPrevKey || !!save.goldDungeonCleared[tier.reqPrevKey];
@@ -7217,7 +7262,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         </div>
       `;
 
-      const canEnterGold = goldTix > 0;
+      const canEnterGold = remGold > 0 || goldTix > 0;
       dockEl.style.display = 'block';
       dockEl.innerHTML = `
         <div class="loot-visual-strip" style="margin-bottom:8px;">
@@ -7227,19 +7272,14 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         </div>
         ${!isTierUnlocked
           ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
-          : `<div style="display:flex; gap:7px;">
-               ${canEnterGold
-                 ? `<button class="s-btn x5" style="flex:1.5; padding:11px 8px; font-size:0.82rem;" onclick="startGoldDungeon('${tier.key}')">
-                      🎫 ${tier.label} 입장 (보유 ${goldTix}장)
-                    </button>`
-                 : `<button class="c-btn" disabled style="flex:1.5; padding:11px 8px; font-size:0.78rem; opacity:0.65;">
-                      🎫 입장권 부족 (0장)
-                    </button>`
-               }
-               <button class="s-btn" style="flex:1; padding:11px 8px; font-size:0.78rem;" onclick="rechargeGoldDungeonEntry('${tier.key}')">
-                 ${ICO.gem} 30개 → +3장
-               </button>
-             </div>`
+          : (canEnterGold
+              ? `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startGoldDungeon('${tier.key}')">
+                   ${ICO.gold} ${tier.label} 입장 (${goldTix > 0 ? `입장권 1장 사용 · 보유 ${goldTix}장` : `행동력 ${tier.stamCost} · 오늘 ${remGold}/3회 남음`})
+                 </button>`
+              : `<button class="s-btn" style="width:100%; padding:11px; font-size:0.84rem;" onclick="rechargeGoldDungeonEntry('${tier.key}')">
+                   ${ICO.gem} 차원석 30개로 1회 충전 후 ${tier.label} 입장 (오늘 횟수 소진)
+                 </button>`
+            )
         }
       `;
       return;
@@ -7516,6 +7556,8 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     }
     const slotNames = ['메인 출격', '서브 1 서포트', '서브 2 서포트'];
     const hObj = getHeroStats(heroId);
+    ensurePartyPresetsSynced();
+    save.parties[save.activePartyIdx] = [...save.squad];
     SFX.upgrade();
     persist();
     renderHomeLobby();
@@ -7527,23 +7569,210 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     renderRosterGrid();
   };
 
+  function ensurePartyPresetsSynced() {
+    if (!Array.isArray(save.parties) || save.parties.length < 3) {
+      const baseSq = Array.isArray(save.squad) && save.squad.length === 3 ? [...save.squad] : ['goblin', 'slime', 'golem'];
+      save.parties = [[...baseSq], [...baseSq], [...baseSq]];
+    }
+    if (typeof save.activePartyIdx !== 'number' || save.activePartyIdx < 0 || save.activePartyIdx > 2) {
+      save.activePartyIdx = 0;
+    }
+    if (!Array.isArray(save.squad) || save.squad.length < 3) {
+      save.squad = [...save.parties[save.activePartyIdx]];
+    }
+    save.parties[save.activePartyIdx] = [...save.squad];
+  }
+
+  window.switchActivePartyPreset = function(presetIdx, fromPreBattle = false) {
+    ensurePartyPresetsSynced();
+    const idx = Math.max(0, Math.min(2, Number(presetIdx) || 0));
+    save.activePartyIdx = idx;
+    save.squad = [...save.parties[idx]];
+    persist();
+    SFX.click();
+    if (typeof renderHomeLobby === 'function') renderHomeLobby();
+    if (document.getElementById('rosterScreen') && !document.getElementById('rosterScreen').classList.contains('hidden')) {
+      renderRosterGrid();
+    }
+    if (fromPreBattle) {
+      preBattleSwapSlot = null;
+      renderPreBattlePartyModal();
+    }
+    toast(`파티 ${idx + 1} 프리셋으로 변경되었습니다!`);
+  };
+
+  let pendingBattleLaunchSpec = null;
+  let preBattleSwapSlot = null;
+
+  function renderPreBattlePartyModal() {
+    const modal = document.getElementById('preBattlePartyModal');
+    const box = document.getElementById('preBattlePartyBox');
+    if (!modal || !box || !pendingBattleLaunchSpec) return;
+
+    ensurePartyPresetsSynced();
+    const build = getSquadBuild();
+    const slotMeta = [
+      { idx: 0, role: '리더', badge: '👑 리더', cls: 'is-leader', hero: build.main },
+      { idx: 1, role: '서브 1', badge: '🔗 서브', cls: 'is-sub', hero: build.sub1 },
+      { idx: 2, role: '서브 2', badge: '🔗 서브', cls: 'is-sub', hero: build.sub2 }
+    ];
+
+    const presetTabsHtml = [0, 1, 2].map(pIdx => {
+      const pSquad = save.parties[pIdx] || save.squad;
+      const pLeader = getHeroStats(pSquad[0]);
+      return `
+        <button type="button" class="party-preset-tab ${save.activePartyIdx === pIdx ? 'active' : ''}" onclick="switchActivePartyPreset(${pIdx}, true)">
+          <div>파티 ${pIdx + 1}</div>
+          <div style="font-size:0.56rem; opacity:0.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${pLeader.name.split(' ').pop()}</div>
+        </button>
+      `;
+    }).join('');
+
+    const slotsHtml = slotMeta.map(sm => {
+      const isPicking = preBattleSwapSlot === sm.idx;
+      return `
+        <div class="prebattle-slot-card ${sm.cls} ${isPicking ? 'is-selected-swap' : ''}" onclick="selectPreBattleSlot(${sm.idx})">
+          <span style="font-size:0.60rem; font-weight:900; color:${sm.idx === 0 ? '#fde047' : '#7dd3fc'};">${sm.badge}</span>
+          <div style="width:52px; height:52px; border-radius:10px; overflow:hidden; border:1.5px solid ${isPicking ? '#f472b6' : (sm.idx === 0 ? '#fde047' : '#38bdf8')};">
+            ${renderMSBoxPortraitSVG(sm.hero)}
+          </div>
+          <div style="font-size:0.68rem; font-weight:900; color:#fff; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            ${sm.hero.name.split(' ').pop()}
+          </div>
+          <div style="font-size:0.56rem; color:#94a3b8; font-weight:800;">
+            ${isPicking ? '변경 대상 선택중' : '터치해 변경'}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    let pickerHtml = '';
+    if (preBattleSwapSlot !== null) {
+      const ownedIds = Object.keys(save.owned || {}).filter(id => !!HEROES.find(x => x.id === id));
+      const targetRoleLabel = slotMeta[preBattleSwapSlot].role;
+      const candTiles = ownedIds.map(hid => {
+        const hStat = getHeroStats(hid);
+        const curSlotIdx = save.squad.indexOf(hid);
+        const isCurInSlot = curSlotIdx === preBattleSwapSlot;
+        return `
+          <div onclick="assignPreBattleSlotHero('${hid}')" style="
+            aspect-ratio:1/1; border-radius:9px; overflow:hidden; position:relative; cursor:pointer;
+            border:2px solid ${isCurInSlot ? '#fde047' : '#475569'}; background:#141824;
+          ">
+            ${renderMSBoxPortraitSVG(hStat, false)}
+            <div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.82); color:#fff; font-size:0.52rem; font-weight:900; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:1px;">
+              ${hStat.name.split(' ').pop()}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      pickerHtml = `
+        <div style="margin-top:6px; text-align:left; font-size:0.68rem; font-weight:900; color:#f9a8d4;">
+          ✨ [${targetRoleLabel}] 칸에 배치할 보유 캐릭터를 선택하세요:
+        </div>
+        <div class="prebattle-picker-grid">${candTiles}</div>
+      `;
+    }
+
+    box.innerHTML = `
+      <div style="font-size:1.02rem; font-weight:900; color:#fde047;">⚔️ 출격 파티 확인</div>
+      <div style="font-size:0.68rem; color:#bae6fd; font-weight:800; margin-top:2px;">
+        ${pendingBattleLaunchSpec.label} · 전투력 HP ${build.totalHp.toLocaleString()} / ATK ${build.totalAtk.toLocaleString()}
+      </div>
+
+      <div class="party-preset-bar">${presetTabsHtml}</div>
+      <div class="prebattle-slots-grid">${slotsHtml}</div>
+      ${pickerHtml}
+
+      <div class="prebattle-footer-row">
+        <button type="button" class="back-btn" style="padding:10px 14px; font-size:0.78rem; background:#334155; border-color:#64748b;" onclick="cancelPreBattlePartyModal()">취소</button>
+        <button type="button" class="s-btn x5" id="btnConfirmStartBattle" style="flex:1; padding:11px 14px; font-size:0.90rem;" onclick="confirmAndExecuteBattleStart()">▶ 시작</button>
+      </div>
+    `;
+    modal.classList.remove('hidden');
+  }
+
+  window.selectPreBattleSlot = function(slotIdx) {
+    SFX.click();
+    preBattleSwapSlot = (preBattleSwapSlot === slotIdx) ? null : slotIdx;
+    renderPreBattlePartyModal();
+  };
+
+  window.assignPreBattleSlotHero = function(heroId) {
+    if (preBattleSwapSlot === null || !save.owned[heroId]) return;
+    ensurePartyPresetsSynced();
+    const target = preBattleSwapSlot;
+    const existingIdx = save.squad.indexOf(heroId);
+    if (existingIdx !== -1) {
+      const temp = save.squad[target];
+      save.squad[target] = heroId;
+      save.squad[existingIdx] = temp;
+    } else {
+      save.squad[target] = heroId;
+    }
+    save.parties[save.activePartyIdx] = [...save.squad];
+    preBattleSwapSlot = null;
+    persist();
+    SFX.upgrade();
+    if (typeof renderHomeLobby === 'function') renderHomeLobby();
+    renderPreBattlePartyModal();
+  };
+
+  window.cancelPreBattlePartyModal = function() {
+    SFX.click();
+    pendingBattleLaunchSpec = null;
+    preBattleSwapSlot = null;
+    const modal = document.getElementById('preBattlePartyModal');
+    if (modal) modal.classList.add('hidden');
+  };
+
+  function openPreBattlePartyPopup(label, launchFn) {
+    pendingBattleLaunchSpec = { label, launchFn };
+    preBattleSwapSlot = null;
+    renderPreBattlePartyModal();
+  }
+
+  window.confirmAndExecuteBattleStart = function() {
+    if (!pendingBattleLaunchSpec) return;
+    const fn = pendingBattleLaunchSpec.launchFn;
+    pendingBattleLaunchSpec = null;
+    preBattleSwapSlot = null;
+    const modal = document.getElementById('preBattlePartyModal');
+    if (modal) modal.classList.add('hidden');
+    if (typeof fn === 'function') fn();
+  };
+
   function renderRosterGrid() {
     const build = getSquadBuild();
     const sqBox = document.getElementById('squadOverviewBox');
     const slotNames = ['메인 출격', '서브 1', '서브 2'];
     const isEditing = rosterTargetSlot !== null;
 
+    ensurePartyPresetsSynced();
+    const curPartyNum = (save.activePartyIdx || 0) + 1;
+    const presetTabsRosterHtml = [0, 1, 2].map(pIdx => {
+      const pSquad = save.parties[pIdx] || save.squad;
+      const pLeader = getHeroStats(pSquad[0]);
+      return `
+        <button type="button" class="party-preset-tab ${save.activePartyIdx === pIdx ? 'active' : ''}" onclick="switchActivePartyPreset(${pIdx}, false)">
+          <div>파티 ${pIdx + 1}</div>
+          <div style="font-size:0.56rem; opacity:0.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${pLeader.name.split(' ').pop()}</div>
+        </button>
+      `;
+    }).join('');
     sqBox.classList.toggle('is-editing-party', isEditing);
     sqBox.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; font-weight:900; gap:6px;">
         <div>
-          <span style="color:#fde047; display:block;">${ICO.sword} 현재 출전 파티</span>
+          <span style="color:#fde047; display:block;">${ICO.sword} 파티 ${curPartyNum} · 현재 출전 파티</span>
           <span style="color:#4ade80; font-size:0.66rem;">HP ${build.totalHp.toLocaleString()} · ATK ${build.totalAtk.toLocaleString()}</span>
         </div>
         <button type="button" class="c-btn ${isEditing ? 'deck' : 'subslot'} party-mode-toggle-btn" onclick="togglePartyFormationMode(0)">
           ${isEditing ? '✔ 편성 완료' : '⚔️ 파티 편성'}
         </button>
       </div>
+      <div class="party-preset-bar">${presetTabsRosterHtml}</div>
       <div class="squad-slots-row">
         <div class="sq-slot-pill main ${rosterTargetSlot === 0 ? 'is-picking' : ''}" onclick="${isEditing ? 'selectRosterTargetSlot(0)' : `openHeroDetail('${build.main.id}')`}">
           ${isEditing ? `<span class="sq-slot-edit-tag">${rosterTargetSlot === 0 ? '배치중' : '선택'}</span>` : ''}
@@ -8520,6 +8749,8 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     } else {
       save.squad[targetSlot] = id;
     }
+    ensurePartyPresetsSynced();
+    save.parties[save.activePartyIdx] = [...save.squad];
     persist();
     renderRosterGrid();
     renderHomeLobby();
@@ -9887,7 +10118,8 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
           renderPuzzleBoard();
           if (applied > 0) {
             const lbl = DEBUFF_LABELS[act.debuffType] || act.debuffType;
-            }
+            toast(`⚡ 상대 6성 초월 개막 기믹! 내 보드에 ${lbl} ${applied}칸 투하!`);
+          }
         }
       } else if (act.type === 'turn_attack' && inBattle && isMulti) {
         onEnemyTurnComplete(act.dmg, act.freeze, act.isUlt, act.ultName, act.debuffType, act.dotType, act.atkDownPct || 0);
@@ -10104,22 +10336,29 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     }
     const st = ALL_STAGES[stageNo - 1] || ALL_STAGES[0];
     const chIntroKey = (stageNo % 10 === 1) ? `ch${Math.floor((stageNo - 1) / 10)}_intro` : null;
-    if (chIntroKey && save.storySeen && !save.storySeen[chIntroKey]) {
-      playStoryById(chIntroKey, false, () => {
-        if (!spendStamina(st.stamCost)) return;
-        beginMatch({ mode: 'stage', stageNo });
-      });
-      return;
-    }
-    if (!spendStamina(st.stamCost)) return;
-    beginMatch({ mode: 'stage', stageNo });
+    const doStageLaunch = () => {
+      if (chIntroKey && save.storySeen && !save.storySeen[chIntroKey]) {
+        playStoryById(chIntroKey, false, () => {
+          if (!spendStamina(st.stamCost)) return;
+          beginMatch({ mode: 'stage', stageNo });
+        });
+        return;
+      }
+      if (!spendStamina(st.stamCost)) return;
+      beginMatch({ mode: 'stage', stageNo });
+    };
+    openPreBattlePartyPopup(`STAGE ${stageNo}`, doStageLaunch);
   };
   window.startAdventRaid = function(adventId, diffKey) {
     const adv = ADVENT_RAIDS.find(a => a.id === adventId) || ADVENT_RAIDS[0];
     const dk = diffKey || selectedAdventDiff || 'normal';
     const dObj = ADVENT_DIFFS[dk] || ADVENT_DIFFS.normal;
-    if (!spendStamina(adv.stamCost)) return;
-    beginMatch({ mode: 'advent', adventId, diffKey: dObj.key });
+    const hObj = HEROES.find(x => x.id === adv.heroId);
+    const label = `${hObj ? hObj.name.split(' ').pop() : adv.title} 강림 (${dObj.label})`;
+    openPreBattlePartyPopup(label, () => {
+      if (!spendStamina(adv.stamCost)) return;
+      beginMatch({ mode: 'advent', adventId, diffKey: dObj.key });
+    });
   };
 
   window.startGoldDungeon = function(tierKey) {
@@ -10129,10 +10368,9 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       return;
     }
     checkDailyReset();
-    const tix = save.goldDungeonTickets || 0;
-    if (tix <= 0) {
-      SFX.invalid();
-      toast('🎫 골드 던전 입장권이 부족합니다! 입장권을 충전해 주세요.');
+    const hasTicket = (save.goldDungeonTickets || 0) > 0;
+    if (!hasTicket && (save.dailyGoldDungeonCount || 0) >= 3) {
+      toast('오늘 골드 던전 입장 횟수(3회) 및 입장권을 모두 사용했습니다!');
       return;
     }
     const tier = GOLD_DUNGEON_TIERS.find(t => t.key === tierKey) || GOLD_DUNGEON_TIERS[0];
@@ -10140,10 +10378,22 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       toast('이전 난이도를 먼저 클리어해야 해금됩니다!');
       return;
     }
-    save.goldDungeonTickets = Math.max(0, tix - 1);
-    toast(`🎫 골드 던전 입장권 1장 사용! (남은 입장권: ${save.goldDungeonTickets}장)`);
-    persist();
-    beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
+    openPreBattlePartyPopup(`골드 던전 · ${tier.label}`, () => {
+      const curHasTix = (save.goldDungeonTickets || 0) > 0;
+      if (!curHasTix && (save.dailyGoldDungeonCount || 0) >= 3) {
+        toast('오늘 골드 던전 입장 횟수(3회) 및 입장권을 모두 사용했습니다!');
+        return;
+      }
+      if (curHasTix) {
+        save.goldDungeonTickets = Math.max(0, (save.goldDungeonTickets || 0) - 1);
+        toast(`🎫 골드 던전 입장권 1장 사용! (남은 입장권: ${save.goldDungeonTickets}장)`);
+      } else {
+        if (!spendStamina(tier.stamCost)) return;
+        save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
+      }
+      persist();
+      beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
+    });
   };
 
     window.rechargeGoldDungeonEntry = function(tierKey = null) {
@@ -10154,15 +10404,15 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     }
     checkDailyReset();
     const rechargeGemCost = 30;
-    const rechargeTicketsGrant = 3;
     if ((save.gems || 0) < rechargeGemCost) {
       SFX.invalid();
       toast(`💎 차원석이 부족합니다! (필요: ${rechargeGemCost}개)`);
       return;
     }
+    const tier = GOLD_DUNGEON_TIERS.find(t => t.key === tierKey) || GOLD_DUNGEON_TIERS[selectedGoldDungeonIdx] || GOLD_DUNGEON_TIERS[0];
     showMythicConfirm(
-      '골드 던전 입장권 충전',
-      `차원석 ${rechargeGemCost}개를 사용하여 골드 던전 입장권 ${rechargeTicketsGrant}장을 충전하시겠습니까?`,
+      '골드 던전 1회 충전',
+      `차원석 ${rechargeGemCost}개를 사용하여 골드 던전 입장 횟수 1회를 충전하시겠습니까?`,
       () => {
         if ((save.gems || 0) < rechargeGemCost) {
           SFX.invalid();
@@ -10170,12 +10420,18 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
           return;
         }
         save.gems -= rechargeGemCost;
-        save.goldDungeonTickets = (save.goldDungeonTickets || 0) + rechargeTicketsGrant;
+        save.dailyGoldDungeonCount = Math.max(0, (save.dailyGoldDungeonCount || 3) - 1);
+        if (!spendStamina(tier.stamCost)) {
+          save.gems += rechargeGemCost;
+          save.dailyGoldDungeonCount = Math.min(3, (save.dailyGoldDungeonCount || 0) + 1);
+          return;
+        }
+        save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
         persist();
         updateHUD();
-        renderAdventList();
         SFX.upgrade();
-        toast(`🎫 골드 던전 입장권 +${rechargeTicketsGrant}장 충전 완료! (보유: ${save.goldDungeonTickets}장)`);
+        toast('⚡ 골드 던전 충전 완료! 바로 입장합니다.');
+        beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
       }
     );
   };
@@ -10186,8 +10442,10 @@ window.startTranscendRaid = function() {
       toast('🔒 초월 던전은 계정 LV.10 달성 시 해금됩니다!');
       return;
     }
-    if (!spendStamina(TRANSCEND_RAID_CONFIG.stamCost)) return;
-    beginMatch({ mode: 'transcend_raid' });
+    openPreBattlePartyPopup('초월 던전 · 6성 루시퍼', () => {
+      if (!spendStamina(TRANSCEND_RAID_CONFIG.stamCost)) return;
+      beginMatch({ mode: 'transcend_raid' });
+    });
   };
 
   // =========================================================================
@@ -11502,23 +11760,27 @@ window.startTranscendRaid = function() {
       }
       if (thawedCount > 0) {
         SFX.iceBreak();
-        }
+        toast(`❄ 인접 연쇄 폭발로 빙결 블록 ${thawedCount}칸 해동!`);
+      }
       if (poppedPoisonCount > 0) {
         const pInfo = applyCharDot(ally, 'poison', enemy.atk, 3);
         updateBattleBars();
-        if (pInfo) }
+        if (pInfo) toast(`☠ 독 블록 폭발! 3턴간 지속 독 피해 (${pInfo.dmg}/턴)!`);
+      }
       if (poppedShockCount > 0) {
         const drainSec = +(poppedShockCount * 0.5).toFixed(1);
         turnTimeLeft = Math.max(0.2, turnTimeLeft - drainSec);
         SFX.invalid();
-        }
+        toast(`⚡ 전기 블록 ${poppedShockCount}개 폭발! 제한시간 -${drainSec}초 감소!`);
+      }
       if (poppedBurnCount > 0) {
         const burnBlastDmg = Math.max(60, Math.round(enemy.atk * 0.45 * poppedBurnCount));
         ally.hp = Math.max(1, ally.hp - burnBlastDmg);
         spawnUnitTickVisual(true, 'burn', `🔥 -${burnBlastDmg}`);
         updateBattleBars();
         SFX.specialBomb();
-        }
+        toast(`🔥 화염 블록 ${poppedBurnCount}개 폭발! 즉시 -${burnBlastDmg} 화염 피해!`);
+      }
       for (const sp of res.specialSpawns) {
         if (!grid[sp.r][sp.c]) {
           grid[sp.r][sp.c] = { type: sp.color, special: sp.spType, frozen: false, isNew: true, justSpawnedSpecial: true };
@@ -11793,7 +12055,8 @@ window.startTranscendRaid = function() {
           const hotVal = Math.max(50, Math.round(ally.maxHp * ally.links.initHotPct));
           applyCharHot(ally, hotVal, ally.links.initHotTurns);
           updateBattleBars();
-          }
+          toast(`🛡️ 이지스의 수호 발동! ${ally.links.initHotTurns}턴간 매 턴 +${hotVal} HP 재생!`);
+        }
         // Hades Leader: Permanent enemy ATK weakening
         if (ally.links && ally.links.enemyAtkWeaken > 0) {
           applyUnitAtkDown(enemy, ally.links.enemyAtkWeaken, 99);
@@ -11805,14 +12068,16 @@ window.startTranscendRaid = function() {
           if (isMulti) {
             sendMultiRealtimePayload({ type: 'opening_debuff', debuffType: 'burn', count: ally.links.initEnemyBurnBombs });
           }
-          }
+          toast(`🔥 성창 선제기폭! 개막 적 보드 화염폭탄 ${ally.links.initEnemyBurnBombs}칸 투하!`);
+        }
         // 6-Star USR Poseidon: Opening 4 Frozen Tiles on enemy board
         if (ally.links && ally.links.initEnemyFrozen > 0) {
           grantEnemyBoardDebuff('frozen', ally.links.initEnemyFrozen, 0);
           if (isMulti) {
             sendMultiRealtimePayload({ type: 'opening_debuff', debuffType: 'frozen', count: ally.links.initEnemyFrozen });
           }
-          }
+          toast(`❄️ 심해의 빙하봉쇄! 개막 적 보드 빙결 ${ally.links.initEnemyFrozen}칸 봉쇄!`);
+        }
         if (iGoFirst) startMyTurn();
         else startEnemyTurn();
       }, 1400);
@@ -11985,8 +12250,17 @@ window.startTranscendRaid = function() {
   }
 
   function triggerSoloPatternWarningVignette(speaker, lineText, isUlt = false) {
+    const appEl = document.getElementById('app');
+    if (!appEl) return;
+    let warnVig = appEl.querySelector('.solo-pattern-warn-vignette');
+    if (!warnVig) {
+      warnVig = document.createElement('div');
+      warnVig.className = 'solo-pattern-warn-vignette';
+      appEl.appendChild(warnVig);
+    }
     SFX.ult();
     triggerHaptic([60, 40, 80]);
+    showBossDialogueBanner(speaker, lineText, isUlt);
   }
 
   function clearSoloPatternWarningVignette() {
@@ -12053,7 +12327,8 @@ window.startTranscendRaid = function() {
     if (doomCnt < 5 && soloDoomDeadlineMs > 0) {
       soloDoomDeadlineMs = 0;
       clearSoloPatternWarningVignette();
-      }
+      toast('✨ 파멸의 블럭을 파괴하여 루시퍼의 필살기 영창을 저지했습니다!');
+    }
     if (!banner) {
       banner = document.createElement('div');
       banner.className = 'solo-gimmick-banner';
@@ -12074,7 +12349,27 @@ window.startTranscendRaid = function() {
   }
 
   function showBossDialogueBanner(speaker, lineText, isUlt = false) {
-    // Debuff/pattern banners suppressed per user request
+    const arena = document.getElementById('arenaTop');
+    if (!arena) return;
+    const old = arena.querySelector('.boss-dialogue-callout');
+    if (old) old.remove();
+    const box = document.createElement('div');
+    box.className = 'boss-dialogue-callout';
+    box.style.cssText = `
+      position:absolute; top:48px; left:50%; transform:translateX(-50%); z-index:26;
+      width:90%; max-width:390px;
+      background:${isUlt ? 'linear-gradient(90deg, rgba(136,19,55,0.96), rgba(76,29,149,0.96))' : 'rgba(10,13,26,0.94)'};
+      border:2px solid ${isUlt ? '#fde047' : '#f43f5e'};
+      border-radius:12px; padding:6px 12px; text-align:center;
+      box-shadow:0 6px 20px rgba(0,0,0,0.92), 0 0 16px ${isUlt ? 'rgba(250,204,21,0.75)' : 'rgba(244,63,94,0.55)'};
+      pointer-events:none; animation:bannerPop 0.25s ease-out;
+    `;
+    box.innerHTML = `
+      <div style="font-size:0.60rem; font-weight:900; color:${isUlt ? '#fde047' : '#fda4af'}; letter-spacing:0.5px;">${speaker}</div>
+      <div style="font-size:0.78rem; font-weight:900; color:#ffffff; margin-top:1px; text-shadow:0 1px 4px #000;">"${lineText}"</div>
+    `;
+    arena.appendChild(box);
+    setTimeout(() => { if (box.parentNode) box.remove(); }, isUlt ? 3400 : 2800);
   }
 
   function triggerBoardRaidSlashImpact(isUlt = false) {
@@ -12338,7 +12633,8 @@ window.startTranscendRaid = function() {
             if (spawnedDoom > 0) {
               renderPuzzleBoard();
               SFX.specialBomb();
-              }
+              toast(`💀 파멸의 블럭 ${spawnedDoom}개 생성! 인접 블록을 터뜨려 파괴하세요!`);
+            }
           }
           const curDoom = countDoomTilesOnBoard();
           if (curDoom >= 5) {
@@ -12459,14 +12755,16 @@ window.startTranscendRaid = function() {
     if (ally.links && ally.links.turnStartPurify > 0) {
       const purifiedCnt = purifyAnyBoardDebuffs(ally.links.turnStartPurify);
       if (purifiedCnt > 0) {
-        }
+        toast(`☀️ 태양의 정화불꽃! 턴 시작 디버프 ${purifiedCnt}칸 자동 정화!`);
+      }
     }
     // Heracles Leader: Low HP (<50%) auto-smash frozen/frozen blocks
     if (ally.links && ally.links.lowHpSmashBlocks > 0 && ally.hp < ally.maxHp * 0.5) {
       const smashedCnt = smashFrozenBlocks(ally.links.lowHpSmashBlocks);
       if (smashedCnt > 0) {
         SFX.iceBreak();
-        }
+        toast(`🦁 불굴의 투지 광폭화! 빙결 블록 ${smashedCnt}칸 자동 파쇄!`);
+      }
     }
     if (typeof maybeStartBattleTutorial === 'function') {
       maybeStartBattleTutorial();
@@ -12527,7 +12825,8 @@ window.startTranscendRaid = function() {
     if (unblinded > 0) {
       renderPuzzleBoard();
       if (unblinded > 0) {
-        }
+        toast(`🌑 암흑 효과 종료! 블록 ${unblinded}칸 시야 복구`);
+      }
     }
 
     let leftover = detectMatches();
@@ -12623,7 +12922,8 @@ window.startTranscendRaid = function() {
 
     if (turnDotType === 'burn' && enemy.hp > 0) {
       const bInfo = applyCharDot(enemy, 'burn', ally.atk, 3);
-      if (bInfo) }
+      if (bInfo) toast(`🔥 화상 부여! (3턴간 매 턴 -${bInfo.dmg}${bInfo.stacks > 1 ? ` · ${bInfo.stacks}중첩` : ''})`);
+    }
 
     // Lifesteal from Ultimate OR Lucifer Leader/Sub 4+ combo passive
     let totalLifestealRatio = (ally.lifestealTurns > 0 ? (ally.lifestealRatio || 0) : 0);
@@ -12645,7 +12945,8 @@ window.startTranscendRaid = function() {
     if (ally.links.regenPct > 0 && ally.hp < ally.maxHp) {
       const healAmt = Math.round(ally.maxHp * ally.links.regenPct);
       ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
-      }
+      toast(`재생 패시브 효과: HP +${healAmt} 회복!`);
+    }
     updateBattleBars();
 
     if (turnFreezeSend > 0 && turnDebuffType) {
@@ -12991,7 +13292,8 @@ window.startTranscendRaid = function() {
               } else if (cell.debuff === 'shock') {
                 if (eDb.shock > 0) eDb.shock--;
                 eSec = Math.max(0, eSec - 0.5);
-                } else if (cell.debuff === 'blind') {
+                toast(`⚡ 상대 전기 블록 폭발! 상대 제한시간 -0.5초 감소!`);
+              } else if (cell.debuff === 'blind') {
                 if (eDb.blind > 0) eDb.blind--;
               }
 
@@ -13087,7 +13389,8 @@ window.startTranscendRaid = function() {
         if (isUlt) enemy.ult = 0;
         if (enemySilenced) {
           enemy.silenceTurns = Math.max(0, enemy.silenceTurns - 1);
-          }
+          toast('🔇 침묵 효과로 적의 필살기·피버 발동이 봉인되었습니다!');
+        }
         if (enemy.hp <= 0) {
           finishBattle(true);
           return;
@@ -13192,14 +13495,17 @@ window.startTranscendRaid = function() {
     if (dotType === 'burn' && ally.hp > 0) {
       const bInfo = applyCharDot(ally, 'burn', enemy.atk, 2);
       updateBattleBars();
-      if (bInfo) }
+      if (bInfo) toast(`상대 필살기! 🔥 화상 부여 (2턴간 매 턴 -${bInfo.dmg})!`);
+    }
     if (atkDownPct > 0 && ally.hp > 0) {
       applyUnitAtkDown(ally, atkDownPct, 1);
-      }
+      toast(`🌑 상대 암흑 필살기! 다음 턴 내 공격력 -${Math.round(atkDownPct * 100)}% 저하!`);
+    }
     if (silenceTurns > 0 && ally.hp > 0) {
       ally.silenceTurns = Math.max(ally.silenceTurns || 0, silenceTurns);
       updateBattleBars();
-      }
+      toast(`🔇 상대 루시퍼 침묵 발동! ${silenceTurns}턴간 필살기·피버 봉인!`);
+    }
     if (detonateBombs && ally.hp > 0) {
       let popped = 0;
       for (let r = 0; r < ROWS; r++) {
@@ -13213,7 +13519,8 @@ window.startTranscendRaid = function() {
       if (popped > 0) {
         renderPuzzleBoard();
         SFX.specialBomb();
-        }
+        toast(`🔥 상대 미카엘 연쇄기폭! 내 보드 기존 화염폭탄 ${popped}칸 일괄 기폭!`);
+      }
     }
     if ((freezeCnt > 0 && debuffType) || freezeExtra > 0) {
       const applied = (freezeCnt > 0 && debuffType) ? applyDebuffToBoard(freezeCnt, debuffType) : 0;
@@ -13221,7 +13528,8 @@ window.startTranscendRaid = function() {
       renderPuzzleBoard();
       if (applied > 0) {
         const lbl = DEBUFF_LABELS[debuffType] || debuffType;
-        }
+        toast(`상대 필살기! 내 보드에 ${lbl} ${applied}칸 생성!`);
+      }
     }
     if (ally.hp <= 0) {
       await sleep(550);
@@ -13243,10 +13551,12 @@ window.startTranscendRaid = function() {
       if (dotTypeOverride === 'burn' && ally.hp > 0) {
         const bInfo = applyCharDot(ally, 'burn', enemy.atk, 2);
         updateBattleBars();
-        if (bInfo) }
+        if (bInfo) toast(`상대 화염 공격! 🔥 화상 부여 (2턴간 매 턴 -${bInfo.dmg})!`);
+      }
       if (atkDownPct > 0 && ally.hp > 0) {
         applyUnitAtkDown(ally, atkDownPct, 1);
-        }
+        toast(`🌑 상대 암흑 공격! 다음 턴 내 공격력 -${Math.round(atkDownPct * 100)}% 저하!`);
+      }
       if (freezeCnt > 0 && ally.hp > 0) {
         const kind = debuffTypeOverride !== undefined ? debuffTypeOverride : (ELEM_DEFAULT_DEBUFF[enemy.hero?.elem] || null);
         if (kind) {
@@ -13254,7 +13564,8 @@ window.startTranscendRaid = function() {
           renderPuzzleBoard();
           if (applied > 0) {
             const lbl = DEBUFF_LABELS[kind] || kind;
-            }
+            toast(`상대 공격! ${lbl} ${applied}칸 부여!`);
+          }
         }
       }
     };
@@ -14957,7 +15268,8 @@ window.startTranscendRaid = function() {
         unit.hp = Math.min(unit.maxHp, unit.hp + totalHeal);
         spawnUnitTickVisual(isAllyTurnStart, 'hot', `💧 +${totalHeal}`);
         if (isAllyTurnStart) {
-          }
+          toast(`💧 도트 힐링 발동! HP +${totalHeal} 회복!`);
+        }
       }
     }
 
@@ -14975,10 +15287,12 @@ window.startTranscendRaid = function() {
       if (isAllyTurnStart) {
         unit.hp = Math.max(1, unit.hp - totalDot);
         spawnUnitTickVisual(true, primaryKind, `${primaryKind === 'poison' ? '☠' : '🔥'} -${totalDot}`);
-        } else {
+        toast(`지속 도트 피해! ${labels.join(' · ')}`);
+      } else {
         unit.hp = Math.max(0, unit.hp - totalDot);
         spawnUnitTickVisual(false, primaryKind, `${primaryKind === 'poison' ? '☠' : '🔥'} -${totalDot}`);
-        }
+        toast(`적 지속 도트 피해! ${labels.join(' · ')}`);
+      }
     }
     updateBattleBars();
   }
@@ -15234,10 +15548,10 @@ window.startTranscendRaid = function() {
         const clearBonusMult = brokeGolem ? 1.20 : 1.00;
         const earnedGold = Math.max(500, Math.round(soloRaidTotalDealt * tier.goldRatio * clearBonusMult * goldMult));
         save.gold += earnedGold;
-        const rankedUp = grantAccountExp(140);
+        const rankedUp = grantAccountExp(70);
 
         title.textContent = brokeGolem ? `황금 거신골렘 완파! (보너스 +20%)` : `골드 던전 정산 완료! (미완파)`;
-        if (subEl) subEl.textContent = `[${tier.label}] 60초 누적 데미지 정산 결과`;
+        if (subEl) subEl.textContent = `[${tier.label}] 120초 누적 데미지 정산 결과`;
 
         if (firstGoldGems > 0) {
           rewardCards.push(renderRewardItemCard(`<img src="images/icons/ico_gem.webp" alt="" />`, '첫 완파 보너스', `+${firstGoldGems}개`, 'tier-gold', 'FIRST CLEAR', 0));
@@ -15286,7 +15600,7 @@ window.startTranscendRaid = function() {
         save.gold += rGold;
         const firstGems = firstTrClear ? (cfg.firstClearGems || 300) : 0;
         if (firstGems > 0) save.gems += firstGems;
-        const rankedUp = grantAccountExp(380);
+        const rankedUp = grantAccountExp(190);
 
         title.textContent = `극악 초월 레이드 토벌!`;
         if (subEl) subEl.textContent = firstTrClear ? `첫 토벌 달성 · 초월의 보상 획득!` : `6성 초월 루시퍼 격파 전리품`;
