@@ -5098,12 +5098,21 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         : `${tb.grad}, url('${tb.img}') center/cover no-repeat`);
     const isTranscendZeus = !!(h && h.id === 'zeus' && isTr);
     const zoomPct = isTranscendZeus
-      ? 162
+      ? 168
       : ((h && HERO_ART_SCALE[h.id] && HERO_ART_SCALE[h.id] > 1) ? Math.round(132 * (1 + (HERO_ART_SCALE[h.id] - 1) * 0.65)) : 132);
-    const imgFilter = locked ? 'brightness(0) contrast(1.2) opacity(0.82)' : 'none';
-    const objPos = isTranscendZeus ? 'center 12%' : 'center 14%';
-    return `<div style="width:100%; height:100%; background:${bgStyle}; background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
-      <img src="${primarySrc}" onerror="${onErr}" decoding="async" style="width:${zoomPct}%; height:${zoomPct}%; object-fit:cover; object-position:${objPos}; filter:${imgFilter};" alt="" />
+    const imgFilter = locked
+      ? 'brightness(0) contrast(1.2) opacity(0.82)'
+      : (isTranscendZeus ? 'brightness(1.02) contrast(0.95) saturate(1.05)' : 'none');
+    const objPos = isTranscendZeus ? 'center 11%' : 'center 14%';
+    const tileBg = isTranscendZeus
+      ? 'linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(15,23,42,0.42) 100%)'
+      : bgStyle;
+    const trZeusGlowLayer = isTranscendZeus
+      ? `<div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(9,11,18,0.34) 100%); pointer-events:none; z-index:2;"></div>`
+      : '';
+    return `<div style="width:100%; height:100%; background:${tileBg}; background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
+      <img src="${primarySrc}" onerror="${onErr}" decoding="async" style="width:${zoomPct}%; height:${zoomPct}%; object-fit:cover; object-position:${objPos}; filter:${imgFilter}; position:relative; z-index:1;" alt="" />
+      ${trZeusGlowLayer}
       ${locked ? `<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.15rem; font-weight:900; color:rgba(226,232,240,0.65); text-shadow:0 2px 6px #000; pointer-events:none;">?</div>` : ''}
     </div>`;
   }
@@ -7909,12 +7918,15 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         </div>
       </div>
 
-      <div class="ms-sheet-stage" style="background: ${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat; ${(h.id === 'lucifer' && h.transcended) ? 'height: 295px;' : ''}">
+      <div class="ms-sheet-stage" style="background: ${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat; ${((h.id === 'lucifer' || h.id === 'zeus') && h.transcended) ? 'height: 295px;' : ''}">
         ${(h.id === 'lucifer' && h.transcended)
           ? `<img src="images/characters/lucifer_transcend_illust.webp" onerror="this.style.display='none'" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 24%; z-index:2; filter:brightness(1.03);" alt="" />
              <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,11,18,0.18) 0%, rgba(9,11,18,0.05) 55%, rgba(9,11,18,0.82) 100%); z-index:3; pointer-events:none;"></div>`
-          : `<div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
-             <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned)}</div>`
+          : ((h.id === 'zeus' && h.transcended)
+            ? `<img src="images/characters/zeus_transcend.webp" onerror="this.onerror=null;this.src='images/characters/zeus_sprite.webp';" style="position:absolute; inset:0; width:126%; height:126%; left:-13%; top:-6%; object-fit:cover; object-position:center 14%; z-index:2; filter:brightness(1.02) contrast(0.95) saturate(1.05);" alt="" />
+               <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,11,18,0.08) 0%, rgba(9,11,18,0.02) 55%, rgba(9,11,18,0.68) 100%); z-index:3; pointer-events:none;"></div>`
+            : `<div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
+               <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned)}</div>`)
         }
         <div style="position:absolute; top:10px; right:12px; z-index:8;">${owned ? voiceBtnHtml : ''}</div>
         ${!owned ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:7; background:rgba(9,13,24,0.82); border:1.5px solid #64748b; color:#e2e8f0; font-size:0.76rem; font-weight:900; padding:5px 14px; border-radius:99px; pointer-events:none;">🔒 미해금 영웅</div>` : ''}
