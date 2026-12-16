@@ -10725,7 +10725,7 @@ html, body {
     const effName = isLuciferTr ? '패왕 각성: 새벽별의 지배자 루시퍼' : base.name;
     const effLeaderName = isLuciferTr ? '새벽별의 패왕: 영겁의 낙인' : base.leaderName;
     const effLeaderDesc = isLuciferTr
-      ? '적 디버프 칸당 공격력 +10% · 4콤보시 흡혈 15% · 적 턴 시작 시 블록1개를 암흑블록'
+      ? '적 디버프 칸당 공격력 +10% · 4콤보시 흡혈 15% · 적 턴 시작 시 블록1개를 암흑 블록으로 변경'
       : base.leaderDesc;
     const effLeaderMod = isLuciferTr
       ? { atkPerEnemyDebuff: 0.10, lifestealCombo4: 0.15, preEnemyTurnBlind: 1 }
@@ -18028,18 +18028,21 @@ window.startTranscendRaid = function() {
   // =========================================================================
   // Base (0-awakening) Strike Shot specs: intentionally lowered at 0★, scaling up with every awakening star!
   const TRANSCEND_OVERHAUL_KIT = {
-    // 1) 적 제압·폭딜형 (내 보드 미조작, 적 직접 타격 및 방해 집중)
+    // 1) 적 제압·폭딜형
     lucifer: {
       ultTitle: '타락강림 · 새벽별의 침묵',
       ultCategory: 'attack',
-      ultMult: 5.20,
+      ultMult: 4.75,
+      lifestealRatio: 0.15,
+      lifestealCapPct: 0.16,
       atkDownPct: 0.30,
       debuffType: 'blind',
       debuffCount: 5,
       silenceTurns: 1,
+      blastMode: 'cross',
       boardMode: null,
       transcendName: '새벽별의 패왕: 영겁의 낙인',
-      transcendSummary: '적 디버프 칸당 공격력 +10% · 4콤보시 흡혈 15% · 적 턴 시작 시 블록1개를 암흑블록',
+      transcendSummary: '적 디버프 칸당 공격력 +10% · 4콤보시 흡혈 15% · 적 턴 시작 시 블록1개를 암흑 블록으로 변경 (+암속피해45%·게이지+25%)',
       mod: { elemBonus: { dark: 0.45 }, initUlt: 25, extraDebuff: 2, lifestealOnCombo: 0.08, atkPerEnemyDebuff: 0.10, lifestealCombo4: 0.15, preEnemyTurnBlind: 1 },
       subTranscendDesc: '암속 데미지 +28% & 4콤보 이상 시 피해량 10% 흡혈 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { dark: 0.28 }, lifestealCombo4: 0.10 }
@@ -18047,25 +18050,26 @@ window.startTranscendRaid = function() {
     michael: {
       ultTitle: '천상심판 · 세라핌 연쇄기폭',
       ultCategory: 'attack',
-      ultMult: 5.10,
+      ultMult: 4.35,
       debuffType: 'burn',
       debuffCount: 4,
       detonateEnemyBombs: true,
+      blastMode: 'cross',
       boardMode: null,
       transcendName: '군주 각성: 성창 선제기폭',
-      transcendSummary: '화염 피해 +45% · 팀 공격력 +18% · 전투 시작 시 적 화염폭탄 4칸 선제 투하 · 3콤보 시 화염폭탄 +2칸',
+      transcendSummary: '화염 피해 +45% · 팀 공격력 +18% · 전투 시작 시 적 화염폭탄 4칸 선제 투하 · 3콤보 시 화염폭탄 +2칸 & 독 정화',
       mod: { elemBonus: { fire: 0.45 }, atkMult: 0.18, extraDebuff: 2, purifyOnCombo: 'poison', initEnemyBurnBombs: 4 },
-      subTranscendDesc: '화염 데미지 +24% & 4콤보 이상 시 적 보드 화염폭탄 +2칸 (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { fire: 0.24 }, enemyFireBombCombo4: 2 }
+      subTranscendDesc: '화염 데미지 +25% & 4콤보 이상 시 적 보드 화염폭탄 +2칸 (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { fire: 0.25 }, enemyFireBombCombo4: 2 }
     },
     hades: {
-      ultTitle: '명계지배 · 타르타로스 심연왕좌',
+      ultTitle: '명계 · 절대자의 심판',
       ultCategory: 'attack',
-      ultMult: 5.05,
-      debuffType: 'blind',
-      debuffCount: 4,
-      petrifyExtra: 1,
-      missingHpBonusMax: 0.45,
+      ultMult: 5.85,
+      debuffType: null,
+      debuffCount: 0,
+      petrifyExtra: 3,
+      blastMode: 'random5',
       boardMode: null,
       transcendName: '명왕 각성: 심연의 절대군주',
       transcendSummary: '암속 피해 +42% · 팀 공격력 +15% · 3콤보 시 암흑 +2칸 & 전기 정화',
@@ -18076,38 +18080,42 @@ window.startTranscendRaid = function() {
     poseidon: {
       ultTitle: '대해격류 · 어비스 빙하해일',
       ultCategory: 'attack',
-      ultMult: 5.00,
+      ultMult: 4.65,
+      hotPct: 0.14,
       debuffType: 'frozen',
       debuffCount: 4,
       frozenScaleBonusMax: 0.50,
+      blastMode: 'cross',
       boardMode: null,
       transcendName: '해신 각성: 심해의 빙하봉쇄',
-      transcendSummary: '수속 피해 +45% · 받는 피해 -18% · 전투 시작 시 적 빙결 4칸 선제 봉쇄 · 3콤보 시 빙결 +2칸',
+      transcendSummary: '수속 피해 +45% · 받는 피해 -18% · 전투 시작 시 적 빙결 4칸 선제 봉쇄 · 3콤보 시 빙결 +2칸 & 화상 해제',
       mod: { elemBonus: { ice: 0.45 }, dmgReduce: 0.18, extraDebuff: 2, purifyOnCombo: 'burn', initEnemyFrozen: 4 },
       subTranscendDesc: '수속 데미지 +24% & 3콤보 이상 시 적 보드 빙결 +2칸 추가 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { ice: 0.24 }, extraFreezeCombo3: 2 }
     },
 
-    // 2) 내 보드판·전황 지원형 (기본 타격 + 내 보드 조작 및 아군 회복 집중)
+    // 2) 내 보드판·전황 지원형
     uriel: {
-      ultTitle: '태양신격 · 아마테라스 성화',
+      ultTitle: '성화광림 · 태초의 불꽃',
       ultCategory: 'board',
-      ultMult: 5.00,
+      ultMult: 3.95,
+      dotType: 'burn',
       debuffType: null,
       debuffCount: 0,
       boardMode: 'uriel_conv_all_fire',
       transcendName: '대천사 각성: 불멸의 태양 화염',
-      transcendSummary: '화염 피해 +45% · 팀 공격력 +15% · 3콤보 시 화상(2턴) + 화염폭탄 +2칸 부여',
+      transcendSummary: '화염 피해 +45% · 팀 공격력 +15% · 3콤보 시 화상(2턴) + 화염폭탄 +2칸 + 독정화 2칸',
       mod: { elemBonus: { fire: 0.45 }, atkMult: 0.15, extraDebuff: 2, purifyOnCombo: 'poison' },
       subTranscendDesc: '화염 데미지 +24% & 턴 시작 시 내 보드 디버프 2칸 자동 정화 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { fire: 0.24 }, turnStartPurify: 2 }
     },
     zeus: {
-      ultTitle: '신왕뇌격 · 8방위 케라우노스',
+      ultTitle: '만신뇌격 · 창공의 심판',
       ultCategory: 'board',
-      ultMult: 4.95,
-      debuffType: null,
-      debuffCount: 0,
+      ultMult: 4.05,
+      debuffType: 'shock',
+      debuffCount: 5,
+      blastMode: 'cross',
       boardMode: 'zeus_8way_nova',
       transcendName: '신왕 각성: 천공의 절대뇌제',
       transcendSummary: '빛속 피해 +45% · 시작 게이지 +30% · 턴 시간 +1.5초 · 3콤보 시 전기 +2칸',
@@ -18116,21 +18124,23 @@ window.startTranscendRaid = function() {
       subTranscendMod: { elemBonus: { bolt: 0.24 }, combo3UltGain: 7 }
     },
     athena: {
-      ultTitle: '성전여신 · 이지스 불멸성광',
+      ultTitle: '성전여신 · 이지스의 성역',
       ultCategory: 'board',
-      ultMult: 4.90,
-      hotPct: 0.12,
-      feverGain: 8,
+      ultMult: 3.35,
+      hotPct: 0.14,
+      healPct: 0.15,
+      feverGain: 30,
       shieldReducePct: 0.30,
       shieldTurns: 2,
-      debuffType: null,
-      debuffCount: 0,
+      debuffType: 'frozen',
+      debuffCount: 5,
+      blastMode: 'row',
       boardMode: 'athena_cleanse_all',
       transcendName: '여신 각성: 난공불락의 이지스',
       transcendSummary: '팀 최대 HP +32% · 받는 피해 -15% · 3콤보 시 도트힐(6%/2턴) & 빙결 +2칸',
       mod: { hpMult: 0.32, dmgReduce: 0.15, hotOnComboPct: 0.06, extraDebuff: 2 },
-      subTranscendDesc: '팀 최대 HP +18% & 받는 피해 12% 감소 (6성 초월 강화)',
-      subTranscendMod: { hpMult: 0.18, dmgReduce: 0.12 }
+      subTranscendDesc: '팀 최대 HP +18% & 받는 피해 15% 감소 (6성 초월 강화)',
+      subTranscendMod: { hpMult: 0.18, dmgReduce: 0.15 }
     }
   };
 
