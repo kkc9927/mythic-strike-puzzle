@@ -9998,24 +9998,24 @@ html, body {
     {
       key: 'easy', label: 'EASY', shortLabel: 'EASY · 황금 거신골렘',
       title: '황금 보물고 · EASY 황금 거신골렘',
-      epithet: '60초 타임어택 · 누적 데미지 × 13.5% 골드 획득',
-      maxHp: 45000, dmgReduce: 0.20, goldRatio: 0.135, stamCost: 10, firstClearGems: 20, firstClearGold: 2000,
+      epithet: '황금 거신골렘 타임어택',
+      maxHp: 45000, dmgReduce: 0.20, goldRatio: 0.10, stamCost: 10, firstClearGems: 20, firstClearGold: 2000,
       scale: 0.88, glowFilter: 'drop-shadow(0 0 18px rgba(250,204,21,0.75))',
       reqPrevKey: null
     },
     {
       key: 'normal', label: 'NORMAL', shortLabel: 'NORMAL · 중장갑 황금거신',
       title: '황금 보물고 · NORMAL 중장갑 황금거신',
-      epithet: '60초 타임어택 · 누적 데미지 × 18% 골드 획득',
-      maxHp: 150000, dmgReduce: 0.40, goldRatio: 0.18, stamCost: 10, firstClearGems: 20, firstClearGold: 5000,
+      epithet: '중장갑 황금거신 타임어택',
+      maxHp: 150000, dmgReduce: 0.40, goldRatio: 0.15, stamCost: 10, firstClearGems: 20, firstClearGold: 5000,
       scale: 0.94, glowFilter: 'saturate(1.18) brightness(1.06) drop-shadow(0 0 24px #f59e0b)',
       reqPrevKey: 'easy'
     },
     {
       key: 'hard', label: 'HARD', shortLabel: 'HARD · 태초 황금거신',
       title: '황금 보물고 · HARD 태초 황금거신',
-      epithet: '60초 타임어택 · 누적 데미지 × 22.5% 골드 획득',
-      maxHp: 400000, dmgReduce: 0.60, goldRatio: 0.225, stamCost: 10, firstClearGems: 20, firstClearGold: 12000,
+      epithet: '태초 황금거신 타임어택',
+      maxHp: 400000, dmgReduce: 0.60, goldRatio: 0.20, stamCost: 10, firstClearGems: 20, firstClearGold: 12000,
       scale: 1.00, glowFilter: 'saturate(1.32) brightness(1.12) drop-shadow(0 0 30px #fde047) drop-shadow(0 0 46px #ea580c)',
       reqPrevKey: 'normal'
     }
@@ -10027,7 +10027,7 @@ html, body {
     title: '6성 초월 · 타락한 새벽별 루시퍼',
     epithet: '극악 1인칭 레이드 · 파멸의 블럭 5개 누적 & 3초 카운트 필살기',
     maxHp: 650000,
-    atk: 11270,
+    atk: 12961,
     dmgReduce: 0.70,
     stamCost: 10,
     timeLimitSec: 120.0,
@@ -10035,7 +10035,7 @@ html, body {
     firstClearStones: 1,
     repeatStoneChance: 0.22,
     luciferShardChance: 0.03,
-    gimmickDesc: '5초마다 [💀 파멸의 블럭]이 2개씩 생성되며, 보드에 5개가 쌓이면 3초 경고 후 초월 필살기 [타락의 종언]이 발동합니다!'
+    gimmickDesc: '5초마다 [💀 파멸의 블럭] 2개가 생성되며(해당 블록 직접 매칭 시 해제), 보드에 5개가 쌓이면 3초 경고 후 초월 필살기 [타락의 종언]이 발동합니다!'
   };
 
   const ARENA_TIERS = [
@@ -11859,7 +11859,6 @@ html, body {
             <div style="font-size:0.74rem; font-weight:900; color:${active ? '#fef08a' : '#e2e8f0'};">
               ${!unlocked ? '🔒 ' : ''}${gt.label} ${cleared ? ICO.check : ''}
             </div>
-            <div style="font-size:0.56rem; color:#fde68a; font-weight:800;">딜×${Math.round(gt.goldRatio * 100)}% 골드</div>
           </button>
         `;
       }).join('');
@@ -11882,19 +11881,24 @@ html, body {
         </div>
       `;
 
+      const canEnterGold = remGold > 0 || goldTix > 0;
       dockEl.style.display = 'block';
       dockEl.innerHTML = `
         <div class="loot-visual-strip" style="margin-bottom:8px;">
           ${!isTierCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gem.webp" alt="" /><span class="loot-qty-num">+${tier.firstClearGems}</span></div>` : ''}
           ${!isTierCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">+${tier.firstClearGold.toLocaleString()}</span></div>` : ''}
-          <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">DMG×${Math.round(tier.goldRatio * 100)}%</span></div>
           <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_sword.webp" alt="" /><span class="loot-qty-num">+140</span></div>
         </div>
         ${!isTierUnlocked
           ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
-          : `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" ${(remGold <= 0 && goldTix <= 0) ? 'disabled' : ''} onclick="startGoldDungeon('${tier.key}')">
-              ${ICO.gold} ${tier.label} 입장 (${goldTix > 0 ? `입장권 1장 사용 · 보유 ${goldTix}장` : `행동력 ${tier.stamCost} · 오늘 ${remGold}/3회 남음`})
-             </button>`
+          : (canEnterGold
+              ? `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startGoldDungeon('${tier.key}')">
+                   ${ICO.gold} ${tier.label} 입장 (${goldTix > 0 ? `입장권 1장 사용 · 보유 ${goldTix}장` : `행동력 ${tier.stamCost} · 오늘 ${remGold}/3회 남음`})
+                 </button>`
+              : `<button class="s-btn" style="width:100%; padding:11px; font-size:0.84rem;" onclick="rechargeGoldDungeonEntry('${tier.key}')">
+                   ${ICO.gem} 차원석 30개로 1회 충전 후 ${tier.label} 입장 (오늘 횟수 소진)
+                 </button>`
+            )
         }
       `;
       return;
@@ -14785,7 +14789,41 @@ html, body {
     beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
   };
 
-  window.startTranscendRaid = function() {
+    window.rechargeGoldDungeonEntry = function(tierKey = null) {
+    if ((save.accountLv || 1) < 5) {
+      SFX.invalid();
+      toast('🔒 골드 던전은 계정 LV.5 달성 시 해금됩니다!');
+      return;
+    }
+    checkDailyReset();
+    const rechargeGemCost = 30;
+    if ((save.gems || 0) < rechargeGemCost) {
+      SFX.invalid();
+      toast(`💎 차원석이 부족합니다! (필요: ${rechargeGemCost}개)`);
+      return;
+    }
+    const tier = GOLD_DUNGEON_TIERS.find(t => t.key === tierKey) || GOLD_DUNGEON_TIERS[selectedGoldDungeonIdx] || GOLD_DUNGEON_TIERS[0];
+    showMythicConfirm(
+      '골드 던전 1회 충전',
+      `차원석 ${rechargeGemCost}개를 사용하여 골드 던전 입장 횟수 1회를 충전하시겠습니까?`,
+      () => {
+        if ((save.gems || 0) < rechargeGemCost) {
+          SFX.invalid();
+          toast('💎 차원석이 부족합니다!');
+          return;
+        }
+        save.gems -= rechargeGemCost;
+        save.dailyGoldDungeonCount = Math.max(0, (save.dailyGoldDungeonCount || 3) - 1);
+        persist();
+        updateHUD();
+        SFX.upgrade();
+        toast('⚡ 골드 던전 1회 충전 완료!');
+        renderAdventList();
+      }
+    );
+  };
+
+window.startTranscendRaid = function() {
     if ((save.accountLv || 1) < 10) {
       SFX.invalid();
       toast('🔒 초월 던전은 계정 LV.10 달성 시 해금됩니다!');
@@ -16053,6 +16091,11 @@ html, body {
           if (curTile.debuff === 'poison') poppedPoisonCount++;
           else if (curTile.debuff === 'shock') poppedShockCount++;
           else if (curTile.debuff === 'burn') poppedBurnCount++;
+          else if (curTile.debuff === 'doom') {
+            curTile.debuff = null;
+            SFX.iceBreak();
+            updateSoloDoomBanner();
+          }
         }
         [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => {
           const nr = pr + dr, nc = pc + dc;
@@ -16065,11 +16108,7 @@ html, body {
               grid[nr][nc].debuff = null;
               grid[nr][nc].blindTurns = 0;
             }
-            if (grid[nr][nc].debuff === 'doom') {
-              grid[nr][nc].debuff = null;
-              SFX.iceBreak();
-              updateSoloDoomBanner();
-            }
+
           }
         });
         grid[pr][pc] = null;
@@ -16656,7 +16695,7 @@ html, body {
       banner.style.background = doomCnt >= 4
         ? 'linear-gradient(90deg, rgba(185,28,28,0.96), rgba(127,29,29,0.96))'
         : 'linear-gradient(90deg, rgba(127,29,29,0.92), rgba(88,28,135,0.92))';
-      banner.textContent = `💀 파멸의 블럭: ${doomCnt} / 5개 (5개 누적 시 3초 후 초월 필살기!)`;
+      banner.textContent = `💀 파멸의 블럭 직접 파괴: ${doomCnt} / 5개 (5개 누적 시 3초 후 필살기!)`;
     }
   }
 
@@ -16976,7 +17015,7 @@ html, body {
         }
 
         patternSecAccum += dtSec;
-        if (patternSecAccum >= 12.0 && !soloPatternTelegraphed && !resolving) {
+        if (patternSecAccum >= 9.0 && !soloPatternTelegraphed && !resolving) {
           soloPatternTelegraphed = true;
           const nextStep = (soloRaidPatternCount % 3) + 1;
           const warnLines = {
@@ -16987,7 +17026,7 @@ html, body {
           const [sp, ln] = warnLines[nextStep];
           triggerSoloPatternWarningVignette(sp, ln, false);
         }
-        if (patternSecAccum >= 15.0 && !resolving) {
+        if (patternSecAccum >= 12.0 && !resolving) {
           patternSecAccum = 0;
           soloPatternTelegraphed = false;
           if (soloDoomDeadlineMs === 0) clearSoloPatternWarningVignette();
@@ -18773,7 +18812,7 @@ html, body {
       detonateBonusDmg = Math.round(ally.atk * 0.65 * detonatedBombsCount);
     }
     const baseUltCore = Math.round(ally.atk * spec.mult * trBonus * missingHpMult * frozenScaleMult);
-    const ultBonus = Math.max(50, Math.round((baseUltCore + blastBonusDmg + detonateBonusDmg) * (1 - enemyUltReduce)));
+    const ultBonus = Math.max(50, Math.round((baseUltCore + blastBonusDmg + detonateBonusDmg) * 1.15 * (1 - enemyUltReduce)));
 
     await animateStrike(true, ultBonus, `${h.ult} -${ultBonus.toLocaleString()}`, true, h.elem);
 
@@ -20262,9 +20301,9 @@ html, body {
         },
         {
           speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'slime',
-          leftAnim: 'story-anim-shake-actor', leftEmote: '...1성이네?!',
+          leftAnim: 'story-anim-shake-actor', leftEmote: '....슬라임이자나?!',
           bg: 'images/ui/map_ch1.webp?v=38',
-          text: '...일단 블록 3개씩 연결해 가볍게 몸풀기부터 하죠! 진짜 1장 보스는 10스테이지에서 기다리고 있을 거예요!'
+          text: ''
         }
       ]
     },
@@ -20346,7 +20385,7 @@ html, body {
           comicSfx: '휙—— 멍멍!!',
           propHtml: `<div class="story-ball-throw"><img src="images/icons/orb_bolt.webp" style="width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 0 12px #fde047);" alt="" /></div>`,
           bg: 'images/ui/map_ch3.webp?v=38',
-          text: '지휘관님, 저 빛나는 마법 룬 오브를 저 멀리 공처럼 던져보시죠! ...어? 진짜로 꼬리를 흔들며 공을 잡으러 달려가네요?!'
+          text: '지휘관님, 저 빛나는 오브를 저 멀리 공처럼 던져보시죠!'
         },
         {
           speaker: '오퍼레이터 루나', side: 'left',
@@ -20389,7 +20428,7 @@ html, body {
           speaker: '오퍼레이터 루나', side: 'left', rightHeroId: 'heracles',
           leftAnim: 'story-anim-bounce', leftEmote: '불속성 약점 포착!',
           bg: 'images/ui/map_ch4.webp?v=38',
-          text: '지휘관님, 저분 화염(불) 속성이라 우리 수속성(물) 덱으로 때리면 상성 배율로 살살 녹습니다! 대놓고 약점 찔러주죠!'
+          text: '지휘관님, 저분 불 속성이라 수속성으로 때리면 상성 배율로 살살 녹습니다! 대놓고 약점 찔러주죠!'
         }
       ]
     },
@@ -21741,6 +21780,9 @@ html, body {
     playUltimateBlackhole(isAllyAttacking) {
       const pt = getUnitCenterInApp(isAllyAttacking ? 'enemySdUnit' : 'allySdUnit');
       spawnTranscendLuciferBlackhole(pt.x, pt.y);
+    },
+    spawnBoardBlackhole(x, y, scale = 1.25) {
+      spawnTranscendLuciferBlackhole(x, y);
     }
   };
 })();
