@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mythic-offline-pack-v4.44';
+const CACHE_NAME = 'mythic-offline-pack-v4.46';
 
 const HERO_IDS = [
   'lucifer', 'michael', 'uriel', 'zeus', 'athena', 'hades', 'poseidon',

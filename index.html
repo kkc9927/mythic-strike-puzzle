@@ -15410,7 +15410,7 @@ window.startTranscendRaid = function() {
   function createNewFallingTile() {
     const t = TILES[Math.floor(Math.random() * TILES.length)].id;
     const r = Math.random();
-    const sp = r < 0.005 ? 'line' : (r < 0.01 ? 'bomb' : null);
+    const sp = r < 0.015 ? 'line' : (r < 0.03 ? 'bomb' : null);
     return { type: t, special: sp, frozen: false, isNew: true };
   }
 
@@ -20815,6 +20815,14 @@ window.startTranscendRaid = function() {
       body: '차원 균열 방위본부에 합류하신 것을 환영합니다! 전력 보강을 위한 무료 소환권 20장과 차원석 300개를 보내드립니다.',
       expiresText: '상시 수령 가능',
       rewards: { tickets: 20, gems: 300 }
+    },
+    {
+      id: 'summon_tickets_10_gift_v73',
+      sender: '차원 소환 제단 수호자',
+      title: '🎫 차원 소환권 10장 특별 우편 지급!',
+      body: '영웅 소환에 바로 사용할 수 있는 [소환권 10장]을 우편함에 넣어드렸습니다!',
+      expiresText: '상시 수령 가능',
+      rewards: { tickets: 10 }
     },
     {
       id: 'gold_dungeon_ticket_gift_v42',
