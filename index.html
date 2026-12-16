@@ -9905,11 +9905,11 @@ html, body {
   ];
 
   const CHAPTER_DIFF_CURVE = [
-    { hpMult: 1.00, atkMult: 0.95, armor: 0.00, hazardCnt: 0, ultCharge: 28, petrifyBoss: 0 }, // 1장: 입문
-    { hpMult: 1.28, atkMult: 1.12, armor: 0.08, hazardCnt: 1, ultCharge: 34, petrifyBoss: 0 }, // 2장: 미궁 방벽
-    { hpMult: 1.62, atkMult: 1.32, armor: 0.14, hazardCnt: 2, ultCharge: 38, petrifyBoss: 1 }, // 3장: 저주 신전
-    { hpMult: 2.05, atkMult: 1.54, armor: 0.20, hazardCnt: 2, ultCharge: 42, petrifyBoss: 1 }, // 4장: 차원 성벽
-    { hpMult: 2.81, atkMult: 1.96, armor: 0.29, hazardCnt: 3, ultCharge: 52, petrifyBoss: 2 }  // 5장: 신들의 왕좌 (+10% 상향)
+    { hpMult: 1.00, atkMult: 0.90, armor: 0.00, hazardCnt: 0, ultCharge: 25, petrifyBoss: 0 }, // 1장: 입문
+    { hpMult: 1.18, atkMult: 1.02, armor: 0.05, hazardCnt: 1, ultCharge: 30, petrifyBoss: 0 }, // 2장: 미궁 방벽
+    { hpMult: 1.40, atkMult: 1.16, armor: 0.10, hazardCnt: 1, ultCharge: 34, petrifyBoss: 1 }, // 3장: 저주 신전
+    { hpMult: 1.68, atkMult: 1.32, armor: 0.15, hazardCnt: 2, ultCharge: 38, petrifyBoss: 1 }, // 4장: 차원 성벽
+    { hpMult: 2.05, atkMult: 1.52, armor: 0.20, hazardCnt: 2, ultCharge: 44, petrifyBoss: 1 }  // 5장: 신들의 왕좌
   ];
 
   const ALL_STAGES = [];
@@ -9923,10 +9923,10 @@ html, body {
       ? ch.bossPool[bossIndexInCh]
       : ch.pool[(i - 1) % ch.pool.length];
     const heroRef = HEROES.find(h => h.id === bossId) || HEROES[0];
-    const baseHpCurve = 3200 + i * 500 + Math.pow(i, 1.62) * 85;
-    const baseAtkCurve = 340 + i * 30 + Math.pow(i, 1.48) * 7.5;
-    const hp = Math.round(baseHpCurve * curve.hpMult * (isBoss ? 1.42 : 1.0) * 1.10);
-    const atk = Math.round(baseAtkCurve * curve.atkMult * (isBoss ? 1.28 : 1.0) * 1.10);
+    const baseHpCurve = 2600 + i * 360 + Math.pow(i, 1.48) * 55;
+    const baseAtkCurve = 260 + i * 22 + Math.pow(i, 1.35) * 4.8;
+    const hp = Math.round(baseHpCurve * curve.hpMult * (isBoss ? 1.25 : 1.0));
+    const atk = Math.round(baseAtkCurve * curve.atkMult * (isBoss ? 1.16 : 1.0));
     const dmgReduce = +(curve.armor + (isBoss ? 0.04 : 0)).toFixed(2);
     const shardChance = isBoss ? 0.08 : 0.04;
     const gems = isBoss ? 10 : 5;
@@ -9941,28 +9941,28 @@ html, body {
 
   // Advent Dungeons drop 5-star (SSR) hero shards — equal 5-star tier baseline across Athena, Zeus, and Hades!
   const ADVENT_DIFFS = {
-    easy:   { key: 'easy',   label: 'EASY',   hpMult: 1.45, atkMult: 1.16, dmgReduce: 0.25, shardChance: 0.15, freezeBonus: 2, firstClearGems: 20, goldMult: 1.0 },
-    normal: { key: 'normal', label: 'NORMAL', hpMult: 2.55, atkMult: 1.80, dmgReduce: 0.35, shardChance: 0.25, freezeBonus: 3, firstClearGems: 20, goldMult: 1.4 },
-    hard:   { key: 'hard',   label: 'HARD',   hpMult: 4.60, atkMult: 2.66, dmgReduce: 0.45, shardChance: 0.50, freezeBonus: 4, firstClearGems: 20, goldMult: 2.2 }
+    easy:   { key: 'easy',   label: 'EASY',   hpMult: 1.10, atkMult: 1.05, dmgReduce: 0.15, shardChance: 0.20, freezeBonus: 1, firstClearGems: 20, goldMult: 1.0 },
+    normal: { key: 'normal', label: 'NORMAL', hpMult: 1.75, atkMult: 1.50, dmgReduce: 0.25, shardChance: 0.32, freezeBonus: 2, firstClearGems: 20, goldMult: 1.4 },
+    hard:   { key: 'hard',   label: 'HARD',   hpMult: 2.75, atkMult: 2.15, dmgReduce: 0.35, shardChance: 0.55, freezeBonus: 3, firstClearGems: 20, goldMult: 2.2 }
   };
 
   const ALL_WEEKLY_ADVENT_POOL = [
     {
       id: 'adv_athena', heroId: 'athena', title: '전쟁의 여신 아테나',
       epithet: '주간 강림 · 5성 SSR 아테나 조각 던전',
-      baseHp: 115000, baseAtk: 4400, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      baseHp: 72000, baseAtk: 2850, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
       gimmick: '성광 결계(난이도별 25/35/45% 경감) + 매 턴 강화 빙결·석화 봉인'
     },
     {
       id: 'adv_zeus', heroId: 'zeus', title: '천공의 패왕 제우스',
       epithet: '주간 강림 · 5성 SSR 제우스 조각 던전',
-      baseHp: 115000, baseAtk: 4450, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      baseHp: 74000, baseAtk: 2900, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
       gimmick: '천공 결계(난이도별 25/35/45% 경감) + 매 턴 고압 전기·석화 압박'
     },
     {
       id: 'adv_hades', heroId: 'hades', title: '명계왕 하데스',
       epithet: '주간 강림 · 5성 SSR 하데스 조각 던전',
-      baseHp: 115000, baseAtk: 4450, dmgReduce: 0.35, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
+      baseHp: 74000, baseAtk: 2900, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
       gimmick: '명계 결계(난이도별 25/35/45% 경감) + 매 턴 심연 암흑·석화 봉인'
     },
     {
@@ -10032,10 +10032,10 @@ html, body {
     id: 'tr_raid_lucifer',
     heroId: 'lucifer',
     title: '6성 초월 · 타락한 새벽별 루시퍼',
-    epithet: '극악 1인칭 레이드 · 파멸의 블럭 5개 누적 & 3초 카운트 필살기',
-    maxHp: 650000,
-    atk: 16849,
-    dmgReduce: 0.70,
+    epithet: '극악 1인칭 레이드 · LV.40 초월급 도전 콘텐츠',
+    maxHp: 540000,
+    atk: 15200,
+    dmgReduce: 0.66,
     stamCost: 10,
     timeLimitSec: 120.0,
     firstClearGems: 300,
@@ -14485,8 +14485,12 @@ html, body {
       const val = snap.val();
       if (!val) {
         if (inBattle && isMulti) {
-          toast('상대방이 방을 나가 부전승 처리됩니다!');
-          finishBattle(true);
+          if (enemy && enemy.hp <= 0) {
+            finishBattle(true);
+          } else {
+            toast('대전 방 연결이 종료되었습니다.');
+            finishBattle(false);
+          }
         } else if (!document.getElementById('waitingRoomModal').classList.contains('hidden')) {
           toast('방장이 대기방을 종료했습니다.');
           leaveWaitingRoom(false);
@@ -14496,8 +14500,12 @@ html, body {
 
       if (!val.host && role === 'guest') {
         if (inBattle && isMulti) {
-          toast('방장 연결이 종료되어 부전승 처리됩니다!');
-          finishBattle(true);
+          if (enemy && enemy.hp <= 0) {
+            finishBattle(true);
+          } else {
+            toast('방장 연결이 종료되었습니다.');
+            finishBattle(false);
+          }
         } else {
           toast('방장이 대기방을 나갔습니다.');
           leaveWaitingRoom(false);
@@ -14506,8 +14514,12 @@ html, body {
       }
 
       if (!val.guest && role === 'host' && inBattle && isMulti) {
-        toast('상대 플레이어가 퇴장하여 부전승 처리됩니다!');
-        finishBattle(true);
+        if (enemy && enemy.hp <= 0) {
+          finishBattle(true);
+        } else {
+          toast('상대 플레이어 연결이 끊어졌습니다.');
+          finishBattle(false);
+        }
         return;
       }
 
