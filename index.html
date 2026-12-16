@@ -7277,13 +7277,21 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         </div>
         ${!isTierUnlocked
           ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
-          : (canEnterGold
+          : (goldTix > 0
               ? `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startGoldDungeon('${tier.key}')">
-                   ${ICO.gold} ${tier.label} 입장 (${goldTix > 0 ? `입장권 1장 사용 · 보유 ${goldTix}장` : `행동력 ${tier.stamCost} · 오늘 ${remGold}/3회 남음`})
+                   ${ICO.gold} ${tier.label} 입장 (🎫 입장권 1장 사용 · 보유 ${goldTix}장)
                  </button>`
-              : `<button class="s-btn" style="width:100%; padding:11px; font-size:0.84rem;" onclick="rechargeGoldDungeonEntry('${tier.key}')">
-                   ${ICO.gem} 차원석 30개로 1회 충전 후 ${tier.label} 입장 (오늘 횟수 소진)
-                 </button>`
+              : `<div style="display:flex; gap:6px;">
+                   <button class="s-btn" style="flex:1.3; padding:11px 8px; font-size:0.78rem;" onclick="rechargeGoldDungeonEntry('${tier.key}')">
+                     ${ICO.gem} 차원석 30개로 입장권 +3장 충전
+                   </button>
+                   ${remGold > 0
+                     ? `<button class="s-btn x5" style="flex:1; padding:11px 8px; font-size:0.78rem;" onclick="startGoldDungeon('${tier.key}')">
+                          ${ICO.stam} 행동력 ${tier.stamCost} 입장 (${remGold}/3)
+                        </button>`
+                     : `<button class="c-btn" disabled style="flex:1; padding:11px 8px; font-size:0.74rem; opacity:0.65;">일일 횟수 소진</button>`
+                   }
+                 </div>`
             )
         }
       `;
@@ -10409,6 +10417,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     }
     checkDailyReset();
     const rechargeGemCost = 30;
+    const rechargeTicketsGrant = 3;
     if ((save.gems || 0) < rechargeGemCost) {
       SFX.invalid();
       toast(`💎 차원석이 부족합니다! (필요: ${rechargeGemCost}개)`);
@@ -10416,8 +10425,8 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     }
     const tier = GOLD_DUNGEON_TIERS.find(t => t.key === tierKey) || GOLD_DUNGEON_TIERS[selectedGoldDungeonIdx] || GOLD_DUNGEON_TIERS[0];
     showMythicConfirm(
-      '골드 던전 1회 충전',
-      `차원석 ${rechargeGemCost}개를 사용하여 골드 던전 입장 횟수 1회를 충전하시겠습니까?`,
+      '골드 던전 입장권 충전',
+      `차원석 ${rechargeGemCost}개를 사용하여 골드 던전 입장권 ${rechargeTicketsGrant}장을 충전하시겠습니까?`,
       () => {
         if ((save.gems || 0) < rechargeGemCost) {
           SFX.invalid();
@@ -10425,18 +10434,14 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
           return;
         }
         save.gems -= rechargeGemCost;
-        save.dailyGoldDungeonCount = Math.max(0, (save.dailyGoldDungeonCount || 3) - 1);
-        if (!spendStamina(tier.stamCost)) {
-          save.gems += rechargeGemCost;
-          save.dailyGoldDungeonCount = Math.min(3, (save.dailyGoldDungeonCount || 0) + 1);
-          return;
-        }
-        save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
+        save.goldDungeonTickets = (save.goldDungeonTickets || 0) + rechargeTicketsGrant;
+        save.dailyGoldDungeonCount = 0;
         persist();
         updateHUD();
+        if (typeof renderAdventList === 'function') renderAdventList();
+        else if (typeof selectEventDungeonTab === 'function') selectEventDungeonTab('gold');
         SFX.upgrade();
-        toast('⚡ 골드 던전 충전 완료! 바로 입장합니다.');
-        beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
+        toast(`🎫 골드 던전 입장권 +${rechargeTicketsGrant}장 즉시 충전 완료! (보유: ${save.goldDungeonTickets}장)`);
       }
     );
   };
@@ -14436,14 +14441,37 @@ window.startTranscendRaid = function() {
     if (h.id === 'lucifer' && h.transcended && window.TranscendLuciferFX) {
       await window.TranscendLuciferFX.playUltimateCutin(h.ult, h.ultDesc, true);
     } else if (h.id === 'zeus' && h.transcended) {
-      stripBox.classList.add('ssr-tier');
-      document.getElementById('cutinTierTag').textContent = 'USR TRANSCENDENT STRIKE!!';
-      const zGif = `images/cutins/transcend_zeus_cutin.gif?t=${Date.now()}`;
-      bannerContent.innerHTML = `<img src="${zGif}" onerror="this.onerror=null;this.src='images/cutins/zeus_cutin_2.webp';" class="cutin-strip-img frame2-burst" decoding="sync" loading="eager" alt="" />`;
-      cutin.classList.remove('hidden');
-      void cutin.offsetWidth;
-      void stripBox.offsetWidth;
-      await sleep(2400);
+      await new Promise((resolve) => {
+        const appEl = document.getElementById('app');
+        if (!appEl) return resolve();
+        const oldModal = document.getElementById('transcendZeusCutinModal');
+        if (oldModal) oldModal.remove();
+        const modal = document.createElement('div');
+        modal.id = 'transcendZeusCutinModal';
+        modal.className = 'transcend-lucifer-cutin-modal';
+        modal.style.cssText = 'position:absolute; inset:0; z-index:96; background:radial-gradient(circle at center, rgba(30,27,75,0.92), rgba(4,6,16,0.98)); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0; overflow:hidden;';
+        const zGif = `images/cutins/transcend_zeus_cutin.gif?t=${Date.now()}`;
+        modal.innerHTML = `
+          <div class="transcend-lucifer-cutin-box" style="border-top-color:#fde047; border-bottom-color:#38bdf8; box-shadow:0 0 48px rgba(250,204,21,0.85), inset 0 0 40px rgba(56,189,248,0.45);">
+            <img class="transcend-lucifer-cutin-gif" src="${zGif}"
+              onerror="this.onerror=null;this.src='images/cutins/zeus_cutin_2.webp';"
+              alt="" />
+            <div class="transcend-lucifer-cutin-caption" style="background:linear-gradient(90deg, rgba(146,64,14,0.92), rgba(30,58,138,0.90)); border-color:#fde047;">
+              <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT OVERDRIVE!!</div>
+              <div style="font-size:1.02rem; font-weight:900;">${h.ult}!</div>
+            </div>
+          </div>
+        `;
+        appEl.appendChild(modal);
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (modal.parentNode) modal.remove();
+          resolve();
+        };
+        setTimeout(finish, 2600);
+      });
     } else if (h.cutinFrames === 2) {
       stripBox.classList.add('ssr-tier');
       document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR RIFT STRIKE!!';
