@@ -11506,7 +11506,8 @@ window.startTranscendRaid = function() {
       if (poppedPoisonCount > 0) {
         const pInfo = applyCharDot(ally, 'poison', enemy.atk, 3);
         updateBattleBars();
-        if (pInfo) }
+        if (pInfo) {}
+      }
       if (poppedShockCount > 0) {
         const drainSec = +(poppedShockCount * 0.5).toFixed(1);
         turnTimeLeft = Math.max(0.2, turnTimeLeft - drainSec);
@@ -12623,7 +12624,7 @@ window.startTranscendRaid = function() {
 
     if (turnDotType === 'burn' && enemy.hp > 0) {
       const bInfo = applyCharDot(enemy, 'burn', ally.atk, 3);
-      if (bInfo) }
+      if (bInfo) {}
 
     // Lifesteal from Ultimate OR Lucifer Leader/Sub 4+ combo passive
     let totalLifestealRatio = (ally.lifestealTurns > 0 ? (ally.lifestealRatio || 0) : 0);
@@ -13192,7 +13193,7 @@ window.startTranscendRaid = function() {
     if (dotType === 'burn' && ally.hp > 0) {
       const bInfo = applyCharDot(ally, 'burn', enemy.atk, 2);
       updateBattleBars();
-      if (bInfo) }
+      if (bInfo) {}
     if (atkDownPct > 0 && ally.hp > 0) {
       applyUnitAtkDown(ally, atkDownPct, 1);
       }
@@ -13243,7 +13244,7 @@ window.startTranscendRaid = function() {
       if (dotTypeOverride === 'burn' && ally.hp > 0) {
         const bInfo = applyCharDot(ally, 'burn', enemy.atk, 2);
         updateBattleBars();
-        if (bInfo) }
+        if (bInfo) {}
       if (atkDownPct > 0 && ally.hp > 0) {
         applyUnitAtkDown(ally, atkDownPct, 1);
         }
