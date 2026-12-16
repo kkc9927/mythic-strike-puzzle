@@ -9941,9 +9941,9 @@ html, body {
 
   // Advent Dungeons drop 5-star (SSR) hero shards — equal 5-star tier baseline across Athena, Zeus, and Hades!
   const ADVENT_DIFFS = {
-    easy:   { key: 'easy',   label: 'EASY',   hpMult: 1.45, atkMult: 1.45, dmgReduce: 0.25, shardChance: 0.15, freezeBonus: 2, firstClearGems: 20, goldMult: 1.0 },
-    normal: { key: 'normal', label: 'NORMAL', hpMult: 2.55, atkMult: 2.25, dmgReduce: 0.35, shardChance: 0.25, freezeBonus: 3, firstClearGems: 20, goldMult: 1.4 },
-    hard:   { key: 'hard',   label: 'HARD',   hpMult: 4.60, atkMult: 3.33, dmgReduce: 0.45, shardChance: 0.50, freezeBonus: 4, firstClearGems: 20, goldMult: 2.2 }
+    easy:   { key: 'easy',   label: 'EASY',   hpMult: 1.45, atkMult: 1.16, dmgReduce: 0.25, shardChance: 0.15, freezeBonus: 2, firstClearGems: 20, goldMult: 1.0 },
+    normal: { key: 'normal', label: 'NORMAL', hpMult: 2.55, atkMult: 1.80, dmgReduce: 0.35, shardChance: 0.25, freezeBonus: 3, firstClearGems: 20, goldMult: 1.4 },
+    hard:   { key: 'hard',   label: 'HARD',   hpMult: 4.60, atkMult: 2.66, dmgReduce: 0.45, shardChance: 0.50, freezeBonus: 4, firstClearGems: 20, goldMult: 2.2 }
   };
 
   const ALL_WEEKLY_ADVENT_POOL = [
@@ -10034,7 +10034,7 @@ html, body {
     title: '6성 초월 · 타락한 새벽별 루시퍼',
     epithet: '극악 1인칭 레이드 · 파멸의 블럭 5개 누적 & 3초 카운트 필살기',
     maxHp: 650000,
-    atk: 12961,
+    atk: 16849,
     dmgReduce: 0.70,
     stamCost: 10,
     timeLimitSec: 120.0,
@@ -16810,13 +16810,13 @@ window.startTranscendRaid = function() {
     // Trigger Transcendence Lucifer's canvas scythe slash directly across the center of the puzzle board!
     if (appEl && window.TranscendLuciferFX && typeof window.TranscendLuciferFX.spawnBoardSlash === 'function') {
       const aRect = appEl.getBoundingClientRect();
-      const bRect = boardContainer.getBoundingClientRect();
-      const cx = (bRect.left - aRect.left) + bRect.width * 0.5;
-      const cy = (bRect.top - aRect.top) + bRect.height * 0.5;
-      window.TranscendLuciferFX.spawnBoardSlash(cx, cy, isUlt ? 2.15 : 1.85, -26);
+      const gRect = (gridEl || boardContainer).getBoundingClientRect();
+      const cx = (gRect.left - aRect.left) + gRect.width * 0.5;
+      const cy = (gRect.top - aRect.top) + gRect.height * 0.5;
+      window.TranscendLuciferFX.spawnBoardSlash(cx, cy, isUlt ? 1.95 : 1.65, -28);
       setTimeout(() => {
-        window.TranscendLuciferFX.spawnBoardSlash(cx, cy, isUlt ? 2.15 : 1.75, 28);
-      }, 95);
+        window.TranscendLuciferFX.spawnBoardSlash(cx, cy, isUlt ? 1.95 : 1.55, 28);
+      }, 90);
     }
 
     const overlay = document.createElement('div');
@@ -16877,7 +16877,7 @@ window.startTranscendRaid = function() {
       const atkDownMult = (enemy.atkDownTurns > 0 && enemy.atkDownPct > 0) ? Math.max(0.55, 1 - enemy.atkDownPct) : 1.0;
       const red = Math.min(0.65, (ally.links.dmgReduce || 0) + (ally.shieldTurns > 0 ? ally.shieldReducePct : 0));
       const dmg = Math.max(250, Math.round(enemy.atk * 0.64 * atkDownMult * (1 - red)));
-      setTimeout(() => triggerBoardRaidSlashImpact(false), 290);
+      triggerBoardRaidSlashImpact(false);
       await animateStrike(false, dmg, `차원 절단 참격 -${dmg.toLocaleString()}`, false, 'dark');
       ally.hp = Math.max(0, ally.hp - dmg);
       updateBattleBars();
