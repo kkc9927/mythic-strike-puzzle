@@ -1145,26 +1145,6 @@
     0%   { filter: brightness(0.92); }
     100% { filter: brightness(1.12); }
   }
-  .tile.debuff-petrified {
-    cursor: not-allowed !important;
-    background: linear-gradient(145deg, #78716c, #292524) !important;
-    border: 2.5px solid #d6d3d1 !important;
-  }
-  .tile.debuff-petrified .orb-tile-img,
-  .tile.debuff-petrified .sp-tag {
-    filter: grayscale(1) contrast(1.4) brightness(0.55) !important;
-  }
-  .tile.debuff-petrified::after {
-    content: '🗿'; position: absolute; inset: -1px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.24rem;
-    background:
-      repeating-linear-gradient(135deg, rgba(168, 162, 158, 0.45) 0px, rgba(168, 162, 158, 0.45) 3px, rgba(28, 25, 23, 0.78) 3px, rgba(28, 25, 23, 0.78) 9px);
-    border: 2.5px solid #e7e5e4;
-    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.95);
-    border-radius: 12px;
-    pointer-events: none;
-  }
   .tile.debuff-poison {
     animation: poisonSporePulse 1.15s ease-in-out infinite alternate;
   }
@@ -3218,7 +3198,7 @@
   .tile {
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease !important;
   }
-  .tile:active:not(.frozen):not(.debuff-petrified) {
+  .tile:active:not(.frozen) {
     transform: scale(1.14, 0.88) !important;
   }
   .tile.sel {
@@ -4777,7 +4757,7 @@
     box-shadow: none !important;
     will-change: auto !important;
   }
-  .puzzle-grid.spectator-enemy-board .tile:not(.frozen):not(.debuff-blind):not(.debuff-petrified):not(.debuff-poison):not(.debuff-burn):not(.debuff-shock)::after {
+  .puzzle-grid.spectator-enemy-board .tile:not(.frozen):not(.debuff-blind):not(.debuff-poison):not(.debuff-burn):not(.debuff-shock)::after {
     display: none !important;
   }
   .puzzle-grid.spectator-enemy-board .tile.pop {
@@ -8296,7 +8276,7 @@ html, body {
       { type: 'sprite', id: 'raphael',  src: 'images/characters/raphael_sprite.webp',  title: 'SR · 치유의 대천사 라파엘' },
       { type: 'cutin',  id: 'raphael',  src: 'images/cutins/raphael_cutin_2.webp', title: 'OVERDRIVE · 생명의 수룡 파동' },
       { type: 'sprite', id: 'medusa',   src: 'images/characters/medusa_sprite.webp',   title: 'SR · 저주받은 고르곤 메두사' },
-      { type: 'cutin',  id: 'medusa',   src: 'images/cutins/medusa_cutin.webp',    title: 'OVERDRIVE · 석화의 마안' }
+      { type: 'cutin',  id: 'medusa',   src: 'images/cutins/medusa_cutin.webp',    title: 'OVERDRIVE · 빙결의 마안' }
     ];
 
     let loadingStarted = false;
@@ -9088,7 +9068,7 @@ html, body {
           });
         }
       },
-      medusaSnakePetrify() {
+      medusaSnakeFreeze() {
         playNoise(0.42, 0.16, 0.04, 3400);
         playNoise(0.32, 0.13, 0.26, 4200);
         playClip('ice_break', 0.78, 0.78);
@@ -9538,18 +9518,18 @@ html, body {
 
     { id: 'heracles', no: 'No.009', name: '불굴의 반신 헤라클레스', cat: '성기사 / 화염·광폭분쇄형', rarity: 'SR', theme: '그리스', starsDisp: '4성', elem: 'fire', baseHp: 1280, baseAtk: 126,
       sub: '#78350f', trim: '#fde047', hasUlt: true, cutinFrames: 1,
-      leaderName: '불굴의 투지', leaderDesc: '내 HP 50% 미만 시 공격력 +28% 광폭화 & 빙결/석화 2칸 자동 파쇄',
+      leaderName: '불굴의 투지', leaderDesc: '내 HP 50% 미만 시 공격력 +28% 광폭화 & 빙결 2칸 자동 파쇄',
       leaderMod: { lowHpBerserkAtk: 0.28, lowHpSmashBlocks: 2 },
       ult: '네메아 사자 파쇄격', ultDesc: '순수 단일 최고 계수 초강력 파쇄 일격 (부가효과 없음 · 극딜형)',
       transcendDesc: '불굴의 영웅 각성: 팀 최종 공격력 +22% & 최대 HP +12%', transcendMod: { atkMult: 0.22, hpMult: 0.12 },
       subDesc: '팀 최종 공격력 +11% 증가', subMod: { atkMult: 0.11 } },
 
-    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 목속·석화맹독형', rarity: 'SR', theme: '그리스', starsDisp: '4성', elem: 'leaf', baseHp: 1120, baseAtk: 120,
+    { id: 'medusa', no: 'No.010', name: '저주받은 고르곤 메두사', cat: '마족 / 목속·빙결맹독형', rarity: 'SR', theme: '그리스', starsDisp: '4성', elem: 'leaf', baseHp: 1120, baseAtk: 120,
       sub: '#15803d', trim: '#4ade80', hasUlt: true, cutinFrames: 1,
-      leaderName: '고르곤의 사안', leaderDesc: '4콤보 이상 시 적 보드 1칸 석화(이동 불가) & 맹독 블록 +1칸',
-      leaderMod: { petrifyCombo4: 1, extraPoisonCombo4: 1 },
-      ult: '석화의 마안', ultDesc: '맹독 일격 + 적 보드 석화 1칸 & 독 블록 2칸 부여 (적 제압·폭딜형)',
-      transcendDesc: '석화의 여왕 각성: 목속 데미지 +28% & 4콤보 시 독 블록 +1칸', transcendMod: { elemBonus: { leaf: 0.28 }, extraPoisonCombo4: 1 },
+      leaderName: '고르곤의 사안', leaderDesc: '4콤보 이상 시 적 보드 1칸 빙결(이동 불가) & 맹독 블록 +1칸',
+      leaderMod: { extraFreezeCombo4: 1, extraPoisonCombo4: 1 },
+      ult: '빙결의 마안', ultDesc: '맹독 일격 + 적 보드 빙결 1칸 & 독 블록 2칸 부여 (적 제압·폭딜형)',
+      transcendDesc: '빙결의 여왕 각성: 목속 데미지 +28% & 4콤보 시 독 블록 +1칸', transcendMod: { elemBonus: { leaf: 0.28 }, extraPoisonCombo4: 1 },
       subDesc: '목속 데미지 +14% & 4콤보 이상 시 적 보드 독 블록 +1칸', subMod: { elemBonus: { leaf: 0.14 }, extraPoisonCombo4: 1 } },
 
     // ==================== R+ 3성 (5 Heroes) ====================
@@ -9905,11 +9885,11 @@ html, body {
   ];
 
   const CHAPTER_DIFF_CURVE = [
-    { hpMult: 1.00, atkMult: 0.90, armor: 0.00, hazardCnt: 0, ultCharge: 25, petrifyBoss: 0 }, // 1장: 입문
-    { hpMult: 1.18, atkMult: 1.02, armor: 0.05, hazardCnt: 1, ultCharge: 30, petrifyBoss: 0 }, // 2장: 미궁 방벽
-    { hpMult: 1.40, atkMult: 1.16, armor: 0.10, hazardCnt: 1, ultCharge: 34, petrifyBoss: 1 }, // 3장: 저주 신전
-    { hpMult: 1.68, atkMult: 1.32, armor: 0.15, hazardCnt: 2, ultCharge: 38, petrifyBoss: 1 }, // 4장: 차원 성벽
-    { hpMult: 2.05, atkMult: 1.52, armor: 0.20, hazardCnt: 2, ultCharge: 44, petrifyBoss: 1 }  // 5장: 신들의 왕좌
+    { hpMult: 1.00, atkMult: 0.90, armor: 0.00, hazardCnt: 0, ultCharge: 25, freezeBoss: 0 }, // 1장: 입문
+    { hpMult: 1.18, atkMult: 1.02, armor: 0.05, hazardCnt: 1, ultCharge: 30, freezeBoss: 0 }, // 2장: 미궁 방벽
+    { hpMult: 1.40, atkMult: 1.16, armor: 0.10, hazardCnt: 1, ultCharge: 34, freezeBoss: 1 }, // 3장: 저주 신전
+    { hpMult: 1.68, atkMult: 1.32, armor: 0.15, hazardCnt: 2, ultCharge: 38, freezeBoss: 1 }, // 4장: 차원 성벽
+    { hpMult: 2.05, atkMult: 1.52, armor: 0.20, hazardCnt: 2, ultCharge: 44, freezeBoss: 1 }  // 5장: 신들의 왕좌
   ];
 
   const ALL_STAGES = [];
@@ -9951,19 +9931,19 @@ html, body {
       id: 'adv_athena', heroId: 'athena', title: '전쟁의 여신 아테나',
       epithet: '주간 강림 · 5성 SSR 아테나 조각 던전',
       baseHp: 72000, baseAtk: 2850, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
-      gimmick: '성광 결계(난이도별 25/35/45% 경감) + 매 턴 강화 빙결·석화 봉인'
+      gimmick: '성광 결계(난이도별 15/25/35% 경감) + 매 턴 강화 빙결 봉인'
     },
     {
       id: 'adv_zeus', heroId: 'zeus', title: '천공의 패왕 제우스',
       epithet: '주간 강림 · 5성 SSR 제우스 조각 던전',
       baseHp: 74000, baseAtk: 2900, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
-      gimmick: '천공 결계(난이도별 25/35/45% 경감) + 매 턴 고압 전기·석화 압박'
+      gimmick: '천공 결계(난이도별 15/25/35% 경감) + 매 턴 고압 전기·빙결 압박'
     },
     {
       id: 'adv_hades', heroId: 'hades', title: '명계왕 하데스',
       epithet: '주간 강림 · 5성 SSR 하데스 조각 던전',
       baseHp: 74000, baseAtk: 2900, dmgReduce: 0.20, shardChance: 0.40, needShards: 5, gold: 1800, exp: 300, stamCost: 8,
-      gimmick: '명계 결계(난이도별 25/35/45% 경감) + 매 턴 심연 암흑·석화 봉인'
+      gimmick: '명계 결계(난이도별 15/25/35% 경감) + 매 턴 심연 암흑·빙결 봉인'
     },
     {
       id: 'adv_poseidon', heroId: 'poseidon', title: '대해의 지배자 포세이돈',
@@ -10805,7 +10785,7 @@ html, body {
       specialTileDmgPct: 0,
       lowHpBerserkAtk: 0,
       lowHpSmashBlocks: 0,
-      petrifyCombo4: 0,
+      extraFreezeCombo4: 0,
       extraPoisonCombo4: 0,
       initEnemyBurnBombs: 0,
       initEnemyFrozen: 0,
@@ -10850,7 +10830,7 @@ html, body {
       if (m.specialTileDmgPct) links.specialTileDmgPct += m.specialTileDmgPct;
       if (m.lowHpBerserkAtk) links.lowHpBerserkAtk = Math.max(links.lowHpBerserkAtk, m.lowHpBerserkAtk);
       if (m.lowHpSmashBlocks) links.lowHpSmashBlocks = Math.max(links.lowHpSmashBlocks, m.lowHpSmashBlocks);
-      if (m.petrifyCombo4) links.petrifyCombo4 += m.petrifyCombo4;
+      
       if (m.extraPoisonCombo4) links.extraPoisonCombo4 += m.extraPoisonCombo4;
       if (m.initEnemyBurnBombs) links.initEnemyBurnBombs += m.initEnemyBurnBombs;
       if (m.initEnemyFrozen) links.initEnemyFrozen += m.initEnemyFrozen;
@@ -12550,7 +12530,6 @@ html, body {
     } else {
       save.transcendStones = (save.transcendStones || 0) + actualTimes;
       SFX.transcend();
-      if (VOICED_HERO_IDS.has(id)) GameVoice.playUlt(id, true);
       persist();
       renderAlchemyScreen();
       renderRosterGrid();
@@ -12972,11 +12951,11 @@ html, body {
     ];
 
     const recipeHtml = recipes.map(r => {
-      const avail = getTotalSurplusShardsByRarity(r.from);
-      const times = Math.floor(avail / r.cost);
+      const avail = Math.max(0, getTotalSurplusShardsByRarity(r.from) || 0);
+      const times = avail >= r.cost ? Math.floor(avail / r.cost) : 0;
       const canCraft = times >= 1;
       return `
-        <div class="alchemy-recipe-card ${canCraft ? 'can-craft' : ''}">
+        <div class="alchemy-recipe-card ${canCraft ? 'can-craft' : ''}" data-craftable="${canCraft ? '1' : '0'}">
           <div style="text-align:left; flex:1;">
             <div style="display:flex; align-items:center; gap:6px;">
               <span style="background:${canCraft ? '#eab308' : '#334155'}; color:${canCraft ? '#1c1917' : '#cbd5e1'}; font-size:0.58rem; font-weight:900; padding:1px 6px; border-radius:5px;">${r.badge}</span>
@@ -13126,7 +13105,7 @@ html, body {
             { id: 'ch1_intro', label: '2장 시작 · 고대 미궁', unlock: (save.maxClearedStage || 0) >= 10 || !!(save.storySeen && save.storySeen.ch1_intro) },
             { id: 'ch1_clear', label: '2장 클리어 · 날개 신발 탈출', unlock: (save.maxClearedStage || 0) >= 20 || !!(save.storySeen && save.storySeen.ch1_clear) },
             { id: 'ch2_intro', label: '3장 시작 · 지옥의 댕댕이', unlock: (save.maxClearedStage || 0) >= 20 || !!(save.storySeen && save.storySeen.ch2_intro) },
-            { id: 'ch2_clear', label: '3장 클리어 · 석화 마안 파훼', unlock: (save.maxClearedStage || 0) >= 30 || !!(save.storySeen && save.storySeen.ch2_clear) },
+            { id: 'ch2_clear', label: '3장 클리어 · 빙결 마안 파훼', unlock: (save.maxClearedStage || 0) >= 30 || !!(save.storySeen && save.storySeen.ch2_clear) },
             { id: 'ch3_intro', label: '4장 시작 · 상성 찌르기', unlock: (save.maxClearedStage || 0) >= 30 || !!(save.storySeen && save.storySeen.ch3_intro) },
             { id: 'ch3_clear', label: '4장 클리어 · 물속성 전직?!', unlock: (save.maxClearedStage || 0) >= 40 || !!(save.storySeen && save.storySeen.ch3_clear) },
             { id: 'ch4_intro', label: '5장 시작 · 제우스 대사 컷', unlock: (save.maxClearedStage || 0) >= 40 || !!(save.storySeen && save.storySeen.ch4_intro) },
@@ -14562,7 +14541,7 @@ html, body {
       if (act.type === 'board_sync' && inBattle && isMulti && !isMyTurn) {
         renderEnemySpectatorBoard(act.boardStr, act.popKeys || [], act.combo || 1, act.scoreDmg || 0);
       } else if (act.type === 'ult_cast' && inBattle && isMulti) {
-        onEnemyUltImmediate(act.dmg, act.freeze, act.debuffType, act.petrifyExtra || 0, act.dotType, act.ultName, act.atkDownPct || 0, act.silenceTurns || 0, !!act.detonateEnemyBombs);
+        onEnemyUltImmediate(act.dmg, (act.freeze || 0) + (act.freezeExtra || 0), act.debuffType || (act.freezeExtra ? 'frozen' : null), 0, act.dotType, act.ultName, act.atkDownPct || 0, act.silenceTurns || 0, !!act.detonateEnemyBombs);
       } else if (act.type === 'opening_debuff' && inBattle && isMulti) {
         if (act.debuffType && act.count > 0) {
           const applied = applyDebuffToBoard(act.count, act.debuffType);
@@ -15447,8 +15426,8 @@ window.startTranscendRaid = function() {
   const CHAR_TO_TYPE = { F: 'fire', I: 'ice', L: 'leaf', B: 'bolt', D: 'dark' };
   let enemySpecTimer = null;
 
-  const DEBUFF_TO_CODE = { frozen: 'Z', petrified: 'P', blind: 'B', burn: 'F', poison: 'X', shock: 'S' };
-  const CODE_TO_DEBUFF = { Z: 'frozen', P: 'petrified', B: 'blind', F: 'burn', X: 'poison', S: 'shock' };
+  const DEBUFF_TO_CODE = { frozen: 'Z', blind: 'B', burn: 'F', poison: 'X', shock: 'S' };
+  const CODE_TO_DEBUFF = { Z: 'frozen', B: 'blind', F: 'burn', X: 'poison', S: 'shock' };
   const SPEC_TO_CODE   = { line: 'L', bomb: 'M', nova: 'N' };
   const CODE_TO_SPEC   = { L: 'line', M: 'bomb', N: 'nova' };
 
@@ -15643,7 +15622,6 @@ window.startTranscendRaid = function() {
         const debuffCls = [
           cell.frozen ? 'frozen' : '',
           cell.debuff === 'blind' ? 'debuff-blind' : '',
-          cell.debuff === 'petrified' ? 'debuff-petrified' : '',
           cell.debuff === 'burn' ? 'debuff-burn' : '',
           cell.debuff === 'shock' ? 'debuff-shock' : '',
           cell.debuff === 'poison' ? 'debuff-poison' : '',
@@ -15686,16 +15664,6 @@ window.startTranscendRaid = function() {
       void node.offsetWidth;
       node.classList.add('snap-back');
       toast('❄ 빙결 블록은 이동 불가! 인접 블록을 터뜨려 해동하세요!');
-      return;
-    }
-
-    if (cell.debuff === 'petrified') {
-      sel = null;
-      SFX.invalid();
-      node.classList.remove('snap-back');
-      void node.offsetWidth;
-      node.classList.add('snap-back');
-      toast('🗿 석화 방해블록은 1턴 동안 이동 및 매칭이 불가능합니다!');
       return;
     }
 
@@ -15749,14 +15717,14 @@ window.startTranscendRaid = function() {
     if (Math.abs(rawDx) >= Math.abs(rawDy)) {
       const dir = rawDx >= 0 ? 1 : -1;
       const nextCell = (tc + dir >= 0 && tc + dir < COLS) ? grid[tr][tc + dir] : null;
-      const canMove = !!nextCell && !nextCell.frozen && nextCell.debuff !== 'petrified';
+      const canMove = !!nextCell && !nextCell.frozen;
       const damp = canMove ? 1.0 : 0.22;
       visualDx = Math.max(-maxStep, Math.min(maxStep, rawDx * damp));
       if (canMove && Math.abs(rawDx) >= DEADZONE) tc += dir;
     } else {
       const dir = rawDy >= 0 ? 1 : -1;
       const nextCell = (tr + dir >= 0 && tr + dir < ROWS) ? grid[tr + dir][tc] : null;
-      const canMove = !!nextCell && !nextCell.frozen && nextCell.debuff !== 'petrified';
+      const canMove = !!nextCell && !nextCell.frozen;
       const damp = canMove ? 1.0 : 0.22;
       visualDy = Math.max(-maxStep, Math.min(maxStep, rawDy * damp));
       if (canMove && Math.abs(rawDy) >= DEADZONE) tr += dir;
@@ -15821,9 +15789,9 @@ window.startTranscendRaid = function() {
         const dc = Math.abs(sel.c - c);
         if (dr + dc === 1) {
           const targetCell = grid[r][c];
-          if (targetCell && (targetCell.frozen || targetCell.debuff === 'petrified')) {
+          if (targetCell && targetCell.frozen) {
             SFX.invalid();
-            toast('빙결 또는 석화된 블록과는 위치를 바꿀 수 없습니다!');
+            toast('빙결된 블록과는 위치를 바꿀 수 없습니다!');
             sel = null;
             renderPuzzleBoard();
             return;
@@ -15868,7 +15836,7 @@ window.startTranscendRaid = function() {
   }
 
   function canTileSwap(cell) {
-    return !!cell && !cell.frozen && cell.debuff !== 'petrified';
+    return !!cell && !cell.frozen;
   }
 
   function hasPossibleMove() {
@@ -15943,7 +15911,7 @@ window.startTranscendRaid = function() {
   }
 
   function isTileMatchable(cell) {
-    return !!cell && cell.debuff !== 'petrified' && !cell.special;
+    return !!cell && !cell.special;
   }
 
   function expandSpecialDetonations(matchedSet, boardGrid = grid) {
@@ -16614,7 +16582,7 @@ window.startTranscendRaid = function() {
       applySoloRealtimeDot('burn', ally.atk, 10);
       turnEnemyFireBombs = 0;
     }
-    if (turnEnemyPetrify > 0) { grantEnemyBoardDebuff(null, 0, turnEnemyPetrify); turnEnemyPetrify = 0; }
+    if (turnEnemyFrozen > 0) { grantEnemyBoardDebuff('frozen', turnEnemyFrozen, 0); turnEnemyFrozen = 0; }
     if (turnAtkDownPct > 0) {
       applyUnitAtkDown(enemy, turnAtkDownPct, 2);
       turnAtkDownPct = 0;
@@ -16898,10 +16866,9 @@ window.startTranscendRaid = function() {
         finishBattle(false);
       }
     } else if (step === 2) {
-      // Pattern 2: Abyssal Frost & Petrify Seal Gimmick
+      // Pattern 2: Abyssal Frost Seal Gimmick
       showBossDialogueBanner('❄️ 6성 초월 루시퍼 · 심연의 빙결 봉쇄', '얼어붙은 차원 속에서 발버둥 쳐보아라!', false);
-      applyDebuffToBoard(3, 'frozen');
-      applyDebuffToBoard(1, 'petrified');
+      applyDebuffToBoard(4, 'frozen');
       SFX.iceBreak();
       triggerHaptic([50, 30, 70]);
     } else {
@@ -16973,7 +16940,7 @@ window.startTranscendRaid = function() {
     turnExtraPoison = 0;
     turnExtraShock = 0;
     turnEnemyFireBombs = 0;
-    turnEnemyPetrify = 0;
+    turnEnemyFrozen = 0;
     turnAtkDownPct = 0;
 
     const isGold = ctx.mode === 'gold_dungeon';
@@ -17155,7 +17122,7 @@ window.startTranscendRaid = function() {
     turnExtraPoison = 0;
     turnExtraShock = 0;
     turnEnemyFireBombs = 0;
-    turnEnemyPetrify = 0;
+    turnEnemyFrozen = 0;
     if (ally.silenceTurns > 0) {
       ally.silenceTurns = Math.max(0, ally.silenceTurns - 1);
       updateBattleBars();
@@ -17193,12 +17160,12 @@ window.startTranscendRaid = function() {
         toast(`☀️ 태양의 정화불꽃! 턴 시작 디버프 ${purifiedCnt}칸 자동 정화!`);
       }
     }
-    // Heracles Leader: Low HP (<50%) auto-smash frozen/petrified blocks
+    // Heracles Leader: Low HP (<50%) auto-smash frozen/frozen blocks
     if (ally.links && ally.links.lowHpSmashBlocks > 0 && ally.hp < ally.maxHp * 0.5) {
-      const smashedCnt = smashFrozenOrPetrifiedBlocks(ally.links.lowHpSmashBlocks);
+      const smashedCnt = smashFrozenBlocks(ally.links.lowHpSmashBlocks);
       if (smashedCnt > 0) {
         SFX.iceBreak();
-        toast(`🦁 불굴의 투지 광폭화! 빙결/석화 블록 ${smashedCnt}칸 자동 파쇄!`);
+        toast(`🦁 불굴의 투지 광폭화! 빙결 블록 ${smashedCnt}칸 자동 파쇄!`);
       }
     }
     if (typeof maybeStartBattleTutorial === 'function') {
@@ -17240,16 +17207,11 @@ window.startTranscendRaid = function() {
     try {
     while (resolving) await sleep(50);
 
-    let unpetrified = 0;
     let unblinded = 0;
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const cell = grid[r][c];
         if (!cell) continue;
-        if (cell.debuff === 'petrified') {
-          cell.debuff = null;
-          unpetrified++;
-        }
         if (cell.debuff === 'blind') {
           const rem = (typeof cell.blindTurns === 'number' ? cell.blindTurns : 2) - 1;
           if (rem <= 0) {
@@ -17262,7 +17224,7 @@ window.startTranscendRaid = function() {
         }
       }
     }
-    if (unpetrified > 0 || unblinded > 0) {
+    if (unblinded > 0) {
       renderPuzzleBoard();
       if (unblinded > 0) {
         toast(`🌑 암흑 효과 종료! 블록 ${unblinded}칸 시야 복구`);
@@ -17361,9 +17323,8 @@ window.startTranscendRaid = function() {
     }
 
     if (turnDotType === 'burn' && enemy.hp > 0) {
-      const bTurns = turnBurnTurns || 1;
-      const bInfo = applyCharDot(enemy, 'burn', ally.atk, bTurns);
-      if (bInfo) toast(`🔥 화상 부여! (${bTurns}턴간 매 턴 -${bInfo.dmg})`);
+      const bInfo = applyCharDot(enemy, 'burn', ally.atk, 3);
+      if (bInfo) toast(`🔥 화상 부여! (3턴간 매 턴 -${bInfo.dmg}${bInfo.stacks > 1 ? ` · ${bInfo.stacks}중첩` : ''})`);
     }
 
     // Lifesteal from Ultimate OR Lucifer Leader/Sub 4+ combo passive
@@ -17397,7 +17358,7 @@ window.startTranscendRaid = function() {
     if (turnExtraPoison > 0) grantEnemyBoardDebuff('poison', turnExtraPoison, 0);
     if (turnExtraShock > 0) grantEnemyBoardDebuff('shock', turnExtraShock, 0);
     if (turnEnemyFireBombs > 0) grantEnemyBoardDebuff('burn', turnEnemyFireBombs, 0);
-    if (turnEnemyPetrify > 0) grantEnemyBoardDebuff(null, 0, turnEnemyPetrify);
+    if (turnEnemyFrozen > 0) grantEnemyBoardDebuff('frozen', turnEnemyFrozen, 0);
 
     if (turnAtkDownPct > 0 && enemy.hp > 0) {
       applyUnitAtkDown(enemy, turnAtkDownPct, 1);
@@ -17431,7 +17392,7 @@ window.startTranscendRaid = function() {
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const cell = grid[r][c];
-        if (cell && !cell.frozen && !cell.special && cell.debuff !== 'petrified') {
+        if (cell && !cell.frozen && !cell.special) {
           candidates.push([r, c]);
         }
       }
@@ -17496,7 +17457,7 @@ window.startTranscendRaid = function() {
     }
     let cursor = 0;
     let totalEnemyDebuffTiles = 0;
-    ['frozen', 'petrified', 'burn', 'poison', 'shock', 'blind'].forEach(kind => {
+    ['frozen', 'burn', 'poison', 'shock', 'blind'].forEach(kind => {
       const cnt = eDb[kind] || 0;
       for (let k = 0; k < cnt && cursor < flatIndices.length; k++) {
         const idx = flatIndices[cursor++];
@@ -17544,11 +17505,11 @@ window.startTranscendRaid = function() {
             }
           }
         }
-        // Shuffle non-petrified tiles without creating immediate 3-matches
+        // Shuffle non-frozen tiles without creating immediate 3-matches
         const pool = [];
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
-            if (aiBoard[r][c] && aiBoard[r][c].debuff !== 'petrified') pool.push(aiBoard[r][c]);
+            if (aiBoard[r][c] && !aiBoard[r][c].frozen) pool.push(aiBoard[r][c]);
           }
         }
         for (let i = pool.length - 1; i > 0; i--) {
@@ -17558,14 +17519,14 @@ window.startTranscendRaid = function() {
         let pIdx = 0;
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
-            if (aiBoard[r][c] && aiBoard[r][c].debuff !== 'petrified') {
+            if (aiBoard[r][c] && !aiBoard[r][c].frozen) {
               aiBoard[r][c] = pool[pIdx++];
             }
           }
         }
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
-            if (aiBoard[r][c].debuff === 'petrified') continue;
+            if (aiBoard[r][c].frozen) continue;
             while (
               (c >= 2 && aiBoard[r][c].type === aiBoard[r][c - 1].type && aiBoard[r][c].type === aiBoard[r][c - 2].type) ||
               (r >= 2 && aiBoard[r][c].type === aiBoard[r - 1][c].type && aiBoard[r][c].type === aiBoard[r - 2][c].type)
@@ -17814,9 +17775,7 @@ window.startTranscendRaid = function() {
         enemyTurnCompleted = true;
         clearInterval(turnInterval);
         turnInterval = null;
-        if (enemy.boardDebuffs && enemy.boardDebuffs.petrified) {
-          enemy.boardDebuffs.petrified = 0;
-        }
+        
         updateBattleBars();
         const isAdventBoss = (activeBattleContext.mode === 'advent');
         const isHardAdvent = isAdventBoss && activeBattleContext.diffKey === 'hard';
@@ -17863,15 +17822,15 @@ window.startTranscendRaid = function() {
         if (activeBattleContext.adventId === 'adv_athena') {
           debuffCnt = (isUlt ? 5 : 2) + advDiffBonus;
           enemyDebuffType = 'frozen';
-          if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
+          if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'frozen');
         } else if (activeBattleContext.adventId === 'adv_zeus') {
           debuffCnt = (isUlt ? 5 : 2) + advDiffBonus;
           enemyDebuffType = 'shock';
-          if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
+          if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'frozen');
         } else if (activeBattleContext.adventId === 'adv_hades') {
           debuffCnt = (isUlt ? 5 : 2) + advDiffBonus;
           enemyDebuffType = 'blind';
-          if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'petrified');
+          if (isUlt || isHardAdvent) applyDebuffToBoard(isHardAdvent ? 2 : 1, 'frozen');
         } else {
           if (eElem === 'fire') {
             debuffCnt = isUlt ? Math.max(2, chCurve.hazardCnt) : (curStageObj && curStageObj.chIdx >= 2 ? 1 : 0);
@@ -17880,8 +17839,8 @@ window.startTranscendRaid = function() {
           } else {
             debuffCnt = isUlt ? (3 + Math.floor(chCurve.hazardCnt / 2)) : chCurve.hazardCnt;
           }
-          if (curStageObj && curStageObj.isBoss && chCurve.petrifyBoss > 0 && (isUlt || Math.random() < 0.45)) {
-            applyDebuffToBoard(chCurve.petrifyBoss, 'petrified');
+          if (curStageObj && curStageObj.isBoss && chCurve.freezeBoss > 0 && (isUlt || Math.random() < 0.45)) {
+            applyDebuffToBoard(chCurve.freezeBoss, 'frozen');
           }
         }
         onEnemyTurnComplete(dmg, debuffCnt, isUlt, enemy.hero.ult, enemyDebuffType, enemyDotType, enemyAtkDown);
@@ -17919,14 +17878,14 @@ window.startTranscendRaid = function() {
     return chosen.length;
   }
 
-  async function onEnemyUltImmediate(dmg, freezeCnt, debuffType, petrifyExtra, dotType, ultName, atkDownPct = 0, silenceTurns = 0, detonateBombs = false) {
+  async function onEnemyUltImmediate(dmg, freezeCnt, debuffType, freezeExtra, dotType, ultName, atkDownPct = 0, silenceTurns = 0, detonateBombs = false) {
     if (!inBattle) return;
     if (ally.shieldTurns > 0 && ally.shieldReducePct > 0) {
       dmg = Math.max(10, Math.round(dmg * (1 - ally.shieldReducePct)));
     }
     if (enemy.hero) {
       GameVoice.playUlt(enemy.hero.id, !!enemy.hero.transcended);
-      if (enemy.hero.id === 'medusa') SFX.medusaSnakePetrify();
+      if (enemy.hero.id === 'medusa') SFX.medusaSnakeFreeze();
       if (enemy.hero.id === 'lucifer' && enemy.hero.transcended && window.TranscendLuciferFX) {
         window.TranscendLuciferFX.playUltimateBlackhole(false);
       }
@@ -17965,9 +17924,9 @@ window.startTranscendRaid = function() {
         toast(`🔥 상대 미카엘 연쇄기폭! 내 보드 기존 화염폭탄 ${popped}칸 일괄 기폭!`);
       }
     }
-    if (freezeCnt > 0 && debuffType) {
-      const applied = applyDebuffToBoard(freezeCnt, debuffType);
-      if (petrifyExtra > 0) applyDebuffToBoard(petrifyExtra, 'petrified');
+    if ((freezeCnt > 0 && debuffType) || freezeExtra > 0) {
+      const applied = (freezeCnt > 0 && debuffType) ? applyDebuffToBoard(freezeCnt, debuffType) : 0;
+      if (freezeExtra > 0) applyDebuffToBoard(freezeExtra, 'frozen');
       renderPuzzleBoard();
       if (applied > 0) {
         const lbl = DEBUFF_LABELS[debuffType] || debuffType;
@@ -18060,7 +18019,7 @@ window.startTranscendRaid = function() {
 
       if (isUlt && enemy.hero) {
         GameVoice.playUlt(enemy.hero.id, !!enemy.hero.transcended);
-        if (enemy.hero.id === 'medusa') SFX.medusaSnakePetrify();
+        if (enemy.hero.id === 'medusa') SFX.medusaSnakeFreeze();
         if (enemy.hero.id === 'lucifer' && enemy.hero.transcended && window.TranscendLuciferFX) {
           window.TranscendLuciferFX.playUltimateBlackhole(false);
         }
@@ -18135,17 +18094,16 @@ window.startTranscendRaid = function() {
     hades: {
       ultTitle: '명계 · 절대자의 심판',
       ultCategory: 'attack',
-      ultMult: 5.85,
+      ultMult: 6.45,
       debuffType: null,
       debuffCount: 0,
-      petrifyExtra: 3,
       blastMode: 'random5',
       boardMode: null,
       transcendName: '명왕 각성: 심연의 절대군주',
-      transcendSummary: '암속 피해 +42% · 팀 공격력 +15% · 3콤보 시 암흑 +2칸 & 전기 정화',
-      mod: { elemBonus: { dark: 0.42 }, atkMult: 0.15, extraDebuff: 2, purifyOnCombo: 'shock' },
-      subTranscendDesc: '암속 데미지 +24% & 적 HP 50% 이하 시 결정타 +18% (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { dark: 0.24 }, executeDmgPct: 0.18 }
+      transcendSummary: '암속 피해 +46% · 팀 공격력 +18% · 3콤보 시 암흑 +2칸 & 전기 정화',
+      mod: { elemBonus: { dark: 0.46 }, atkMult: 0.18, extraDebuff: 2, purifyOnCombo: 'shock' },
+      subTranscendDesc: '암속 데미지 +26% & 적 HP 50% 이하 시 결정타 +22% (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { dark: 0.26 }, executeDmgPct: 0.22 }
     },
     poseidon: {
       ultTitle: '대해격류 · 어비스 빙하해일',
@@ -18222,7 +18180,7 @@ window.startTranscendRaid = function() {
     poseidon:   { ultCategory: 'attack', baseMult: 2.75, stepMult: 0.22, debuffType: 'frozen', baseDebuff: 3, stepDebuff: 0.4, boardMode: null },
     apollo:     { ultCategory: 'attack', baseMult: 2.45, stepMult: 0.20, dotType: 'burn', debuffType: null, debuffCount: 0, boardMode: null },
     heracles:   { ultCategory: 'attack', baseMult: 3.45, stepMult: 0.28, heavyImpact: true, debuffType: null, debuffCount: 0, boardMode: null },
-    medusa:     { ultCategory: 'attack', baseMult: 2.35, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, petrifyExtra: 1, boardMode: null },
+    medusa:     { ultCategory: 'attack', baseMult: 2.35, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, extraFreeze: 1, boardMode: null },
     centaur:    { ultCategory: 'attack', baseMult: 2.15, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, boardMode: null },
 
     // 2. 내 보드판 · 전황 지원형 (7종): 적정 수준의 기본 타격 + 내 보드 조작 및 아군 회복 집중
@@ -18248,7 +18206,7 @@ window.startTranscendRaid = function() {
         mult: trKit.ultMult,
         debuffType: trKit.debuffType !== undefined ? trKit.debuffType : raw.debuffType,
         debuffCount: trKit.debuffCount !== undefined ? trKit.debuffCount : 4,
-        petrifyExtra: trKit.petrifyExtra || 0,
+        
         silenceTurns: trKit.silenceTurns || 0,
         detonateEnemyBombs: !!trKit.detonateEnemyBombs,
         missingHpBonusMax: trKit.missingHpBonusMax || 0,
@@ -18302,7 +18260,7 @@ window.startTranscendRaid = function() {
       const dbNames = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑' };
       parts.push(`${dbNames[s.debuffType] || s.debuffType} ${s.debuffCount}칸`);
     }
-    if (s.petrifyExtra > 0) parts.push(`석화 ${s.petrifyExtra}칸`);
+    if (s.freezeExtra > 0) parts.push(`빙결 ${s.freezeExtra}칸`);
     if (s.silenceTurns > 0) parts.push(`필살기·피버 침묵 ${s.silenceTurns}턴`);
     if (s.detonateEnemyBombs) parts.push(`기존 적 화염폭탄 즉시 기폭`);
     if (s.missingHpBonusMax > 0) parts.push(`잃은HP 비례 최대 +${Math.round(s.missingHpBonusMax * 100)}%`);
@@ -18324,7 +18282,6 @@ window.startTranscendRaid = function() {
     burn:      '🔥 화염폭탄 (폭발 시 즉시 화염 피해·수속 정화)',
     frozen:    '❄ 빙결 (이동불가·목속 정화)',
     blind:     '🌑 암흑 (색상 은폐·빛속 정화)',
-    petrified: '🗿 석화 (1턴간 파괴불가 방해블록)',
     shock:     '⚡ 전기 블록 (폭발 시 시간 -0.5초·암속 정화)',
     poison:    '☠ 독 블록 (폭발 시 3턴 독 도트·화염 정화)'
   };
@@ -18616,7 +18573,7 @@ window.startTranscendRaid = function() {
       };
     }
 
-    // 2) Raphael: Complete cleanse of all board status ailments (frozen, poison, petrified, blind, burn, shock) + dots
+    // 2) Raphael: Complete cleanse of all board status ailments (frozen, poison, blind, burn, shock) + dots
     if (mode === 'raphael_cleanse_all') {
       const purified = purifyAnyBoardDebuffs(99);
       if (ally.dots && ally.dots.length > 0) ally.dots = [];
@@ -18860,7 +18817,7 @@ window.startTranscendRaid = function() {
     triggerHaptic(h.transcended ? [80, 35, 120, 35, 160] : [55, 25, 95]);
     GameVoice.playUlt(h.id, !!h.transcended);
     if (h.id === 'medusa') {
-      SFX.medusaSnakePetrify();
+      SFX.medusaSnakeFreeze();
     }
 
     const cutin = document.getElementById('ultCutin');
@@ -18953,8 +18910,8 @@ window.startTranscendRaid = function() {
     if (isSoloRaidMode()) soloRaidTotalDealt += ultBonus;
 
     if (spec.dotType === 'burn' && enemy.hp > 0) {
-      if (isSoloRaidMode()) applySoloRealtimeDot('burn', ally.atk, 10);
-      else applyCharDot(enemy, 'burn', ally.atk, 2);
+      if (isSoloRaidMode()) applySoloRealtimeDot('burn', ally.atk, 15);
+      else applyCharDot(enemy, 'burn', ally.atk, 3);
     }
 
     if (spec.hotPct && spec.hotPct > 0) {
@@ -18985,9 +18942,12 @@ window.startTranscendRaid = function() {
 
     const ultDebuff = spec.debuffType !== undefined ? spec.debuffType : (ELEM_DEFAULT_DEBUFF[h.elem] || null);
     const ultDebuffCnt = spec.debuffCount !== undefined ? spec.debuffCount : 2;
-    const petrifyCnt = spec.petrifyExtra || 0;
-    if ((ultDebuff && ultDebuffCnt > 0) || petrifyCnt > 0) {
-      grantEnemyBoardDebuff(ultDebuff, ultDebuffCnt, petrifyCnt);
+    const freezeCnt = spec.freezeExtra || 0;
+    if (ultDebuff && ultDebuffCnt > 0) {
+      grantEnemyBoardDebuff(ultDebuff, ultDebuffCnt, 0);
+    }
+    if (freezeCnt > 0) {
+      grantEnemyBoardDebuff('frozen', freezeCnt, 0);
     }
 
     if (spec.silenceTurns > 0 && enemy.hp > 0) {
@@ -19013,7 +18973,7 @@ window.startTranscendRaid = function() {
         dmg: ultBonus,
         freeze: ultDebuffCnt,
         debuffType: ultDebuff,
-        petrifyExtra: petrifyCnt,
+        
         silenceTurns: spec.silenceTurns || 0,
         detonateEnemyBombs: !!spec.detonateEnemyBombs,
         dotType: spec.dotType || null,
@@ -19029,12 +18989,12 @@ window.startTranscendRaid = function() {
     if (boardUltNote) extraNotes.push(boardUltNote);
     else if (blastCount > 0) extraNotes.push(`블록 ${blastCount}칸 폭파`);
     if (purifiedMsg) extraNotes.push(purifiedMsg);
-    if (spec.dotType === 'burn') extraNotes.push('화상 2턴');
+    if (spec.dotType === 'burn') extraNotes.push('화상 3턴');
     if (ultDebuff && ultDebuffCnt > 0) {
-      const dbShort = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑', petrified: '석화' }[ultDebuff] || ultDebuff;
+      const dbShort = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑', }[ultDebuff] || ultDebuff;
       extraNotes.push(`적 ${dbShort} ${ultDebuffCnt}칸`);
     }
-    if (petrifyCnt > 0) extraNotes.push(`적 석화 ${petrifyCnt}칸`);
+    if (freezeCnt > 0) extraNotes.push(`적 빙결 ${freezeCnt}칸`);
     if (spec.atkDownPct > 0) extraNotes.push(`적 공격력 -${Math.round(spec.atkDownPct * 100)}%`);
     if (spec.hotPct) extraNotes.push('도트힐 2턴');
     if (spec.lifestealRatio) extraNotes.push(`전용흡혈 ${Math.round(spec.lifestealRatio * 100)}%`);
@@ -19240,7 +19200,7 @@ window.startTranscendRaid = function() {
   }
 
   function scanAllyBoardDebuffsFromGrid() {
-    const counts = { frozen: 0, petrified: 0, blind: 0, burn: 0, poison: 0, shock: 0 };
+    const counts = { frozen: 0, blind: 0, burn: 0, poison: 0, shock: 0 };
     if (!Array.isArray(grid) || grid.length === 0) return counts;
     for (let r = 0; r < ROWS; r++) {
       if (!grid[r]) continue;
@@ -19303,13 +19263,12 @@ window.startTranscendRaid = function() {
     const dbSource = (unitObj === ally) ? scanAllyBoardDebuffsFromGrid() : (unitObj.boardDebuffs || {});
     const dbMeta = {
       frozen:    { icon: '❄',  style: 'background:#0c4a6e; border:1px solid #7dd3fc; color:#e0f2fe;' },
-      petrified: { icon: '🗿', style: 'background:#44403c; border:1px solid #d6d3d1; color:#f5f5f4;' },
       blind:     { icon: '🌑', style: 'background:#1e293b; border:1px solid #94a3b8; color:#f1f5f9;' },
       burn:      { icon: '💣', style: 'background:#7f1d1d; border:1px solid #fb923c; color:#ffedd5;' },
       poison:    { icon: '🧪', style: 'background:#14532d; border:1px solid #4ade80; color:#dcfce7;' },
       shock:     { icon: '⚡', style: 'background:#713f12; border:1px solid #fde047; color:#fef9c3;' }
     };
-    ['frozen', 'petrified', 'blind', 'burn', 'poison', 'shock'].forEach(k => {
+    ['frozen', 'blind', 'burn', 'poison', 'shock'].forEach(k => {
       const cnt = dbSource[k] || 0;
       if (cnt > 0 && dbMeta[k]) {
         pills.push(`<span style="${dbMeta[k].style} ${pillBase}">${dbMeta[k].icon}${cnt}</span>`);
@@ -19319,24 +19278,24 @@ window.startTranscendRaid = function() {
     el.innerHTML = pills.join('');
   }
 
-  function grantEnemyBoardDebuff(kind, count, petrifyExtra = 0) {
+  function grantEnemyBoardDebuff(kind, count, freezeExtra = 0) {
     if (!enemy) return;
     if (!enemy.boardDebuffs) enemy.boardDebuffs = {};
     if (kind && count > 0) {
       enemy.boardDebuffs[kind] = (enemy.boardDebuffs[kind] || 0) + count;
     }
-    if (petrifyExtra > 0) {
-      enemy.boardDebuffs.petrified = (enemy.boardDebuffs.petrified || 0) + petrifyExtra;
+    if (freezeExtra > 0) {
+      enemy.boardDebuffs.frozen = (enemy.boardDebuffs.frozen || 0) + freezeExtra;
     }
     updateBattleBars();
     const arena = document.getElementById('arenaTop');
     const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
     const enemyOnRight = !isGuest2P;
-    if (arena && ((kind && count > 0) || petrifyExtra > 0)) {
-      const iconMap = { burn: '🔥 화염폭탄', frozen: '❄ 빙결', poison: '☠ 독블록', shock: '⚡ 전기블록', blind: '🌑 암흑', petrified: '🗿 석화' };
+    if (arena && ((kind && count > 0) || freezeExtra > 0)) {
+      const iconMap = { burn: '🔥 화염폭탄', frozen: '❄ 빙결', poison: '☠ 독블록', shock: '⚡ 전기블록', blind: '🌑 암흑', };
       const parts = [];
       if (kind && count > 0) parts.push(`${iconMap[kind] || kind} +${count}칸`);
-      if (petrifyExtra > 0) parts.push(`🗿 석화 +${petrifyExtra}칸`);
+      if (freezeExtra > 0) parts.push(`🗿 빙결 +${freezeExtra}칸`);
       const tag = document.createElement('div');
       tag.className = 'dot-float-mini';
       tag.style.left = enemyOnRight ? '75%' : '25%';
@@ -19358,6 +19317,8 @@ window.startTranscendRaid = function() {
 
   function applyCharDot(targetObj, dotType, attackerAtk, turns = 2) {
     if (!targetObj || !dotType) return null;
+    const isBurn = (dotType === 'burn');
+    const effTurns = isBurn ? 3 : turns;
     const meta = dotType === 'poison'
       ? { label: '☠맹독', mult: 0.34 }
       : { label: '🔥화상', mult: 0.38 };
@@ -19365,12 +19326,18 @@ window.startTranscendRaid = function() {
     if (!Array.isArray(targetObj.dots)) targetObj.dots = [];
     const existing = targetObj.dots.find(d => d.type === dotType);
     if (existing) {
-      existing.turns = Math.max(existing.turns, turns);
-      existing.dmg = Math.max(existing.dmg, dmg);
+      existing.turns = Math.max(existing.turns, effTurns);
+      if (isBurn) {
+        existing.stacks = (existing.stacks || 1) + 1;
+        existing.dmg = existing.dmg + dmg;
+      } else {
+        existing.dmg = Math.max(existing.dmg, dmg);
+      }
     } else {
-      targetObj.dots.push({ type: dotType, label: meta.label, turns, dmg });
+      targetObj.dots.push({ type: dotType, label: meta.label, turns: effTurns, stacks: 1, dmg });
     }
-    return { label: meta.label, dmg, turns };
+    const curDot = targetObj.dots.find(d => d.type === dotType);
+    return { label: meta.label, dmg: curDot ? curDot.dmg : dmg, turns: curDot ? curDot.turns : effTurns, stacks: curDot ? (curDot.stacks || 1) : 1 };
   }
 
   function applyCharHot(targetObj, healPerTurn, turns = 2) {
@@ -19466,13 +19433,13 @@ window.startTranscendRaid = function() {
     return chosen.length;
   }
 
-  function smashFrozenOrPetrifiedBlocks(maxTiles = 2) {
+  function smashFrozenBlocks(maxTiles = 2) {
     const targets = [];
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const cell = grid[r][c];
         if (!cell) continue;
-        if (cell.frozen || cell.debuff === 'petrified') targets.push([r, c]);
+        if (cell.frozen) targets.push([r, c]);
       }
     }
     if (targets.length === 0) return 0;
@@ -19483,7 +19450,6 @@ window.startTranscendRaid = function() {
     const chosen = targets.slice(0, maxTiles);
     chosen.forEach(([rr, cc]) => {
       grid[rr][cc].frozen = false;
-      if (grid[rr][cc].debuff === 'petrified') grid[rr][cc].debuff = null;
     });
     renderPuzzleBoard();
     updateBattleBars();
@@ -19494,7 +19460,7 @@ window.startTranscendRaid = function() {
     const cands = [];
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
-        if (grid[r][c] && !grid[r][c].special && !grid[r][c].frozen && grid[r][c].debuff !== 'petrified') {
+        if (grid[r][c] && !grid[r][c].special && !grid[r][c].frozen) {
           cands.push([r, c]);
         }
       }
@@ -19526,7 +19492,7 @@ window.startTranscendRaid = function() {
       if (elem === 'fire') {
         turnDotType = 'burn';
         turnBurnTurns = Math.max(turnBurnTurns || 1, 1);
-        notes.push('🔥 화상(1턴)');
+        notes.push('🔥 화상(3턴)');
       } else if (elem === 'ice') {
         turnDebuffType = 'frozen';
         turnFreezeSend = Math.max(turnFreezeSend, 1 + bonusTiles);
@@ -19585,9 +19551,9 @@ window.startTranscendRaid = function() {
           turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
           notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo4}칸`);
         }
-        if (ally.links.petrifyCombo4 > 0) {
-          turnEnemyPetrify = (turnEnemyPetrify || 0) + ally.links.petrifyCombo4;
-          notes.push(`🗿 적 석화 +${ally.links.petrifyCombo4}칸`);
+        if (ally.links.extraFreezeCombo4 > 0) {
+          turnExtraFreeze = (turnExtraFreeze || 0) + ally.links.extraFreezeCombo4;
+          notes.push(`❄ 적 빙결 +${ally.links.extraFreezeCombo4}칸`);
         }
         if (ally.links.extraPoisonCombo4 > 0) {
           turnExtraPoison = (turnExtraPoison || 0) + ally.links.extraPoisonCombo4;
@@ -20213,8 +20179,17 @@ window.startTranscendRaid = function() {
   };
 
   document.getElementById('btnSurrender').addEventListener('click', () => {
-    if (isMulti) sendMultiRealtimePayload({ type: 'surrender' });
-    finishBattle(false);
+    if (!inBattle) return;
+    SFX.click();
+    showMythicConfirm(
+      '전투 항복 확인',
+      '정말 항복하시겠습니까? (현재 전투에서 패배 처리됩니다)',
+      () => {
+        if (!inBattle) return;
+        if (isMulti) sendMultiRealtimePayload({ type: 'surrender' });
+        finishBattle(false);
+      }
+    );
   });
 
   function sleep(ms) {
@@ -20520,7 +20495,7 @@ window.startTranscendRaid = function() {
       ]
     },
     ch2_clear: {
-      badge: '3장 클리어 · 석화의 마안 파훼',
+      badge: '3장 클리어 · 빙결의 마안 파훼',
       lines: [
         {
           speaker: '저주받은 고르곤 메두사', side: 'right', rightHeroId: 'medusa',
