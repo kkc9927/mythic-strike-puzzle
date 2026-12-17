@@ -989,11 +989,12 @@
       return;
     }
 
-    const openModals = ['gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'mailboxModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
+    const openModals = ['preBattlePartyModal', 'gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'mailboxModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
     for (const mid of openModals) {
       const mEl = document.getElementById(mid);
       if (mEl && !mEl.classList.contains('hidden')) {
-        if (mid === 'gachaStageModal') closeGachaStageModal();
+        if (mid === 'preBattlePartyModal') cancelPreBattlePartyModal();
+        else if (mid === 'gachaStageModal') closeGachaStageModal();
         else if (mid === 'waitingRoomModal') leaveWaitingRoom(true);
         else if (mid === 'multiModal') cancelMultiAndClose();
         else closeModals();
@@ -3945,13 +3946,16 @@
     const battleEl = document.getElementById('battleScreen');
     const isBattleScreen = battleEl && !battleEl.classList.contains('hidden');
 
+    const preBattleEl = document.getElementById('preBattlePartyModal');
+    const isPreBattleOpen = preBattleEl && !preBattleEl.classList.contains('hidden');
+
     const modalIds = ['gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'mailboxModal', 'missionModal', 'gachaHistoryModal', 'gachaRatesModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal', 'endModal', 'mythicConfirmModal'];
     const anyModalOpen = modalIds.some(id => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden');
     });
 
-    const showBack = !isSplash && !isStory && !isBattleScreen && (!isHome || anyModalOpen);
+    const showBack = !isSplash && !isStory && !isBattleScreen && !isPreBattleOpen && (!isHome || anyModalOpen);
     const topBack = document.getElementById('btnGlobalInGameBack');
     const floatBack = document.getElementById('btnFloatingInGameBack');
     if (topBack) topBack.classList.toggle('hidden', !showBack);
