@@ -8099,7 +8099,7 @@ window.startTranscendRaid = function() {
   function createNewFallingTile() {
     const t = TILES[Math.floor(Math.random() * TILES.length)].id;
     const r = Math.random();
-    const sp = r < 0.015 ? 'line' : (r < 0.03 ? 'bomb' : null);
+    const sp = r < 0.01 ? 'line' : (r < 0.02 ? 'bomb' : null);
     return { type: t, special: sp, frozen: false, isNew: true };
   }
 
@@ -8773,7 +8773,7 @@ window.startTranscendRaid = function() {
 
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
-      const baseChainMult = 1 + (c * 0.28 + c * c * 0.055) * chainScale;
+      const baseChainMult = 1 + (c * 0.22 + c * c * 0.035) * chainScale;
       const mult = +(baseChainMult * (isFeverActive ? 1.50 : 1.0)).toFixed(2);
 
       let elemMult = 1.0;
@@ -9937,7 +9937,7 @@ window.startTranscendRaid = function() {
       const count = leftover.matched.size;
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
-      const baseChainMult = 1 + (c * 0.28 + c * c * 0.055) * chainScale;
+      const baseChainMult = 1 + (c * 0.22 + c * c * 0.035) * chainScale;
       const mult = +(baseChainMult * (isFeverActive ? 1.50 : 1.0)).toFixed(2);
       const addDmg = Math.round(ally.atk * (0.11 + count * 0.045) * mult);
       turnScoreDmg += addDmg;
@@ -11616,7 +11616,9 @@ window.startTranscendRaid = function() {
       detonateBonusDmg = Math.round(ally.atk * 0.65 * detonatedBombsCount);
     }
     const baseUltCore = Math.round(ally.atk * spec.mult * trBonus * missingHpMult * frozenScaleMult);
-    const ultBonus = Math.max(40, Math.round((baseUltCore + blastBonusDmg + detonateBonusDmg) * 1.15 * (1 - enemyUltReduce) * 0.8));
+    const ultElemBonus = (ally.links && ally.links.elemBonus && h.elem) ? (ally.links.elemBonus[h.elem] || 0) : 0;
+    const ultElemMult = 1 + ultElemBonus;
+    const ultBonus = Math.max(40, Math.round((baseUltCore + blastBonusDmg + detonateBonusDmg) * 1.15 * ultElemMult * (1 - enemyUltReduce) * 1.0));
 
     await animateStrike(true, ultBonus, `${h.ult} -${ultBonus.toLocaleString()}`, true, h.elem);
 
@@ -12314,8 +12316,7 @@ window.startTranscendRaid = function() {
       } else {
         turnExtraFreeze = (turnExtraFreeze || 0) + 1;
       }
-      const sp7 = spawnRandomSpecialTilesOnBoard(1, true);
-      notes.push(`💥 7콤보: 적 방해 +1칸${sp7 > 0 ? ' · 랜덤 버프블록 +1' : ''}`);
+      notes.push(`💥 7콤보: 적 방해 +1칸`);
     }
     if (comboCnt >= 9 && !turnCombo9Triggered) {
       turnCombo9Triggered = true;
@@ -12352,7 +12353,8 @@ window.startTranscendRaid = function() {
       } else {
         turnExtraFreeze = (turnExtraFreeze || 0) + 1;
       }
-      notes.push('👑 10콤보+: 최종 데미지 +10% · 적 방해 +1칸');
+      const sp10 = spawnRandomSpecialTilesOnBoard(1, true);
+      notes.push(`👑 10콤보+: 최종 데미지 +10% · 적 방해 +1칸${sp10 > 0 ? ' · 랜덤 버프블록 +1' : ''}`);
     }
 
     updateBattleBars();
