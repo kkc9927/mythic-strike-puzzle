@@ -1820,7 +1820,7 @@
 
     { id: 'michael', no: 'No.027', name: '천상의 대천사 미카엘', cat: '천사 / 화염·화염폭탄형', rarity: 'SSR', theme: '천계', starsDisp: '5성', elem: 'fire', baseHp: 1510, baseAtk: 149,
       sub: '#b91c1c', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
-      leaderName: '성창의 심판', leaderDesc: '전투 시작 시 적 보드 블록에 화염폭탄 블록 4개 생성 & 4콤보 이상 시 폭탄 블록 1개 생성',
+      leaderName: '성창의 심판', leaderDesc: '전투 시작 시 적에게 화염폭탄 4개 생성 & 4콤보마다 적에게 화염폭탄 블록 1개 생성',
       leaderMod: { initEnemyBurnBombs: 4, enemyFireBombCombo4: 1 },
       ult: '천상의 성창 심판', ultDesc: '신성 화염 일격 + 적 보드 화염폭탄 3칸 투하 (적 제압·폭딜형)',
       transcendDesc: '천상 군주 각성: 화염 데미지 +35% & 팀 공격력 +12%', transcendMod: { elemBonus: { fire: 0.35 }, atkMult: 0.12 },
@@ -12331,14 +12331,14 @@ window.startTranscendRaid = function() {
       }
     }
 
-    // 3. 4-Combo+ Hero Signature Passives (Michael, Medusa)
+    // 3. 4-Combo+ Hero Signature Passives (Michael: every 4 combos, Medusa: 4-combo+)
+    if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.enemyFireBombCombo4 > 0) {
+      turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
+      notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo4}칸`);
+    }
     if (comboCnt >= 4 && !turnCombo4Triggered) {
       turnCombo4Triggered = true;
       if (ally.links) {
-        if (ally.links.enemyFireBombCombo4 > 0) {
-          turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
-          notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo4}칸`);
-        }
         if (ally.links.extraFreezeCombo4 > 0) {
           turnExtraFreeze = (turnExtraFreeze || 0) + ally.links.extraFreezeCombo4;
           notes.push(`❄ 적 빙결 +${ally.links.extraFreezeCombo4}칸`);
