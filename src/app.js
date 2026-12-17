@@ -1677,20 +1677,7 @@
     try {
       const targets = [document.documentElement, document.body, document.getElementById('app')].filter(Boolean);
       const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
-      if (!isFs) {
-        for (const el of targets) {
-          if (el.requestFullscreen) {
-            el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-            break;
-          } else if (el.webkitRequestFullscreen) {
-            el.webkitRequestFullscreen();
-            break;
-          } else if (el.msRequestFullscreen) {
-            el.msRequestFullscreen();
-            break;
-          }
-        }
-      }
+      // Note: Do not auto-call requestFullscreen() on mobile during touch/splash to avoid browser gesture errors
       if (navigator.virtualKeyboard && 'overlaysContent' in navigator.virtualKeyboard) {
         navigator.virtualKeyboard.overlaysContent = true;
       }
@@ -6641,15 +6628,16 @@
   let activeBattleContext = { mode: 'stage', stageNo: 1, adventId: null, isAsyncRival: false, isGuestSlot: false };
 
   const sessionPlayerId = (() => {
+    const gen = () => 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
     try {
       let sid = sessionStorage.getItem('mythic_mp_sid');
       if (!sid) {
-        sid = 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-        sessionStorage.setItem('mythic_mp_sid', sid);
+        sid = gen();
+        try { sessionStorage.setItem('mythic_mp_sid', sid); } catch (_) {}
       }
       return sid;
     } catch (_) {
-      return 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      return gen();
     }
   })();
 
@@ -6815,7 +6803,7 @@
       if (!r || r.status !== 'waiting' || !r.host || r.guest) return;
       if (r.host.sid === sessionPlayerId) return;
       const age = now - (r.host.lastSeen || r.createdAt || 0);
-      if (age > 35000) return;
+      if (age > 12000) return;
       list.push({
         roomId: r.roomId || key,
         host: r.host,
@@ -7130,6 +7118,10 @@
     roomRef.on('value', snap => {
       const val = snap.val();
       if (!val) {
+        if (mpMatchStartedLock && !inBattle) {
+          // Ignore transient null snapshot while transitioning from waiting room into battle
+          return;
+        }
         if (inBattle && isMulti) {
           if (enemy && enemy.hp <= 0) {
             finishBattle(true);
@@ -7145,6 +7137,7 @@
       }
 
       if (!val.host && role === 'guest') {
+        if (mpMatchStartedLock && !inBattle) return;
         if (inBattle && isMulti) {
           if (enemy && enemy.hp <= 0) {
             finishBattle(true);
@@ -7254,7 +7247,7 @@
     try {
       const snap = await roomRef.once('value');
       const room = snap.val();
-      const isStale = room && room.host && (Date.now() - (room.host.lastSeen || room.createdAt || 0) > 35000);
+      const isStale = room && room.host && (Date.now() - (room.host.lastSeen || room.createdAt || 0) > 12000);
 
       if (!room || !room.host || isStale) {
         if (statusEl) statusEl.textContent = `대기방 [${code}]이 이미 종료되었거나 존재하지 않습니다.`;
@@ -7305,7 +7298,7 @@
     try {
       const snap = await roomRef.once('value');
       const existing = snap.val();
-      const isStale = existing && existing.host && (Date.now() - (existing.host.lastSeen || existing.createdAt || 0) > 35000);
+      const isStale = existing && existing.host && (Date.now() - (existing.host.lastSeen || existing.createdAt || 0) > 12000);
 
       if (existing && existing.host && !isStale) {
         statusEl.textContent = `이미 활성화된 방 코드 [${code}]입니다! 목록에서 입장하거나 새 코드를 생성하세요.`;
