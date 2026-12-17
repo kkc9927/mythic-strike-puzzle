@@ -1820,8 +1820,8 @@
 
     { id: 'michael', no: 'No.027', name: '천상의 대천사 미카엘', cat: '천사 / 화염·화염폭탄형', rarity: 'SSR', theme: '천계', starsDisp: '5성', elem: 'fire', baseHp: 1510, baseAtk: 149,
       sub: '#b91c1c', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
-      leaderName: '성창의 심판', leaderDesc: '4콤보 이상 시 적 보드 2칸을 즉시 폭발하는 화염폭탄 블록으로 변환',
-      leaderMod: { enemyFireBombCombo4: 2 },
+      leaderName: '성창의 심판', leaderDesc: '전투 시작 시 적 보드 블록에 화염폭탄 블록 4개 생성 & 4콤보 이상 시 폭탄 블록 1개 생성',
+      leaderMod: { initEnemyBurnBombs: 4, enemyFireBombCombo4: 1 },
       ult: '천상의 성창 심판', ultDesc: '신성 화염 일격 + 적 보드 화염폭탄 3칸 투하 (적 제압·폭딜형)',
       transcendDesc: '천상 군주 각성: 화염 데미지 +35% & 팀 공격력 +12%', transcendMod: { elemBonus: { fire: 0.35 }, atkMult: 0.12 },
       subDesc: '화염 데미지 +16% & 4콤보 이상 시 적 보드 화염폭탄 +1칸', subMod: { elemBonus: { fire: 0.16 }, enemyFireBombCombo4: 1 } },
@@ -3961,8 +3961,13 @@
     const floatBack = document.getElementById('btnFloatingInGameBack');
     if (topBack) topBack.classList.toggle('hidden', !showBack);
     if (floatBack) {
-      floatBack.classList.toggle('hidden', !showBack);
-      floatBack.style.display = showBack ? 'inline-flex' : 'none';
+      if (isPreBattleOpen) {
+        floatBack.classList.add('hidden');
+        floatBack.style.display = 'none';
+      } else {
+        floatBack.classList.toggle('hidden', !showBack);
+        floatBack.style.display = showBack ? 'inline-flex' : 'none';
+      }
     }
   }
   setInterval(syncInGameBackButtons, 250);
@@ -4747,6 +4752,11 @@
       </div>
     `;
     modal.classList.remove('hidden');
+    const fb = document.getElementById('btnFloatingInGameBack');
+    if (fb) {
+      fb.classList.add('hidden');
+      fb.style.display = 'none';
+    }
   }
 
   window.selectPreBattleSlot = function(slotIdx) {
