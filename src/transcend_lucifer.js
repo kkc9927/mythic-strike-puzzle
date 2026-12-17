@@ -1,9 +1,8 @@
-
 (function() {
   const ASSETS = {
     idle: 'images/characters/lucifer_transcend.webp',
     attack: 'images/characters/lucifer_transcend_attack.webp',
-    cutinGif: 'images/cutins/transcend_lucifer_cutin.gif',
+    cutinGif: 'images/cutins/transcend_lucifer_cutin.webp',
     cutinPoster: 'images/cutins/transcend_lucifer_poster.webp',
     cutinFallback1: 'images/cutins/lucifer_cutin_1.webp',
     cutinFallback2: 'images/cutins/lucifer_cutin_2.webp',
@@ -274,9 +273,6 @@
   }
 
   window.TranscendLuciferFX = {
-    spawnBoardSlash(x, y, scale = 1.85, angleDeg = -26) {
-      spawnTranscendLuciferSlash(x, y, scale, angleDeg);
-    },
     playBasicAttack(isAllyAttacking, attackerOnLeft) {
       const spriteWrap = document.getElementById(isAllyAttacking ? 'allySdSprite' : 'enemySdSprite');
       const unitEl = document.getElementById(isAllyAttacking ? 'allySdUnit' : 'enemySdUnit');
@@ -288,8 +284,8 @@
         void unitEl.offsetWidth;
         unitEl.classList.add(attackerOnLeft ? 'transcend-lucifer-atk-r' : 'transcend-lucifer-atk-l');
       }
-      const isRaidBossImg = !!(window.activeBattleContext && window.activeBattleContext.mode === 'transcend_raid') || (imgEl && imgEl.src && imgEl.src.includes('lucifer_transcend_raid'));
-      if (imgEl && !isRaidBossImg && loadedOk.attack !== false) {
+      const isRaidBossImgInline = !!(document.getElementById('arenaTop') && document.getElementById('arenaTop').classList.contains('is-transcend-raid'));
+      if (imgEl && !isRaidBossImgInline && loadedOk.attack !== false) {
         setTimeout(() => { imgEl.src = ASSETS.attack; }, 140);
       }
       setTimeout(() => {
@@ -318,7 +314,7 @@
               onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${ASSETS.cutinPoster}';}else{this.onerror=null;this.src='${ASSETS.cutinFallback2}';}"
               alt="" />
             <div class="transcend-lucifer-cutin-caption">
-              <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT STRIKE SHOT!!</div>
+              <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT OVERDRIVE!!</div>
               <div style="font-size:1.02rem; font-weight:900;">${ultTitle}</div>
             </div>
           </div>
@@ -341,6 +337,9 @@
     playUltimateBlackhole(isAllyAttacking) {
       const pt = getUnitCenterInApp(isAllyAttacking ? 'enemySdUnit' : 'allySdUnit');
       spawnTranscendLuciferBlackhole(pt.x, pt.y);
+    },
+    spawnBoardBlackhole(x, y, scale = 1.25) {
+      spawnTranscendLuciferBlackhole(x, y);
     }
   };
 })();

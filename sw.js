@@ -33,7 +33,7 @@ const PRECACHE_URLS = [
   './images/icons/orb_dark.webp',
   './images/icons/rune_dice.webp',
   './images/characters/guide_luna.webp',
-  './images/cutins/transcend_lucifer_cutin.gif',
+  './images/cutins/transcend_lucifer_cutin.webp',
   './images/cutins/transcend_lucifer_poster.webp',
   './images/characters/lucifer_transcend.webp',
   './images/characters/lucifer_transcend_attack.webp',
@@ -56,7 +56,7 @@ const PRECACHE_URLS = [
   './images/vfx/lucifer_transcend_blackhole.webp',
   './images/vfx/lucifer_transcend_slash.webp',
   './images/vfx/zeus_transcend_bolt.webp',
-  './images/cutins/transcend_zeus_cutin.gif',
+  './images/cutins/transcend_zeus_cutin.webp',
   './images/characters/zeus_transcend.webp',
   './images/characters/zeus_transcend_attack.webp',
   './images/characters/zeus_transcend_illust.webp'
