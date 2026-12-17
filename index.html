@@ -385,10 +385,10 @@
     75%  { transform: translateX(4px) scale(1.02); }
     100% { transform: translateX(0) scale(1); }
   }
-  .tile.drop-in { animation: tileDrop 0.44s cubic-bezier(0.22, 1, 0.36, 1); }
+  .tile.drop-in { animation: tileDrop 0.76s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes tileDrop { 0% { transform: translateY(-28px) scale(0.85); opacity: 0.4; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
   .tile.sel { transform: scale(1.12); background: #fffbeb; box-shadow: 0 0 0 3px #f59e0b, 0 4px 12px rgba(245, 158, 11, 0.65); z-index: 5; }
-  .tile.pop { animation: popOut 0.38s ease-out forwards; }
+  .tile.pop { animation: popOut 0.66s ease-out forwards; }
 @keyframes popOut { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.15); opacity: 0; } }
   .tile.frozen { cursor: not-allowed !important; box-shadow: inset 0 0 14px rgba(186, 230, 253, 0.9), 0 0 10px rgba(56, 189, 248, 0.85) !important; }
   .tile.frozen .orb-tile-img { filter: brightness(1.12) saturate(0.75) hue-rotate(15deg) !important; }
@@ -2174,9 +2174,9 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
   .reward-item-card.chest-opened-pop .reward-item-icon img { width: 52px; height: 52px; }
   .reward-item-card.chest-opened-pop .reward-item-val { font-size: 0.94rem; margin-top: 0; }
   /* === [Flip6 Lobby Bottom Menu Micro-Trim: -1px Top/Bottom/Left/Right] === */
-#homeScreen .lobby-dock { padding: 7px 13px max(13px, calc(7px + env(safe-area-inset-bottom, 0px))) 13px !important; }
-  #homeScreen .quest-btn-grid { gap: 7px !important; margin-bottom: 7px !important; }
-  #homeScreen .ms-quest-btn { min-height: 68px !important; padding: 7px 11px 9px 11px !important; margin: 1px !important; }
+#homeScreen .lobby-dock { padding: 7px 13px max(15px, calc(9px + env(safe-area-inset-bottom, 0px))) 13px !important; }
+  #homeScreen .quest-btn-grid { gap: 7px !important; margin-bottom: 5px !important; transform: translateY(2px) !important; }
+  #homeScreen .ms-quest-btn { min-height: 66px !important; padding: 6px 11px 8px 11px !important; margin: 1px !important; }
   #homeScreen .ms-nav-grid,
 #homeScreen .ms-nav-grid.four-col { gap: 7px !important; }
   #homeScreen .ms-nav-grid.four-col .ms-nav-btn { min-height: 52px !important; padding: 5px 3px 7px 3px !important; margin: 1px !important; }
@@ -2421,7 +2421,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         </button>
         <button class="ms-quest-btn multi" id="btnOpenMulti">
           <strong><img src="images/icons/ico_crown.webp" class="rpg-ico" alt="" /> 1:1 아레나</strong>
-          <span id="txtLobbyTierBadge" style="font-size:0.68rem; opacity:0.88;">브론즈 · 1000 RP</span>
+          <span id="txtLobbyTierBadge" style="font-size:0.68rem; opacity:0.88;">일일 5/5회</span>
         </button>
       </div>
       <div class="ms-nav-grid four-col">
@@ -5187,22 +5187,20 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     const onErr = isTr
       ? `this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';};this.src='images/characters/${h.id}_sprite.webp';`
       : `this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';`;
-    const isTrZeus = !!(h && h.id === 'zeus' && isTr);
+    const isTrIllustHero = !!(h && (h.id === 'zeus' || h.id === 'lucifer') && isTr);
     const tb = getHeroThemeBackdrop(h);
     const bgStyle = locked
       ? `radial-gradient(circle at 50% 40%, #1e293b 0%, #090d16 80%), url('${tb.img}') center/cover no-repeat`
-      : (isTrZeus
-        ? 'linear-gradient(180deg, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0.34) 100%)'
+      : (isTrIllustHero
+        ? 'linear-gradient(180deg, rgba(9,11,18,0.04) 0%, rgba(9,11,18,0.36) 100%)'
         : (isTr
           ? `radial-gradient(circle at 50% 35%, rgba(254,240,138,0.65), rgba(147,51,234,0.55) 60%, rgba(9,11,18,0.92) 100%), url('${tb.img}') center/cover no-repeat`
           : `${tb.grad}, url('${tb.img}') center/cover no-repeat`));
-    const zoomPct = isTrZeus
-      ? 162
+    const zoomPct = (h && h.id === 'zeus' && isTr)
+      ? 148
       : ((h && HERO_ART_SCALE[h.id] && HERO_ART_SCALE[h.id] > 1) ? Math.round(132 * (1 + (HERO_ART_SCALE[h.id] - 1) * 0.65)) : 132);
-    const imgFilter = locked
-      ? 'brightness(0) contrast(1.2) opacity(0.82)'
-      : (isTrZeus ? 'brightness(1.01) contrast(0.94) saturate(1.04)' : 'none');
-    const objPos = isTrZeus ? 'center 11%' : 'center 14%';
+    const imgFilter = locked ? 'brightness(0) contrast(1.2) opacity(0.82)' : (h && h.id === 'zeus' && isTr ? 'brightness(1.02)' : 'none');
+    const objPos = (h && h.id === 'zeus' && isTr) ? 'center 18%' : 'center 14%';
     return `<div style="width:100%; height:100%; background:${bgStyle}; background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
       <img src="${primarySrc}" onerror="${onErr}" decoding="async" style="width:${zoomPct}%; height:${zoomPct}%; object-fit:cover; object-position:${objPos}; filter:${imgFilter};" alt="" />
       ${locked ? `<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.15rem; font-weight:900; color:rgba(226,232,240,0.65); text-shadow:0 2px 6px #000; pointer-events:none;">?</div>` : ''}
@@ -5689,6 +5687,12 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     const badge = document.getElementById('btnAccountBadge');
     const stTxt = document.getElementById('txtAccountStatus');
     if (!badge) return;
+    if (stTxt) {
+      stTxt.style.fontFamily = "'Fredoka', 'Jua', 'Pretendard', sans-serif";
+      stTxt.style.fontWeight = "900";
+      stTxt.style.fontSize = "0.74rem";
+      stTxt.style.letterSpacing = "0.3px";
+    }
     if (currentUser) {
       badge.classList.remove('guest');
       stTxt.textContent = `${(save.nickname || '유저').slice(0, 5)}`;
@@ -6679,8 +6683,10 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       : `STAGE ${nextSt} / 50`;
     document.getElementById('txtClearBadge').textContent = `${save.maxClearedStage}/50`;
 
+    checkDailyReset();
+    const remArena = Math.max(0, 5 - (save.dailyPvpCount || 0));
     const tb = document.getElementById('txtLobbyTierBadge');
-    if (tb) tb.textContent = `${tier.name} · ${save.arenaRp} RP`;
+    if (tb) tb.textContent = `일일 ${remArena}/5회`;
 
     const tBar = document.getElementById('txtSummonTicketBar');
     const gBar = document.getElementById('txtSummonGemBar');
@@ -7277,16 +7283,65 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     if (selectedEventDungeonTab === 'gold' && !isGoldUnlocked) selectedEventDungeonTab = 'advent';
     if (selectedEventDungeonTab === 'transcend' && !isTrUnlocked) selectedEventDungeonTab = 'advent';
 
-          const usedGold = save.dailyGoldDungeonCount || 0;
-      const remGold = Math.max(0, 3 - usedGold);
-      const goldTabTitleEl = document.getElementById('txtEvTabGoldTitle');
-      const goldTabCntEl = document.getElementById('txtEvTabGoldCount');
-      if (goldTabTitleEl) goldTabTitleEl.textContent = lv < 5 ? '🔒 골드 던전' : '💰 골드 던전';
-      if (goldTabCntEl) goldTabCntEl.textContent = lv < 5 ? 'LV.5 해금' : `일일 ${remGold}/3회`;
+    const titleEl = document.getElementById('txtEventHubTitle');
+    const subBadgeEl = document.getElementById('txtEventHubSubBadge');
+    const tabsEl = document.getElementById('adventBossTabs');
+    const stageEl = document.getElementById('adventBossStage');
+    const dockEl = document.getElementById('adventActionDock');
+    const tabAdvBtn = document.getElementById('evTabAdvent');
+    const tabGoldBtn = document.getElementById('evTabGold');
+    const tabTrBtn = document.getElementById('evTabTranscend');
+    if (tabAdvBtn) tabAdvBtn.classList.toggle('active', selectedEventDungeonTab === 'advent');
+    if (tabGoldBtn) tabGoldBtn.classList.toggle('active', selectedEventDungeonTab === 'gold');
+    if (tabTrBtn) tabTrBtn.classList.toggle('active', selectedEventDungeonTab === 'transcend');
+
+    const usedGold = save.dailyGoldDungeonCount || 0;
+    const remGold = Math.max(0, 3 - usedGold);
+    const goldTix = save.goldDungeonTickets || 0;
+    const goldTabTitleEl = document.getElementById('txtEvTabGoldTitle');
+    const goldTabCntEl = document.getElementById('txtEvTabGoldCount');
+    if (goldTabTitleEl) goldTabTitleEl.textContent = isGoldUnlocked ? '💰 골드 던전' : '🔒 골드 던전';
+    if (goldTabCntEl) {
+      goldTabCntEl.textContent = !isGoldUnlocked
+        ? 'LV.5 해금'
+        : (goldTix > 0 ? `일일 ${remGold}/3 · 티켓 ${goldTix}` : `일일 ${remGold}/3회`);
+    }
+
+    const trTabTitleEl = document.getElementById('txtEvTabTranscendTitle');
+    const trTabSubEl = document.getElementById('txtEvTabTranscendSub');
+    if (trTabTitleEl) trTabTitleEl.textContent = isTrUnlocked ? '💀 초월 던전' : '🔒 초월 던전';
+    if (trTabSubEl) trTabSubEl.textContent = isTrUnlocked ? '극악 · 초월석' : 'LV.10 해금';
+
+    ['advent', 'gold', 'transcend'].forEach(tk => {
+      const btnId = tk === 'advent' ? 'evTabAdvent' : (tk === 'gold' ? 'evTabGold' : 'evTabTranscend');
+      const bEl = document.getElementById(btnId);
+      if (bEl) {
+        bEl.classList.toggle('active', selectedEventDungeonTab === tk);
+        const locked = (tk === 'gold' && !isGoldUnlocked) || (tk === 'transcend' && !isTrUnlocked);
+        bEl.style.opacity = locked ? '0.62' : '1';
+      }
+    });
+
+    const tabsEl = document.getElementById('adventBossTabs');
+    const stageEl = document.getElementById('adventBossStage');
+    const dockEl = document.getElementById('adventActionDock');
+    const titleEl = document.getElementById('txtEventHubTitle');
+    const subBadgeEl = document.getElementById('txtEventHubSubBadge');
+    const showcaseBodyEl = document.getElementById('adventShowcaseBody');
+    const hubBgEl = showcaseBodyEl ? showcaseBodyEl.querySelector('.temple-stage-bg') : null;
+    if (hubBgEl) {
+      if (selectedEventDungeonTab === 'transcend') {
+        hubBgEl.style.opacity = '0.94';
+        hubBgEl.style.background = `linear-gradient(180deg, rgba(12, 6, 24, 0.35) 0%, rgba(16, 8, 32, 0.12) 48%, rgba(8, 5, 16, 0.85) 100%), url('images/bg/bg_transcend_raid.webp') center 34% / cover no-repeat, url('images/bg/bg_transcend_raid.png') center 34% / cover no-repeat, url('images/bg/bg_transcend.webp') center 34% / cover no-repeat`;
+      } else {
+        hubBgEl.style.opacity = '0.68';
+        hubBgEl.style.background = '';
+      }
+    }
 
     if (selectedEventDungeonTab === 'gold') {
       if (titleEl) titleEl.innerHTML = `${ICO.gold} 황금 골렘의 보물고`;
-      if (subBadgeEl) subBadgeEl.textContent = `일일 ${remGold}/3회`;
+      if (subBadgeEl) subBadgeEl.textContent = `일일 ${remGold}/3회 · 입장권 ${goldTix}장`;
 
       const tier = GOLD_DUNGEON_TIERS[selectedGoldDungeonIdx] || GOLD_DUNGEON_TIERS[0];
       const isTierUnlocked = !tier.reqPrevKey || !!save.goldDungeonCleared[tier.reqPrevKey];
@@ -7331,20 +7386,22 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         </div>
       `;
 
+      const canEnterGold = remGold > 0 || goldTix > 0;
       dockEl.style.display = 'block';
       dockEl.innerHTML = `
         <div class="loot-visual-strip" style="margin-bottom:8px;">
           ${!isTierCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gem.webp" alt="" /><span class="loot-qty-num">+${tier.firstClearGems}</span></div>` : ''}
           ${!isTierCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">+${tier.firstClearGold.toLocaleString()}</span></div>` : ''}
+          <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_sword.webp" alt="" /><span class="loot-qty-num">+140</span></div>
         </div>
         ${!isTierUnlocked
           ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
-          : (remGold > 0
-              ? `<button class="s-btn x5" style="width:100%; padding:12px; font-size:0.88rem;" onclick="startGoldDungeon('${tier.key}')">
-                   ${ICO.gold} ${tier.label} 입장 (일일 ${remGold}/3회 · 행동력 ${tier.stamCost})
+          : (canEnterGold
+              ? `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startGoldDungeon('${tier.key}')">
+                   ${ICO.gold} ${tier.label} 입장 (${goldTix > 0 ? `입장권 1장 사용 · 보유 ${goldTix}장` : `행동력 ${tier.stamCost} · 오늘 ${remGold}/3회 남음`})
                  </button>`
-              : `<button class="c-btn" style="width:100%; padding:12px; font-size:0.86rem; background:linear-gradient(135deg,#334155,#1e293b); border-color:#94a3b8; color:#fca5a5;" onclick="rechargeGoldDungeonEntry('${tier.key}')">
-                   🚫 입장불가 (일일 3/3 소진 · 터치하여 충전)
+              : `<button class="s-btn" style="width:100%; padding:11px; font-size:0.84rem;" onclick="rechargeGoldDungeonEntry('${tier.key}')">
+                   ${ICO.gem} 차원석 30개로 1회 충전 후 ${tier.label} 입장 (오늘 횟수 소진)
                  </button>`
             )
         }
@@ -7963,10 +8020,10 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         </div>
       </div>
 
-      <div class="ms-sheet-stage" style="background: ${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat; ${((h.id === 'lucifer' || h.id === 'zeus') && h.transcended) ? 'height: 295px;' : ''}">
+      <div class="ms-sheet-stage" style="${((h.id === 'lucifer' || h.id === 'zeus') && h.transcended) ? 'background:#090b12; height: 295px;' : `background: ${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat;`}">
         ${((h.id === 'lucifer' || h.id === 'zeus') && h.transcended)
-          ? `<img src="images/characters/${h.id}_transcend_illust.webp" onerror="this.style.display='none'" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 24%; z-index:2; filter:${h.id === 'zeus' ? 'brightness(1.01) contrast(0.94) saturate(1.04)' : 'brightness(1.03)'}; ${h.id === 'zeus' ? 'transform: scale(1.10); transform-origin: center 30%;' : ''}" alt="" />
-             <div style="position:absolute; inset:0; background:${h.id === 'zeus' ? 'linear-gradient(180deg, rgba(9,11,18,0.06) 0%, rgba(9,11,18,0.02) 55%, rgba(9,11,18,0.62) 100%)' : 'linear-gradient(180deg, rgba(9,11,18,0.18) 0%, rgba(9,11,18,0.05) 55%, rgba(9,11,18,0.82) 100%)'}; z-index:3; pointer-events:none;"></div>`
+          ? `<img src="images/characters/${h.id}_transcend_illust.webp" onerror="this.style.display='none'" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 24%; z-index:2; filter:brightness(1.03); ${h.id === 'zeus' ? 'transform: scale(1.10); transform-origin: center 30%;' : ''}" alt="" />
+             <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,11,18,0.10) 0%, rgba(9,11,18,0.02) 55%, rgba(9,11,18,0.78) 100%); z-index:3; pointer-events:none;"></div>`
           : `<div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
              <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned)}</div>`
         }
@@ -9856,6 +9913,36 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     });
   }
 
+  
+  function ensureArenaEntryAvailableOrPromptRecharge(onReadyAction) {
+    checkDailyReset();
+    const usedArena = save.dailyPvpCount || 0;
+    const remArena = Math.max(0, 5 - usedArena);
+    if (remArena > 0) {
+      if (typeof onReadyAction === 'function') onReadyAction();
+      return;
+    }
+    const rechargeGemCost = 30;
+    showMythicConfirm(
+      '1:1 아레나 입장횟수 충전',
+      `오늘 1:1 아레나 입장 횟수(5/5)를 모두 사용했습니다. 차원석 ${rechargeGemCost}개를 사용하여 일일 입장 횟수(5회)를 충전하시겠습니까?`,
+      () => {
+        if ((save.gems || 0) < rechargeGemCost) {
+          SFX.invalid();
+          toast(`💎 차원석이 부족합니다! (필요: ${rechargeGemCost}개)`);
+          return;
+        }
+        save.gems -= rechargeGemCost;
+        save.dailyPvpCount = 0;
+        persist();
+        updateHUD();
+        SFX.upgrade();
+        toast('⚡ 1:1 아레나 일일 입장 횟수(5/5)가 충전되었습니다!');
+        if (typeof onReadyAction === 'function') onReadyAction();
+      }
+    );
+  }
+
   window.openMultiArenaModal = function() {
     checkDailyReset();
     const tier = getTierByRp(save.arenaRp);
@@ -10062,6 +10149,10 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     document.getElementById('waitingRoomModal').classList.add('hidden');
     document.getElementById('multiModal').classList.add('hidden');
 
+    checkDailyReset();
+    save.dailyPvpCount = (save.dailyPvpCount || 0) + 1;
+    persist();
+    updateHUD();
     beginMatch(
       { mode: 'multi', isAsyncRival: false, isGuestSlot: !iAmHost },
       { heroId: opp.heroId, maxHp: opp.maxHp, atk: opp.atk, label: oppLabel },
@@ -10310,7 +10401,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     joinSpecificRoomByCode(code);
   });
 
-  document.getElementById('btnQuickJoinRoom').addEventListener('click', async () => {
+  document.getElementById('btnQuickJoinRoom').addEventListener('click', () => ensureArenaEntryAvailableOrPromptRecharge(async () => {
     if (!fbDb) {
       startAsyncRankRivalBattle();
       return;
@@ -10334,7 +10425,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     } catch (_) {
       startAsyncRankRivalBattle();
     }
-  });
+  }));
 
   window.triggerAsyncRivalNow = startAsyncRankRivalBattle;
   async function startAsyncRankRivalBattle() {
@@ -10391,6 +10482,10 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     const rivalRp = Math.max(800, save.arenaRp + Math.round((Math.random() - 0.45) * 90));
 
     toast(`[${tier.icon} ${tier.name}] ${rivalName} (${rivalRp} RP) 매칭 완료!`);
+    checkDailyReset();
+    save.dailyPvpCount = (save.dailyPvpCount || 0) + 1;
+    persist();
+    updateHUD();
     beginMatch(
       { mode: 'async_pvp', isAsyncRival: true },
       { heroId: rivalHero.id, maxHp: rivalHp, atk: rivalAtk, label: `${tier.icon} ${rivalName}` }
@@ -10435,30 +10530,35 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       return;
     }
     checkDailyReset();
+    const hasTicket = (save.goldDungeonTickets || 0) > 0;
+    if (!hasTicket && (save.dailyGoldDungeonCount || 0) >= 3) {
+      toast('오늘 골드 던전 입장 횟수(3회) 및 입장권을 모두 사용했습니다!');
+      return;
+    }
     const tier = GOLD_DUNGEON_TIERS.find(t => t.key === tierKey) || GOLD_DUNGEON_TIERS[0];
     if (tier.reqPrevKey && !save.goldDungeonCleared[tier.reqPrevKey]) {
       toast('이전 난이도를 먼저 클리어해야 해금됩니다!');
       return;
     }
-    const usedGold = save.dailyGoldDungeonCount || 0;
-    if (usedGold >= 3) {
-      rechargeGoldDungeonEntry(tier.key);
-      return;
-    }
     openPreBattlePartyPopup(`골드 던전 · ${tier.label}`, () => {
-      checkDailyReset();
-      if ((save.dailyGoldDungeonCount || 0) >= 3) {
-        rechargeGoldDungeonEntry(tier.key);
+      const curHasTix = (save.goldDungeonTickets || 0) > 0;
+      if (!curHasTix && (save.dailyGoldDungeonCount || 0) >= 3) {
+        toast('오늘 골드 던전 입장 횟수(3회) 및 입장권을 모두 사용했습니다!');
         return;
       }
-      if (!spendStamina(tier.stamCost)) return;
-      save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
+      if (curHasTix) {
+        save.goldDungeonTickets = Math.max(0, (save.goldDungeonTickets || 0) - 1);
+        toast(`🎫 골드 던전 입장권 1장 사용! (남은 입장권: ${save.goldDungeonTickets}장)`);
+      } else {
+        if (!spendStamina(tier.stamCost)) return;
+        save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
+      }
       persist();
       beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
     });
   };
 
-  window.rechargeGoldDungeonEntry = function(tierKey = null) {
+    window.rechargeGoldDungeonEntry = function(tierKey = null) {
     if ((save.accountLv || 1) < 5) {
       SFX.invalid();
       toast('🔒 골드 던전은 계정 LV.5 달성 시 해금됩니다!');
@@ -10466,40 +10566,39 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     }
     checkDailyReset();
     const rechargeGemCost = 30;
+    if ((save.gems || 0) < rechargeGemCost) {
+      SFX.invalid();
+      toast(`💎 차원석이 부족합니다! (필요: ${rechargeGemCost}개)`);
+      return;
+    }
     const tier = GOLD_DUNGEON_TIERS.find(t => t.key === tierKey) || GOLD_DUNGEON_TIERS[selectedGoldDungeonIdx] || GOLD_DUNGEON_TIERS[0];
     showMythicConfirm(
-      '골드 던전 입장횟수 충전',
-      `오늘 골드 던전 입장 횟수(3/3)를 모두 사용했습니다. 차원석 ${rechargeGemCost}개를 사용하여 일일 입장 횟수(3회)를 충전하시겠습니까?`,
+      '골드 던전 1회 충전',
+      `차원석 ${rechargeGemCost}개를 사용하여 골드 던전 입장 횟수 1회를 충전하시겠습니까?`,
       () => {
         if ((save.gems || 0) < rechargeGemCost) {
           SFX.invalid();
-          toast(`💎 차원석이 부족합니다! (필요: ${rechargeGemCost}개)`);
+          toast('💎 차원석이 부족합니다!');
           return;
         }
         save.gems -= rechargeGemCost;
-        save.dailyGoldDungeonCount = 0;
+        save.dailyGoldDungeonCount = Math.max(0, (save.dailyGoldDungeonCount || 3) - 1);
+        if (!spendStamina(tier.stamCost)) {
+          save.gems += rechargeGemCost;
+          save.dailyGoldDungeonCount = Math.min(3, (save.dailyGoldDungeonCount || 0) + 1);
+          return;
+        }
+        save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
         persist();
         updateHUD();
-        if (typeof renderAdventList === 'function') renderAdventList();
-        else if (typeof selectEventDungeonTab === 'function') selectEventDungeonTab('gold');
         SFX.upgrade();
-        toast('⚡ 골드 던전 일일 입장 횟수(3/3) 충전 완료! 파티를 선택해 입장하세요.');
-        openPreBattlePartyPopup(`골드 던전 · ${tier.label}`, () => {
-          checkDailyReset();
-          if ((save.dailyGoldDungeonCount || 0) >= 3) {
-            rechargeGoldDungeonEntry(tier.key);
-            return;
-          }
-          if (!spendStamina(tier.stamCost)) return;
-          save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
-          persist();
-          beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
-        });
+        toast('⚡ 골드 던전 충전 완료! 바로 입장합니다.');
+        beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
       }
     );
   };
 
-  window.startTranscendRaid = function() {
+window.startTranscendRaid = function() {
     if ((save.accountLv || 1) < 10) {
       SFX.invalid();
       toast('🔒 초월 던전은 계정 LV.10 달성 시 해금됩니다!');
@@ -11786,7 +11885,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       if (isMulti) {
         broadcastMyBoardSnapshot(Array.from(res.matched), swipeChainCount, turnScoreDmg);
       }
-      await sleep(swipeChainCount >= 6 ? 180 : 120);
+      await sleep(swipeChainCount >= 6 ? 380 : 280);
 
       let thawedCount = 0;
       let poppedPoisonCount = 0;
@@ -11867,7 +11966,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       if (isMulti) {
         broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg);
       }
-      await sleep(110);
+      await sleep(280);
       res = detectMatches();
     }
 
@@ -14556,7 +14655,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       detonateBonusDmg = Math.round(ally.atk * 0.65 * detonatedBombsCount);
     }
     const baseUltCore = Math.round(ally.atk * spec.mult * trBonus * missingHpMult * frozenScaleMult);
-    const ultBonus = Math.max(50, Math.round((baseUltCore + blastBonusDmg + detonateBonusDmg) * 1.15 * (1 - enemyUltReduce)));
+    const ultBonus = Math.max(40, Math.round((baseUltCore + blastBonusDmg + detonateBonusDmg) * 1.15 * (1 - enemyUltReduce) * 0.8));
 
     await animateStrike(true, ultBonus, `${h.ult} -${ultBonus.toLocaleString()}`, true, h.elem);
 
@@ -17823,8 +17922,8 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         startY: handY + lane.dyStart,
         targetX: dst.x,
         targetY: dst.y + lane.dyTarget,
-        w: isUlt ? 116 : 92,
-        h: isUlt ? 50 : 40,
+        w: isUlt ? 116 : 184,
+        h: isUlt ? 50 : 80,
         chargeFrames: 11, // All 3 spawn & charge together
         flightFrames: 18, // All 3 launch simultaneously & pierce past the enemy
         life: 0,
