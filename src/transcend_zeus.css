@@ -1,0 +1,35 @@
+/* === [6성 초월 제우스 (Transcendence Zeus)] 전용 전투 연출 & 캔버스 투사체 VFX 스타일 === */
+
+/* 왕좌에 앉은 채 공중에 부유하며 위엄 있게 뇌창을 사출하는 모션 (직접 돌진하지 않음) */
+@keyframes transcendZeusThroneLevitateRight {
+  0%   { transform: translate(0, 0) scale(1); filter: brightness(1); }
+  18%  { transform: translate(-8px, -14px) scale(1.06) rotate(-1.5deg); filter: brightness(1.45) drop-shadow(0 0 18px #38bdf8); }
+  42%  { transform: translate(16px, -18px) scale(1.12) rotate(2deg); filter: brightness(1.55) drop-shadow(0 0 26px #fde047); }
+  72%  { transform: translate(10px, -10px) scale(1.06) rotate(0deg); filter: drop-shadow(0 0 16px #38bdf8); }
+  100% { transform: translate(0, 0) scale(1) rotate(0deg); filter: brightness(1); }
+}
+
+@keyframes transcendZeusThroneLevitateLeft {
+  0%   { transform: translate(0, 0) scale(1); filter: brightness(1); }
+  18%  { transform: translate(8px, -14px) scale(1.06) rotate(1.5deg); filter: brightness(1.45) drop-shadow(0 0 18px #38bdf8); }
+  42%  { transform: translate(-16px, -18px) scale(1.12) rotate(-2deg); filter: brightness(1.55) drop-shadow(0 0 26px #fde047); }
+  72%  { transform: translate(-10px, -10px) scale(1.06) rotate(0deg); filter: drop-shadow(0 0 16px #38bdf8); }
+  100% { transform: translate(0, 0) scale(1) rotate(0deg); filter: brightness(1); }
+}
+
+.sd-unit.transcend-zeus-atk-r {
+  animation: transcendZeusThroneLevitateRight 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sd-unit.transcend-zeus-atk-l {
+  animation: transcendZeusThroneLevitateLeft 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#transcendZeusVfxCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 36;
+}
