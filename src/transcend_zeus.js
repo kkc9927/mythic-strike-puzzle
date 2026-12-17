@@ -13,6 +13,7 @@
     illust: 'images/characters/zeus_transcend_illust.webp?v=9',
     boltVfx: 'images/vfx/zeus_transcend_bolt.webp?v=9',
     cutinGif: 'images/cutins/transcend_zeus_cutin.webp',
+    cutinEnd: 'images/cutins/transcend_zeus_cutin_end.webp?v=10',
     cutinFallback: 'images/cutins/zeus_cutin_2.webp'
   };
 
@@ -343,6 +344,15 @@
         appEl.appendChild(modal);
 
         let done = false;
+
+        // 1회 재생 직후 다시 루프되지 않도록 마지막 정지 이미지로 교체
+        const imgEl = modal.querySelector('.transcend-zeus-cutin-gif');
+        setTimeout(() => {
+          if (imgEl && !done) {
+            imgEl.src = ASSETS.cutinEnd;
+          }
+        }, 2850);
+
         const finish = () => {
           if (done) return;
           done = true;

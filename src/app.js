@@ -10842,8 +10842,8 @@ window.startTranscendRaid = function() {
       ultMult: 4.05,
       debuffType: 'shock',
       debuffCount: 5,
-      blastMode: 'cross',
-      boardMode: 'zeus_8way_nova',
+      blastMode: null,
+      boardMode: 'zeus_nova_only',
       transcendName: '신왕 각성: 천공의 절대뇌제',
       transcendSummary: '빛속 피해 +45% · 시작 게이지 +30% · 턴 시간 +1.5초 · 3콤보 시 전기 +2칸',
       mod: { elemBonus: { bolt: 0.45 }, initUlt: 30, extraTime: 1.5, extraDebuff: 2 },
@@ -11399,6 +11399,25 @@ window.startTranscendRaid = function() {
       }
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] && grid[r][c].type === 'fire') blasted.add(`${r},${c}`);
       noteTxt = `${convElemLabel}화염 구슬 일괄 폭발(${blasted.size}칸)`;
+    } else if (mode === 'zeus_nova_only') {
+      const cands = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (grid[r][c] && !grid[r][c].special && !grid[r][c].frozen) {
+            cands.push([r, c]);
+          }
+        }
+      }
+      if (cands.length > 0) {
+        const [sr, sc] = cands[Math.floor(Math.random() * cands.length)];
+        grid[sr][sc].special = 'nova';
+        grid[sr][sc].isNew = true;
+        grid[sr][sc].justSpawnedSpecial = true;
+        PuzzleVFX.spawnSpecialVfx(sr, sc, 'nova');
+        renderPuzzleBoard();
+        if (isMulti) broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg, true);
+      }
+      return { blasted: 0, note: '레인보우 노바 1개 생성' };
     } else if (mode === 'zeus_8way_nova') {
       const cr = 2, cc = 3;
       for (let i = 0; i < COLS; i++) if (grid[cr][i]) blasted.add(`${cr},${i}`);
