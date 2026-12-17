@@ -6876,8 +6876,7 @@
         save.gems -= rechargeGemCost;
         save.dailyPvpCount = 0;
         persist();
-        updateHUD();
-        SFX.upgrade();
+            SFX.upgrade();
         toast('⚡ 1:1 아레나 일일 입장 횟수(5/5)가 충전되었습니다!');
         if (typeof onReadyAction === 'function') onReadyAction();
       }
@@ -7093,7 +7092,6 @@
     checkDailyReset();
     save.dailyPvpCount = (save.dailyPvpCount || 0) + 1;
     persist();
-    updateHUD();
     beginMatch(
       { mode: 'multi', isAsyncRival: false, isGuestSlot: !iAmHost },
       { heroId: opp.heroId, maxHp: opp.maxHp, atk: opp.atk, label: oppLabel },
@@ -7426,7 +7424,6 @@
     checkDailyReset();
     save.dailyPvpCount = (save.dailyPvpCount || 0) + 1;
     persist();
-    updateHUD();
     beginMatch(
       { mode: 'async_pvp', isAsyncRival: true },
       { heroId: rivalHero.id, maxHp: rivalHp, atk: rivalAtk, label: `${tier.icon} ${rivalName}` }
@@ -7531,8 +7528,7 @@
         }
         save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
         persist();
-        updateHUD();
-        SFX.upgrade();
+            SFX.upgrade();
         toast('⚡ 골드 던전 충전 완료! 바로 입장합니다.');
         beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
       }
