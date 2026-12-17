@@ -8405,7 +8405,7 @@ window.startTranscendRaid = function() {
       node.classList.remove('snap-back');
       void node.offsetWidth;
       node.classList.add('snap-back');
-      toast('❄ 빙결 블록은 이동 불가! 인접 블록을 터뜨려 해동하세요!');
+      toast('❄ 빙결 블록은 이동 불가! 같은 색 블록을 매칭해 함께 터뜨리세요!');
       return;
     }
 
@@ -8877,6 +8877,10 @@ window.startTranscendRaid = function() {
         const [pr, pc] = k.split(',').map(Number);
         const curTile = grid[pr][pc];
         if (curTile) {
+          if (curTile.frozen) {
+            curTile.frozen = false;
+            thawedCount++;
+          }
           if (curTile.debuff === 'poison') poppedPoisonCount++;
           else if (curTile.debuff === 'shock') poppedShockCount++;
           else if (curTile.debuff === 'burn') poppedBurnCount++;
@@ -8889,22 +8893,17 @@ window.startTranscendRaid = function() {
         [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => {
           const nr = pr + dr, nc = pc + dc;
           if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc] && !res.matched.has(`${nr},${nc}`)) {
-            if (grid[nr][nc].frozen) {
-              grid[nr][nc].frozen = false;
-              thawedCount++;
-            }
             if (grid[nr][nc].debuff === 'blind') {
               grid[nr][nc].debuff = null;
               grid[nr][nc].blindTurns = 0;
             }
-
           }
         });
         grid[pr][pc] = null;
       }
       if (thawedCount > 0) {
         SFX.iceBreak();
-        toast(`❄ 인접 연쇄 폭발로 빙결 블록 ${thawedCount}칸 해동!`);
+        toast(`❄ 빙결 블록 ${thawedCount}칸 파괴 해제!`);
       }
       if (poppedPoisonCount > 0) {
         const pInfo = applyCharDot(ally, 'poison', enemy.atk, 3);
@@ -13030,20 +13029,20 @@ window.startTranscendRaid = function() {
 
   const FEATURE_UNLOCK_RULES = {
     collectionScreen: {
-      minLv: 2,
+      minLv: 5,
       title: '컬렉션 도감 해금!',
       guideKey: 'unlock_collection',
       lines: [
-        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '지휘관님, 계정 LV.2 달성 축하드려요! 방금 본부의 [차원 컬렉션 도감] 시스템이 가동되었습니다!' },
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '지휘관님, 계정 LV.5 달성 축하드려요! 방금 본부의 [차원 컬렉션 도감] 시스템이 가동되었습니다!' },
         { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '여러 차원에서 영입한 영웅들을 도감에 등록하기만 해도 아군 전체의 HP와 공격력이 영구 상승해요!' }
       ]
     },
     alchemyScreen: {
-      minLv: 3,
+      minLv: 10,
       title: '차원 조각 연성소 해금!',
       guideKey: 'unlock_alchemy',
       lines: [
-        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '계정 LV.3 돌파! 이제 [차원 조각 연성소]에서 남는 영웅 조각을 상위 등급 조각이나 초월석으로 변환할 수 있어요!' },
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '계정 LV.10 돌파! 이제 [차원 조각 연성소]에서 남는 영웅 조각을 상위 등급 조각이나 초월석으로 변환할 수 있어요!' },
         { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '재료가 부족할 때 연성소를 적극 활용하면 최정예 영웅도 훨씬 빠르게 각성시킬 수 있답니다!' }
       ]
     },
@@ -13071,17 +13070,40 @@ window.startTranscendRaid = function() {
     const lv = save.accountLv || 1;
     const alcBtn = document.getElementById('btnNavAlchemy');
     const alcLock = document.getElementById('lockBadgeAlchemy');
-    if (alcBtn && alcLock) {
-      alcBtn.classList.remove('is-locked-feature');
-      alcLock.classList.add('hidden');
-      alcLock.style.display = 'none';
+    if (alcBtn) {
+      const alcLocked = lv < FEATURE_UNLOCK_RULES.alchemyScreen.minLv;
+      alcBtn.classList.toggle('is-locked-feature', alcLocked);
+      if (alcLock) {
+        if (alcLocked) {
+          alcLock.classList.remove('hidden');
+          alcLock.style.display = 'inline-block';
+          alcLock.textContent = `🔒 LV.${FEATURE_UNLOCK_RULES.alchemyScreen.minLv}`;
+        } else {
+          alcLock.remove();
+        }
+      }
+      // Clean any hardcoded lock icon inside button text once unlocked
+      if (!alcLocked) {
+        alcBtn.innerHTML = alcBtn.innerHTML.replace(/🔒\s*/g, '');
+      }
     }
     const colBtn = document.getElementById('btnNavCollection');
     const colLock = document.getElementById('lockBadgeCollection');
-    if (colBtn && colLock) {
-      colBtn.classList.remove('is-locked-feature');
-      colLock.classList.add('hidden');
-      colLock.style.display = 'none';
+    if (colBtn) {
+      const colLocked = lv < FEATURE_UNLOCK_RULES.collectionScreen.minLv;
+      colBtn.classList.toggle('is-locked-feature', colLocked);
+      if (colLock) {
+        if (colLocked) {
+          colLock.classList.remove('hidden');
+          colLock.style.display = 'inline-block';
+          colLock.textContent = `🔒 LV.${FEATURE_UNLOCK_RULES.collectionScreen.minLv}`;
+        } else {
+          colLock.remove();
+        }
+      }
+      if (!colLocked) {
+        colBtn.innerHTML = colBtn.innerHTML.replace(/🔒\s*/g, '');
+      }
     }
     const trBtn = document.getElementById('btnRosterTranscend');
     if (trBtn) {
