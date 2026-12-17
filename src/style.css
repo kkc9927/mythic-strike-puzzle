@@ -2131,3 +2131,31 @@ inset 0 0 105px rgba(185, 28, 28, 0.72); animation: redWarnVignetteBlink 0.42s e
 .prebattle-slot-card.is-selected-swap { border-color: #f472b6 !important; box-shadow: 0 0 18px rgba(244, 114, 182, 0.85) !important; transform: scale(1.03); }
 .prebattle-picker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 215px; overflow-y: auto; padding: 6px; margin-top: 8px; background: #070910; border: 1.5px solid #334155; border-radius: 12px; }
 .prebattle-footer-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
+
+/* ==========================================================================
+   6성 초월 제우스 스케일(1.3배) 및 천공의 번개 발광 연출
+   ========================================================================== */
+.character-display[data-hero-id="zeus_transcend"],
+.lobby-character[data-hero-id="zeus_transcend"],
+#lobbyHeroContainer img[src*="zeus_transcend"],
+.hero-card[data-hero-id="zeus_transcend"] .hero-sprite,
+.hero-sprite-container[data-hero-id="zeus_transcend"] img,
+.hero-display-model[data-hero-id="zeus_transcend"],
+img[src*="zeus_transcend"] {
+    transform: scale(1.3) translateY(-3%) !important;
+    transform-origin: bottom center !important;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.75)) 
+            drop-shadow(0 0 25px rgba(0, 191, 255, 0.5)) !important;
+    animation: zeus-transcend-glow 2.5s ease-in-out infinite alternate !important;
+}
+
+@keyframes zeus-transcend-glow {
+    0% {
+        filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.6)) 
+                drop-shadow(0 0 20px rgba(0, 191, 255, 0.35));
+    }
+    100% {
+        filter: drop-shadow(0 0 25px rgba(255, 225, 50, 0.9)) 
+                drop-shadow(0 0 40px rgba(0, 220, 255, 0.75));
+    }
+}
