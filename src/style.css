@@ -2133,32 +2133,38 @@ inset 0 0 105px rgba(185, 28, 28, 0.72); animation: redWarnVignetteBlink 0.42s e
 .prebattle-footer-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
 
 /* ==========================================================================
-   6성 초월 제우스 스케일(1.22배) 및 은은한 후광 · 톤 보정 (v7)
+   6성 초월 제우스: 화면별 크기·위치 분리 & 은은한 후광/톤 보정 (v8)
    ========================================================================== */
+
+/* 1) 공통 톤 보정 (채도·대비 살짝 낮춰 배경과 조화 + 은은한 후광) */
 .character-display[data-hero-id="zeus_transcend"],
 .lobby-character[data-hero-id="zeus_transcend"],
 #lobbyHeroContainer img[src*="zeus_transcend"],
-.hero-card[data-hero-id="zeus_transcend"] .hero-sprite,
-.hero-sprite-container[data-hero-id="zeus_transcend"] img,
-.hero-display-model[data-hero-id="zeus_transcend"],
-img[src*="zeus_transcend"] {
-    transform: scale(1.22) translateY(-2%) !important;
-    transform-origin: bottom center !important;
+#allySdSprite img[src*="zeus_transcend"],
+#enemySdSprite img[src*="zeus_transcend"] {
     filter: saturate(0.88) contrast(0.95) brightness(0.98)
-            drop-shadow(0 0 8px rgba(255, 224, 102, 0.28))
-            drop-shadow(0 0 14px rgba(125, 211, 252, 0.16)) !important;
-    animation: zeus-transcend-glow 3.2s ease-in-out infinite alternate !important;
+            drop-shadow(0 0 6px rgba(255, 224, 102, 0.22))
+            drop-shadow(0 0 12px rgba(125, 211, 252, 0.14)) !important;
 }
 
-@keyframes zeus-transcend-glow {
-    0% {
-        filter: saturate(0.88) contrast(0.95) brightness(0.98)
-                drop-shadow(0 0 6px rgba(255, 224, 102, 0.18))
-                drop-shadow(0 0 10px rgba(125, 211, 252, 0.10));
-    }
-    100% {
-        filter: saturate(0.88) contrast(0.95) brightness(0.98)
-                drop-shadow(0 0 11px rgba(255, 224, 102, 0.34))
-                drop-shadow(0 0 18px rgba(125, 211, 252, 0.22));
-    }
+/* 2) 로비 화면 (현재 비율 유지) */
+#lobbyHeroContainer img[src*="zeus_transcend"],
+.lobby-character[data-hero-id="zeus_transcend"] {
+    transform: scale(1.05) !important;
+    transform-origin: bottom center !important;
+}
+
+/* 3) 전투 화면 (머리·천구의가 체력바에 잘리지 않게 축소) */
+#allySdSprite img[src*="zeus_transcend"],
+#enemySdSprite img[src*="zeus_transcend"] {
+    transform: scale(0.92) !important;
+    transform-origin: bottom center !important;
+}
+
+/* 4) 캐릭터 상세창 일러스트 (얼굴 잘림 방지, 상단 기준 정렬) */
+img[src*="zeus_transcend_illust"] {
+    transform: none !important;
+    object-fit: cover !important;
+    object-position: center 15% !important;
+    filter: saturate(0.92) contrast(0.96) !important;
 }
