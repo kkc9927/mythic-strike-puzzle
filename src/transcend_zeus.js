@@ -1,17 +1,17 @@
 /**
  * [RIFT STRIKE PUZZLE · 6성 초월 제우스 전용 전투 연출 & 3연속 관통 번개 VFX 모듈]
- * - images/characters/zeus_transcend.webp (7등신 기본 스탠딩 스프라이트)
- * - images/characters/zeus_transcend_attack.webp (제자리에서 손앞에 작은 번개 3개를 소환하는 공격 포즈)
- * - images/characters/zeus_transcend_illust.webp (보관함·상세창 일러스트)
- * - images/vfx/zeus_transcend_bolt.webp (작은 번개 투사체 VFX 스프라이트)
+ * - images/characters/zeus_transcend.webp?v=9 (7등신 기본 스탠딩 스프라이트)
+ * - images/characters/zeus_transcend_attack.webp?v=9 (제자리에서 손앞에 작은 번개 3개를 소환하는 공격 포즈)
+ * - images/characters/zeus_transcend_illust.webp?v=9 (보관함·상세창 일러스트)
+ * - images/vfx/zeus_transcend_bolt.webp?v=9 (작은 번개 투사체 VFX 스프라이트)
  * - images/cutins/transcend_zeus_cutin.webp (9:16 세로형 풀스크린 궁극기 컷신, 30프레임 3.0초)
  */
 (function() {
   const ASSETS = {
-    idle: 'images/characters/zeus_transcend.webp',
-    attack: 'images/characters/zeus_transcend_attack.webp',
-    illust: 'images/characters/zeus_transcend_illust.webp',
-    boltVfx: 'images/vfx/zeus_transcend_bolt.webp',
+    idle: 'images/characters/zeus_transcend.webp?v=9',
+    attack: 'images/characters/zeus_transcend_attack.webp?v=9',
+    illust: 'images/characters/zeus_transcend_illust.webp?v=9',
+    boltVfx: 'images/vfx/zeus_transcend_bolt.webp?v=9',
     cutinGif: 'images/cutins/transcend_zeus_cutin.webp',
     cutinFallback: 'images/cutins/zeus_cutin_2.webp'
   };
@@ -279,13 +279,13 @@
     container.className = 'zeus-overdrive-container';
 
     const spear = document.createElement('img');
-    spear.src = 'images/vfx/zeus_overdrive_spear.webp';
+    spear.src = 'images/vfx/zeus_overdrive_spear.webp?v=9';
     spear.className = 'zeus-overdrive-spear';
     spear.style.left = `${target.x - 190}px`;
     spear.style.top = `${target.y - 250}px`;
 
     const impact = document.createElement('img');
-    impact.src = 'images/vfx/zeus_overdrive_impact.webp';
+    impact.src = 'images/vfx/zeus_overdrive_impact.webp?v=9';
     impact.className = 'zeus-overdrive-impact';
     impact.style.left = `${target.x}px`;
     impact.style.top = `${target.y - 60}px`;
