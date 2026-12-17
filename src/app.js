@@ -4123,7 +4123,6 @@
             </div>
             <div class="stage-loot-strip" title="획득 가능 보상">
               <span class="stage-loot-chip"><img src="images/icons/ico_gold.webp" alt="" /><span>+${st.gold}</span></span>
-              <span class="stage-loot-chip"><img src="images/icons/ico_sword.webp" alt="" /><span>+${st.exp}</span></span>
               <span class="stage-loot-chip" style="border-color:#f472b6;"><img src="images/characters/${bossHero.id}_sprite.webp" style="border-radius:4px;" alt="" /><span style="color:#f9a8d4;">${dropPctVal}%</span></span>
             </div>
           </div>
@@ -4327,7 +4326,6 @@
         <div class="loot-visual-strip" style="margin-bottom:8px;">
           ${!isTierCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gem.webp" alt="" /><span class="loot-qty-num">+${tier.firstClearGems}</span></div>` : ''}
           ${!isTierCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">+${tier.firstClearGold.toLocaleString()}</span></div>` : ''}
-          <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_sword.webp" alt="" /><span class="loot-qty-num">+140</span></div>
         </div>
         ${!isTierUnlocked
           ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
@@ -4392,7 +4390,6 @@
             <span class="loot-qty-num">+1~3 (${Math.round(cfg.luciferShardChance * 100)}%)</span>
           </div>
           <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">+6,500</span></div>
-          <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_sword.webp" alt="" /><span class="loot-qty-num">+380</span></div>
         </div>
         <button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startTranscendRaid()">
           ${ICO.flame} 초월 던전 도전 (행동력 ${cfg.stamCost})
@@ -4532,7 +4529,6 @@
           <span class="loot-qty-num">+1 (${dropPct}%)</span>
         </div>
         <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">+${Math.round(adv.gold * diff.goldMult).toLocaleString()}</span></div>
-        <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_sword.webp" alt="" /><span class="loot-qty-num">+${adv.exp}</span></div>
       </div>
       <div style="display:flex; align-items:center; gap:6px; margin-bottom:7px;">
         <img src="images/characters/${h.id}_sprite.webp" style="width:18px; height:18px; border-radius:5px; object-fit:cover; border:1px solid #f472b6;" alt="" />
@@ -4915,7 +4911,7 @@
     const owned = save.owned[id];
     const em = ELEM_META[h.elem] || ELEM_META.fire;
     const sqIdx = save.squad.indexOf(id);
-    const lvCost = h.lv * 150;
+    const lvCost = getHeroLevelUpCost(h.lv);
     const isMaxStar = h.stars >= h.maxStars;
     const isPromotedSr = isPromotedSrHero(h);
     const shNeed = isPromotedSr ? 1 : SHARDS_PER_STAR;
@@ -5077,6 +5073,10 @@
     modal.classList.remove('hidden');
   };
 
+  function getHeroLevelUpCost(lv) {
+    return lv >= 30 ? lv * 450 : lv * 300;
+  }
+
   window.doLevelUp = function(id) {
     const st = save.owned[id];
     if (!st) return;
@@ -5085,7 +5085,7 @@
       toast(`최대 레벨(LV.${maxLv})에 도달했습니다!`);
       return;
     }
-    const cost = st.lv * 150;
+    const cost = getHeroLevelUpCost(st.lv);
     if (save.gold < cost) { toast('골드가 부족합니다!'); return; }
     save.gold -= cost;
     st.lv = Math.min(maxLv, st.lv + 1);
@@ -12723,7 +12723,7 @@ window.startTranscendRaid = function() {
         const clearBonusMult = brokeGolem ? 1.20 : 1.00;
         const earnedGold = Math.max(500, Math.round(soloRaidTotalDealt * tier.goldRatio * clearBonusMult * goldMult));
         save.gold += earnedGold;
-        const rankedUp = grantAccountExp(70);
+        const rankedUp = grantAccountExp(25);
 
         title.textContent = brokeGolem ? `황금 거신골렘 완파! (보너스 +20%)` : `골드 던전 정산 완료! (미완파)`;
         if (subEl) subEl.textContent = `[${tier.label}] 120초 누적 데미지 정산 결과`;
