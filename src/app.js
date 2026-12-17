@@ -2568,6 +2568,7 @@
         tierName: `${tier.icon} ${tier.name}`,
         streak: save.arenaStreak,
         heroId: build.main.id,
+        transcended: !!build.main.transcended,
         maxHp: build.totalHp,
         atk: build.totalAtk,
         power: build.totalHp + build.totalAtk * 5,
@@ -3162,7 +3163,7 @@
       shards: st ? (st.shards || 0) : (save.unownedShards[id] || 0),
       starsVisual: formatStarBar(filledStars, maxStars),
       hp: Math.round(base.baseHp * mult * 1.35),
-      atk: Math.round(base.baseAtk * mult)
+      atk: Math.max(1, Math.round(base.baseAtk * mult) - (isTranscended ? Math.round(200 * ((st ? Math.min(40, st.lv) : 1) / 40)) : 0))
     };
   }
 
@@ -3533,17 +3534,17 @@
       return `
         <div class="mission-row-card ${canClaim ? 'claimable' : ''} ${done ? 'done' : ''}">
           <div style="flex:1;">
-            <div style="font-size:0.78rem; font-weight:900; color:${canClaim ? '#fde047' : '#fff'};">${m.title}</div>
-            <div style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">${m.desc} (${Math.min(m.cur, m.max)}/${m.max})</div>
+            <div style="font-size:0.78rem; font-weight:900; color:${canClaim ? '#fde047' : '#ffffff'};">${m.title}</div>
+            <div style="font-size:0.65rem; color:#e2e8f0; margin-top:2px;">${m.desc} (${Math.min(m.cur, m.max)}/${m.max})</div>
             <div class="shard-bar" style="margin-top:5px;"><div class="shard-fill" style="width:${pct}%; background:linear-gradient(90deg,${activeMissionTab === 'daily' ? '#38bdf8,#818cf8' : '#f59e0b,#fde047'});"></div></div>
-            <div style="font-size:0.66rem; color:#38bdf8; font-weight:900; margin-top:3px;">보상: ${rewParts.join(' · ')}</div>
+            <div style="font-size:0.66rem; color:#7dd3fc; font-weight:900; margin-top:3px;">보상: ${rewParts.join(' · ')}</div>
           </div>
           <div>
             ${done
-              ? `<button class="c-btn" disabled style="padding:7px 10px;">${ICO.check} 완료</button>`
+              ? `<button class="c-btn" disabled style="padding:7px 10px; opacity:1; color:#86efac; border-color:#34d399; background:rgba(6,78,59,0.75);">${ICO.check} 완료</button>`
               : (canClaim
                   ? `<button class="c-btn deck" style="padding:8px 12px;" onclick="claimMissionReward('${m.id}')">수령하기</button>`
-                  : `<button class="c-btn" disabled style="padding:7px 10px;">진행중</button>`)}
+                  : `<button class="c-btn" disabled style="padding:7px 10px; opacity:1; color:#f1f5f9; border-color:#64748b; background:rgba(30,41,59,0.92);">진행중</button>`)}
           </div>
         </div>
       `;
@@ -6714,6 +6715,7 @@
       uid: currentUser ? currentUser.uid : sessionPlayerId,
       nickname: sanitizeDisplayNickname(save.nickname),
       heroId: build.main.id,
+      transcended: !!build.main.transcended,
       maxHp: build.totalHp,
       atk: build.totalAtk,
       rp: save.arenaRp,
@@ -7131,7 +7133,7 @@
     persist();
     beginMatch(
       { mode: 'multi', isAsyncRival: false, isGuestSlot: !iAmHost },
-      { heroId: opp.heroId, maxHp: opp.maxHp, atk: opp.atk, label: oppLabel },
+      { heroId: opp.heroId, transcended: !!opp.transcended, maxHp: opp.maxHp, atk: opp.atk, label: oppLabel },
       { myD, enD, iGoFirst }
     );
   }
@@ -7443,7 +7445,7 @@
       toast(`실제 유저 [${rTier} ${rName}] 덱과 비동기 매칭!`);
       beginMatch(
         { mode: 'async_pvp', isAsyncRival: true },
-        { heroId: rHero.id, maxHp: rHp, atk: rAtk, label: `${rTier} ${rName}` }
+        { heroId: rHero.id, transcended: !!chosenCloudRival.transcended, maxHp: rHp, atk: rAtk, label: `${rTier} ${rName}` }
       );
       return;
     }
@@ -13069,16 +13071,16 @@ window.startTranscendRaid = function() {
     const alcBtn = document.getElementById('btnNavAlchemy');
     const alcLock = document.getElementById('lockBadgeAlchemy');
     if (alcBtn && alcLock) {
-      const locked = lv < 3;
-      alcBtn.classList.toggle('is-locked-feature', locked);
-      alcLock.classList.toggle('hidden', !locked);
+      alcBtn.classList.remove('is-locked-feature');
+      alcLock.classList.add('hidden');
+      alcLock.style.display = 'none';
     }
     const colBtn = document.getElementById('btnNavCollection');
     const colLock = document.getElementById('lockBadgeCollection');
     if (colBtn && colLock) {
-      const locked = lv < 2;
-      colBtn.classList.toggle('is-locked-feature', locked);
-      colLock.classList.toggle('hidden', !locked);
+      colBtn.classList.remove('is-locked-feature');
+      colLock.classList.add('hidden');
+      colLock.style.display = 'none';
     }
     const trBtn = document.getElementById('btnRosterTranscend');
     if (trBtn) {
