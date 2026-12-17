@@ -2169,3 +2169,9 @@ img[src*="zeus_transcend_illust"] {
     object-position: center 15% !important;
     filter: saturate(0.92) contrast(0.96) !important;
 }
+/* 뽑기 수정구 연출 이후 우측 상단 [확인 완료] 버튼 완전 제거 (일괄 확인 -> 닫기 단일 버튼화) */
+#btnGachaStageDone {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

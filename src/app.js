@@ -6221,8 +6221,7 @@
     singleArea.classList.remove('hidden');
     batchArea.classList.add('hidden');
     if (doneBtn) {
-      doneBtn.classList.add('hidden');
-      doneBtn.style.display = 'none';
+      doneBtn.remove();
     }
     if (batchBtn) {
       batchBtn.classList.remove('hidden');
@@ -6302,8 +6301,7 @@
     `;
 
     if (doneBtn) {
-      doneBtn.classList.add('hidden');
-      doneBtn.style.display = 'none';
+      doneBtn.remove();
     }
     if (!card.revealed) {
       hintEl.textContent = '카드를 터치하여 개봉하세요!';
@@ -6439,8 +6437,7 @@
     singleArea.classList.add('hidden');
     batchArea.classList.remove('hidden');
     if (doneBtn) {
-      doneBtn.classList.add('hidden');
-      doneBtn.style.display = 'none';
+      doneBtn.remove();
     }
     if (batchBtn) {
       batchBtn.classList.remove('hidden');
@@ -6551,7 +6548,7 @@
   window.onBatchGachaCardTap = function(heroId) {
     if (typeof tutActive !== 'undefined' && tutActive && tutTrackKey === 'main') {
       SFX.invalid();
-      toast('💡 튜토리얼 중에는 우측 상단 [확인 완료] 버튼을 터치해 주세요!');
+      toast('💡 튜토리얼 중에는 우측 상단 [닫기] 버튼을 터치해 주세요!');
       return;
     }
     openHeroDetail(heroId);
