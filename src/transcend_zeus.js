@@ -271,36 +271,43 @@
   
   // 오버드라이브 분리형 번개창 낙하 + 바닥 충격파 연출
   function spawnOverdriveSpearDrop(isAllyAttacking) {
+    const arenaEl = document.getElementById('arenaTop');
     const appEl = document.getElementById('app');
-    if (!appEl) return;
+    const mountEl = arenaEl || appEl;
+    if (!mountEl) return;
 
-    const target = getUnitCenterInApp(isAllyAttacking ? 'enemySdUnit' : 'allySdUnit');
+    const unitEl = document.getElementById(isAllyAttacking ? 'enemySdUnit' : 'allySdUnit');
+    const mRect = mountEl.getBoundingClientRect();
+    const uRect = unitEl ? unitEl.getBoundingClientRect() : null;
+    const tx = uRect ? (uRect.left - mRect.left) + uRect.width * 0.5 : mRect.width * 0.75;
+    const ty = uRect ? (uRect.top - mRect.top) + uRect.height * 0.65 : mRect.height * 0.75;
 
     const container = document.createElement('div');
     container.className = 'zeus-overdrive-container';
-    container.style.zIndex = '99';
+    container.style.zIndex = '40';
 
     const spear = document.createElement('img');
-    spear.src = 'images/vfx/zeus_overdrive_spear.webp?v=12';
+    spear.src = 'images/vfx/zeus_overdrive_spear.webp?v=13';
     spear.className = 'zeus-overdrive-spear';
-    spear.style.left = `${target.x - 160}px`;
-    spear.style.top = `${target.y - 210}px`;
-    spear.style.zIndex = '100';
+    spear.style.left = `${tx - 150}px`;
+    spear.style.top = `${ty - 210}px`;
+    spear.style.zIndex = '42';
 
     const impact = document.createElement('img');
-    impact.src = 'images/vfx/zeus_overdrive_impact.webp?v=12';
+    impact.src = 'images/vfx/zeus_overdrive_impact.webp?v=13';
     impact.className = 'zeus-overdrive-impact';
-    impact.style.left = `${target.x}px`;
-    impact.style.top = `${target.y - 50}px`;
-    impact.style.zIndex = '99';
+    impact.style.width = '260px';
+    impact.style.left = `${tx}px`;
+    impact.style.top = `${ty - 135}px`;
+    impact.style.zIndex = '41';
 
     container.appendChild(spear);
     container.appendChild(impact);
-    appEl.appendChild(container);
+    mountEl.appendChild(container);
 
     setTimeout(() => {
       container.remove();
-    }, 900);
+    }, 950);
   }
 
   window.TranscendZeusFX = {
@@ -348,13 +355,13 @@
 
         let done = false;
 
-        // 1회 재생 직후 다시 루프되지 않도록 마지막 정지 이미지로 교체
+        // 1회 재생이 끝나기 직전(2.55초)에 정지 이미지로 교체해 루프 방지
         const imgEl = modal.querySelector('.transcend-zeus-cutin-gif');
         setTimeout(() => {
           if (imgEl && !done) {
             imgEl.src = ASSETS.cutinEnd;
           }
-        }, 2850);
+        }, 2550);
 
         const finish = () => {
           if (done) return;
