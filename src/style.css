@@ -17,10 +17,10 @@ body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; b
 .ms-orb-pill { background: linear-gradient(180deg, #1f2433, #0b0d14); border: 1.5px solid #64748b; border-radius: 99px; padding: 3px 7px; font-size: 0.70rem; font-weight: 900; display: flex; align-items: center; gap: 3px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.8); }
 .temple-stage-bg { position: absolute; inset: 0; pointer-events: none; z-index: 1; background:
 linear-gradient(180deg, rgba(8, 10, 18, 0.22) 0%, rgba(8, 10, 18, 0.05) 55%, rgba(8, 10, 18, 0.72) 100%),
-url('images/ui/arena_bg.webp') center 62% / cover no-repeat; }
+url('../images/ui/arena_bg.webp') center 62% / cover no-repeat; }
 #battleScreen .temple-stage-bg { background:
 linear-gradient(180deg, rgba(8, 10, 18, 0.30) 0%, rgba(8, 10, 18, 0.08) 55%, rgba(8, 10, 18, 0.62) 100%),
-url('images/ui/arena_bg.webp') center 68% / cover no-repeat !important; opacity: 1 !important; }
+url('../images/ui/arena_bg.webp') center 68% / cover no-repeat !important; opacity: 1 !important; }
 .temple-pedestal-disc { position: absolute; bottom: 13%; left: 50%; transform: translateX(-50%); width: 340px; height: 64px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(253, 224, 71, 0.26) 0%, rgba(250, 204, 21, 0.08) 55%, transparent 78%); box-shadow: 0 0 34px rgba(250, 204, 21, 0.28); pointer-events: none; z-index: 2; }
 #homeScreen { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
 .lobby-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 4; padding-bottom: 16px; }
@@ -129,7 +129,7 @@ url('images/ui/arena_bg.webp') center 68% / cover no-repeat !important; opacity:
 .c-btn.subslot { background: linear-gradient(180deg, #0284c7, #0c4a6e); border-color: #7dd3fc; }
 .c-btn:disabled { opacity: 0.38; cursor: not-allowed; }
 .hatcher-stage { background: linear-gradient(180deg, rgba(15, 18, 36, 0.55) 0%, rgba(12, 14, 28, 0.92) 100%),
-url('images/ui/gacha_altar.webp') center 38% / cover no-repeat; border: 2px solid #facc15; border-radius: 20px; padding: 18px 14px; text-align: center; margin-bottom: 12px; position: relative; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.85); }
+url('../images/ui/gacha_altar.webp') center 38% / cover no-repeat; border: 2px solid #facc15; border-radius: 20px; padding: 18px 14px; text-align: center; margin-bottom: 12px; position: relative; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.85); }
 .summon-btns { display: flex; gap: 8px; margin-top: 112px; position: relative; z-index: 3; }
 .s-btn { flex: 1; padding: 12px 8px; border: 1.5px solid #7dd3fc; border-radius: 13px; font-size: 0.84rem; font-weight: 900; color: #fff; cursor: pointer; background: linear-gradient(135deg, #0284c7, #3730a3); box-shadow: 0 4px 12px rgba(0,0,0,0.7); }
 .s-btn.x5 { border-color: #fde047; background: linear-gradient(135deg, #ea580c, #be185d); }
@@ -161,7 +161,7 @@ url('images/ui/gacha_altar.webp') center 38% / cover no-repeat; border: 2px soli
 }
 .gacha-face-back, .gacha-face-front { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; overflow: hidden; }
 .gacha-face-front { transform: rotateY(180deg); }
-.gacha-face-back { background: #12152b url('images/ui/card_back.webp') center/cover no-repeat; border: 2px solid #64748b; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 10px 6px; box-shadow: 0 8px 18px rgba(0,0,0,0.85); }
+.gacha-face-back { background: #12152b url('../images/ui/card_back.webp') center/cover no-repeat; border: 2px solid #64748b; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 10px 6px; box-shadow: 0 8px 18px rgba(0,0,0,0.85); }
 .gacha-face-back::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, transparent 25%, rgba(7, 10, 24, 0.52) 100%); pointer-events: none; }
 .gacha-face-back.back-R { border: 1.5px solid #5289b5; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75); }
 .gacha-face-back.back-SR { border: 2.5px solid #facc15; box-shadow: 0 0 22px rgba(250, 204, 21, 0.78), inset 0 0 22px rgba(250, 204, 21, 0.35); animation: srSealPulse 1.5s ease-in-out infinite alternate; }
@@ -200,19 +200,19 @@ url('images/ui/gacha_altar.webp') center 38% / cover no-repeat; border: 2px soli
 .gacha-card-art-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; background-size: cover; background-position: center; }
 .gacha-card-art-bg.bg-fire { background:
 radial-gradient(circle at 50% 42%, rgba(254, 240, 138, 0.38) 0%, rgba(239, 68, 68, 0.45) 45%, rgba(69, 10, 10, 0.85) 100%),
-url('images/ui/map_ch4.webp?v=38') center/cover no-repeat; }
+url('../images/ui/map_ch4.webp?v=38') center/cover no-repeat; }
 .gacha-card-art-bg.bg-ice { background:
 radial-gradient(circle at 50% 42%, rgba(224, 242, 254, 0.42) 0%, rgba(14, 165, 233, 0.45) 45%, rgba(8, 47, 73, 0.88) 100%),
-url('images/ui/map_ch2.webp?v=38') center/cover no-repeat; }
+url('../images/ui/map_ch2.webp?v=38') center/cover no-repeat; }
 .gacha-card-art-bg.bg-leaf { background:
 radial-gradient(circle at 50% 42%, rgba(220, 252, 231, 0.38) 0%, rgba(22, 163, 74, 0.45) 45%, rgba(5, 46, 22, 0.88) 100%),
-url('images/ui/map_ch1.webp?v=38') center/cover no-repeat; }
+url('../images/ui/map_ch1.webp?v=38') center/cover no-repeat; }
 .gacha-card-art-bg.bg-bolt { background:
 radial-gradient(circle at 50% 42%, rgba(254, 249, 195, 0.46) 0%, rgba(234, 179, 8, 0.42) 45%, rgba(30, 27, 75, 0.88) 100%),
-url('images/ui/map_ch5.webp?v=38') center/cover no-repeat; }
+url('../images/ui/map_ch5.webp?v=38') center/cover no-repeat; }
 .gacha-card-art-bg.bg-dark { background:
 radial-gradient(circle at 50% 42%, rgba(226, 232, 240, 0.25) 0%, rgba(71, 85, 105, 0.42) 45%, rgba(9, 11, 16, 0.92) 100%),
-url('images/ui/map_ch3.webp?v=38') center/cover no-repeat; }
+url('../images/ui/map_ch3.webp?v=38') center/cover no-repeat; }
 .gacha-card-godrays { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.22) 0%, transparent 68%); }
 .card-SR .gacha-card-godrays { background: radial-gradient(circle at 50% 42%, rgba(253, 224, 71, 0.34) 0%, rgba(245, 158, 11, 0.12) 55%, transparent 76%); }
 .card-SSR .gacha-card-godrays { background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.42) 0%, rgba(244, 114, 182, 0.28) 45%, rgba(56, 189, 248, 0.16) 68%, transparent 80%); animation: gachaAuraBreath 2.2s ease-in-out infinite alternate; }
@@ -227,7 +227,7 @@ url('images/ui/map_ch3.webp?v=38') center/cover no-repeat; }
 100% { transform: scale(1) rotateY(0deg); opacity: 1; }
 }
 .ms-gold-banner-text { font-size: 1.65rem; font-weight: 900; background: linear-gradient(180deg, #ffffff 0%, #fef08a 38%, #f59e0b 75%, #b45309 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 0 #451a03) drop-shadow(0 0 12px rgba(250, 204, 21, 0.85)); letter-spacing: 2px; }
-#gachaAnimOverlay { position: absolute; inset: 0; background: url('images/ui/gacha_altar.webp') 50% 48% / cover no-repeat; z-index: 86; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 46px 16px 52px 16px; text-align: center; overflow: hidden; }
+#gachaAnimOverlay { position: absolute; inset: 0; background: url('../images/ui/gacha_altar.webp') 50% 48% / cover no-repeat; z-index: 86; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 46px 16px 52px 16px; text-align: center; overflow: hidden; }
 #gachaAnimOverlay.stage-zoom { animation: altarZoomShake 0.4s ease-in-out infinite alternate; }
 @keyframes altarZoomShake {
 0%   { transform: scale(1.02) translate(-2px, 1px); }
@@ -470,8 +470,8 @@ radial-gradient(circle at 50% 50%, transparent 44%, rgba(250, 204, 21, 0.52) 82%
 }
 #titleSplashScreen { position: absolute; inset: 0; z-index: 90; background:
 radial-gradient(ellipse at 50% 42%, rgba(250, 204, 21, 0.22) 0%, rgba(10, 14, 28, 0.58) 58%, #04060c 100%),
-url('images/ui/title_bg.webp') center center / cover no-repeat,
-url('images/ui/gacha_altar.webp') center 38% / cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 42px 18px 36px 18px; text-align: center; transition: opacity 0.48s ease, transform 0.48s ease; overflow: hidden; }
+url('../images/ui/title_bg.webp') center center / cover no-repeat,
+url('../images/ui/gacha_altar.webp') center 38% / cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 42px 18px 36px 18px; text-align: center; transition: opacity 0.48s ease, transform 0.48s ease; overflow: hidden; }
 #titleSplashScreen.fade-out { opacity: 0; transform: scale(1.05); pointer-events: none; }
 .splash-aurora-sweep { position: absolute; inset: -30%; background: conic-gradient(from 0deg at 50% 45%,
 transparent 0deg,
@@ -521,11 +521,11 @@ transparent 360deg); animation: spinOrb 22s linear infinite; pointer-events: non
 .mission-badge-btn span { display: block; font-size: 0.59rem; color: #fde68a; font-weight: 800; margin-top: 2px; }
 .mission-red-dot { position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: #ef4444; border: 2px solid #fff; animation: adventPulse 1.1s infinite; }
 .map-canvas-wrap { position: relative; border-radius: 18px; padding: 18px 12px 28px 12px; border: 2px solid #eab308; overflow: hidden; box-shadow: inset 0 0 36px rgba(0,0,0,0.75), 0 8px 24px rgba(0,0,0,0.75); background-size: cover; background-position: center; }
-.map-theme-0 { background-image: url('images/ui/map_ch1.webp?v=38'); background-color: #0b2918; }
-.map-theme-1 { background-image: url('images/ui/map_ch2.webp?v=38'); background-color: #102147; }
-.map-theme-2 { background-image: url('images/ui/map_ch3.webp?v=38'); background-color: #26103d; }
-.map-theme-3 { background-image: url('images/ui/map_ch4.webp?v=38'); background-color: #3b160c; }
-.map-theme-4 { background-image: url('images/ui/map_ch5.webp?v=38'); background-color: #3b2508; }
+.map-theme-0 { background-image: url('../images/ui/map_ch1.webp?v=38'); background-color: #0b2918; }
+.map-theme-1 { background-image: url('../images/ui/map_ch2.webp?v=38'); background-color: #102147; }
+.map-theme-2 { background-image: url('../images/ui/map_ch3.webp?v=38'); background-color: #26103d; }
+.map-theme-3 { background-image: url('../images/ui/map_ch4.webp?v=38'); background-color: #3b160c; }
+.map-theme-4 { background-image: url('../images/ui/map_ch5.webp?v=38'); background-color: #3b2508; }
 .map-bg-svg-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .map-path-list { position: relative; display: flex; flex-direction: column; gap: 14px; z-index: 2; }
 .map-node-row { display: flex; align-items: center; width: 100%; position: relative; }
@@ -1211,50 +1211,50 @@ body, button, input, select, textarea,
 .modal-box, .b-hud-row, .turn-top-info, .dmg-float, .heal-float,
 #app * { font-family: 'Fredoka', 'Jua', 'Pretendard', sans-serif !important; letter-spacing: 0.3px !important; }
 .splash-touch-start,
-.splash-touch-start.ready-pulse { background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 24px !important; min-height: 60px !important; padding: 14px 22px !important; font-size: 1.05rem !important; color: #fffbeb !important; text-shadow: 0 2px 0 #78350f, 0 0 8px rgba(0, 0, 0, 0.85) !important; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85) !important; }
-.ms-top-bar { background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important; border-bottom: none !important; padding: 7px 10px 9px 10px !important; }
+.splash-touch-start.ready-pulse { background: url('../images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 24px !important; min-height: 60px !important; padding: 14px 22px !important; font-size: 1.05rem !important; color: #fffbeb !important; text-shadow: 0 2px 0 #78350f, 0 0 8px rgba(0, 0, 0, 0.85) !important; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85) !important; }
+.ms-top-bar { background: url('../images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important; border-bottom: none !important; padding: 7px 10px 9px 10px !important; }
 .ms-stam-box,
-.ms-orb-pill { background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 4px 12px !important; min-height: 28px !important; }
+.ms-orb-pill { background: url('../images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 4px 12px !important; min-height: 28px !important; }
 .ms-rank-gem { border-radius: 99px !important; padding: 2px 9px !important; font-size: 0.74rem !important; }
 .account-badge-btn,
 .account-badge-btn.guest,
 .mission-badge-btn,
-.advent-badge-btn { background: url('images/ui/btn_plate_badge_sq.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 18px !important; width: 66px !important; height: 66px !important; }
+.advent-badge-btn { background: url('../images/ui/btn_plate_badge_sq.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 18px !important; width: 66px !important; height: 66px !important; }
 .ms-deck-dock { background: linear-gradient(180deg, rgba(46, 31, 102, 0.92) 0%, rgba(22, 14, 56, 0.96) 100%) !important; border: 2.5px solid #fde047 !important; border-radius: 20px !important; padding: 6px !important; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85) !important; }
-.ms-title-plate { background: url('images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 10px 30px !important; min-width: 265px !important; }
+.ms-title-plate { background: url('../images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 10px 30px !important; min-width: 265px !important; }
 .ms-title-plate strong { font-size: 1.04rem !important; }
 .quest-btn-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin-bottom: 8px !important; }
 .ms-quest-btn { border: none !important; border-radius: 22px !important; min-height: 70px !important; padding: 10px 12px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.72) !important; transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease !important; }
-.ms-quest-btn.single { background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important; }
+.ms-quest-btn.single { background: url('../images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important; }
 .ms-quest-btn.single strong { color: #fffbeb !important; font-size: 1.14rem !important; text-shadow: 0 2px 0 #78350f, 0 0 8px rgba(0, 0, 0, 0.75) !important; }
 .ms-quest-btn.single span { background: rgba(69, 26, 3, 0.68) !important; color: #fef08a !important; border: 1px solid rgba(254, 240, 138, 0.55) !important; border-radius: 99px !important; padding: 1px 11px !important; font-size: 0.68rem !important; margin-top: 2px !important; }
-.ms-quest-btn.multi { background: url('images/ui/btn_plate_arena.webp') center / 100% 100% no-repeat !important; }
+.ms-quest-btn.multi { background: url('../images/ui/btn_plate_arena.webp') center / 100% 100% no-repeat !important; }
 .ms-quest-btn.multi strong { color: #ffffff !important; font-size: 1.10rem !important; text-shadow: 0 2px 0 #0c4a6e, 0 0 8px rgba(0, 0, 0, 0.75) !important; }
 .ms-quest-btn.multi span { background: rgba(8, 47, 73, 0.68) !important; color: #bae6fd !important; border: 1px solid rgba(186, 230, 253, 0.55) !important; border-radius: 99px !important; padding: 1px 11px !important; font-size: 0.68rem !important; margin-top: 2px !important; }
 .ms-quest-btn:active { transform: translateY(3px) scale(0.96) !important; filter: brightness(1.08); }
-.ms-nav-btn { background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 20px !important; min-height: 52px !important; font-size: 0.96rem !important; color: #ffffff !important; text-shadow: 0 2px 3px #1e1b4b !important; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.7) !important; }
-.ms-nav-btn.gacha { background: url('images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important; color: #fef9c3 !important; text-shadow: 0 2px 3px #4c1d95 !important; }
-.sub-header { background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important; border-bottom: none !important; padding: 9px 12px !important; }
-.f-chip { background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 6px 14px !important; color: #e0e7ff !important; font-size: 0.76rem !important; }
-.f-chip.active { background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important; color: #fffbeb !important; text-shadow: 0 1.5px 2px #78350f !important; }
-.gacha-tab-btn { background: url('images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 18px !important; padding: 10px 8px !important; min-height: 52px !important; color: #e2e8f0 !important; }
-.gacha-tab-btn.active.olympus { background: url('images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important; color: #fffbeb !important; }
-.gacha-tab-btn.active.archangel { background: url('images/ui/btn_plate_pink.webp') center / 100% 100% no-repeat !important; color: #ffffff !important; }
+.ms-nav-btn { background: url('../images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 20px !important; min-height: 52px !important; font-size: 0.96rem !important; color: #ffffff !important; text-shadow: 0 2px 3px #1e1b4b !important; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.7) !important; }
+.ms-nav-btn.gacha { background: url('../images/ui/btn_plate_purple.webp') center / 100% 100% no-repeat !important; color: #fef9c3 !important; text-shadow: 0 2px 3px #4c1d95 !important; }
+.sub-header { background: url('../images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important; border-bottom: none !important; padding: 9px 12px !important; }
+.f-chip { background: url('../images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 6px 14px !important; color: #e0e7ff !important; font-size: 0.76rem !important; }
+.f-chip.active { background: url('../images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important; color: #fffbeb !important; text-shadow: 0 1.5px 2px #78350f !important; }
+.gacha-tab-btn { background: url('../images/ui/btn_plate_slate.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 18px !important; padding: 10px 8px !important; min-height: 52px !important; color: #e2e8f0 !important; }
+.gacha-tab-btn.active.olympus { background: url('../images/ui/btn_plate_gold.webp') center / 100% 100% no-repeat !important; color: #fffbeb !important; }
+.gacha-tab-btn.active.archangel { background: url('../images/ui/btn_plate_pink.webp') center / 100% 100% no-repeat !important; color: #ffffff !important; }
 .gacha-rate-btn,
 .btn-reveal-all,
 .gacha-skip-btn,
-.ms-voice-btn { background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 6px 13px !important; color: #fef08a !important; }
-.s-btn { background: url('images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 22px !important; min-height: 58px !important; padding: 10px 12px !important; color: #ffffff !important; text-shadow: 0 2px 3px #064e3b !important; }
-.s-btn.x5 { background: url('images/ui/btn_plate_crimson_wings.webp') center / 100% 100% no-repeat !important; border: none !important; min-height: 60px !important; padding: 10px 16px !important; color: #fffbeb !important; text-shadow: 0 2px 4px #4c0519 !important; }
-.c-btn { background: url('images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 8px 12px !important; color: #ffffff !important; }
-.c-btn.deck { background: url('images/ui/btn_plate_emerald.webp') center / 100% 100% no-repeat !important; }
-.c-btn.awaken { background: url('images/ui/btn_plate_pink.webp') center / 100% 100% no-repeat !important; }
-.c-btn.subslot { background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; }
-#btnSurrender, #btnResetGuestData, #btnMythicConfirmCancel { background: url('images/ui/btn_plate_danger.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; color: #fff !important; }
+.ms-voice-btn { background: url('../images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 6px 13px !important; color: #fef08a !important; }
+.s-btn { background: url('../images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 22px !important; min-height: 58px !important; padding: 10px 12px !important; color: #ffffff !important; text-shadow: 0 2px 3px #064e3b !important; }
+.s-btn.x5 { background: url('../images/ui/btn_plate_crimson_wings.webp') center / 100% 100% no-repeat !important; border: none !important; min-height: 60px !important; padding: 10px 16px !important; color: #fffbeb !important; text-shadow: 0 2px 4px #4c0519 !important; }
+.c-btn { background: url('../images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 8px 12px !important; color: #ffffff !important; }
+.c-btn.deck { background: url('../images/ui/btn_plate_emerald.webp') center / 100% 100% no-repeat !important; }
+.c-btn.awaken { background: url('../images/ui/btn_plate_pink.webp') center / 100% 100% no-repeat !important; }
+.c-btn.subslot { background: url('../images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; }
+#btnSurrender, #btnResetGuestData, #btnMythicConfirmCancel { background: url('../images/ui/btn_plate_danger.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; color: #fff !important; }
 .back-btn,
-.ms-floating-back-btn { background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 7px 17px !important; font-size: 0.84rem !important; color: #fef9c3 !important; }
+.ms-floating-back-btn { background: url('../images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 7px 17px !important; font-size: 0.84rem !important; color: #fef9c3 !important; }
 .action-cards-grid { display: flex !important; flex-direction: column !important; gap: 5px !important; width: 100% !important; }
-.tactical-gauge-card { background: url('images/ui/btn_plate_fever.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 0 18px !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7) !important; }
+.tactical-gauge-card { background: url('../images/ui/btn_plate_fever.webp') center / 100% 100% no-repeat !important; border: none !important; border-radius: 99px !important; padding: 0 18px !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7) !important; }
 .tactical-gauge-card.fever-card { height: 30px !important; }
 .tactical-gauge-card.fever-card .tg-content { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; }
 .tactical-gauge-card.fever-card .tg-top-row { width: auto !important; gap: 6px !important; }
@@ -1262,14 +1262,14 @@ body, button, input, select, textarea,
 .tactical-gauge-card.fever-card .tg-pct { font-size: 0.76rem !important; color: #831843 !important; text-shadow: 0 1px 0 rgba(255,255,255,0.8) !important; }
 .tactical-gauge-card.fever-card .tg-main-lbl { font-size: 0.74rem !important; color: #311042 !important; text-shadow: 0 1px 0 rgba(255,255,255,0.8) !important; }
 .tg-fill-bg.fever-bg { background: linear-gradient(90deg, rgba(56,189,248,0.45), rgba(244,114,182,0.45), rgba(253,224,71,0.55)) !important; opacity: 0.85 !important; border-radius: 99px !important; }
-.tactical-gauge-card.ult-card { height: 40px !important; background: url('images/ui/btn_plate_gauge.webp') center / 100% 100% no-repeat !important; }
+.tactical-gauge-card.ult-card { height: 40px !important; background: url('../images/ui/btn_plate_gauge.webp') center / 100% 100% no-repeat !important; }
 .tactical-gauge-card.ult-card .tg-content { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; }
 .tactical-gauge-card.ult-card .tg-top-row { width: auto !important; gap: 6px !important; background: rgba(15, 8, 36, 0.55) !important; padding: 2px 10px !important; border-radius: 99px !important; }
 .tactical-gauge-card.ult-card .tg-badge { font-size: 0.74rem !important; color: #fef08a !important; }
 .tactical-gauge-card.ult-card .tg-pct { font-size: 0.80rem !important; color: #ffffff !important; }
 .tactical-gauge-card.ult-card .tg-main-lbl { font-size: 0.86rem !important; color: #ffffff !important; flex: 1 !important; text-align: right !important; }
 .tg-fill-bg.ult-bg { background: linear-gradient(90deg, rgba(244,63,94,0.35), rgba(250,204,21,0.45)) !important; opacity: 0.75 !important; border-radius: 99px !important; }
-.puzzle-board-ornament-wrap { background: url('images/ui/board_frame_arcade.webp') center / 100% 100% no-repeat !important; padding: 15px !important; border-radius: 30px !important; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85) !important; }
+.puzzle-board-ornament-wrap { background: url('../images/ui/board_frame_arcade.webp') center / 100% 100% no-repeat !important; padding: 15px !important; border-radius: 30px !important; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85) !important; }
 .puzzle-grid { background: transparent !important; border: none !important; border-radius: 20px !important; padding: 5px !important; gap: 5px !important; box-shadow: none !important; }
 .puzzle-grid .tile { border-radius: 15px !important; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.18) 0%, rgba(26, 16, 68, 0.55) 100%) !important; border: 1.5px solid rgba(196, 181, 253, 0.35) !important; }
 .altar-orb-touch-zone { position: absolute; top: 42.2%; left: 50%; width: 214px; height: 214px; margin-top: -107px; margin-left: -107px; border-radius: 50%; z-index: 12; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
@@ -1289,24 +1289,24 @@ body, button, input, select, textarea,
 .gacha-mini-slot.is-speaking .gacha-mini-card { box-shadow: 0 0 0 2.5px #fde047, 0 0 22px rgba(250, 204, 21, 0.95) !important; transform: scale(1.06); transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .gacha-card-art-bg.tier-bg-N { background:
 radial-gradient(circle at 50% 42%, rgba(203, 213, 225, 0.22) 0%, rgba(51, 65, 85, 0.62) 52%, rgba(15, 23, 42, 0.94) 100%),
-url('images/ui/map_ch2.webp?v=38') center/cover no-repeat !important; filter: saturate(0.45) brightness(0.88); }
+url('../images/ui/map_ch2.webp?v=38') center/cover no-repeat !important; filter: saturate(0.45) brightness(0.88); }
 .gacha-full-card.card-N,
 .gacha-mini-card.card-N { border: 1.5px solid #64748b !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.78) !important; }
 .gacha-card-art-bg.tier-bg-R { background:
 radial-gradient(circle at 50% 42%, rgba(148, 197, 233, 0.24) 0%, rgba(30, 64, 110, 0.58) 52%, rgba(15, 23, 42, 0.94) 100%),
-url('images/ui/map_ch2.webp?v=38') center/cover no-repeat !important; filter: saturate(0.62) brightness(0.92); }
+url('../images/ui/map_ch2.webp?v=38') center/cover no-repeat !important; filter: saturate(0.62) brightness(0.92); }
 .gacha-full-card.card-R,
 .gacha-mini-card.card-R { border: 1.5px solid #4e89b8 !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.78), inset 0 0 8px rgba(96, 165, 250, 0.12) !important; }
 .card-R .gacha-card-godrays { background: radial-gradient(circle at 50% 42%, rgba(147, 197, 253, 0.14) 0%, transparent 65%) !important; }
 .gacha-card-art-bg.tier-bg-SR { background:
 radial-gradient(circle at 50% 38%, rgba(254, 249, 195, 0.58) 0%, rgba(245, 158, 11, 0.58) 46%, rgba(120, 53, 15, 0.94) 100%),
-url('images/ui/map_ch5.webp?v=38') center/cover no-repeat !important; }
+url('../images/ui/map_ch5.webp?v=38') center/cover no-repeat !important; }
 .gacha-full-card.card-SR,
 .gacha-mini-card.card-SR { border: 2.5px solid #fde047 !important; box-shadow: 0 0 18px rgba(250, 204, 21, 0.78), inset 0 0 18px rgba(254, 240, 138, 0.32) !important; }
 .card-SR .gacha-card-godrays { background: radial-gradient(circle at 50% 42%, rgba(254, 249, 195, 0.52) 0%, rgba(245, 158, 11, 0.22) 52%, transparent 78%) !important; }
 .gacha-card-art-bg.tier-bg-SSR { background:
 radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.68) 0%, rgba(244, 114, 182, 0.55) 36%, rgba(139, 92, 246, 0.56) 64%, rgba(14, 116, 144, 0.94) 100%),
-url('images/ui/arena_bg.webp') center/cover no-repeat !important; }
+url('../images/ui/arena_bg.webp') center/cover no-repeat !important; }
 .gacha-full-card.card-SSR,
 .gacha-mini-card.card-SSR { border: 2.5px solid #ffffff !important; box-shadow:
 0 0 22px rgba(244, 114, 182, 0.95),
@@ -1418,10 +1418,10 @@ box-shadow: inset 0 0 46px rgba(56, 189, 248, 0.92), inset 0 0 88px rgba(192, 13
 .tg-vivid-art { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .tg-vivid-art.fever-art { background:
 linear-gradient(90deg, #0284c7 0%, #38bdf8 34%, #e879f9 68%, #facc15 100%),
-url('images/ui/btn_plate_fever.webp') center / 100% 100% no-repeat; background-blend-mode: overlay, normal; filter: saturate(1.35) brightness(1.12); }
+url('../images/ui/btn_plate_fever.webp') center / 100% 100% no-repeat; background-blend-mode: overlay, normal; filter: saturate(1.35) brightness(1.12); }
 .tg-vivid-art.ult-art { background:
 linear-gradient(90deg, #dc2626 0%, #f97316 42%, #facc15 78%, #fef08a 100%),
-url('images/ui/btn_plate_gauge.webp') center / 100% 100% no-repeat; background-blend-mode: overlay, normal; filter: saturate(1.4) brightness(1.15); }
+url('../images/ui/btn_plate_gauge.webp') center / 100% 100% no-repeat; background-blend-mode: overlay, normal; filter: saturate(1.4) brightness(1.15); }
 .tg-dark-veil { position: absolute; top: 0; right: 0; bottom: 0; width: 100%; z-index: 2; background: linear-gradient(180deg, rgba(8, 10, 20, 0.90) 0%, rgba(4, 6, 14, 0.95) 100%); backdrop-filter: grayscale(1) brightness(0.32); -webkit-backdrop-filter: grayscale(1) brightness(0.32); border-left: 2.5px solid #ffffff; box-shadow: -4px 0 14px rgba(255, 255, 255, 0.85), -8px 0 22px rgba(250, 204, 21, 0.65); transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
 .tactical-gauge-card.is-charged-100 .tg-dark-veil,
 .tactical-gauge-card.is-active .tg-dark-veil { border-left: none !important; box-shadow: none !important; }
@@ -1483,12 +1483,12 @@ inset 0 0 18px rgba(255, 255, 255, 0.85) !important; animation: ultReadyHeroBoun
 .reward-item-val { font-size: 0.84rem; font-weight: 900; color: #fde047; margin-top: 2px; }
 .ms-nav-grid.four-col { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
 .ms-nav-grid.four-col .ms-nav-btn { padding: 9px 4px !important; font-size: 0.72rem !important; flex-direction: column !important; gap: 3px !important; min-height: 54px !important; }
-.ms-nav-btn.alchemy { background: url('images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important; color: #fef08a !important; }
-.ms-nav-btn.collection { background: url('images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; color: #bae6fd !important; }
+.ms-nav-btn.alchemy { background: url('../images/ui/btn_plate_teal.webp') center / 100% 100% no-repeat !important; color: #fef08a !important; }
+.ms-nav-btn.collection { background: url('../images/ui/btn_plate_indigo.webp') center / 100% 100% no-repeat !important; color: #bae6fd !important; }
 .gacha-face-back.back-RP { border: 2px solid #38bdf8; box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), inset 0 0 16px rgba(56, 189, 248, 0.25); }
 .gacha-card-art-bg.tier-bg-RP { background:
 radial-gradient(circle at 50% 42%, rgba(186, 230, 253, 0.42) 0%, rgba(2, 132, 199, 0.52) 50%, rgba(12, 74, 110, 0.94) 100%),
-url('images/ui/map_ch2.webp?v=38') center/cover no-repeat !important; }
+url('../images/ui/map_ch2.webp?v=38') center/cover no-repeat !important; }
 .gacha-full-card.card-RP,
 .gacha-mini-card.card-RP { border: 2px solid #38bdf8 !important; box-shadow: 0 0 14px rgba(56, 189, 248, 0.65), inset 0 0 14px rgba(125, 211, 252, 0.24) !important; }
 .gacha-full-card.card-USR,
@@ -1547,10 +1547,10 @@ html, body { background: #090b10 !important; background-color: #090b10 !importan
 }
 #transcendScreen { background:
 linear-gradient(180deg, rgba(10, 13, 28, 0.58) 0%, rgba(12, 16, 36, 0.42) 48%, rgba(8, 10, 22, 0.94) 100%),
-url('images/bg/bg_transcend.webp') center 32% / cover no-repeat !important; }
+url('../images/bg/bg_transcend.webp') center 32% / cover no-repeat !important; }
 .transcend-sanctuary-stage { position: relative; border-radius: 18px; border: 2px solid #facc15; overflow: hidden; padding: 14px 12px 12px 12px; background:
 radial-gradient(circle at 50% 44%, rgba(254, 240, 138, 0.22) 0%, rgba(168, 85, 247, 0.26) 48%, rgba(9, 12, 24, 0.86) 100%),
-url('images/bg/bg_transcend.webp') center / cover no-repeat; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 0 28px rgba(250, 204, 21, 0.25); margin-bottom: 10px; }
+url('../images/bg/bg_transcend.webp') center / cover no-repeat; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 0 28px rgba(250, 204, 21, 0.25); margin-bottom: 10px; }
 .transcend-magic-ring { position: absolute; top: 44%; left: 50%; width: 224px; height: 224px; margin-left: -112px; margin-top: -112px; border-radius: 50%; border: 2px dashed rgba(253, 224, 71, 0.65); box-shadow: 0 0 28px rgba(250, 204, 21, 0.45), inset 0 0 24px rgba(192, 132, 252, 0.35); pointer-events: none; animation: spinOrb 16s linear infinite; }
 .transcend-magic-ring.ritual-fast { border-color: #ffffff; box-shadow: 0 0 48px #fde047, 0 0 80px #f472b6, inset 0 0 36px #38bdf8; animation: spinOrb 0.65s linear infinite !important; }
 .transcend-hero-pedestal { position: relative; z-index: 4; min-height: 215px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -1789,7 +1789,7 @@ rgba(253, 224, 71, 0.42)
 #app.is-tutorial-running .sub-header .back-btn,
 #app.is-tutorial-running #btnFloatingInGameBack { opacity: 0.22 !important; pointer-events: none !important; filter: grayscale(1) !important; }
 .lobby-right-badges { position: absolute; top: 14px; right: 12px; z-index: 8; display: flex; flex-direction: column; gap: 9px; }
-.mailbox-badge-btn { width: 64px; height: 64px; padding: 4px; border-radius: 18px; background: url('images/ui/btn_plate_badge_sq.webp') center / 100% 100% no-repeat; border: none; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; position: relative; transition: transform 0.08s ease; }
+.mailbox-badge-btn { width: 64px; height: 64px; padding: 4px; border-radius: 18px; background: url('../images/ui/btn_plate_badge_sq.webp') center / 100% 100% no-repeat; border: none; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; position: relative; transition: transform 0.08s ease; }
 .mailbox-badge-btn:active { transform: translateY(3px) scale(0.96); }
 .mailbox-badge-btn strong { font-size: 0.72rem; font-weight: 900; color: #fef08a; text-shadow: 0 1.5px 2px #000; display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.1; }
 .mail-unread-badge { position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: linear-gradient(135deg, #ef4444, #dc2626); border: 2px solid #fff; color: #fff; font-size: 0.62rem; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.85); animation: adventPulse 1.1s infinite; }
