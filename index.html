@@ -3796,14 +3796,23 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       }
       try { SFX.unlock(); } catch (_) {}
       try { SFX.setBgm('lobby'); } catch (_) {}
+      const finishLobbyEntry = () => {
+        try {
+          if (typeof renderHomeLobby === 'function') renderHomeLobby();
+        } catch (_) {}
+        try {
+          onEnterLobbyStoryAndTutorial();
+        } catch (_) {}
+      };
       if (splashEl) {
         splashEl.classList.add('fade-out');
         setTimeout(() => {
           splashEl.classList.add('hidden');
-          onEnterLobbyStoryAndTutorial();
-        }, 440);
+          splashEl.style.display = 'none';
+          finishLobbyEntry();
+        }, 380);
       } else {
-        onEnterLobbyStoryAndTutorial();
+        finishLobbyEntry();
       }
     }
 
@@ -3983,7 +3992,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
 
     const handleFirstSplashTouch = (e) => {
       if (e) e.stopPropagation();
-      requestImmersiveModeSilent();
+      try { requestImmersiveModeSilent(); } catch (_) {}
       try { SFX.unlock(); SFX.setBgm('title'); } catch (_) {}
       if (!loadingStarted) {
         beginRealDataVerification();
@@ -17297,15 +17306,25 @@ window.startTranscendRaid = function() {
   }
 
   function onEnterLobbyStoryAndTutorial() {
-    syncFeatureLockBadges();
+    try {
+      if (typeof syncFeatureLockBadges === 'function') syncFeatureLockBadges();
+    } catch (_) {}
+    if (!save.storySeen || typeof save.storySeen !== 'object') save.storySeen = {};
     if (!save.storySeen.prologue) {
-      playStoryById('prologue', false, () => {
-        if (!save.tutorialDone) {
-          startInteractiveTutorial(false);
-        }
-      });
+      try {
+        playStoryById('prologue', false, () => {
+          if (!save.tutorialDone && typeof startInteractiveTutorial === 'function') {
+            startInteractiveTutorial(false);
+          }
+        });
+      } catch (_) {
+        save.storySeen.prologue = true;
+        try { persist(false); } catch (_) {}
+      }
     } else if (!save.tutorialDone && (save.maxClearedStage || 0) === 0) {
-      startInteractiveTutorial(false);
+      try {
+        if (typeof startInteractiveTutorial === 'function') startInteractiveTutorial(false);
+      } catch (_) {}
     }
   }
 
