@@ -2411,7 +2411,7 @@
     title: '6성 초월 · 타락한 새벽별 루시퍼',
     epithet: '극악 1인칭 레이드 · LV.40 초월급 도전 콘텐츠',
     maxHp: 540000,
-    atk: 15200,
+    atk: 18240,
     dmgReduce: 0.66,
     stamCost: 10,
     timeLimitSec: 120.0,
@@ -2419,7 +2419,7 @@
     firstClearStones: 1,
     repeatStoneChance: 0.22,
     luciferShardChance: 0.03,
-    gimmickDesc: '5초마다 [💀 파멸의 블럭] 2개가 생성되며(해당 블록 직접 매칭 시 해제), 보드에 5개가 쌓이면 3초 경고 후 초월 필살기 [타락의 종언]이 발동합니다!'
+    gimmickDesc: '5초마다 [💀 파멸의 블럭] 2개 + 방해 블록 1개가 생성되며, 10초마다 루시퍼의 기본 공격이 발동합니다! 파멸의 블럭이 5개 누적되면 3초 경고 후 초월 필살기가 발동합니다!'
   };
 
   const ARENA_TIERS = [
@@ -2751,7 +2751,8 @@
       listEl.innerHTML = items.map((u, idx) => {
         const rank = idx + 1;
         const isMe = currentUser && u.uid === currentUser.uid;
-        const h = HEROES.find(x => x.id === u.heroId) || HEROES[0];
+        const baseH = HEROES.find(x => x.id === u.heroId) || HEROES[0];
+        const h = { ...baseH, transcended: !!u.transcended };
         const topCls = rank === 1 ? 'top1' : (rank === 2 ? 'top2' : (rank === 3 ? 'top3' : ''));
         const rankDisp = rank === 1 ? '1위' : (rank === 2 ? '2위' : (rank === 3 ? '3위' : rank));
         return `
@@ -6818,7 +6819,8 @@
     }
 
     listEl.innerHTML = rooms.map(r => {
-      const h = HEROES.find(x => x.id === r.host.heroId) || HEROES[0];
+      const baseH = HEROES.find(x => x.id === r.host.heroId) || HEROES[0];
+      const h = { ...baseH, transcended: !!r.host.transcended };
       const rpDiff = Math.abs((r.host.rp || 1000) - save.arenaRp);
       const matchBadge = rpDiff <= 150
         ? `<span style="background:#065f46; border:1px solid #34d399; color:#6ee7b7; font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:4px;">비슷한 랭크</span>`
@@ -6994,7 +6996,8 @@
       return;
     }
 
-    const h = HEROES.find(x => x.id === playerObj.heroId) || HEROES[0];
+    const baseH = HEROES.find(x => x.id === playerObj.heroId) || HEROES[0];
+    const h = { ...baseH, transcended: !!playerObj.transcended };
     const isReady = !!playerObj.ready;
     slotEl.className = `wait-player-card ${isReady ? 'is-ready' : ''}`;
     slotEl.innerHTML = `
@@ -8227,7 +8230,7 @@ window.startTranscendRaid = function() {
 
   function broadcastMyBoardSnapshot(popKeys, combo, scoreDmg, forceImmediate = false) {
     if (!isMulti || !mpRoomRef || !mpRoomRole || !inBattle) return;
-    const minIntervalMs = 140;
+    const minIntervalMs = 40;
     const elapsed = Date.now() - lastBoardWriteAt;
     if (forceImmediate || elapsed >= minIntervalMs) {
       flushBoardSnapshotNow(popKeys, combo, scoreDmg);
@@ -9689,7 +9692,7 @@ window.startTranscendRaid = function() {
     document.getElementById('boardLockMask').classList.add('hidden');
     document.getElementById('txtTurnOwner').textContent = isGold
       ? '💰 60초 황금 골렘 타임어택! 제한시간 내 최대한 파괴하세요!'
-      : '💀 1인칭 초월 레이드! 5초마다 생성되는 파멸 블럭(5개 누적 시 3초 후 필살기)을 파괴하세요!';
+      : '💀 1인칭 초월 레이드! 5초마다 파멸2+방해1 생성 · 10초마다 기본공격!';
     document.getElementById('txtTurnOwner').style.color = isGold ? '#fde047' : '#fda4af';
 
     renderPuzzleBoard();
@@ -9771,10 +9774,13 @@ window.startTranscendRaid = function() {
           if (doomDropSecAccum >= 5.0) {
             doomDropSecAccum -= 5.0;
             const spawnedDoom = applyDebuffToBoard(2, 'doom');
-            if (spawnedDoom > 0) {
+            const hazPool = ['frozen', 'blind', 'burn', 'poison', 'shock'];
+            const hazType = hazPool[Math.floor(Math.random() * hazPool.length)];
+            const spawnedHaz = applyDebuffToBoard(1, hazType);
+            if (spawnedDoom > 0 || spawnedHaz > 0) {
               renderPuzzleBoard();
               SFX.specialBomb();
-              toast(`💀 파멸의 블럭 ${spawnedDoom}개 생성! 인접 블록을 터뜨려 파괴하세요!`);
+              toast(`💀 파멸의 블럭 ${spawnedDoom}개 + 방해 블록(${DEBUFF_LABELS[hazType] || hazType}) ${spawnedHaz}개 생성!`);
             }
           }
           const curDoom = countDoomTilesOnBoard();
@@ -9804,7 +9810,7 @@ window.startTranscendRaid = function() {
         }
 
         patternSecAccum += dtSec;
-        if (patternSecAccum >= 9.0 && !soloPatternTelegraphed && !resolving) {
+        if (patternSecAccum >= 7.0 && !soloPatternTelegraphed && !resolving) {
           soloPatternTelegraphed = true;
           const nextStep = (soloRaidPatternCount % 3) + 1;
           const warnLines = {
@@ -9815,7 +9821,7 @@ window.startTranscendRaid = function() {
           const [sp, ln] = warnLines[nextStep];
           triggerSoloPatternWarningVignette(sp, ln, false);
         }
-        if (patternSecAccum >= 12.0 && !resolving) {
+        if (patternSecAccum >= 10.0 && !resolving) {
           patternSecAccum = 0;
           soloPatternTelegraphed = false;
           if (soloDoomDeadlineMs === 0) clearSoloPatternWarningVignette();
