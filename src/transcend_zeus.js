@@ -278,18 +278,21 @@
 
     const container = document.createElement('div');
     container.className = 'zeus-overdrive-container';
+    container.style.zIndex = '99';
 
     const spear = document.createElement('img');
-    spear.src = 'images/vfx/zeus_overdrive_spear.webp?v=9';
+    spear.src = 'images/vfx/zeus_overdrive_spear.webp?v=12';
     spear.className = 'zeus-overdrive-spear';
-    spear.style.left = `${target.x - 190}px`;
-    spear.style.top = `${target.y - 250}px`;
+    spear.style.left = `${target.x - 160}px`;
+    spear.style.top = `${target.y - 210}px`;
+    spear.style.zIndex = '100';
 
     const impact = document.createElement('img');
-    impact.src = 'images/vfx/zeus_overdrive_impact.webp?v=9';
+    impact.src = 'images/vfx/zeus_overdrive_impact.webp?v=12';
     impact.className = 'zeus-overdrive-impact';
     impact.style.left = `${target.x}px`;
-    impact.style.top = `${target.y - 60}px`;
+    impact.style.top = `${target.y - 50}px`;
+    impact.style.zIndex = '99';
 
     container.appendChild(spear);
     container.appendChild(impact);

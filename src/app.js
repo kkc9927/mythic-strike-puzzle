@@ -3143,7 +3143,7 @@
       }
     }
     const trKit = isTranscended ? TRANSCEND_OVERHAUL_KIT[id] : null;
-    const trMult = isTranscended ? 1.62 : 1.0;
+    const trMult = isTranscended ? 1.38 : 1.0;
     const mult = (1 + (st ? st.lv - 1 : 0) * 0.14) * (1 + filledStars * 0.22) * trMult;
     const isLuciferTr = (id === 'lucifer' && isTranscended);
     const effName = isLuciferTr ? '패왕 각성: 새벽별의 지배자 루시퍼' : base.name;
@@ -5526,12 +5526,12 @@
           </div>
           ${!selHero.transcended ? (() => {
             const kit = TRANSCEND_OVERHAUL_KIT[selHero.id];
-            const realNextHp = Math.round(selHero.hp * 1.62);
-            const realNextAtk = Math.round(selHero.atk * 1.62);
+            const realNextHp = Math.round(selHero.hp * 1.38);
+            const realNextAtk = Math.round(selHero.atk * 1.38);
             return `
               <div style="display:flex; justify-content:center; gap:12px; font-size:0.68rem; color:#86efac; font-weight:900; margin-top:4px;">
-                <span>HP ${selHero.hp.toLocaleString()} → ${realNextHp.toLocaleString()} (+62%)</span>
-                <span>ATK ${selHero.atk.toLocaleString()} → ${realNextAtk.toLocaleString()} (+62%)</span>
+                <span>HP ${selHero.hp.toLocaleString()} → ${realNextHp.toLocaleString()} (+38%)</span>
+                <span>ATK ${selHero.atk.toLocaleString()} → ${realNextAtk.toLocaleString()} (+38%)</span>
               </div>
               ${kit ? `<div style="margin-top:4px; font-size:0.63rem; color:#fde047; font-weight:800;">
                 ⚡ 6성 필살기 진화: <b>[${kit.ultTitle}]</b> (${Math.round(kit.ultMult * 100)}% 위력 + 광역/특수효과 강화)
@@ -8789,7 +8789,7 @@ window.startTranscendRaid = function() {
       const spBonusMult = (hasSpecialPopped && ally.links && ally.links.specialTileDmgPct > 0)
         ? (1 + ally.links.specialTileDmgPct) : 1.0;
 
-      const addDmg = Math.round(ally.atk * (0.16 + count * 0.065) * mult * elemMult * spBonusMult);
+      const addDmg = Math.round(ally.atk * (0.11 + count * 0.045) * mult * elemMult * spBonusMult);
       turnScoreDmg += addDmg;
 
       // Poseidon Leader: Water (ice) 4+ simultaneous match -> Tidal bonus hit (ATK 65%) + Freeze +1
@@ -9939,7 +9939,7 @@ window.startTranscendRaid = function() {
       const c = swipeChainCount - 1;
       const baseChainMult = 1 + (c * 0.28 + c * c * 0.055) * chainScale;
       const mult = +(baseChainMult * (isFeverActive ? 1.50 : 1.0)).toFixed(2);
-      const addDmg = Math.round(ally.atk * (0.16 + count * 0.065) * mult);
+      const addDmg = Math.round(ally.atk * (0.11 + count * 0.045) * mult);
       turnScoreDmg += addDmg;
       SFX.match(swipeChainCount);
       PuzzleVFX.burstMatch(leftover.matched, swipeChainCount, isFeverActive);
@@ -10839,14 +10839,14 @@ window.startTranscendRaid = function() {
     zeus: {
       ultTitle: '만신뇌격 · 창공의 심판',
       ultCategory: 'board',
-      ultMult: 4.05,
+      ultMult: 3.45,
       debuffType: 'shock',
       debuffCount: 5,
       blastMode: null,
       boardMode: 'zeus_nova_only',
       transcendName: '신왕 각성: 천공의 절대뇌제',
-      transcendSummary: '빛속 피해 +45% · 시작 게이지 +30% · 턴 시간 +1.5초 · 3콤보 시 전기 +2칸',
-      mod: { elemBonus: { bolt: 0.45 }, initUlt: 30, extraTime: 1.5, extraDebuff: 2 },
+      transcendSummary: '빛속 피해 +25% · 시작 게이지 +30% · 턴 시간 +1.5초 · 3콤보 시 전기 +2칸',
+      mod: { elemBonus: { bolt: 0.25 }, initUlt: 30, extraTime: 1.5, extraDebuff: 2 },
       subTranscendDesc: '빛속 데미지 +24% & 3콤보 이상 시 필살기 게이지 +7% 충전 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { bolt: 0.24 }, combo3UltGain: 7 }
     },
@@ -11581,7 +11581,10 @@ window.startTranscendRaid = function() {
     cutin.classList.add('hidden');
 
     const spec = getScaledUltSpec(h);
-    await playElementalUltVfx(h.elem || 'fire', true);
+    // 6성 초월 제우스는 자체 번개(playElementalUltVfx) 대신 전용 번개창 낙하 임팩트만 표시
+    if (!(h.id === 'zeus' && h.transcended && window.TranscendZeusFX)) {
+      await playElementalUltVfx(h.elem || 'fire', true);
+    }
     isCutscenePlaying = false;
 
     let blastCount = 0;
