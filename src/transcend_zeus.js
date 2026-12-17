@@ -267,6 +267,38 @@
     });
   }
 
+  
+  // 오버드라이브 분리형 번개창 낙하 + 바닥 충격파 연출
+  function spawnOverdriveSpearDrop(isAllyAttacking) {
+    const appEl = document.getElementById('app');
+    if (!appEl) return;
+
+    const target = getUnitCenterInApp(isAllyAttacking ? 'enemySdUnit' : 'allySdUnit');
+
+    const container = document.createElement('div');
+    container.className = 'zeus-overdrive-container';
+
+    const spear = document.createElement('img');
+    spear.src = 'images/vfx/zeus_overdrive_spear.webp';
+    spear.className = 'zeus-overdrive-spear';
+    spear.style.left = `${target.x - 190}px`;
+    spear.style.top = `${target.y - 250}px`;
+
+    const impact = document.createElement('img');
+    impact.src = 'images/vfx/zeus_overdrive_impact.webp';
+    impact.className = 'zeus-overdrive-impact';
+    impact.style.left = `${target.x}px`;
+    impact.style.top = `${target.y - 60}px`;
+
+    container.appendChild(spear);
+    container.appendChild(impact);
+    appEl.appendChild(container);
+
+    setTimeout(() => {
+      container.remove();
+    }, 900);
+  }
+
   window.TranscendZeusFX = {
     playBasicAttack(isAllyAttacking, attackerOnLeft) {
       const spriteWrap = document.getElementById(isAllyAttacking ? 'allySdSprite' : 'enemySdSprite');
@@ -337,7 +369,7 @@
         setTimeout(() => { imgEl.src = ASSETS.attack; }, 80);
       }
       setTimeout(() => {
-        spawnZeus3PiercingBolts(isAllyAttacking, attackerOnLeft, true);
+        spawnOverdriveSpearDrop(isAllyAttacking);
       }, 110);
       setTimeout(() => {
         if (imgEl) imgEl.src = prevSrc;
