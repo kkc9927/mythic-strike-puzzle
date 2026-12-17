@@ -6215,8 +6215,21 @@
     }
     singleArea.classList.remove('hidden');
     batchArea.classList.add('hidden');
-    batchBtn.classList.remove('hidden');
-    doneBtn.classList.add('hidden');
+    if (doneBtn) {
+      doneBtn.classList.add('hidden');
+      doneBtn.style.display = 'none';
+    }
+    if (batchBtn) {
+      batchBtn.classList.remove('hidden');
+      batchBtn.style.display = '';
+      if (currentGachaDeck.length > 1) {
+        batchBtn.textContent = '일괄 확인';
+        batchBtn.onclick = revealAllGachaStage;
+      } else {
+        batchBtn.textContent = '닫기';
+        batchBtn.onclick = closeGachaStageModal;
+      }
+    }
     modal.classList.remove('hidden');
 
     renderCurrentSingleGachaCard();
@@ -6283,19 +6296,39 @@
       </div>
     `;
 
+    if (doneBtn) {
+      doneBtn.classList.add('hidden');
+      doneBtn.style.display = 'none';
+    }
     if (!card.revealed) {
       hintEl.textContent = '카드를 터치하여 개봉하세요!';
-      if (total > 1) batchBtn.classList.remove('hidden');
-      else batchBtn.classList.add('hidden');
-      doneBtn.classList.add('hidden');
+      if (batchBtn) {
+        batchBtn.classList.remove('hidden');
+        batchBtn.style.display = '';
+        if (total > 1) {
+          batchBtn.textContent = '일괄 확인';
+          batchBtn.onclick = revealAllGachaStage;
+        } else {
+          batchBtn.textContent = '닫기';
+          batchBtn.onclick = closeGachaStageModal;
+        }
+      }
     } else if (gachaSingleIndex + 1 < total) {
       hintEl.textContent = `터치하여 다음 카드 (${gachaSingleIndex + 2}/${total}) 보기 ▶`;
-      batchBtn.classList.remove('hidden');
-      doneBtn.classList.add('hidden');
+      if (batchBtn) {
+        batchBtn.classList.remove('hidden');
+        batchBtn.style.display = '';
+        batchBtn.textContent = '일괄 확인';
+        batchBtn.onclick = revealAllGachaStage;
+      }
     } else {
       hintEl.textContent = total > 1 ? '터치하면 전체 10장 요약을 한눈에 봅니다!' : '소환이 완료되었습니다!';
-      batchBtn.classList.add('hidden');
-      doneBtn.classList.remove('hidden');
+      if (batchBtn) {
+        batchBtn.classList.remove('hidden');
+        batchBtn.style.display = '';
+        batchBtn.textContent = '닫기';
+        batchBtn.onclick = closeGachaStageModal;
+      }
     }
   }
 
@@ -6365,8 +6398,16 @@
         hintEl.textContent = `터치하여 다음 카드 (${gachaSingleIndex + 2}/${total}) 보기 ▶`;
       } else {
         hintEl.textContent = total > 1 ? '터치하면 전체 10장 요약을 한눈에 봅니다!' : '소환이 완료되었습니다!';
-        batchBtn.classList.add('hidden');
-        doneBtn.classList.remove('hidden');
+        if (doneBtn) {
+          doneBtn.classList.add('hidden');
+          doneBtn.style.display = 'none';
+        }
+        if (batchBtn) {
+          batchBtn.classList.remove('hidden');
+          batchBtn.style.display = '';
+          batchBtn.textContent = '닫기';
+          batchBtn.onclick = closeGachaStageModal;
+        }
       }
       return;
     }
@@ -6392,13 +6433,21 @@
 
     singleArea.classList.add('hidden');
     batchArea.classList.remove('hidden');
-    batchBtn.classList.add('hidden');
-    doneBtn.classList.remove('hidden');
+    if (doneBtn) {
+      doneBtn.classList.add('hidden');
+      doneBtn.style.display = 'none';
+    }
+    if (batchBtn) {
+      batchBtn.classList.remove('hidden');
+      batchBtn.style.display = '';
+      batchBtn.textContent = '닫기';
+      batchBtn.onclick = closeGachaStageModal;
+    }
 
     titleEl.textContent = `차원 소환 결과 (${currentGachaDeck.length}장 일괄 확인)`;
     const isTutGachaStep = (typeof tutActive !== 'undefined' && tutActive && tutTrackKey === 'main');
     subEl.textContent = isTutGachaStep
-      ? '우측 상단 [확인 완료] 버튼을 터치해 튜토리얼을 계속하세요!'
+      ? '우측 상단 [닫기] 버튼을 터치해 튜토리얼을 계속하세요!'
       : '카드를 터치하면 영웅 상세 정보를 확인할 수 있습니다';
 
     batchArea.innerHTML = currentGachaDeck.map((card, idx) => {
