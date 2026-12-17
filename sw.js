@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mythic-offline-pack-v4.62';
+const CACHE_NAME = 'mythic-offline-pack-v4.61';
 
 const HERO_IDS = [
   'lucifer', 'michael', 'uriel', 'zeus', 'athena', 'hades', 'poseidon',
@@ -54,7 +54,12 @@ const PRECACHE_URLS = [
   './images/banners/advent_michael.webp',
   './images/banners/advent_lucifer.webp',
   './images/vfx/lucifer_transcend_blackhole.webp',
-  './images/vfx/lucifer_transcend_slash.webp'
+  './images/vfx/lucifer_transcend_slash.webp',
+  './images/vfx/zeus_transcend_bolt.webp',
+  './images/cutins/transcend_zeus_cutin.gif',
+  './images/characters/zeus_transcend.webp',
+  './images/characters/zeus_transcend_attack.webp',
+  './images/characters/zeus_transcend_illust.webp'
 ];
 
 HERO_IDS.forEach(id => {

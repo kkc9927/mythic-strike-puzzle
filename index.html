@@ -1972,6 +1972,97 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
   to   { opacity: 1; transform: scale(1); }
 }
   #transcendLuciferVfxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 36; }
+
+/* === [6성 초월 제우스 (Transcendence Zeus)] 전용 전투 연출 & 9:16 세로 풀스크린 컷신 스타일 === */
+
+/* 제자리 공중 부유 (돌진하지 않음) */
+@keyframes transcendZeusHoverCast {
+  0%   { transform: translate(0, 0) scale(1); filter: brightness(1); }
+  20%  { transform: translate(0, -10px) scale(1.04); filter: brightness(1.22) drop-shadow(0 0 14px rgba(125, 211, 252, 0.75)); }
+  55%  { transform: translate(0, -12px) scale(1.06); filter: brightness(1.28) drop-shadow(0 0 18px rgba(253, 224, 71, 0.72)); }
+  100% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+}
+
+.sd-unit.transcend-zeus-atk-r,
+.sd-unit.transcend-zeus-atk-l {
+  animation: transcendZeusHoverCast 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#transcendZeusCutinModal {
+  position: absolute;
+  inset: 0;
+  z-index: 96;
+  background: radial-gradient(circle at center, rgba(14, 116, 144, 0.94), rgba(5, 8, 22, 0.99));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  animation: transcendZeusCutinFadeIn 0.22s ease-out;
+}
+
+.transcend-zeus-cutin-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 520px;
+  border-top: 3px solid #fde047;
+  border-bottom: 3px solid #38bdf8;
+  box-shadow: 0 0 48px rgba(253, 224, 71, 0.85), inset 0 0 42px rgba(56, 189, 248, 0.55);
+  overflow: hidden;
+  background: #060918;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.transcend-zeus-cutin-box img.transcend-zeus-cutin-gif {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.transcend-zeus-cutin-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 9, 24, 0.35) 0%, transparent 18%, transparent 72%, rgba(6, 9, 24, 0.85) 100%);
+  z-index: 2;
+}
+
+.transcend-zeus-cutin-caption {
+  position: absolute;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  left: 14px;
+  right: 14px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(30, 58, 138, 0.92), rgba(14, 116, 144, 0.90));
+  border: 1.5px solid #fde047;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85), 0 0 18px rgba(56, 189, 248, 0.65);
+  color: #fff;
+  text-align: left;
+  text-shadow: 0 2px 6px #000;
+  z-index: 3;
+}
+
+@keyframes transcendZeusCutinFadeIn {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+#transcendZeusVfxCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 36;
+}
 @keyframes boardRaidSlashShake {
   0%, 100% { transform: translate(0, 0) scale(1); }
   15% { transform: translate(-8px, 6px) scale(0.985); }
@@ -3185,7 +3276,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     if (typeof SFX !== 'undefined' && SFX.isMuted && SFX.isMuted()) return;
 
     const nowMs = Date.now();
-    const minGapMs = combo >= 6 ? 480 : 340;
+    const minGapMs = combo >= 6 ? 340 : 210;
     if ((nowMs - lastComboSpokenAt) < minGapMs && combo < 10) {
       return;
     }
@@ -3326,7 +3417,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     clearTimeout(comboPopupHideTimer);
     comboPopupHideTimer = setTimeout(() => {
       if (wrap) wrap.style.display = 'none';
-    }, 1250);
+    }, 1050);
   }
 
   // =========================================================================
@@ -3769,6 +3860,13 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
           heroImageTasks.push({ label: `6성 초월 궁극기 컷신: ${h.name}`, src: `images/cutins/transcend_lucifer_cutin.gif` });
           heroImageTasks.push({ label: `6성 초월 블랙홀 VFX: ${h.name}`, src: `images/vfx/lucifer_transcend_blackhole.webp` });
           heroImageTasks.push({ label: `6성 초월 참격 VFX: ${h.name}`, src: `images/vfx/lucifer_transcend_slash.webp` });
+        }
+        if (h.id === 'zeus') {
+          heroImageTasks.push({ label: `6성 초월 스프라이트: ${h.name}`, src: `images/characters/zeus_transcend.webp` });
+          heroImageTasks.push({ label: `6성 초월 공격 포즈: ${h.name}`, src: `images/characters/zeus_transcend_attack.webp` });
+          heroImageTasks.push({ label: `6성 초월 일러스트: ${h.name}`, src: `images/characters/zeus_transcend_illust.webp` });
+          heroImageTasks.push({ label: `6성 초월 번개 투사체 VFX: ${h.name}`, src: `images/vfx/zeus_transcend_bolt.webp` });
+          heroImageTasks.push({ label: `6성 초월 궁극기 컷신: ${h.name}`, src: `images/cutins/transcend_zeus_cutin.gif` });
         }
         // _transcend.webp 별도 파일 미사용 시 _sprite.webp 공유
         if (h.cutinFrames === 2) {
@@ -5048,13 +5146,12 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
   const HERO_ART_SCALE = {
     michael: 1.24,
     lucifer: 1.22,
-    zeus: 1.22,
     wolf: 0.78
   };
 
   function renderCharacterArtSVG(h, heightPx = 150, flipX = false, silhouette = false) {
     const isTr = !!h.transcended;
-    const scaleBoost = (h && HERO_ART_SCALE[h.id]) ? HERO_ART_SCALE[h.id] : 1.0;
+    const scaleBoost = (h && h.id === 'zeus' && isTr) ? 1.10 : ((h && HERO_ART_SCALE[h.id]) ? HERO_ART_SCALE[h.id] : 1.0);
     const adjHeightPx = Math.round(heightPx * scaleBoost);
     const flipStyle = flipX ? 'transform: scaleX(-1);' : '';
     const auraFilter = silhouette
@@ -5079,7 +5176,7 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
   function renderMSBoxPortraitSVG(h, locked = false) {
     const isTr = !!h.transcended;
     const primarySrc = isTr
-      ? (h.id === 'lucifer' ? `images/characters/lucifer_transcend_illust.webp` : `images/characters/${h.id}_transcend.webp`)
+      ? ((h.id === 'lucifer' || h.id === 'zeus') ? `images/characters/${h.id}_transcend_illust.webp` : `images/characters/${h.id}_transcend.webp`)
       : `images/characters/${h.id}_sprite.webp`;
     const fallbackSvg = encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
@@ -5096,23 +5193,10 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       : (isTr
         ? `radial-gradient(circle at 50% 35%, rgba(254,240,138,0.65), rgba(147,51,234,0.55) 60%, rgba(9,11,18,0.92) 100%), url('${tb.img}') center/cover no-repeat`
         : `${tb.grad}, url('${tb.img}') center/cover no-repeat`);
-    const isTranscendZeus = !!(h && h.id === 'zeus' && isTr);
-    const zoomPct = isTranscendZeus
-      ? 168
-      : ((h && HERO_ART_SCALE[h.id] && HERO_ART_SCALE[h.id] > 1) ? Math.round(132 * (1 + (HERO_ART_SCALE[h.id] - 1) * 0.65)) : 132);
-    const imgFilter = locked
-      ? 'brightness(0) contrast(1.2) opacity(0.82)'
-      : (isTranscendZeus ? 'brightness(1.02) contrast(0.95) saturate(1.05)' : 'none');
-    const objPos = isTranscendZeus ? 'center 11%' : 'center 14%';
-    const tileBg = isTranscendZeus
-      ? 'linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(15,23,42,0.42) 100%)'
-      : bgStyle;
-    const trZeusGlowLayer = isTranscendZeus
-      ? `<div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(9,11,18,0.34) 100%); pointer-events:none; z-index:2;"></div>`
-      : '';
-    return `<div style="width:100%; height:100%; background:${tileBg}; background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
-      <img src="${primarySrc}" onerror="${onErr}" decoding="async" style="width:${zoomPct}%; height:${zoomPct}%; object-fit:cover; object-position:${objPos}; filter:${imgFilter}; position:relative; z-index:1;" alt="" />
-      ${trZeusGlowLayer}
+    const zoomPct = (h && HERO_ART_SCALE[h.id] && HERO_ART_SCALE[h.id] > 1) ? Math.round(132 * (1 + (HERO_ART_SCALE[h.id] - 1) * 0.65)) : 132;
+    const imgFilter = locked ? 'brightness(0) contrast(1.2) opacity(0.82)' : 'none';
+    return `<div style="width:100%; height:100%; background:${bgStyle}; background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
+      <img src="${primarySrc}" onerror="${onErr}" decoding="async" style="width:${zoomPct}%; height:${zoomPct}%; object-fit:cover; object-position:center 14%; filter:${imgFilter};" alt="" />
       ${locked ? `<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.15rem; font-weight:900; color:rgba(226,232,240,0.65); text-shadow:0 2px 6px #000; pointer-events:none;">?</div>` : ''}
     </div>`;
   }
@@ -7286,21 +7370,13 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
         </div>
         ${!isTierUnlocked
           ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
-          : (goldTix > 0
+          : (canEnterGold
               ? `<button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startGoldDungeon('${tier.key}')">
-                   ${ICO.gold} ${tier.label} 입장 (🎫 입장권 1장 사용 · 보유 ${goldTix}장)
+                   ${ICO.gold} ${tier.label} 입장 (${goldTix > 0 ? `입장권 1장 사용 · 보유 ${goldTix}장` : `행동력 ${tier.stamCost} · 오늘 ${remGold}/3회 남음`})
                  </button>`
-              : `<div style="display:flex; gap:6px;">
-                   <button class="s-btn" style="flex:1.3; padding:11px 8px; font-size:0.78rem;" onclick="rechargeGoldDungeonEntry('${tier.key}')">
-                     ${ICO.gem} 차원석 30개로 입장권 +3장 충전
-                   </button>
-                   ${remGold > 0
-                     ? `<button class="s-btn x5" style="flex:1; padding:11px 8px; font-size:0.78rem;" onclick="startGoldDungeon('${tier.key}')">
-                          ${ICO.stam} 행동력 ${tier.stamCost} 입장 (${remGold}/3)
-                        </button>`
-                     : `<button class="c-btn" disabled style="flex:1; padding:11px 8px; font-size:0.74rem; opacity:0.65;">일일 횟수 소진</button>`
-                   }
-                 </div>`
+              : `<button class="s-btn" style="width:100%; padding:11px; font-size:0.84rem;" onclick="rechargeGoldDungeonEntry('${tier.key}')">
+                   ${ICO.gem} 차원석 30개로 1회 충전 후 ${tier.label} 입장 (오늘 횟수 소진)
+                 </button>`
             )
         }
       `;
@@ -7919,14 +7995,11 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
       </div>
 
       <div class="ms-sheet-stage" style="background: ${getHeroThemeBackdrop(h).stageOverlay}, url('${getHeroThemeBackdrop(h).img}') center/cover no-repeat; ${((h.id === 'lucifer' || h.id === 'zeus') && h.transcended) ? 'height: 295px;' : ''}">
-        ${(h.id === 'lucifer' && h.transcended)
-          ? `<img src="images/characters/lucifer_transcend_illust.webp" onerror="this.style.display='none'" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 24%; z-index:2; filter:brightness(1.03);" alt="" />
+        ${((h.id === 'lucifer' || h.id === 'zeus') && h.transcended)
+          ? `<img src="images/characters/${h.id}_transcend_illust.webp" onerror="this.style.display='none'" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 24%; z-index:2; filter:brightness(1.03); ${h.id === 'zeus' ? 'transform: scale(1.10); transform-origin: center 30%;' : ''}" alt="" />
              <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,11,18,0.18) 0%, rgba(9,11,18,0.05) 55%, rgba(9,11,18,0.82) 100%); z-index:3; pointer-events:none;"></div>`
-          : ((h.id === 'zeus' && h.transcended)
-            ? `<img src="images/characters/zeus_transcend.webp" onerror="this.onerror=null;this.src='images/characters/zeus_sprite.webp';" style="position:absolute; inset:0; width:126%; height:126%; left:-13%; top:-6%; object-fit:cover; object-position:center 14%; z-index:2; filter:brightness(1.02) contrast(0.95) saturate(1.05);" alt="" />
-               <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,11,18,0.08) 0%, rgba(9,11,18,0.02) 55%, rgba(9,11,18,0.68) 100%); z-index:3; pointer-events:none;"></div>`
-            : `<div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
-               <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned)}</div>`)
+          : `<div class="temple-pedestal-disc" style="bottom:14px; width:290px; height:74px;"></div>
+             <div style="z-index:5;">${renderCharacterArtSVG(h, 210, false, !owned)}</div>`
         }
         <div style="position:absolute; top:10px; right:12px; z-index:8;">${owned ? voiceBtnHtml : ''}</div>
         ${!owned ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:7; background:rgba(9,13,24,0.82); border:1.5px solid #64748b; color:#e2e8f0; font-size:0.76rem; font-weight:900; padding:5px 14px; border-radius:99px; pointer-events:none;">🔒 미해금 영웅</div>` : ''}
@@ -10429,7 +10502,6 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     }
     checkDailyReset();
     const rechargeGemCost = 30;
-    const rechargeTicketsGrant = 3;
     if ((save.gems || 0) < rechargeGemCost) {
       SFX.invalid();
       toast(`💎 차원석이 부족합니다! (필요: ${rechargeGemCost}개)`);
@@ -10437,8 +10509,8 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
     }
     const tier = GOLD_DUNGEON_TIERS.find(t => t.key === tierKey) || GOLD_DUNGEON_TIERS[selectedGoldDungeonIdx] || GOLD_DUNGEON_TIERS[0];
     showMythicConfirm(
-      '골드 던전 입장권 충전',
-      `차원석 ${rechargeGemCost}개를 사용하여 골드 던전 입장권 ${rechargeTicketsGrant}장을 충전하시겠습니까?`,
+      '골드 던전 1회 충전',
+      `차원석 ${rechargeGemCost}개를 사용하여 골드 던전 입장 횟수 1회를 충전하시겠습니까?`,
       () => {
         if ((save.gems || 0) < rechargeGemCost) {
           SFX.invalid();
@@ -10446,14 +10518,18 @@ html, body { width: 100vw !important; height: 100dvh !important; height: var(--a
           return;
         }
         save.gems -= rechargeGemCost;
-        save.goldDungeonTickets = (save.goldDungeonTickets || 0) + rechargeTicketsGrant;
-        save.dailyGoldDungeonCount = 0;
+        save.dailyGoldDungeonCount = Math.max(0, (save.dailyGoldDungeonCount || 3) - 1);
+        if (!spendStamina(tier.stamCost)) {
+          save.gems += rechargeGemCost;
+          save.dailyGoldDungeonCount = Math.min(3, (save.dailyGoldDungeonCount || 0) + 1);
+          return;
+        }
+        save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
         persist();
         updateHUD();
-        if (typeof renderAdventList === 'function') renderAdventList();
-        else if (typeof selectEventDungeonTab === 'function') selectEventDungeonTab('gold');
         SFX.upgrade();
-        toast(`🎫 골드 던전 입장권 +${rechargeTicketsGrant}장 즉시 충전 완료! (보유: ${save.goldDungeonTickets}장)`);
+        toast('⚡ 골드 던전 충전 완료! 바로 입장합니다.');
+        beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
       }
     );
   };
@@ -14452,38 +14528,8 @@ window.startTranscendRaid = function() {
 
     if (h.id === 'lucifer' && h.transcended && window.TranscendLuciferFX) {
       await window.TranscendLuciferFX.playUltimateCutin(h.ult, h.ultDesc, true);
-    } else if (h.id === 'zeus' && h.transcended) {
-      await new Promise((resolve) => {
-        const appEl = document.getElementById('app');
-        if (!appEl) return resolve();
-        const oldModal = document.getElementById('transcendZeusCutinModal');
-        if (oldModal) oldModal.remove();
-        const modal = document.createElement('div');
-        modal.id = 'transcendZeusCutinModal';
-        modal.className = 'transcend-lucifer-cutin-modal';
-        modal.style.cssText = 'position:absolute; inset:0; z-index:96; background:radial-gradient(circle at center, rgba(30,27,75,0.92), rgba(4,6,16,0.98)); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0; overflow:hidden;';
-        const zGif = `images/cutins/transcend_zeus_cutin.gif?t=${Date.now()}`;
-        modal.innerHTML = `
-          <div class="transcend-lucifer-cutin-box" style="border-top-color:#fde047; border-bottom-color:#38bdf8; box-shadow:0 0 48px rgba(250,204,21,0.85), inset 0 0 40px rgba(56,189,248,0.45);">
-            <img class="transcend-lucifer-cutin-gif" src="${zGif}"
-              onerror="this.onerror=null;this.src='images/cutins/zeus_cutin_2.webp';"
-              alt="" />
-            <div class="transcend-lucifer-cutin-caption" style="background:linear-gradient(90deg, rgba(146,64,14,0.92), rgba(30,58,138,0.90)); border-color:#fde047;">
-              <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT OVERDRIVE!!</div>
-              <div style="font-size:1.02rem; font-weight:900;">${h.ult}!</div>
-            </div>
-          </div>
-        `;
-        appEl.appendChild(modal);
-        let done = false;
-        const finish = () => {
-          if (done) return;
-          done = true;
-          if (modal.parentNode) modal.remove();
-          resolve();
-        };
-        setTimeout(finish, 2600);
-      });
+    } else if (h.id === 'zeus' && h.transcended && window.TranscendZeusFX) {
+      await window.TranscendZeusFX.playUltimateCutin(h.ult, h.ultDesc);
     } else if (h.cutinFrames === 2) {
       stripBox.classList.add('ssr-tier');
       document.getElementById('cutinTierTag').textContent = h.transcended ? 'USR TRANSCENDENT STRIKE!!' : 'SSR RIFT STRIKE!!';
@@ -14710,6 +14756,7 @@ window.startTranscendRaid = function() {
     const atkHero = isAllyAttacking ? ally.hero : enemy.hero;
     const isLuciferAtk = !!(atkHero && atkHero.id === 'lucifer' && window.TranscendLuciferFX);
     const isTrLucifer = !!(atkHero && atkHero.id === 'lucifer' && atkHero.transcended && window.TranscendLuciferFX);
+    const isTrZeus = !!(atkHero && atkHero.id === 'zeus' && atkHero.transcended && window.TranscendZeusFX);
 
     if (isLuciferAtk && !isUltMotion) {
       window.TranscendLuciferFX.playBasicAttack(isAllyAttacking, attackerOnLeft);
@@ -14717,30 +14764,12 @@ window.startTranscendRaid = function() {
         setTimeout(() => triggerBoardRaidSlashImpact(false), 310);
       }
       await sleep(330);
-    } else if (atkHero && atkHero.id === 'zeus' && atkHero.transcended) {
-      // 6성 초월 제우스 전용 공격 연출: 본체 부유 유지 + 금빛·청백 뇌창 투사체 사출
-      attacker.classList.add('ult-motion');
-      const vfxStage = document.getElementById('elemUltStage') || arena;
-      if (vfxStage) {
-        vfxStage.classList.remove('hidden');
-        for (let sIdx = 0; sIdx < 5; sIdx++) {
-          setTimeout(() => {
-            const spear = document.createElement('div');
-            spear.className = 'ult-bolt-strike';
-            const baseLeft = attackerOnLeft ? (26 + sIdx * 9) : (74 - sIdx * 9);
-            spear.style.left = `${Math.max(12, Math.min(88, baseLeft))}%`;
-            spear.innerHTML = `<svg viewBox="0 0 120 260" width="100%" height="100%" fill="none"><polygon points="62,4 36,125 64,122 44,254 88,108 58,112 82,4" fill="#fef08a" stroke="#38bdf8" stroke-width="3"/></svg>`;
-            vfxStage.appendChild(spear);
-            setTimeout(() => spear.remove(), 560);
-          }, sIdx * 65);
-        }
-        setTimeout(() => {
-          if (vfxStage && vfxStage.id === 'elemUltStage' && vfxStage.children.length === 0) {
-            vfxStage.classList.add('hidden');
-          }
-        }, 720);
-      }
-      await sleep(280);
+    } else if (isTrZeus && !isUltMotion) {
+      window.TranscendZeusFX.playBasicAttack(isAllyAttacking, attackerOnLeft);
+      await sleep(360);
+    } else if (isTrZeus && isUltMotion) {
+      window.TranscendZeusFX.playUltimateVolley(isAllyAttacking, attackerOnLeft);
+      await sleep(420);
     } else if (isUltMotion && isAllyAttacking) {
       attacker.classList.add('ult-motion');
       if (isTrLucifer) window.TranscendLuciferFX.playUltimateBlackhole(true);
@@ -17570,6 +17599,355 @@ window.startTranscendRaid = function() {
   };
 })();
 
+</script>
+<script>
+/**
+ * [RIFT STRIKE PUZZLE · 6성 초월 제우스 전용 전투 연출 & 3연속 관통 번개 VFX 모듈]
+ * - images/characters/zeus_transcend.webp (7등신 기본 스탠딩 스프라이트)
+ * - images/characters/zeus_transcend_attack.webp (제자리에서 손앞에 작은 번개 3개를 소환하는 공격 포즈)
+ * - images/characters/zeus_transcend_illust.webp (보관함·상세창 일러스트)
+ * - images/vfx/zeus_transcend_bolt.webp (작은 번개 투사체 VFX 스프라이트)
+ * - images/cutins/transcend_zeus_cutin.gif (9:16 세로형 풀스크린 궁극기 컷신, 30프레임 3.0초)
+ */
+(function() {
+  const ASSETS = {
+    idle: 'images/characters/zeus_transcend.webp',
+    attack: 'images/characters/zeus_transcend_attack.webp',
+    illust: 'images/characters/zeus_transcend_illust.webp',
+    boltVfx: 'images/vfx/zeus_transcend_bolt.webp',
+    cutinGif: 'images/cutins/transcend_zeus_cutin.gif',
+    cutinFallback: 'images/cutins/zeus_cutin_2.webp'
+  };
+
+  const preloaded = {};
+  Object.entries(ASSETS).forEach(([k, src]) => {
+    const im = new Image();
+    im.src = src;
+    preloaded[k] = im;
+  });
+
+  let vfxCanvas = null;
+  let vfxCtx = null;
+  let activeBolts = [];
+  let activeImpacts = [];
+  let activeParticles = [];
+  let flashAlpha = 0;
+  let loopRunning = false;
+
+  function ensureArenaVfxCanvas() {
+    const appEl = document.getElementById('app');
+    if (!appEl) return null;
+    if (!vfxCanvas || !appEl.contains(vfxCanvas)) {
+      vfxCanvas = document.getElementById('transcendZeusVfxCanvas');
+      if (!vfxCanvas) {
+        vfxCanvas = document.createElement('canvas');
+        vfxCanvas.id = 'transcendZeusVfxCanvas';
+        appEl.appendChild(vfxCanvas);
+      }
+      vfxCtx = vfxCanvas.getContext('2d');
+    }
+    const rect = appEl.getBoundingClientRect();
+    if (vfxCanvas.width !== Math.round(rect.width) || vfxCanvas.height !== Math.round(rect.height)) {
+      vfxCanvas.width = Math.max(320, Math.round(rect.width));
+      vfxCanvas.height = Math.max(480, Math.round(rect.height));
+    }
+    if (!loopRunning) {
+      loopRunning = true;
+      requestAnimationFrame(renderVfxLoop);
+    }
+    return vfxCanvas;
+  }
+
+  function spawnPierceSparks(x, y, isUlt) {
+    flashAlpha = Math.max(flashAlpha, isUlt ? 0.30 : 0.14);
+    activeImpacts.push({
+      x, y, r: 6, maxR: isUlt ? 95 : 58,
+      color: '#fde047', lw: isUlt ? 3.5 : 2.5, life: 0, maxLife: 16
+    });
+    const cnt = isUlt ? 22 : 12;
+    for (let i = 0; i < cnt; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 2.5 + Math.random() * 6.5;
+      activeParticles.push({
+        x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        size: 1.8 + Math.random() * 2.8,
+        color: i % 2 === 0 ? '#fef08a' : '#7dd3fc',
+        life: 0, maxLife: 16 + Math.random() * 10
+      });
+    }
+  }
+
+  function drawBoltSprite(ctx, x, y, angle, w, h, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+    const im = preloaded.boltVfx;
+    if (im && im.complete && im.naturalWidth > 0) {
+      ctx.drawImage(im, -w * 0.5, -h * 0.5, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = alpha * 0.45;
+      ctx.drawImage(im, -w * 0.52, -h * 0.52, w * 1.04, h * 1.04);
+    } else {
+      ctx.globalCompositeOperation = 'lighter';
+      const grad = ctx.createLinearGradient(-w * 0.5, 0, w * 0.5, 0);
+      grad.addColorStop(0, 'rgba(125,211,252,0)');
+      grad.addColorStop(0.5, 'rgba(253,224,71,0.9)');
+      grad.addColorStop(1, '#ffffff');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5, 0);
+      ctx.lineTo(-w * 0.4, -h * 0.22);
+      ctx.lineTo(-w * 0.25, 0);
+      ctx.lineTo(-w * 0.4, h * 0.22);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function renderVfxLoop() {
+    if (!vfxCanvas || !vfxCtx) {
+      loopRunning = false;
+      return;
+    }
+    const W = vfxCanvas.width;
+    const H = vfxCanvas.height;
+    vfxCtx.clearRect(0, 0, W, H);
+
+    if (flashAlpha > 0.01) {
+      vfxCtx.save();
+      vfxCtx.fillStyle = '#fef9c3';
+      vfxCtx.globalAlpha = flashAlpha;
+      vfxCtx.fillRect(0, 0, W, H);
+      vfxCtx.restore();
+      flashAlpha *= 0.80;
+    }
+
+    for (let i = activeBolts.length - 1; i >= 0; i--) {
+      const b = activeBolts[i];
+      b.life++;
+
+      if (b.life <= b.chargeFrames) {
+        // Charging in front of Zeus's outstretched hand
+        const cp = Math.min(1, b.life / b.chargeFrames);
+        const curX = b.startX;
+        const curY = b.startY + Math.sin(b.life * 0.45 + b.seed) * 2.5;
+        b.angle = Math.atan2(b.targetY - curY, b.targetX - curX);
+        const scale = 0.55 + cp * 0.45;
+        drawBoltSprite(vfxCtx, curX, curY, b.angle, b.w * scale, b.h * scale, 0.35 + cp * 0.65);
+      } else {
+        // Flying straight through target (piercing past the enemy along the vector)
+        const fp = (b.life - b.chargeFrames) / b.flightFrames;
+        if (fp >= 1.0) {
+          activeBolts.splice(i, 1);
+          continue;
+        }
+        // fp=0 at startX/startY, fp=0.58 passes straight through targetX/targetY, fp=1.0 pierces past!
+        const travelRatio = fp * 1.72;
+        const curX = b.startX + (b.targetX - b.startX) * travelRatio;
+        const curY = b.startY + (b.targetY - b.startY) * travelRatio;
+        b.angle = Math.atan2(b.targetY - b.startY, b.targetX - b.startX);
+
+        if (!b.hitTriggered && travelRatio >= 0.98) {
+          b.hitTriggered = true;
+          spawnPierceSparks(b.targetX, b.targetY, b.isUlt);
+        }
+
+        const fadeAlpha = fp > 0.78 ? Math.max(0, 1 - (fp - 0.78) / 0.22) : 1.0;
+
+        // Motion trail behind the bolt
+        vfxCtx.save();
+        vfxCtx.globalCompositeOperation = 'lighter';
+        vfxCtx.globalAlpha = fadeAlpha * 0.42;
+        vfxCtx.strokeStyle = b.seed === 1 ? '#fde047' : '#7dd3fc';
+        vfxCtx.lineWidth = b.isUlt ? 4 : 3;
+        vfxCtx.beginPath();
+        vfxCtx.moveTo(curX - Math.cos(b.angle) * 62, curY - Math.sin(b.angle) * 62);
+        vfxCtx.lineTo(curX, curY);
+        vfxCtx.stroke();
+        vfxCtx.restore();
+
+        drawBoltSprite(vfxCtx, curX, curY, b.angle, b.w * 1.12, b.h * 1.12, fadeAlpha);
+      }
+    }
+
+    for (let i = activeImpacts.length - 1; i >= 0; i--) {
+      const imp = activeImpacts[i];
+      imp.life++;
+      const p = imp.life / imp.maxLife;
+      if (p >= 1) {
+        activeImpacts.splice(i, 1);
+        continue;
+      }
+      const r = imp.r + (imp.maxR - imp.r) * (1 - Math.pow(1 - p, 2));
+      vfxCtx.save();
+      vfxCtx.globalCompositeOperation = 'lighter';
+      vfxCtx.globalAlpha = 1 - p;
+      vfxCtx.strokeStyle = imp.color;
+      vfxCtx.lineWidth = imp.lw * (1 - p * 0.6);
+      vfxCtx.beginPath();
+      vfxCtx.arc(imp.x, imp.y, r, 0, Math.PI * 2);
+      vfxCtx.stroke();
+      vfxCtx.restore();
+    }
+
+    for (let i = activeParticles.length - 1; i >= 0; i--) {
+      const pt = activeParticles[i];
+      pt.life++;
+      const p = pt.life / pt.maxLife;
+      if (p >= 1) {
+        activeParticles.splice(i, 1);
+        continue;
+      }
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.vx *= 0.90;
+      pt.vy *= 0.90;
+      vfxCtx.save();
+      vfxCtx.globalCompositeOperation = 'lighter';
+      vfxCtx.globalAlpha = 1 - p;
+      vfxCtx.fillStyle = pt.color;
+      vfxCtx.beginPath();
+      vfxCtx.arc(pt.x, pt.y, pt.size * (1 - p * 0.5), 0, Math.PI * 2);
+      vfxCtx.fill();
+      vfxCtx.restore();
+    }
+
+    if (activeBolts.length > 0 || activeImpacts.length > 0 || activeParticles.length > 0 || flashAlpha > 0.01) {
+      requestAnimationFrame(renderVfxLoop);
+    } else {
+      vfxCtx.clearRect(0, 0, W, H);
+      loopRunning = false;
+    }
+  }
+
+  function getUnitCenterInApp(unitDomId) {
+    const appEl = document.getElementById('app');
+    const unitEl = document.getElementById(unitDomId);
+    if (!appEl || !unitEl) return { x: 260, y: 150 };
+    const aRect = appEl.getBoundingClientRect();
+    const uRect = unitEl.getBoundingClientRect();
+    return {
+      x: (uRect.left - aRect.left) + uRect.width * 0.5,
+      y: (uRect.top - aRect.top) + uRect.height * 0.46
+    };
+  }
+
+  // Launch 3 simultaneous converging & piercing lightning bolts from Zeus's hand:
+  // - Top bolt: angled diagonally DOWN through the enemy
+  // - Middle bolt: straight horizontally through the enemy
+  // - Bottom bolt: angled diagonally UP through the enemy
+  function spawnZeus3PiercingBolts(isAllyAttacking, attackerOnLeft, isUlt = false) {
+    if (!ensureArenaVfxCanvas()) return;
+    const src = getUnitCenterInApp(isAllyAttacking ? 'allySdUnit' : 'enemySdUnit');
+    const dst = getUnitCenterInApp(isAllyAttacking ? 'enemySdUnit' : 'allySdUnit');
+    const dir = attackerOnLeft ? 1 : -1;
+    const handX = src.x + dir * 48;
+    const handY = src.y - 4;
+
+    const lanes = [
+      { dyStart: -44, dyTarget:  18, seed: 0 }, // Top -> diagonal down
+      { dyStart:   0, dyTarget:   0, seed: 1 }, // Center -> straight line
+      { dyStart:  44, dyTarget: -18, seed: 2 }  // Bottom -> diagonal up
+    ];
+
+    lanes.forEach((lane) => {
+      activeBolts.push({
+        startX: handX,
+        startY: handY + lane.dyStart,
+        targetX: dst.x,
+        targetY: dst.y + lane.dyTarget,
+        w: isUlt ? 116 : 92,
+        h: isUlt ? 50 : 40,
+        chargeFrames: 11, // All 3 spawn & charge together
+        flightFrames: 18, // All 3 launch simultaneously & pierce past the enemy
+        life: 0,
+        seed: lane.seed,
+        isUlt,
+        hitTriggered: false
+      });
+    });
+  }
+
+  window.TranscendZeusFX = {
+    playBasicAttack(isAllyAttacking, attackerOnLeft) {
+      const spriteWrap = document.getElementById(isAllyAttacking ? 'allySdSprite' : 'enemySdSprite');
+      const unitEl = document.getElementById(isAllyAttacking ? 'allySdUnit' : 'enemySdUnit');
+      const imgEl = spriteWrap ? spriteWrap.querySelector('img') : null;
+      const prevSrc = imgEl ? imgEl.src : ASSETS.idle;
+
+      if (unitEl) {
+        unitEl.classList.remove('sd-idle', 'atk-r', 'atk-l', 'transcend-zeus-atk-r', 'transcend-zeus-atk-l');
+        void unitEl.offsetWidth;
+        unitEl.classList.add(attackerOnLeft ? 'transcend-zeus-atk-r' : 'transcend-zeus-atk-l');
+      }
+      if (imgEl) {
+        setTimeout(() => { imgEl.src = ASSETS.attack; }, 90);
+      }
+      setTimeout(() => {
+        spawnZeus3PiercingBolts(isAllyAttacking, attackerOnLeft, false);
+      }, 120);
+      setTimeout(() => {
+        if (imgEl) imgEl.src = prevSrc;
+      }, 880);
+    },
+
+    playUltimateCutin(ultTitle, ultDesc) {
+      return new Promise((resolve) => {
+        const appEl = document.getElementById('app');
+        if (!appEl) return resolve();
+
+        const modal = document.createElement('div');
+        modal.id = 'transcendZeusCutinModal';
+        const gifUrl = `${ASSETS.cutinGif}?t=${Date.now()}`;
+        modal.innerHTML = `
+          <div class="transcend-zeus-cutin-box">
+            <img class="transcend-zeus-cutin-gif" src="${gifUrl}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${ASSETS.illust}';}else{this.onerror=null;this.src='${ASSETS.cutinFallback}';}" alt="" />
+            <div class="transcend-zeus-cutin-caption">
+              <div style="font-size:0.64rem; color:#fde047; font-weight:900; letter-spacing:1px;">6★ TRANSCENDENT OVERDRIVE!!</div>
+              <div style="font-size:1.02rem; font-weight:900;">${ultTitle}</div>
+              <div style="font-size:0.66rem; color:#bae6fd;">${ultDesc}</div>
+            </div>
+          </div>
+        `;
+        appEl.appendChild(modal);
+
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          modal.remove();
+          resolve();
+        };
+
+        setTimeout(finish, 3050);
+      });
+    },
+
+    playUltimateVolley(isAllyAttacking, attackerOnLeft) {
+      const spriteWrap = document.getElementById(isAllyAttacking ? 'allySdSprite' : 'enemySdSprite');
+      const unitEl = document.getElementById(isAllyAttacking ? 'allySdUnit' : 'enemySdUnit');
+      const imgEl = spriteWrap ? spriteWrap.querySelector('img') : null;
+      const prevSrc = imgEl ? imgEl.src : ASSETS.idle;
+
+      if (unitEl) {
+        unitEl.classList.remove('sd-idle', 'atk-r', 'atk-l', 'transcend-zeus-atk-r', 'transcend-zeus-atk-l');
+        void unitEl.offsetWidth;
+        unitEl.classList.add(attackerOnLeft ? 'transcend-zeus-atk-r' : 'transcend-zeus-atk-l');
+      }
+      if (imgEl) {
+        setTimeout(() => { imgEl.src = ASSETS.attack; }, 80);
+      }
+      setTimeout(() => {
+        spawnZeus3PiercingBolts(isAllyAttacking, attackerOnLeft, true);
+      }, 110);
+      setTimeout(() => {
+        if (imgEl) imgEl.src = prevSrc;
+      }, 1000);
+    }
+  };
+})();
 </script>
 </body>
 </html>
