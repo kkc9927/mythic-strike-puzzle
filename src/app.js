@@ -3202,12 +3202,15 @@
       lifestealOnCombo: 0,
       lifestealCombo4: 0,
       atkPerEnemyDebuff: 0,
+      enemyFireBombCombo3: 0,
       enemyFireBombCombo4: 0,
       turnStartPurify: 0,
       combo3UltGain: 0,
       combo4UltGain: 0,
       extraShockCombo3: 0,
       extraShockCombo4: 0,
+      purifyOnCombo3: 0,
+      burnOnCombo3: 0,
       purifyOnCombo4: 0,
       burnOnCombo4: 0,
       initHotTurns: 0,
@@ -3251,12 +3254,15 @@
       if (m.lifestealOnCombo) links.lifestealOnCombo = Math.max(links.lifestealOnCombo, m.lifestealOnCombo);
       if (m.lifestealCombo4) links.lifestealCombo4 = Math.max(links.lifestealCombo4, m.lifestealCombo4);
       if (m.atkPerEnemyDebuff) links.atkPerEnemyDebuff += m.atkPerEnemyDebuff;
+      if (m.enemyFireBombCombo3) links.enemyFireBombCombo3 += m.enemyFireBombCombo3;
       if (m.enemyFireBombCombo4) links.enemyFireBombCombo4 += m.enemyFireBombCombo4;
       if (m.turnStartPurify) links.turnStartPurify += m.turnStartPurify;
       if (m.combo3UltGain) links.combo3UltGain += m.combo3UltGain;
       if (m.combo4UltGain) links.combo4UltGain += m.combo4UltGain;
       if (m.extraShockCombo3) links.extraShockCombo3 += m.extraShockCombo3;
       if (m.extraShockCombo4) links.extraShockCombo4 += m.extraShockCombo4;
+      if (m.purifyOnCombo3) links.purifyOnCombo3 += m.purifyOnCombo3;
+      if (m.burnOnCombo3) links.burnOnCombo3 += m.burnOnCombo3;
       if (m.purifyOnCombo4) links.purifyOnCombo4 += m.purifyOnCombo4;
       if (m.burnOnCombo4) links.burnOnCombo4 += m.burnOnCombo4;
       if (m.initHotTurns) links.initHotTurns = Math.max(links.initHotTurns, m.initHotTurns);
@@ -11001,9 +11007,9 @@ window.startTranscendRaid = function() {
       boardMode: null,
       transcendName: '군주 각성: 성창 선제기폭',
       transcendSummary: '화염 피해 +45% · 전투 시작 시 적 화염폭탄 4개 투하 · 3콤보마다 화염폭탄 1개 투하',
-      mod: { elemBonus: { fire: 0.45 }, initEnemyBurnBombs: 4 },
+      mod: { elemBonus: { fire: 0.45 }, initEnemyBurnBombs: 4, enemyFireBombCombo3: 1 },
       subTranscendDesc: '화염 데미지 +24% & 3콤보마다 적 보드 화염폭탄 +1칸 (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { fire: 0.24 }, enemyFireBombCombo4: 1 }
+      subTranscendMod: { elemBonus: { fire: 0.24 }, enemyFireBombCombo3: 1 }
     },
     hades: {
       ultTitle: '명계 · 절대자의 심판',
@@ -11015,7 +11021,7 @@ window.startTranscendRaid = function() {
       boardMode: null,
       transcendName: '명왕 각성: 심연의 절대군주',
       transcendSummary: '암속 피해 +38% · 적 HP 50% 이하 시 최종 데미지 +35% · 4콤보 시 적 공격력 15% 약화',
-      mod: { elemBonus: { dark: 0.38 }, executeDmgPct: 0.14, enemyAtkWeaken: 0.15 },
+      mod: { elemBonus: { dark: 0.38 }, executeDmgPct: 0.35, enemyAtkWeaken: 0.15 },
       subTranscendDesc: '암속 데미지 +24% & 적 HP 50% 이하 시 +20% 증가 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { dark: 0.24 }, executeDmgPct: 0.20 }
     },
@@ -11030,7 +11036,7 @@ window.startTranscendRaid = function() {
       boardMode: null,
       transcendName: '해신 각성: 심해의 빙하봉쇄',
       transcendSummary: '수속 피해 +35% · 전투 시작 시 적 빙결 3칸 선제 봉쇄 · 수속 구슬 4개 이상 동시 매칭 시 해일 추가타(ATK 10%~65%) & 빙결 +1칸',
-      mod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.15, extraDebuff: 1, initEnemyFrozen: 3 },
+      mod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.15, extraFreezeCombo3: 1, initEnemyFrozen: 3, iceMatch4Tidal: true },
       subTranscendDesc: '수속 데미지 +24% & 3콤보 이상 시 적 보드 빙결 +1칸 추가 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { ice: 0.24 }, extraFreezeCombo3: 1 }
     },
@@ -11046,7 +11052,7 @@ window.startTranscendRaid = function() {
       boardMode: 'uriel_conv_all_fire',
       transcendName: '대천사 각성: 불멸의 태양 화염',
       transcendSummary: '화염 피해 +40% · 3콤보마다 화상(1턴) + 디버프 1칸 정화',
-      mod: { elemBonus: { fire: 0.40 } },
+      mod: { elemBonus: { fire: 0.40 }, purifyOnCombo3: 1, burnOnCombo3: 1 },
       subTranscendDesc: '화염 데미지 +28% & 매 턴 시작 시 내 보드 디버프 2칸 자동 정화 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { fire: 0.28 }, turnStartPurify: 2 }
     },
@@ -11079,7 +11085,7 @@ window.startTranscendRaid = function() {
       boardMode: 'athena_cleanse_all',
       transcendName: '여신 각성: 난공불락의 이지스',
       transcendSummary: '팀 최대 HP +32% · 받는 피해 -21% (5성 14% → 초월 21%) · 3콤보마다 적 빙결 +1칸',
-      mod: { hpMult: 0.32, dmgReduce: 0.07, extraDebuff: 1 },
+      mod: { hpMult: 0.32, dmgReduce: 0.21, extraFreezeCombo3: 1 },
       subTranscendDesc: '수속 데미지 +21% & 팀 최대 HP +18% & 받는 피해 15% 감소 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { ice: 0.21 }, hpMult: 0.18, dmgReduce: 0.15 }
     }
@@ -12499,6 +12505,18 @@ window.startTranscendRaid = function() {
     }
 
     // 3. 4-Combo+ Hero Signature Passives (Michael: every 4 combos, Medusa: 4-combo+)
+    if (comboCnt >= 3 && comboCnt % 3 === 0 && ally.links && ally.links.enemyFireBombCombo3 > 0) {
+      turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo3;
+      notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo3}칸`);
+    }
+    if (comboCnt >= 3 && comboCnt % 3 === 0 && ally.links && ally.links.purifyOnCombo3 > 0) {
+      const purified = purifyBoardDebuffs(ally.links.purifyOnCombo3);
+      if (purified > 0) notes.push(`✨ 정화 ${purified}칸`);
+    }
+    if (comboCnt >= 3 && comboCnt % 3 === 0 && ally.links && ally.links.burnOnCombo3 > 0) {
+      turnDotType = 'burn';
+      notes.push(`🔥 화상(1턴)`);
+    }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.enemyFireBombCombo4 > 0) {
       turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
       notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo4}칸`);
