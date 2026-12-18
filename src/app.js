@@ -2327,7 +2327,7 @@
   const ADVENT_DIFFS = {
     easy:   { key: 'easy',   label: 'EASY',   hpMult: 1.10, atkMult: 1.05, dmgReduce: 0.15, shardChance: 0.20, freezeBonus: 1, firstClearGems: 20, goldMult: 1.0 },
     normal: { key: 'normal', label: 'NORMAL', hpMult: 1.75, atkMult: 1.50, dmgReduce: 0.25, shardChance: 0.32, freezeBonus: 2, firstClearGems: 20, goldMult: 1.4 },
-    hard:   { key: 'hard',   label: 'HARD',   hpMult: 2.75, atkMult: 2.15, dmgReduce: 0.35, shardChance: 0.55, freezeBonus: 3, firstClearGems: 20, goldMult: 2.2 }
+    hard:   { key: 'hard',   label: 'HARD',   hpMult: 3.16, atkMult: 2.47, dmgReduce: 0.35, shardChance: 0.55, freezeBonus: 3, firstClearGems: 20, goldMult: 2.2 }
   };
 
   const ALL_WEEKLY_ADVENT_POOL = [
@@ -2424,7 +2424,7 @@
     timeLimitSec: 120.0,
     firstClearGems: 300,
     firstClearStones: 1,
-    repeatStoneChance: 0.22,
+    repeatStoneChance: 0.50,
     luciferShardChance: 0.03,
     gimmickDesc: '5초마다 [💀 파멸의 블록] 2개 + 방해 블록 1개가 생성되며, 10초마다 루시퍼의 기본 공격이 발동합니다! 파멸의 블록이 5개 누적되면 3초 경고 후 초월 오버드라이브가 발동합니다!'
   };
@@ -4241,6 +4241,23 @@
     }
   };
 
+    const selectedAdventDiffByIdx = {};
+  window.selectAdventBannerDiff = function(ev, idx, dk) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    SFX.click();
+    selectedAdventDiffByIdx[idx] = dk;
+    selectedAdventIdx = idx;
+    selectedAdventDiff = dk;
+    renderAdventList();
+  };
+  window.enterAdventFromBanner = function(ev, idx, adventId) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    const dk = selectedAdventDiffByIdx[idx] || selectedAdventDiff || 'normal';
+    selectedAdventIdx = idx;
+    selectedAdventDiff = dk;
+    startAdventRaid(adventId, dk);
+  };
+
   window.enterAdventBossDetail = function(idx) {
     SFX.click();
     selectedAdventIdx = idx;
@@ -4433,7 +4450,7 @@
       dockEl.innerHTML = `
         <div class="loot-visual-strip" style="margin-bottom:8px;">
           ${!save.transcendRaidCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gem.webp" alt="" /><span class="loot-qty-num">+${cfg.firstClearGems}</span></div>` : ''}
-          <div class="loot-ico-pill tier-prism"><img class="loot-item-img" src="images/icons/ico_stone.webp" alt="" /><span class="loot-qty-num">${save.transcendRaidCleared ? `${Math.round(cfg.repeatStoneChance * 100)}%` : `+${cfg.firstClearStones}`}</span></div>
+          <div class="loot-ico-pill tier-prism"><img class="loot-item-img" src="images/icons/ico_stone.webp" alt="" /><span class="loot-qty-num">1~3개 (50%)</span></div>
           <div class="loot-ico-pill tier-prism">
             <div class="loot-shard-thumb"><img src="images/characters/lucifer_transcend_illust.webp" onerror="this.src='images/characters/lucifer_sprite.webp'" alt="" /></div>
             <span class="loot-qty-num">+1~3 (${Math.round(cfg.luciferShardChance * 100)}%)</span>
@@ -4492,16 +4509,22 @@
                       <img src="images/icons/ico_gem.webp" style="width:15px; height:15px; object-fit:contain; margin-left:4px;" alt="" />
                       <img src="images/icons/ico_gold.webp" style="width:15px; height:15px; object-fit:contain;" alt="" />
                     </div>
-                    <div style="display:flex; gap:4px; margin-top:5px;">
-                      <span style="font-size:0.56rem; font-weight:900; padding:1px 6px; border-radius:6px; background:${easyDone ? 'rgba(22,163,74,0.85)' : 'rgba(15,23,42,0.82)'}; border:1px solid ${easyDone ? '#86efac' : '#475569'}; color:#fff;">EASY ${easyDone ? '✔' : ''}</span>
-                      <span style="font-size:0.56rem; font-weight:900; padding:1px 6px; border-radius:6px; background:${normDone ? 'rgba(2,132,199,0.85)' : 'rgba(15,23,42,0.82)'}; border:1px solid ${normDone ? '#7dd3fc' : '#475569'}; color:#fff;">NORMAL ${normDone ? '✔' : ''}</span>
-                      <span style="font-size:0.56rem; font-weight:900; padding:1px 6px; border-radius:6px; background:${hardDone ? 'rgba(225,29,72,0.88)' : 'rgba(15,23,42,0.82)'}; border:1px solid ${hardDone ? '#fda4af' : '#475569'}; color:#fff;">HARD ${hardDone ? '✔' : ''}</span>
+                    <div style="display:flex; gap:5px; margin-top:6px;">
+                      ${['easy', 'normal', 'hard'].map(dk => {
+                        const curDk = selectedAdventDiffByIdx[idx] || 'normal';
+                        const isSel = curDk === dk;
+                        const dDone = dk === 'easy' ? easyDone : (dk === 'normal' ? normDone : hardDone);
+                        const activeBg = dk === 'easy' ? 'rgba(22,163,74,0.95)' : (dk === 'normal' ? 'rgba(2,132,199,0.95)' : 'rgba(225,29,72,0.95)');
+                        const activeBd = dk === 'easy' ? '#86efac' : (dk === 'normal' ? '#7dd3fc' : '#fda4af');
+                        const lbl = dk.toUpperCase();
+                        return `<button type="button" onclick="selectAdventBannerDiff(event, ${idx}, '${dk}')" style="font-size:0.60rem; font-weight:900; padding:3px 8px; border-radius:7px; cursor:pointer; background:${isSel ? activeBg : 'rgba(15,23,42,0.84)'}; border:${isSel ? '2px solid #fef08a' : `1px solid ${dDone ? activeBd : '#475569'}`}; color:${isSel ? '#fff' : '#cbd5e1'}; box-shadow:${isSel ? '0 0 8px rgba(254,240,138,0.65)' : 'none'};">${lbl}${dDone ? ' ✔' : ''}</button>`;
+                      }).join('')}
                     </div>
                   </div>
                   <div>
-                    <span style="display:inline-flex; align-items:center; gap:4px; background:linear-gradient(90deg,#f59e0b,#ea580c); border:1.5px solid #fef08a; color:#fff; font-size:0.68rem; font-weight:900; padding:4px 12px; border-radius:99px; box-shadow:0 3px 10px rgba(0,0,0,0.85);">
-                      던전 입장 및 난이도 선택 ▶
-                    </span>
+                    <button type="button" onclick="enterAdventFromBanner(event, ${idx}, '${item.id}')" style="display:inline-flex; align-items:center; gap:4px; background:linear-gradient(90deg,#f59e0b,#ea580c); border:1.5px solid #fef08a; color:#fff; font-size:0.70rem; font-weight:900; padding:5px 14px; border-radius:99px; box-shadow:0 3px 10px rgba(0,0,0,0.85); cursor:pointer;">
+                      ${(selectedAdventDiffByIdx[idx] || 'normal').toUpperCase()} 던전 입장 ▶
+                    </button>
                   </div>
                 </div>
               </div>
@@ -12975,9 +12998,14 @@ window.startTranscendRaid = function() {
         save.transcendRaidCleared = true;
         save.totalTranscendRaidClears = (save.totalTranscendRaidClears || 0) + 1;
 
-        const gainedStones = firstTrClear
-          ? (cfg.firstClearStones || 1)
-          : (Math.random() < (cfg.repeatStoneChance || 0.22) ? 1 : 0);
+        let gainedStones = 0;
+        if (Math.random() < (cfg.repeatStoneChance || 0.50)) {
+          const w = Math.random() * 50; // 3개(5%) : 2개(15%) : 1개(30%) = 총 50%
+          gainedStones = w < 5 ? 3 : (w < 20 ? 2 : 1);
+        }
+        if (firstTrClear && gainedStones < 1) {
+          gainedStones = cfg.firstClearStones || 1;
+        }
         if (gainedStones > 0) {
           save.transcendStones = (save.transcendStones || 0) + gainedStones;
         }
@@ -13014,7 +13042,7 @@ window.startTranscendRaid = function() {
         const notes = [];
         if (firstTrClear) notes.push(`첫 토벌 보상으로 <b>차원석 +${firstGems}개</b>와 <b>초월석 +${gainedStones}개</b>를 획득했습니다!`);
         else if (gainedStones > 0) notes.push(`낮은 확률을 뚫고 <b>초월석 +${gainedStones}개</b>를 획득했습니다! (보유 ${save.transcendStones}개)`);
-        else notes.push(`초월석이 드랍되지 않았습니다 (반복 토벌 드랍률 ${Math.round((cfg.repeatStoneChance || 0.22) * 100)}%).`);
+        else notes.push(`초월석이 드랍되지 않았습니다 (50% 확률로 1~3개 획득).`);
         if (luciferShardsWon > 0) notes.push(`✨ <b>[3% 극악 확률 당첨] 루시퍼 조각 +${luciferShardsWon}개</b> 획득!`);
 
         extraHtml = `<div style="background:linear-gradient(90deg,rgba(136,19,55,0.92),rgba(76,29,149,0.92)); border:1.5px solid #f472b6; border-radius:12px; padding:8px; font-size:0.74rem; font-weight:900; color:#fbcfe8;">
