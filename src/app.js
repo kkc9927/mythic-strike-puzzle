@@ -756,12 +756,19 @@
       }
     }
 
-    function preloadSingleImage(src, timeoutMs = 1500) {
+    function preloadSingleImage(src, timeoutMs = 3000) {
       return new Promise((resolve) => {
         let settled = false;
         const done = (ok) => { if (!settled) { settled = true; resolve(ok); } };
         const img = new Image();
-        img.onload = () => done(true);
+        img.decoding = 'async';
+        img.onload = () => {
+          if (typeof img.decode === 'function') {
+            img.decode().then(() => done(true)).catch(() => done(true));
+          } else {
+            done(true);
+          }
+        };
         img.onerror = () => done(false);
         img.src = src;
         setTimeout(() => done(false), timeoutMs);
@@ -873,7 +880,7 @@
       for (let i = 0; i < heroImageTasks.length; i += 4) {
         const batch = heroImageTasks.slice(i, i + 4);
         await Promise.all(batch.map(async (item) => {
-          await preloadSingleImage(item.src, 900);
+          await preloadSingleImage(item.src, 3000);
           recordAssetStep('2/4 · 영웅 일러스트 & 컷인 확인 중...', item.label);
         }));
       }
@@ -3137,10 +3144,12 @@
     const mult = (1 + (st ? st.lv - 1 : 0) * 0.14) * (1 + filledStars * 0.22) * trMult;
     const isLuciferTr = (id === 'lucifer' && isTranscended);
     const effName = isLuciferTr ? '패왕 각성: 새벽별의 지배자 루시퍼' : base.name;
-    const effLeaderName = isLuciferTr ? '새벽별의 패왕: 영겁의 낙인' : base.leaderName;
+    const effLeaderName = isLuciferTr
+      ? '새벽별의 패왕: 영겁의 낙인'
+      : ((trKit && trKit.transcendName) ? trKit.transcendName : base.leaderName);
     const effLeaderDesc = isLuciferTr
       ? '적 디버프 칸당 공격력 +10% · 4콤보시 흡혈 15% · 적 턴 시작 시 블록1개를 암흑 블록으로 변경'
-      : base.leaderDesc;
+      : ((trKit && trKit.transcendSummary) ? trKit.transcendSummary : base.leaderDesc);
     const effLeaderMod = isLuciferTr
       ? { atkPerEnemyDebuff: 0.10, lifestealCombo4: 0.15, preEnemyTurnBlind: 1 }
       : base.leaderMod;
@@ -8239,9 +8248,14 @@ window.startTranscendRaid = function() {
     }).catch(() => {});
   }
 
+  let lastBroadcastBoardSig = '';
   function broadcastMyBoardSnapshot(popKeys, combo, scoreDmg, forceImmediate = false) {
     if (!isMulti || !mpRoomRef || !mpRoomRole || !inBattle) return;
-    const minIntervalMs = 40;
+    const snapPreview = serializeCurrentGrid();
+    const sig = `${snapPreview.boardStr}|${snapPreview.debuffStr}|${snapPreview.specStr}|${(popKeys || []).join(',')}|${combo || 0}|${scoreDmg || 0}|${feverChainCharge}|${isFeverActive ? 1 : 0}`;
+    if (!forceImmediate && sig === lastBroadcastBoardSig) return;
+    lastBroadcastBoardSig = sig;
+    const minIntervalMs = 120;
     const elapsed = Date.now() - lastBoardWriteAt;
     if (forceImmediate || elapsed >= minIntervalMs) {
       flushBoardSnapshotNow(popKeys, combo, scoreDmg);
@@ -9333,7 +9347,6 @@ window.startTranscendRaid = function() {
     if (turnExtraShock > 0) { grantEnemyBoardDebuff('shock', turnExtraShock, 0); turnExtraShock = 0; }
     if (turnEnemyFireBombs > 0) {
       grantEnemyBoardDebuff('burn', turnEnemyFireBombs, 0);
-      applySoloRealtimeDot('burn', ally.atk, 10);
       turnEnemyFireBombs = 0;
     }
     if (turnEnemyFrozen > 0) { grantEnemyBoardDebuff('frozen', turnEnemyFrozen, 0); turnEnemyFrozen = 0; }
@@ -9540,42 +9553,66 @@ window.startTranscendRaid = function() {
       setTimeout(() => gridEl.classList.remove('board-raid-slash-hit'), 550);
     }
 
-    // Trigger Transcendence Lucifer's canvas scythe slash directly across the center of the puzzle board!
-    if (appEl && window.TranscendLuciferFX && typeof window.TranscendLuciferFX.spawnBoardSlash === 'function') {
+    // Trigger Transcendence Lucifer's canvas scythe slash directly across the center of the puzzle board (normal attack only)!
+    if (!isUlt && appEl && window.TranscendLuciferFX && typeof window.TranscendLuciferFX.spawnBoardSlash === 'function') {
       const aRect = appEl.getBoundingClientRect();
       const gRect = (gridEl || boardContainer).getBoundingClientRect();
       const cx = (gRect.left - aRect.left) + gRect.width * 0.5;
       const cy = (gRect.top - aRect.top) + gRect.height * 0.5;
-      window.TranscendLuciferFX.spawnBoardSlash(cx, cy, isUlt ? 1.95 : 1.65, -28);
+      window.TranscendLuciferFX.spawnBoardSlash(cx, cy, 1.65, -28);
       setTimeout(() => {
-        window.TranscendLuciferFX.spawnBoardSlash(cx, cy, isUlt ? 1.95 : 1.55, 28);
+        window.TranscendLuciferFX.spawnBoardSlash(cx, cy, 1.55, 28);
       }, 90);
     }
 
     const overlay = document.createElement('div');
     overlay.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:35; overflow:hidden; display:flex; align-items:center; justify-content:center;';
-    const slashImg = document.createElement('img');
-    slashImg.src = 'images/vfx/lucifer_transcend_slash.webp';
-    slashImg.alt = '';
-    slashImg.style.cssText = `
-      position:absolute; top:50%; left:50%;
-      width:${isUlt ? '138%' : '122%'}; height:auto; max-height:138%;
-      object-fit:contain;
-      transform:translate(-50%, -50%) scale(0.35) rotate(-6deg);
-      opacity:0;
-      mix-blend-mode:screen;
-      filter:drop-shadow(0 0 24px #f43f5e) drop-shadow(0 0 42px #a855f7) brightness(1.18);
-      transition:transform 0.16s cubic-bezier(0.16,1,0.3,1), opacity 0.24s ease-out;
-    `;
-    overlay.appendChild(slashImg);
-    requestAnimationFrame(() => {
-      slashImg.style.opacity = '1';
-      slashImg.style.transform = `translate(-50%, -50%) scale(${isUlt ? '1.12' : '1.00'}) rotate(0deg)`;
-    });
-    setTimeout(() => {
-      slashImg.style.opacity = '0';
-      slashImg.style.transform = `translate(-50%, -50%) scale(${isUlt ? '1.22' : '1.08'}) rotate(3deg)`;
-    }, isUlt ? 420 : 320);
+    const vfxImg = document.createElement('img');
+    if (isUlt) {
+      vfxImg.src = 'images/vfx/lucifer_transcend_blackhole.webp';
+      vfxImg.alt = '';
+      vfxImg.style.cssText = `
+        position:absolute; top:50%; left:50%;
+        width:128%; height:auto; max-height:128%;
+        object-fit:contain;
+        transform:translate(-50%, -50%) scale(0.25) rotate(-45deg);
+        opacity:0;
+        mix-blend-mode:screen;
+        filter:drop-shadow(0 0 28px #a855f7) drop-shadow(0 0 48px #f43f5e) brightness(1.15);
+        transition:transform 0.36s cubic-bezier(0.16,1,0.3,1), opacity 0.28s ease-out;
+      `;
+      overlay.appendChild(vfxImg);
+      requestAnimationFrame(() => {
+        vfxImg.style.opacity = '1';
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.14) rotate(0deg)';
+      });
+      setTimeout(() => {
+        vfxImg.style.opacity = '0';
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.30) rotate(55deg)';
+      }, 650);
+    } else {
+      vfxImg.src = 'images/vfx/lucifer_transcend_slash.webp';
+      vfxImg.alt = '';
+      vfxImg.style.cssText = `
+        position:absolute; top:50%; left:50%;
+        width:122%; height:auto; max-height:138%;
+        object-fit:contain;
+        transform:translate(-50%, -50%) scale(0.35) rotate(-6deg);
+        opacity:0;
+        mix-blend-mode:screen;
+        filter:drop-shadow(0 0 24px #f43f5e) drop-shadow(0 0 42px #a855f7) brightness(1.18);
+        transition:transform 0.16s cubic-bezier(0.16,1,0.3,1), opacity 0.24s ease-out;
+      `;
+      overlay.appendChild(vfxImg);
+      requestAnimationFrame(() => {
+        vfxImg.style.opacity = '1';
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.00) rotate(0deg)';
+      });
+      setTimeout(() => {
+        vfxImg.style.opacity = '0';
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.08) rotate(3deg)';
+      }, 320);
+    }
     requestAnimationFrame(() => { crackLine.style.opacity = '0'; });
 
     const flash = document.createElement('div');
@@ -9647,17 +9684,24 @@ window.startTranscendRaid = function() {
       GameVoice.playUlt('lucifer', true);
       if (window.TranscendLuciferFX) {
         await window.TranscendLuciferFX.playUltimateCutin('타락의 종언 (기믹 실패)', '파멸 낙인 5개 누적! 초월 필살기 발동!', false);
-        window.TranscendLuciferFX.playUltimateBlackhole(false);
       }
-      await playElementalUltVfx('dark', false);
     } finally {
       isCutscenePlaying = false;
     }
 
-    const red = Math.min(0.55, (ally.links.dmgReduce || 0) + (ally.shieldTurns > 0 ? ally.shieldReducePct : 0));
+    const red = Math.min(0.70, (ally.links.dmgReduce || 0) + (ally.shieldTurns > 0 ? ally.shieldReducePct : 0));
     const doomDmg = Math.max(1200, Math.round(enemy.atk * 1.65 * (1 - red)));
     triggerBoardRaidSlashImpact(true);
-    await animateStrike(false, doomDmg, `타락의 종언 -${doomDmg.toLocaleString()}`, true, 'dark');
+    const boardContainerEl = document.getElementById('boardContainer');
+    if (boardContainerEl) {
+      const dmgPop = document.createElement('div');
+      dmgPop.textContent = `타락의 종언 -${doomDmg.toLocaleString()}`;
+      dmgPop.style.cssText = 'position:absolute; top:45%; left:50%; transform:translate(-50%,-50%); z-index:60; pointer-events:none; font-size:1.25rem; font-weight:900; color:#fda4af; text-shadow:0 0 12px #f43f5e, 0 2px 6px #000; white-space:nowrap;';
+      boardContainerEl.appendChild(dmgPop);
+      setTimeout(() => dmgPop.remove(), 950);
+    }
+    triggerFullAppShake(true, true);
+    SFX.specialBomb();
     ally.hp = Math.max(0, ally.hp - doomDmg);
     updateBattleBars();
     toast(`💥 초월 필살기 [타락의 종언] 직격! -${doomDmg.toLocaleString()} 피해!`);
@@ -11014,6 +11058,13 @@ window.startTranscendRaid = function() {
     if (s.frozenScaleBonusMax > 0) parts.push(`적 빙결 비례 최대 +${Math.round(s.frozenScaleBonusMax * 100)}%`);
     if (s.feverGain > 0) parts.push(`피버 +${s.feverGain}칸`);
     if (s.shieldReducePct > 0 && s.shieldTurns > 0) parts.push(`${s.shieldTurns}턴간 피해 -${Math.round(s.shieldReducePct * 100)}% 결계`);
+    if (s.shieldHpPct > 0 && s.shieldTurns > 0) parts.push(`${s.shieldTurns}턴간 총 HP ${Math.round(s.shieldHpPct * 100)}% 방어막`);
+    if (s.atkBuffPct > 0 && s.atkBuffTurns > 0) parts.push(`${s.atkBuffTurns}턴간 공격력 +${Math.round(s.atkBuffPct * 100)}% 버프`);
+    if (s.dotType === 'burn') parts.push(`적 화상 도트(2턴·적턴 틱)`);
+    if (s.boardMode === 'zeus_nova_only') parts.push(`내 보드 노바 블록 생성`);
+    if (s.boardMode === 'athena_cleanse_all' || s.boardMode === 'uriel_conv_all_fire') parts.push(`내 보드 디버프 전체 정화`);
+    if (s.blastMode === 'random6') parts.push(`무작위 6칸 폭파`);
+    if (s.blastMode === 'cross') parts.push(`십자 폭파`);
     return parts.join(' · ');
   }
 
@@ -12004,13 +12055,22 @@ window.startTranscendRaid = function() {
 
     (unitObj.dots || []).forEach(d => {
       const durBadge = (typeof d.remSec === 'number' && d.remSec > 0) ? `${Math.ceil(d.remSec)}s` : `${d.turns}`;
-      const stackTag = (d.stacks && d.stacks > 1) ? `×${d.stacks}` : '';
+      const stacks = d.stacks || 1;
+      const stackTag = stacks > 1 ? `×${stacks}` : '';
       if (d.type === 'poison') {
         pills.push(`<span style="background:#14532d; border:1px solid #4ade80; color:#bbf7d0; ${pillBase}" title="맹독 ${durBadge} (-${d.dmg})">☠${durBadge}${stackTag}</span>`);
       } else {
-        pills.push(`<span style="background:#7f1d1d; border:1px solid #f97316; color:#fed7aa; ${pillBase}" title="화상 ${durBadge} (-${d.dmg})">🔥${durBadge}${stackTag}</span>`);
+        pills.push(`<span style="background:#7f1d1d; border:1px solid #f97316; color:#fed7aa; ${pillBase}" title="화상 누적 ${stacks}중첩 (${durBadge}, -${d.dmg})">🔥×${stacks}</span>`);
       }
     });
+    if (unitObj.boardDebuffs) {
+      const bd = unitObj.boardDebuffs;
+      if (bd.burn > 0) pills.push(`<span style="background:#450a0a; border:1px solid #fb923c; color:#fde68a; ${pillBase}" title="화염폭탄 블록 누적 ${bd.burn}개 (기폭 시 1개당 ATK 45%)">💣×${bd.burn}</span>`);
+      if (bd.frozen > 0) pills.push(`<span style="background:#0c4a6e; border:1px solid #38bdf8; color:#e0f2fe; ${pillBase}" title="빙결 블록 누적 ${bd.frozen}개">❄×${bd.frozen}</span>`);
+      if (bd.poison > 0) pills.push(`<span style="background:#14532d; border:1px solid #4ade80; color:#bbf7d0; ${pillBase}" title="독 블록 누적 ${bd.poison}개">🧪×${bd.poison}</span>`);
+      if (bd.shock > 0) pills.push(`<span style="background:#713f12; border:1px solid #facc15; color:#fef08a; ${pillBase}" title="전기 블록 누적 ${bd.shock}개">⚡×${bd.shock}</span>`);
+      if (bd.blind > 0) pills.push(`<span style="background:#1e1b4b; border:1px solid #a855f7; color:#e9d5ff; ${pillBase}" title="암흑 블록 누적 ${bd.blind}개">🌑×${bd.blind}</span>`);
+    }
     (unitObj.hots || []).forEach(h => {
       pills.push(`<span style="background:#0c4a6e; border:1px solid #38bdf8; color:#bae6fd; ${pillBase}" title="재생 ${h.turns}턴 (+${h.heal})">💧${h.turns}</span>`);
     });
