@@ -8365,10 +8365,22 @@ window.startTranscendRaid = function() {
           cell.debuff === 'doom' ? 'debuff-doom' : ''
         ].filter(Boolean).join(' ');
         const fvBadge = (isFeverActive && !cell.debuff && !cell.frozen && !cell.special && (r + c) % 3 === 0) ? `<span class="fever-x3-badge">x3</span>` : '';
-        const blindTurnTag = cell.debuff === 'blind' ? `<span style="position:absolute;bottom:2px;right:4px;font-size:0.56rem;font-weight:900;color:#94a3b8;z-index:5;pointer-events:none;">${cell.blindTurns || 2}T</span>` : '';
+        const dbKey = cell.frozen ? 'frozen' : (cell.debuff || '');
+        const dbRem = dbKey ? (cell.debuffTurns || cell.blindTurns || 2) : 0;
+        const dbMeta = {
+          frozen: { ico: '❄', bg: '#0284c7', bd: '#7dd3fc' },
+          blind:  { ico: '🌑', bg: '#334155', bd: '#cbd5e1' },
+          burn:   { ico: '🔥', bg: '#dc2626', bd: '#fde047' },
+          poison: { ico: '☠', bg: '#15803d', bd: '#86efac' },
+          shock:  { ico: '⚡', bg: '#ca8a04', bd: '#fef08a' },
+          doom:   { ico: '💀', bg: '#9f1239', bd: '#fda4af' }
+        }[dbKey];
+        const debuffBadge = dbMeta
+          ? `<span style="position:absolute;top:1px;left:1px;background:${dbMeta.bg};border:1.5px solid ${dbMeta.bd};border-radius:6px;padding:0 3px;font-size:0.62rem;line-height:1.15;font-weight:900;color:#fff;z-index:6;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,0.85);">${dbMeta.ico}</span><span style="position:absolute;bottom:1px;right:2px;background:rgba(9,13,24,0.92);border:1px solid ${dbMeta.bd};border-radius:5px;padding:0 3px;font-size:0.56rem;line-height:1.15;font-weight:900;color:#fef08a;z-index:6;pointer-events:none;">${dbRem}T</span>`
+          : '';
         const coreVisual = cell.special ? spSvg : renderCuteBlockSVG(cell.type);
         html += `<div class="tile ${spCls} ${spBounceCls} ${dropCls} ${isSel ? 'sel' : ''} ${isPop ? 'pop' : ''} ${debuffCls}"
-          data-r="${r}" data-c="${c}">${fvBadge}${coreVisual}${blindTurnTag}</div>`;
+          data-r="${r}" data-c="${c}">${fvBadge}${coreVisual}${debuffBadge}</div>`;
       }
     }
     el.innerHTML = html;
@@ -8898,6 +8910,7 @@ window.startTranscendRaid = function() {
             if (grid[nr][nc].debuff === 'blind') {
               grid[nr][nc].debuff = null;
               grid[nr][nc].blindTurns = 0;
+              grid[nr][nc].debuffTurns = 0;
             }
           }
         });
@@ -10069,14 +10082,18 @@ window.startTranscendRaid = function() {
       for (let c = 0; c < COLS; c++) {
         const cell = grid[r][c];
         if (!cell) continue;
-        if (cell.debuff === 'blind') {
-          const rem = (typeof cell.blindTurns === 'number' ? cell.blindTurns : 2) - 1;
+        if (cell.frozen || cell.debuff) {
+          const curT = (typeof cell.debuffTurns === 'number' ? cell.debuffTurns : (typeof cell.blindTurns === 'number' && cell.blindTurns > 0 ? cell.blindTurns : 2));
+          const rem = curT - 1;
           if (rem <= 0) {
+            if (cell.debuff === 'blind') unblinded++;
+            cell.frozen = false;
             cell.debuff = null;
             cell.blindTurns = 0;
-            unblinded++;
+            cell.debuffTurns = 0;
           } else {
-            cell.blindTurns = rem;
+            cell.debuffTurns = rem;
+            if (cell.debuff === 'blind') cell.blindTurns = rem;
           }
         }
       }
@@ -10180,7 +10197,7 @@ window.startTranscendRaid = function() {
     }
 
     if (turnDotType === 'burn' && enemy.hp > 0) {
-      const bInfo = applyCharDot(enemy, 'burn', ally.atk, 3);
+      const bInfo = applyCharDot(enemy, 'burn', ally.atk, turnBurnTurns || 2);
       if (bInfo) toast(`🔥 화상 부여! (3턴간 매 턴 -${bInfo.dmg}${bInfo.stacks > 1 ? ` · ${bInfo.stacks}중첩` : ''})`);
     }
 
@@ -10263,6 +10280,7 @@ window.startTranscendRaid = function() {
       const [rr, cc] = candidates[k];
       grid[rr][cc].debuff = 'blind';
       grid[rr][cc].blindTurns = 2;
+      grid[rr][cc].debuffTurns = 2;
       changed++;
     }
     if (changed > 0) {
@@ -10725,6 +10743,7 @@ window.startTranscendRaid = function() {
         grid[rr][cc].frozen = true;
       } else {
         grid[rr][cc].debuff = kind;
+        grid[rr][cc].debuffTurns = 2;
         if (kind === 'blind') {
           grid[rr][cc].blindTurns = 2;
         }
@@ -11830,7 +11849,7 @@ window.startTranscendRaid = function() {
 
     if (spec.dotType === 'burn' && enemy.hp > 0) {
       if (isSoloRaidMode()) applySoloRealtimeDot('burn', ally.atk, 15);
-      else applyCharDot(enemy, 'burn', ally.atk, 3);
+      else applyCharDot(enemy, 'burn', ally.atk, turnBurnTurns || 2);
     }
 
     if (spec.hotPct && spec.hotPct > 0) {
@@ -12355,6 +12374,7 @@ window.startTranscendRaid = function() {
       grid[rr][cc].frozen = false;
       grid[rr][cc].debuff = null;
       grid[rr][cc].blindTurns = 0;
+      grid[rr][cc].debuffTurns = 0;
     });
     renderPuzzleBoard();
     updateBattleBars();
@@ -12419,8 +12439,8 @@ window.startTranscendRaid = function() {
     if (isFirstTrigger) {
       if (elem === 'fire') {
         turnDotType = 'burn';
-        turnBurnTurns = Math.max(turnBurnTurns || 1, 1);
-        notes.push('🔥 화상(3턴)');
+        turnBurnTurns = Math.max(turnBurnTurns || 1, 2);
+        notes.push('🔥 화상(2턴)');
       } else if (elem === 'ice') {
         turnDebuffType = 'frozen';
         turnFreezeSend = Math.max(turnFreezeSend, 1 + bonusTiles);
@@ -12482,7 +12502,8 @@ window.startTranscendRaid = function() {
     }
     if (comboCnt >= 3 && comboCnt % 3 === 0 && ally.links && ally.links.burnOnCombo3 > 0) {
       turnDotType = 'burn';
-      notes.push(`🔥 화상(1턴)`);
+      turnBurnTurns = Math.max(turnBurnTurns || 1, 2);
+      notes.push(`🔥 화상(2턴)`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.enemyFireBombCombo4 > 0) {
       turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
