@@ -8932,12 +8932,8 @@ window.startTranscendRaid = function() {
         toast(`⚡ 전기 블록 ${poppedShockCount}개 폭발! 제한시간 -${drainSec}초 감소!`);
       }
       if (poppedBurnCount > 0) {
-        const burnBlastDmg = Math.max(60, Math.round(enemy.atk * 0.45 * poppedBurnCount));
-        ally.hp = Math.max(1, ally.hp - burnBlastDmg);
-        spawnUnitTickVisual(true, 'burn', `🔥 -${burnBlastDmg}`);
-        updateBattleBars();
-        SFX.specialBomb();
-        toast(`🔥 화염 블록 ${poppedBurnCount}개 폭발! 즉시 -${burnBlastDmg} 화염 피해!`);
+        SFX.iceBreak();
+        toast(`💣 시한폭탄 ${poppedBurnCount}개 안전 해체!`);
       }
       for (const sp of res.specialSpawns) {
         if (!grid[sp.r][sp.c]) {
@@ -9862,6 +9858,13 @@ window.startTranscendRaid = function() {
               : (typeof cell.blindTurns === 'number' && cell.blindTurns > 0 ? cell.blindTurns : 2);
             const rem = curT - 1;
             if (rem <= 0) {
+              if (cell.debuff === 'burn') {
+                const bombDmg = Math.min(Math.round(ally.maxHp * 0.12), Math.max(60, Math.round(enemy.atk * 0.18)));
+                ally.hp = Math.max(1, ally.hp - bombDmg);
+                spawnUnitTickVisual(true, 'burn', `💣 -${bombDmg}`);
+                SFX.specialBomb();
+                toast(`💣 시한폭탄 폭발! -${bombDmg} 화염 피해!`);
+              }
               cell.frozen = false;
               cell.debuff = null;
               cell.blindTurns = 0;
@@ -10108,6 +10111,13 @@ window.startTranscendRaid = function() {
           const rem = curT - 1;
           if (rem <= 0) {
             if (cell.debuff === 'blind') unblinded++;
+            if (cell.debuff === 'burn') {
+              const bombDmg = Math.min(Math.round(ally.maxHp * 0.12), Math.max(60, Math.round(enemy.atk * 0.18)));
+              ally.hp = Math.max(1, ally.hp - bombDmg);
+              spawnUnitTickVisual(true, 'burn', `💣 -${bombDmg}`);
+              SFX.specialBomb();
+              toast(`💣 시한폭탄 폭발! -${bombDmg} 화염 피해!`);
+            }
             cell.frozen = false;
             cell.debuff = null;
             cell.blindTurns = 0;
@@ -11205,7 +11215,7 @@ window.startTranscendRaid = function() {
   };
 
   const DEBUFF_LABELS = {
-    burn:      '🔥 화염폭탄 (폭발 시 즉시 화염 피해·수속 정화)',
+    burn:      '💣 시한폭탄 (2턴 후 자동 폭발 · 매칭 해체)',
     frozen:    '❄ 빙결 (이동불가·목속 정화)',
     blind:     '🌑 암흑 (색상 은폐·빛속 정화)',
     shock:     '⚡ 전기 블록 (폭발 시 시간 -0.5초·암속 정화)',
@@ -11607,7 +11617,11 @@ window.startTranscendRaid = function() {
         }
       });
       noteTxt = `3×3 광역 폭탄 2기 기폭(${blasted.size}칸)`;
-    } else if (mode === 'uriel_all_fire' || mode === 'uriel_conv_all_fire') {
+    } else if (mode === 'uriel_conv_all_fire') {
+      // 6성 초월 우리엘 전용: 내 보드 디버프 전체 정화 (5성 화염구슬 일괄 폭발 완전 분리)
+      const cleaned = purifyBoardDebuffs(36);
+      noteTxt = cleaned > 0 ? `내 보드 디버프 전체 정화(${cleaned}칸)` : `내 보드 디버프 정화 완료`;
+    } else if (mode === 'uriel_all_fire') {
       let convElemLabel = '';
       if (mode === 'uriel_conv_all_fire') {
         const nonFire = ['ice', 'leaf', 'bolt', 'dark'].filter(el => {
@@ -12522,20 +12536,21 @@ window.startTranscendRaid = function() {
       if (purified > 0) notes.push(`✨ 정화 ${purified}칸`);
     }
     if (comboCnt >= 3 && comboCnt % 3 === 0 && ally.links && ally.links.burnOnCombo3 > 0) {
-      turnDotType = 'burn';
-      turnBurnTurns = Math.max(turnBurnTurns || 1, 2);
-      notes.push(`🔥 화상(2턴)`);
+      if (isSoloRaidMode()) applySoloRealtimeDot('burn', ally.atk, 10);
+      else applyCharDot(enemy, 'burn', ally.atk, 2);
+      notes.push(`🔥 화상 즉시 부여(2턴)`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.enemyFireBombCombo4 > 0) {
-      turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
-      notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo4}칸`);
+      grantEnemyBoardDebuff('burn', ally.links.enemyFireBombCombo4, 0);
+      notes.push(`💣 적 시한폭탄 +${ally.links.enemyFireBombCombo4}칸`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.combo4UltGain > 0) {
       ally.ult = Math.min(100, ally.ult + ally.links.combo4UltGain);
+      updateTurnHUD();
       notes.push(`⚡ 오버드라이브 +${ally.links.combo4UltGain}%`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.extraShockCombo4 > 0) {
-      turnExtraShock = (turnExtraShock || 0) + ally.links.extraShockCombo4;
+      grantEnemyBoardDebuff('shock', ally.links.extraShockCombo4, 0);
       notes.push(`⚡ 적 전기블록 +${ally.links.extraShockCombo4}칸`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.purifyOnCombo4 > 0) {
@@ -12543,19 +12558,21 @@ window.startTranscendRaid = function() {
       if (pf > 0) notes.push(`☀️ 디버프 ${pf}칸 정화`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.burnOnCombo4 > 0) {
-      turnDotType = 'burn';
-      turnBurnTurns = Math.max(turnBurnTurns || 1, ally.links.burnOnCombo4);
-      notes.push(`🔥 적 화상 ${ally.links.burnOnCombo4}턴`);
+      const bTurns = ally.links.burnOnCombo4;
+      if (isSoloRaidMode()) applySoloRealtimeDot('burn', ally.atk, bTurns * 5);
+      else applyCharDot(enemy, 'burn', ally.atk, bTurns);
+      notes.push(`🔥 적 화상 즉시 부여(${bTurns}턴)`);
     }
     if (comboCnt >= 4 && !turnCombo4Triggered) {
       turnCombo4Triggered = true;
       if (ally.links) {
         if (ally.links.extraFreezeCombo4 > 0) {
-          turnExtraFreeze = (turnExtraFreeze || 0) + ally.links.extraFreezeCombo4;
+          grantEnemyBoardDebuff('frozen', ally.links.extraFreezeCombo4, 0);
           notes.push(`❄ 적 빙결 +${ally.links.extraFreezeCombo4}칸`);
         }
         if (ally.links.extraPoisonCombo4 > 0) {
-          turnExtraPoison = (turnExtraPoison || 0) + ally.links.extraPoisonCombo4;
+          grantEnemyBoardDebuff('poison', ally.links.extraPoisonCombo4, 0);
+          if (isSoloRaidMode()) applySoloRealtimeDot('poison', ally.atk, 10);
           notes.push(`☠ 독 블록 +${ally.links.extraPoisonCombo4}칸`);
         }
       }
