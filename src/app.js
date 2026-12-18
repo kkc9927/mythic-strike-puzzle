@@ -9553,37 +9553,29 @@ window.startTranscendRaid = function() {
     }
 
     const overlay = document.createElement('div');
-    overlay.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:35; overflow:hidden;';
-    const angles = isUlt ? [-34, 34, -8] : [-32, 30];
-    angles.forEach((ang, idx) => {
-      const blade = document.createElement('div');
-      blade.style.cssText = `
-        position:absolute; top:50%; left:50%;
-        width:${isUlt ? '145%' : '136%'}; height:${isUlt ? '28px' : '22px'};
-        border-radius:99px;
-        background:linear-gradient(90deg, transparent 0%, #a855f7 14%, #ffffff 50%, #f43f5e 86%, transparent 100%);
-        box-shadow:0 0 28px #f43f5e, 0 0 52px #a855f7, 0 0 14px #fff;
-        transform:translate(-50%, -50%) rotate(${ang}deg) scaleX(0.08);
-        opacity:0;
-        transition:transform 0.20s cubic-bezier(0.16,1,0.3,1) ${idx * 80}ms, opacity 0.30s ease ${idx * 80}ms;
-      `;
-      overlay.appendChild(blade);
-      requestAnimationFrame(() => {
-        blade.style.opacity = '1';
-        blade.style.transform = `translate(-50%, -50%) rotate(${ang}deg) scaleX(1.12)`;
-      });
-    });
-
-    const crackLine = document.createElement('div');
-    crackLine.style.cssText = `
+    overlay.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:35; overflow:hidden; display:flex; align-items:center; justify-content:center;';
+    const slashImg = document.createElement('img');
+    slashImg.src = 'images/vfx/lucifer_transcend_slash.webp';
+    slashImg.alt = '';
+    slashImg.style.cssText = `
       position:absolute; top:50%; left:50%;
-      width:140%; height:4px;
-      background:linear-gradient(90deg, transparent, #fff, #fde047, #fff, transparent);
-      box-shadow:0 0 18px #fff, 0 0 32px #f43f5e;
-      transform:translate(-50%, -50%) rotate(-32deg);
-      opacity:0.95; transition:opacity 0.45s ease-out;
+      width:${isUlt ? '138%' : '122%'}; height:auto; max-height:138%;
+      object-fit:contain;
+      transform:translate(-50%, -50%) scale(0.35) rotate(-6deg);
+      opacity:0;
+      mix-blend-mode:screen;
+      filter:drop-shadow(0 0 24px #f43f5e) drop-shadow(0 0 42px #a855f7) brightness(1.18);
+      transition:transform 0.16s cubic-bezier(0.16,1,0.3,1), opacity 0.24s ease-out;
     `;
-    overlay.appendChild(crackLine);
+    overlay.appendChild(slashImg);
+    requestAnimationFrame(() => {
+      slashImg.style.opacity = '1';
+      slashImg.style.transform = `translate(-50%, -50%) scale(${isUlt ? '1.12' : '1.00'}) rotate(0deg)`;
+    });
+    setTimeout(() => {
+      slashImg.style.opacity = '0';
+      slashImg.style.transform = `translate(-50%, -50%) scale(${isUlt ? '1.22' : '1.08'}) rotate(3deg)`;
+    }, isUlt ? 420 : 320);
     requestAnimationFrame(() => { crackLine.style.opacity = '0'; });
 
     const flash = document.createElement('div');
