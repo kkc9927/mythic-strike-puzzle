@@ -3276,7 +3276,7 @@
       if (m.lowHpSmashBlocks) links.lowHpSmashBlocks = Math.max(links.lowHpSmashBlocks, m.lowHpSmashBlocks);
 
       if (m.extraPoisonCombo4) links.extraPoisonCombo4 += m.extraPoisonCombo4;
-      if (m.initEnemyBurnBombs) links.initEnemyBurnBombs += m.initEnemyBurnBombs;
+      if (m.initEnemyBurnBombs) links.initEnemyBurnBombs = Math.max(links.initEnemyBurnBombs, m.initEnemyBurnBombs);
       if (m.initEnemyFrozen) links.initEnemyFrozen += m.initEnemyFrozen;
       if (m.preEnemyTurnBlind) links.preEnemyTurnBlind = Math.max(links.preEnemyTurnBlind, m.preEnemyTurnBlind);
       if (m.elemBonus) {
@@ -3286,12 +3286,11 @@
       }
     }
 
-    // Leader signature passive applies only when deployed in Main (Leader) slot!
-    if (main.leaderMod) {
-      applyMod(main.leaderMod);
-    }
+    // Leader signature passive: 6-star Transcended replaces 5-star leaderMod (no double stacking!)
     if (main.transcended && main.transcendMod) {
       applyMod(main.transcendMod);
+    } else if (main.leaderMod) {
+      applyMod(main.leaderMod);
     }
 
     [sub1, sub2].forEach(s => {
@@ -9603,27 +9602,76 @@ window.startTranscendRaid = function() {
     overlay.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:35; overflow:hidden; display:flex; align-items:center; justify-content:center;';
     const vfxImg = document.createElement('img');
     if (isUlt) {
+      // Dynamic multi-phase Black Hole Vortex VFX
+      const bhBackdrop = document.createElement('div');
+      bhBackdrop.style.cssText = `
+        position:absolute; inset:0; pointer-events:none;
+        background:radial-gradient(circle at 50% 50%, rgba(168,85,247,0.42) 0%, rgba(244,63,94,0.28) 38%, rgba(5,2,12,0.86) 80%);
+        opacity:0; transition:opacity 0.22s ease-out;
+      `;
+      overlay.appendChild(bhBackdrop);
+
+      const bhRing = document.createElement('div');
+      bhRing.style.cssText = `
+        position:absolute; top:50%; left:50%;
+        width:90px; height:90px; border-radius:50%;
+        border:4px solid #f43f5e;
+        box-shadow:0 0 28px #a855f7, inset 0 0 24px #f43f5e;
+        transform:translate(-50%, -50%) scale(0.2);
+        opacity:0; pointer-events:none;
+        transition:transform 0.42s cubic-bezier(0.16,1,0.3,1), opacity 0.35s ease-out;
+      `;
+      overlay.appendChild(bhRing);
+
       vfxImg.src = 'images/vfx/lucifer_transcend_blackhole.webp';
       vfxImg.alt = '';
       vfxImg.style.cssText = `
         position:absolute; top:50%; left:50%;
-        width:128%; height:auto; max-height:128%;
+        width:138%; height:auto; max-height:138%;
         object-fit:contain;
-        transform:translate(-50%, -50%) scale(0.25) rotate(-45deg);
+        transform:translate(-50%, -50%) scale(0.12) rotate(-140deg);
         opacity:0;
         mix-blend-mode:screen;
-        filter:drop-shadow(0 0 28px #a855f7) drop-shadow(0 0 48px #f43f5e) brightness(1.15);
-        transition:transform 0.36s cubic-bezier(0.16,1,0.3,1), opacity 0.28s ease-out;
+        filter:drop-shadow(0 0 36px #a855f7) drop-shadow(0 0 64px #f43f5e) brightness(1.32) contrast(1.18);
+        transition:transform 0.42s cubic-bezier(0.16,1,0.3,1), opacity 0.22s ease-out;
       `;
       overlay.appendChild(vfxImg);
+
+      // Phase 1: Gravity Pull-in + Rapid Spin
       requestAnimationFrame(() => {
+        bhBackdrop.style.opacity = '1';
+        bhRing.style.opacity = '0.95';
+        bhRing.style.transform = 'translate(-50%, -50%) scale(2.8)';
         vfxImg.style.opacity = '1';
-        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.14) rotate(0deg)';
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.18) rotate(12deg)';
       });
+
+      // Phase 2: Singularity Implosion (compresses briefly before blast)
       setTimeout(() => {
+        vfxImg.style.transition = 'transform 0.24s ease-in, filter 0.24s ease-in';
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(0.82) rotate(95deg)';
+        vfxImg.style.filter = 'drop-shadow(0 0 48px #fff) drop-shadow(0 0 72px #f43f5e) brightness(1.75)';
+        if (typeof triggerFullAppShake === 'function') triggerFullAppShake(true, false);
+        if (typeof triggerHaptic === 'function') triggerHaptic([60, 30, 120]);
+      }, 460);
+
+      // Phase 3: Supernova Expansion Burst + Screen Flash
+      setTimeout(() => {
+        const flash = document.createElement('div');
+        flash.style.cssText = 'position:absolute; inset:0; background:radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(244,63,94,0.45) 45%, transparent 80%); opacity:1; transition:opacity 0.38s ease-out; pointer-events:none;';
+        overlay.appendChild(flash);
+        requestAnimationFrame(() => { flash.style.opacity = '0'; });
+        setTimeout(() => flash.remove(), 400);
+
+        bhRing.style.transition = 'transform 0.38s ease-out, opacity 0.38s ease-out';
+        bhRing.style.transform = 'translate(-50%, -50%) scale(5.4)';
+        bhRing.style.opacity = '0';
+
+        vfxImg.style.transition = 'transform 0.42s cubic-bezier(0.2,0.8,0.2,1), opacity 0.42s ease-out';
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.68) rotate(220deg)';
         vfxImg.style.opacity = '0';
-        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.30) rotate(55deg)';
-      }, 650);
+        bhBackdrop.style.opacity = '0';
+      }, 740);
     } else {
       vfxImg.src = 'images/vfx/lucifer_transcend_slash.webp';
       vfxImg.alt = '';
