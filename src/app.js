@@ -1863,11 +1863,11 @@
       leaderMod: { executeDmgPct: 0.21, enemyAtkWeaken: 0.08 },
       ult: '타르타로스 심연', ultDesc: '심연 강타 + 적 보드 랜덤 디버프 블록 3칸 부여 (적 제압·폭딜형)',
       transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 처형 데미지 +15%', transcendMod: { elemBonus: { dark: 0.30 }, executeDmgPct: 0.15 },
-      subDesc: '암속 데미지 +16% & 적 HP 50% 이하 시 최종 데미지 +12%', subMod: { elemBonus: { dark: 0.16 }, executeDmgPct: 0.12 } },
+      subDesc: '암속 데미지 +16% & 적 HP 50% 이하 시 최종 데미지 +15%', subMod: { elemBonus: { dark: 0.16 }, executeDmgPct: 0.15 } },
 
     { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 수속·해일빙결형', rarity: 'SSR', theme: '그리스', starsDisp: '5성', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
-      leaderName: '심해의 격류', leaderDesc: '수속 구슬 5개 이상 동시 매칭 시 해일 추가타(ATK 10%~65%) & 빙결 +1칸',
+      leaderName: '심해의 격류', leaderDesc: '수속 구슬 4개 이상 동시 매칭 시 해일 추가타(ATK 65%) & 빙결 +1칸',
       leaderMod: { iceMatch4Tidal: true },
       ult: '트라이던트 대격류', ultDesc: '해일 강타 + 적 보드 빙결 1칸 봉쇄 (적 제압·폭딜형)',
       transcendDesc: '대해의 지배자 각성: 수속 데미지 +35% & 받는 피해 12% 감소', transcendMod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.12 },
@@ -10921,9 +10921,9 @@ window.startTranscendRaid = function() {
   // =========================================================================
   // Base (0-awakening) Strike Shot specs: intentionally lowered at 0★, scaling up with every awakening star!
   const TRANSCEND_OVERHAUL_KIT = {
-    // 1) 적 제압·폭딜형
+    // 1) 적 제압 · 폭딜형
     lucifer: {
-      ultTitle: '타락강림 · 새벽별의 침묵',
+      ultTitle: '타락의 종언 (6성 초월)',
       ultCategory: 'attack',
       ultMult: 4.75,
       lifestealRatio: 0.15,
@@ -10935,10 +10935,10 @@ window.startTranscendRaid = function() {
       blastMode: 'cross',
       boardMode: null,
       transcendName: '새벽별의 패왕: 영겁의 낙인',
-      transcendSummary: '적 디버프 칸당 공격력 +10% · 4콤보시 흡혈 15% · 적 턴 시작 시 블록1개를 암흑 블록으로 변경 (+암속피해45%·게이지+25%)',
-      mod: { elemBonus: { dark: 0.45 }, initUlt: 25, extraDebuff: 2, lifestealOnCombo: 0.08, atkPerEnemyDebuff: 0.10, lifestealCombo4: 0.15, preEnemyTurnBlind: 1 },
-      subTranscendDesc: '암속 데미지 +28% & 4콤보 이상 시 피해량 10% 흡혈 (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { dark: 0.28 }, lifestealCombo4: 0.10 }
+      transcendSummary: '적 디버프 칸당 공격력 +10% · 4콤보 시 피해량 15% 흡혈 · 적 턴 시작 시 암흑 블록 1개 부여',
+      mod: { atkPerEnemyDebuff: 0.10, lifestealCombo4: 0.15, preEnemyTurnBlind: 1 },
+      subTranscendDesc: '암속 데미지 +24% & 4콤보 이상 시 피해량 10% 흡혈 (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { dark: 0.24 }, lifestealCombo4: 0.10 }
     },
     michael: {
       ultTitle: '천상심판 · 세라핌 연쇄기폭',
@@ -10950,7 +10950,7 @@ window.startTranscendRaid = function() {
       blastMode: 'cross',
       boardMode: null,
       transcendName: '군주 각성: 성창 선제기폭',
-      transcendSummary: '화염 피해 +45% · 전투 시작 시 적 화염폭탄 4개 투하 · 3콤보마다 화염폭탄 1개 투하',
+      transcendSummary: '화염 피해 +45% · 전투 시작 시 적 보드 화염폭탄 4개 투하 · 3콤보마다 화염폭탄 1개 투하',
       mod: { elemBonus: { fire: 0.45 }, initEnemyBurnBombs: 4, enemyFireBombCombo3: 1 },
       subTranscendDesc: '화염 데미지 +24% & 3콤보마다 적 보드 화염폭탄 +1칸 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { fire: 0.24 }, enemyFireBombCombo3: 1 }
@@ -10966,7 +10966,7 @@ window.startTranscendRaid = function() {
       transcendName: '명왕 각성: 심연의 절대군주',
       transcendSummary: '암속 피해 +38% · 적 HP 50% 이하 시 최종 데미지 +35% · 4콤보 시 적 공격력 15% 약화',
       mod: { elemBonus: { dark: 0.38 }, executeDmgPct: 0.35, enemyAtkWeaken: 0.15 },
-      subTranscendDesc: '암속 데미지 +24% & 적 HP 50% 이하 시 +20% 증가 (6성 초월 강화)',
+      subTranscendDesc: '암속 데미지 +24% & 적 HP 50% 이하 시 최종 데미지 +20% (6성 초월 강화)',
       subTranscendMod: { elemBonus: { dark: 0.24 }, executeDmgPct: 0.20 }
     },
     poseidon: {
@@ -10979,13 +10979,13 @@ window.startTranscendRaid = function() {
       blastMode: null,
       boardMode: null,
       transcendName: '해신 각성: 심해의 빙하봉쇄',
-      transcendSummary: '수속 피해 +35% · 전투 시작 시 적 빙결 3칸 선제 봉쇄 · 수속 구슬 4개 이상 동시 매칭 시 해일 추가타(ATK 10%~65%) & 빙결 +1칸',
-      mod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.15, extraFreezeCombo3: 1, initEnemyFrozen: 3, iceMatch4Tidal: true },
+      transcendSummary: '수속 피해 +35% · 받는 피해 15% 감소 · 전투 시작 시 적 빙결 3칸 선제 봉쇄 · 3콤보마다 빙결 +1칸',
+      mod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.15, initEnemyFrozen: 3, extraFreezeCombo3: 1 },
       subTranscendDesc: '수속 데미지 +24% & 3콤보 이상 시 적 보드 빙결 +1칸 추가 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { ice: 0.24 }, extraFreezeCombo3: 1 }
     },
 
-    // 2) 내 보드판·전황 지원형
+    // 2) 내 보드판 · 전황 지원형
     uriel: {
       ultTitle: '성화광림 · 태초의 불꽃',
       ultCategory: 'board',
@@ -10995,7 +10995,7 @@ window.startTranscendRaid = function() {
       debuffCount: 0,
       boardMode: 'uriel_conv_all_fire',
       transcendName: '대천사 각성: 불멸의 태양 화염',
-      transcendSummary: '화염 피해 +40% · 3콤보마다 화상(1턴) + 디버프 1칸 정화',
+      transcendSummary: '화염 피해 +40% · 3콤보마다 적 화상(1턴) 부여 & 내 디버프 1칸 정화',
       mod: { elemBonus: { fire: 0.40 }, purifyOnCombo3: 1, burnOnCombo3: 1 },
       subTranscendDesc: '화염 데미지 +28% & 매 턴 시작 시 내 보드 디버프 2칸 자동 정화 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { fire: 0.28 }, turnStartPurify: 2 }
@@ -11009,9 +11009,9 @@ window.startTranscendRaid = function() {
       blastMode: null,
       boardMode: 'zeus_nova_only',
       transcendName: '신왕 각성: 천공의 절대뇌제',
-      transcendSummary: '빛속 피해 +40% · 턴 시간 +1.5초 · 3콤보마다 오버드라이브 +8% 충전 & 적 보드 전기 블록 +1칸',
+      transcendSummary: '빛속 피해 +40% · 턴 시간 +1.5초 · 3콤보마다 오버드라이브 게이지 +8% & 적 전기 블록 +1칸',
       mod: { elemBonus: { bolt: 0.40 }, extraTime: 1.5, combo3UltGain: 8, extraShockCombo3: 1 },
-      subTranscendDesc: '빛속 데미지 +28% & 3콤보 이상 시 오버드라이브 +7% 충전 (6성 초월 강화)',
+      subTranscendDesc: '빛속 데미지 +28% & 3콤보 이상 시 오버드라이브 게이지 +7% 충전 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { bolt: 0.28 }, combo3UltGain: 7 }
     },
     athena: {
@@ -11025,31 +11025,33 @@ window.startTranscendRaid = function() {
       atkBuffTurns: 1,
       debuffType: null,
       debuffCount: 0,
-      blastMode: null,
-      boardMode: 'athena_cleanse_all',
+      boardMode: 'athena_purify_all',
       transcendName: '여신 각성: 난공불락의 이지스',
-      transcendSummary: '팀 최대 HP +32% · 받는 피해 -21% (5성 14% → 초월 21%) · 3콤보마다 적 빙결 +1칸',
+      transcendSummary: '팀 최대 HP +32% · 받는 피해 21% 감소 · 3콤보마다 적 빙결 +1칸',
       mod: { hpMult: 0.32, dmgReduce: 0.21, extraFreezeCombo3: 1 },
       subTranscendDesc: '수속 데미지 +21% & 팀 최대 HP +18% & 받는 피해 15% 감소 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { ice: 0.21 }, hpMult: 0.18, dmgReduce: 0.15 }
     }
   };
 
+  // =========================================================================
+  // CLEAN RESET: 5★ BASE OVERDRIVE SPEC (DIRECTLY FROM EXCEL v2)
+  // =========================================================================
   const HERO_ULT_SPEC = {
-    // 1. 적 제압 · 폭딜형 (8종): 내 보드는 건드리지 않고 적에게 직접 타격 및 방해 기믹 집중
+    // 1. 적 제압 · 폭딜형
     lucifer:    { ultCategory: 'attack', baseMult: 2.75, stepMult: 0.22, baseAtkDown: 0.25, stepAtkDown: 0.02, debuffType: 'blind', baseDebuff: 3, stepDebuff: 0.4, boardMode: null },
     michael:    { ultCategory: 'attack', baseMult: 2.85, stepMult: 0.22, debuffType: 'burn', baseDebuff: 3, stepDebuff: 0.4, boardMode: null },
-    hades:      { ultCategory: 'attack', baseMult: 3.15, stepMult: 0.25, debuffType: 'blind', baseDebuff: 3, stepDebuff: 0.4, boardMode: null },
-    poseidon:   { ultCategory: 'attack', baseMult: 2.75, stepMult: 0.22, debuffType: 'frozen', baseDebuff: 3, stepDebuff: 0.4, boardMode: null },
+    hades:      { ultCategory: 'attack', baseMult: 3.15, stepMult: 0.25, debuffType: 'random', baseDebuff: 3, stepDebuff: 0.4, boardMode: null },
+    poseidon:   { ultCategory: 'attack', baseMult: 2.75, stepMult: 0.22, debuffType: 'frozen', baseDebuff: 1, stepDebuff: 0.2, boardMode: null },
     apollo:     { ultCategory: 'attack', baseMult: 2.45, stepMult: 0.20, dotType: 'burn', debuffType: null, debuffCount: 0, boardMode: null },
     heracles:   { ultCategory: 'attack', baseMult: 3.45, stepMult: 0.28, heavyImpact: true, debuffType: null, debuffCount: 0, boardMode: null },
-    medusa:     { ultCategory: 'attack', baseMult: 2.35, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, extraFreeze: 1, boardMode: null },
+    medusa:     { ultCategory: 'attack', baseMult: 2.35, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, freezeExtra: 1, boardMode: null },
     centaur:    { ultCategory: 'attack', baseMult: 2.15, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, boardMode: null },
 
-    // 2. 내 보드판 · 전황 지원형 (7종): 적정 수준의 기본 타격 + 내 보드 조작 및 아군 회복 집중
+    // 2. 내 보드판 · 전황 지원형
     uriel:      { ultCategory: 'board', baseMult: 1.95, stepMult: 0.16, debuffType: null, debuffCount: 0, boardMode: 'uriel_all_fire' },
-    zeus:       { ultCategory: 'board', baseMult: 1.95, stepMult: 0.16, debuffType: null, debuffCount: 0, boardMode: 'zeus_cross_line' },
-    athena:     { ultCategory: 'board', baseMult: 1.85, stepMult: 0.15, baseHotPct: 0.08, stepHotPct: 0.015, debuffType: null, debuffCount: 0, boardMode: 'athena_purify4' },
+    zeus:       { ultCategory: 'board', baseMult: 1.95, stepMult: 0.16, debuffType: 'shock', baseDebuff: 3, stepDebuff: 0.4, boardMode: 'zeus_cross_line' },
+    athena:     { ultCategory: 'board', baseMult: 1.85, stepMult: 0.15, baseHealPct: 0.10, stepHealPct: 0.015, freezeExtra: 1, debuffType: null, debuffCount: 0, boardMode: 'athena_purify3' },
     raphael:    { ultCategory: 'board', baseMult: 1.65, stepMult: 0.14, baseHealPct: 0.18, stepHealPct: 0.025, debuffType: null, debuffCount: 0, boardMode: 'raphael_cleanse_all' },
     artemis:    { ultCategory: 'board', baseMult: 1.80, stepMult: 0.15, debuffType: null, debuffCount: 0, boardMode: 'artemis_meteor6' },
     hermes:     { ultCategory: 'board', baseMult: 1.75, stepMult: 0.15, debuffType: null, debuffCount: 0, boardMode: 'hermes_golden_shuffle' },
@@ -11057,28 +11059,31 @@ window.startTranscendRaid = function() {
   };
 
   function getScaledUltSpec(h) {
-    const raw = HERO_ULT_SPEC[h.id] || { baseMult: (h.rarity === 'SSR' || h.rarity === 'USR' ? 2.55 : 2.10), stepMult: 0.20, baseDebuff: 2, stepDebuff: 0.5 };
     const st = save.owned[h.id];
     const isTr = !!(h.transcended || (st && st.transcended));
     const trKit = isTr ? TRANSCEND_OVERHAUL_KIT[h.id] : null;
+
+    // 6성 초월: 5성 값을 상속하지 않고 TRANSCEND_OVERHAUL_KIT[id]만 단독으로 반환
     if (trKit) {
       return {
-        ...raw,
-        ultCategory: trKit.ultCategory || raw.ultCategory,
+        ultCategory: trKit.ultCategory || 'attack',
         stars: 6,
-        mult: trKit.ultMult,
-        debuffType: trKit.debuffType !== undefined ? trKit.debuffType : raw.debuffType,
-        debuffCount: trKit.debuffCount !== undefined ? trKit.debuffCount : 4,
-
+        mult: trKit.ultMult || 3.0,
+        debuffType: trKit.debuffType || null,
+        debuffCount: trKit.debuffCount || 0,
+        freezeExtra: trKit.freezeExtra || 0,
         silenceTurns: trKit.silenceTurns || 0,
         detonateEnemyBombs: !!trKit.detonateEnemyBombs,
         missingHpBonusMax: trKit.missingHpBonusMax || 0,
         frozenScaleBonusMax: trKit.frozenScaleBonusMax || 0,
         feverGain: trKit.feverGain || 0,
         shieldReducePct: trKit.shieldReducePct || 0,
+        shieldHpPct: trKit.shieldHpPct || 0,
         shieldTurns: trKit.shieldTurns || 0,
-        blastMode: null,
-        boardMode: trKit.boardMode !== undefined ? trKit.boardMode : raw.boardMode,
+        atkBuffPct: trKit.atkBuffPct || 0,
+        atkBuffTurns: trKit.atkBuffTurns || 0,
+        blastMode: trKit.blastMode || null,
+        boardMode: trKit.boardMode || null,
         dotType: trKit.dotType || null,
         healPct: trKit.healPct || 0,
         hotPct: trKit.hotPct || 0,
@@ -11088,9 +11093,12 @@ window.startTranscendRaid = function() {
         refundUlt: trKit.refundUlt || 0
       };
     }
-    const stars = st ? (typeof st.awakenLv === 'number' ? st.awakenLv : (st.transcended ? 6 : 0)) : 0;
+
+    // 5성 이하: HERO_ULT_SPEC[id]만 단독으로 계산
+    const raw = HERO_ULT_SPEC[h.id] || { ultCategory: 'attack', baseMult: (h.rarity === 'SSR' ? 2.55 : 2.10), stepMult: 0.20, debuffType: null, debuffCount: 0, boardMode: null };
+    const stars = st ? (typeof st.awakenLv === 'number' ? st.awakenLv : 0) : 0;
     const mult = +(raw.baseMult + stars * (raw.stepMult || 0.20)).toFixed(2);
-    const debuffCount = raw.debuffCount === 0 ? 0 : Math.min(7, Math.floor((raw.baseDebuff || 2) + stars * (raw.stepDebuff || 0.5)));
+    const debuffCount = raw.debuffType ? Math.min(7, Math.floor((raw.baseDebuff || 0) + stars * (raw.stepDebuff || 0))) : 0;
     const healPct = raw.baseHealPct ? +(raw.baseHealPct + stars * (raw.stepHealPct || 0.015)).toFixed(3) : 0;
     const hotPct = raw.baseHotPct ? +(raw.baseHotPct + stars * (raw.stepHotPct || 0.012)).toFixed(3) : 0;
     const lifestealRatio = raw.baseLifesteal ? +(raw.baseLifesteal + stars * (raw.stepLifesteal || 0.02)).toFixed(3) : 0;
@@ -11098,10 +11106,25 @@ window.startTranscendRaid = function() {
     const atkDownPct = raw.baseAtkDown ? Math.min(0.45, +(raw.baseAtkDown + stars * (raw.stepAtkDown || 0.02)).toFixed(3)) : 0;
     const refundUlt = raw.refundUlt ? Math.min(40, Math.round(raw.refundUlt + stars * (raw.stepRefund || 0))) : 0;
     return {
-      ...raw,
+      ultCategory: raw.ultCategory || 'attack',
       stars,
       mult,
+      debuffType: raw.debuffType || null,
       debuffCount,
+      freezeExtra: raw.freezeExtra || 0,
+      silenceTurns: 0,
+      detonateEnemyBombs: false,
+      missingHpBonusMax: 0,
+      frozenScaleBonusMax: 0,
+      feverGain: 0,
+      shieldReducePct: 0,
+      shieldHpPct: 0,
+      shieldTurns: 0,
+      atkBuffPct: 0,
+      atkBuffTurns: 0,
+      blastMode: raw.blastMode || null,
+      boardMode: raw.boardMode || null,
+      dotType: raw.dotType || null,
       healPct,
       hotPct,
       lifestealRatio,
@@ -11117,24 +11140,24 @@ window.startTranscendRaid = function() {
     const parts = [`${catTag} 피해 ${Math.round(s.mult * 100)}%`];
     if (s.lifestealRatio > 0) parts.push(`전용흡혈 ${Math.round(s.lifestealRatio * 100)}%`);
     if (s.atkDownPct > 0) parts.push(`적 공격력 -${Math.round(s.atkDownPct * 100)}%`);
-    if (s.healPct > 0) parts.push(`HP회복 ${Math.round(s.healPct * 100)}%`);
+    if (s.healPct > 0) parts.push(`즉시 회복 ${Math.round(s.healPct * 100)}%`);
     if (s.hotPct > 0) parts.push(`도트힐 ${Math.round(s.hotPct * 100)}%/턴`);
     if (s.debuffType && s.debuffCount > 0) {
-      const dbNames = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑' };
+      const dbNames = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑', random: '랜덤 디버프' };
       parts.push(`${dbNames[s.debuffType] || s.debuffType} ${s.debuffCount}칸`);
     }
-    if (s.freezeExtra > 0) parts.push(`빙결 ${s.freezeExtra}칸`);
+    if (s.freezeExtra > 0) parts.push(`적 빙결 ${s.freezeExtra}칸`);
     if (s.silenceTurns > 0) parts.push(`오버드라이브·피버 침묵 ${s.silenceTurns}턴`);
-    if (s.detonateEnemyBombs) parts.push(`기존 적 화염폭탄 즉시 기폭`);
-    if (s.missingHpBonusMax > 0) parts.push(`잃은HP 비례 최대 +${Math.round(s.missingHpBonusMax * 100)}%`);
-    if (s.frozenScaleBonusMax > 0) parts.push(`적 빙결 비례 최대 +${Math.round(s.frozenScaleBonusMax * 100)}%`);
-    if (s.feverGain > 0) parts.push(`피버 +${s.feverGain}칸`);
-    if (s.shieldReducePct > 0 && s.shieldTurns > 0) parts.push(`${s.shieldTurns}턴간 피해 -${Math.round(s.shieldReducePct * 100)}% 결계`);
-    if (s.shieldHpPct > 0 && s.shieldTurns > 0) parts.push(`${s.shieldTurns}턴간 총 HP ${Math.round(s.shieldHpPct * 100)}% 방어막`);
-    if (s.atkBuffPct > 0 && s.atkBuffTurns > 0) parts.push(`${s.atkBuffTurns}턴간 공격력 +${Math.round(s.atkBuffPct * 100)}% 버프`);
+    if (s.detonateEnemyBombs) parts.push(`기존 적 화염폭탄 즉시 기폭(1개당 ATK 45%)`);
+    if (s.frozenScaleBonusMax > 0) parts.push(`적 빙결 칸당 추가 피해 +5%`);
+    if (s.shieldHpPct > 0 && s.shieldTurns > 0) parts.push(`${s.shieldTurns}턴간 HP ${Math.round(s.shieldHpPct * 100)}% 방어막`);
+    if (s.atkBuffPct > 0 && s.atkBuffTurns > 0) parts.push(`${s.atkBuffTurns}턴간 공격력 +${Math.round(s.atkBuffPct * 100)}%`);
     if (s.dotType === 'burn') parts.push(`적 화상 도트(2턴·적턴 틱)`);
+    if (s.boardMode === 'uriel_all_fire') parts.push(`내 보드 화염구슬 일괄 폭발`);
+    if (s.boardMode === 'zeus_cross_line') parts.push(`내 보드 라인 블록 1개 생성`);
     if (s.boardMode === 'zeus_nova_only') parts.push(`내 보드 노바 블록 생성`);
-    if (s.boardMode === 'athena_cleanse_all' || s.boardMode === 'uriel_conv_all_fire') parts.push(`내 보드 디버프 전체 정화`);
+    if (s.boardMode === 'athena_purify3') parts.push(`내 보드 방해 블록 최대 3칸 정화`);
+    if (s.boardMode === 'athena_purify_all' || s.boardMode === 'uriel_conv_all_fire' || s.boardMode === 'raphael_cleanse_all') parts.push(`내 보드 디버프 전체 정화`);
     if (s.blastMode === 'random6') parts.push(`무작위 6칸 폭파`);
     if (s.blastMode === 'cross') parts.push(`십자 폭파`);
     return parts.join(' · ');
