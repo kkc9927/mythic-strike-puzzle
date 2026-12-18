@@ -7613,6 +7613,7 @@ window.startTranscendRaid = function() {
   let turnInterval = null;
   let resolving = false;
   let isCutscenePlaying = false;
+  let pendingUltCast = false;
 
   let turnScoreDmg = 0;
   let enemyTurnScoreDmg = 0;
@@ -8999,6 +9000,13 @@ window.startTranscendRaid = function() {
 
     } finally {
       resolving = false;
+      if (pendingUltCast && inBattle && isMyTurn && ally && ally.hero && ally.hero.hasUlt && ally.ult >= 100) {
+        setTimeout(() => {
+          if (pendingUltCast && !resolving && inBattle && isMyTurn) {
+            triggerAllyOverdrive();
+          }
+        }, 0);
+      }
     }
   }
 
@@ -9010,6 +9018,7 @@ window.startTranscendRaid = function() {
     const build = getSquadBuild();
     feverChainCharge = 0;
     isFeverActive = false;
+    pendingUltCast = false;
     enemyFeverCharge = 0;
     isEnemyFeverActive = false;
     updateFeverHUD();
@@ -11798,14 +11807,24 @@ window.startTranscendRaid = function() {
     setTimeout(() => hf.remove(), 980);
   }
 
-  document.getElementById('btnCastUlt').addEventListener('click', async () => {
-    const h = ally.hero;
-    if (!inBattle || !isMyTurn || resolving || !h.hasUlt || ally.ult < 100) return;
+  async function triggerAllyOverdrive() {
+    const h = ally && ally.hero;
+    if (!inBattle || !isMyTurn || !h || !h.hasUlt || ally.ult < 100) return;
     if (ally.silenceTurns > 0) {
+      pendingUltCast = false;
       SFX.invalid();
       toast(`🔇 침묵 상태입니다! (${ally.silenceTurns}턴간 오버드라이브 발동 불가)`);
       return;
     }
+    if (resolving) {
+      if (!isCutscenePlaying && !pendingUltCast) {
+        pendingUltCast = true;
+        SFX.select();
+        toast('⚡ 오버드라이브 예약! 연쇄 종료 즉시 발동됩니다.');
+      }
+      return;
+    }
+    pendingUltCast = false;
     resolving = true;
     isCutscenePlaying = true;
     try {
@@ -12020,8 +12039,24 @@ window.startTranscendRaid = function() {
     } finally {
       isCutscenePlaying = false;
       resolving = false;
+      updateTurnHUD();
     }
-  });
+  }
+
+  (function bindUltCastButton() {
+    const btn = document.getElementById('btnCastUlt');
+    if (!btn) return;
+    let lastUltTapAt = 0;
+    const onUltPress = (e) => {
+      if (e) e.preventDefault();
+      const now = Date.now();
+      if (now - lastUltTapAt < 220) return;
+      lastUltTapAt = now;
+      triggerAllyOverdrive();
+    };
+    btn.addEventListener('pointerdown', onUltPress);
+    btn.addEventListener('click', onUltPress);
+  })();
 
   function triggerHaptic(pattern) {
     if (typeof SFX !== 'undefined' && SFX.isVibEnabled && !SFX.isVibEnabled()) return;
