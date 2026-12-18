@@ -542,7 +542,7 @@ transparent 360deg); animation: spinOrb 22s linear infinite; pointer-events: non
 .map-here-tag { position: absolute; top: -12px; background: linear-gradient(90deg, #ef4444, #f97316); color: #fff; font-size: 0.56rem; font-weight: 900; padding: 1px 7px; border-radius: 99px; border: 1px solid #fff; z-index: 5; white-space: nowrap; }
 .mission-row-card { background: #0b0e17; border: 1.5px solid #334155; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
 .mission-row-card.claimable { border-color: #facc15; background: linear-gradient(145deg, #291d09, #0b0e17); }
-.mission-row-card.done { opacity: 0.55; border-color: #10b981; }
+.mission-row-card.done { opacity: 1; border-color: #34d399; background: linear-gradient(145deg, #0b241d, #0f172a); }
 #toast { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.95); border: 1px solid #facc15; color: #fef08a; padding: 5px 14px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; z-index: 50; pointer-events: none; opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
 .splash-main-logo, .ms-gold-banner-text { font-family: 'Fredoka', 'Jua', sans-serif; }
 .rpg-ico { width: 17px; height: 17px; object-fit: contain; vertical-align: -3px; display: inline-block; border-radius: 4px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85)); }
@@ -1798,8 +1798,9 @@ rgba(253, 224, 71, 0.42)
 .mail-row-card.claimed { opacity: 0.52; border-color: #334155; }
 .mail-reward-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .mail-rew-chip { background: rgba(9, 13, 24, 0.88); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 99px; padding: 2px 8px; font-size: 0.64rem; font-weight: 900; color: #fef08a; display: inline-flex; align-items: center; gap: 3px; }
-.nav-lock-badge { position: absolute; top: 3px; right: 4px; background: rgba(9, 11, 18, 0.92); border: 1px solid #facc15; color: #fde047; font-size: 0.54rem; font-weight: 900; padding: 1px 5px; border-radius: 99px; z-index: 5; pointer-events: none; }
-.ms-nav-btn.is-locked-feature,
+.nav-lock-badge { display: none !important; }
+.ms-nav-btn.is-locked-feature { filter: none !important; }
+.ms-nav-btn-unused,
 .c-btn.is-locked-feature { filter: grayscale(0.55) brightness(0.78); }
 html, body { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100dvh !important; min-height: 100dvh !important; margin: 0 !important; padding: 0 !important; background: #090b10 !important; background-color: #090b10 !important; color-scheme: dark !important; forced-color-adjust: none !important; display: flex !important; justify-content: center !important; align-items: stretch !important; overflow: hidden !important; box-shadow: none !important; }
 .top-status-curtain { position: fixed !important; top: -120px !important; left: -40px !important; right: -40px !important; height: calc(120px + env(safe-area-inset-top, 0px)) !important; background: #090b10 !important; background-color: #090b10 !important; z-index: 2147483647 !important; pointer-events: none !important; }
@@ -2167,4 +2168,10 @@ img[src*="zeus_transcend_illust"] {
     object-fit: cover !important;
     object-position: center 15% !important;
     filter: saturate(0.92) contrast(0.96) !important;
+}
+/* 뽑기 수정구 연출 이후 우측 상단 [확인 완료] 버튼 완전 제거 (일괄 확인 -> 닫기 단일 버튼화) */
+#btnGachaStageDone {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
