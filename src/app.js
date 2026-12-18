@@ -8970,11 +8970,16 @@ window.startTranscendRaid = function() {
     }
 
     await ensurePlayableBoard(false);
-    // 안전장치: ensurePlayableBoard 또는 연쇄 직후 남아있는 3개 이상 매치가 있으면 한 번 더 정리
+    // 안전장치: ensurePlayableBoard 또는 연쇄 직후 남아있는 3개 이상 매치를 콤보로 끝까지 정리
     let safetyPass = 0;
     let leftover = detectMatches();
-    while (leftover && leftover.matched && leftover.matched.size > 0 && safetyPass < 3) {
+    while (leftover && leftover.matched && leftover.matched.size > 0 && safetyPass < 10) {
       safetyPass++;
+      swipeChainCount++;
+      if (swipeChainCount > maxTurnChain) maxTurnChain = swipeChainCount;
+      const cnt = leftover.matched.size;
+      const addD = Math.round(ally.atk * (0.11 + cnt * 0.045));
+      turnScoreDmg += addD;
       leftover.matched.forEach(k => {
         const [lr, lc] = k.split(',').map(Number);
         if (grid[lr]) grid[lr][lc] = null;
