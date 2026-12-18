@@ -9750,6 +9750,7 @@ window.startTranscendRaid = function() {
     clearInterval(turnInterval);
     let lastTickMs = Date.now();
     let dotSecAccum = 0;
+    let turn5sAccum = 0;
     let patternSecAccum = 0;
     let doomDropSecAccum = 0;
     let soloPatternTelegraphed = false;
@@ -9777,6 +9778,45 @@ window.startTranscendRaid = function() {
         barEl.classList.toggle('is-urgent-bar', turnTimeLeft <= urgentThreshold && turnTimeLeft > 0);
       }
       updateSoloUrgentCountdown(turnTimeLeft);
+
+      // Virtual 1-Turn = 5 Seconds tick for Solo Raid (Gold & Transcendence Dungeons)
+      turn5sAccum += dtSec;
+      if (turn5sAccum >= 5.0) {
+        turn5sAccum -= 5.0;
+        let boardChangedByTurn = false;
+        // 1) Uriel & Turn-start auto purify
+        if (ally && ally.links && ally.links.turnStartPurify > 0) {
+          const purified = purifyPlayerDebuffs(ally.links.turnStartPurify);
+          if (purified > 0) {
+            boardChangedByTurn = true;
+            toast(`☀️ 턴 정화 (5초): 디버프 ${purified}칸 자동 정화!`);
+          }
+        }
+        // 2) Turn-end regen passive
+        if (ally && ally.links && ally.links.regenPct > 0 && ally.hp > 0 && ally.hp < ally.maxHp) {
+          const rHeal = Math.max(40, Math.round(ally.maxHp * ally.links.regenPct));
+          ally.hp = Math.min(ally.maxHp, ally.hp + rHeal);
+          spawnUnitTickVisual(true, 'hot', `💧 +${rHeal}`);
+        }
+        // 3) Decrement 1-turn based buffs/debuffs (1 turn = 5s)
+        if (enemy && enemy.atkDownTurns > 0) {
+          enemy.atkDownTurns = Math.max(0, enemy.atkDownTurns - 1);
+          if (enemy.atkDownTurns <= 0) enemy.atkDownPct = 0;
+        }
+        if (ally && ally.shieldTurns > 0) {
+          ally.shieldTurns = Math.max(0, ally.shieldTurns - 1);
+          if (ally.shieldTurns <= 0) ally.shieldReducePct = 0;
+        }
+        if (ally && ally.atkBuffTurns > 0) {
+          ally.atkBuffTurns = Math.max(0, ally.atkBuffTurns - 1);
+          if (ally.atkBuffTurns <= 0) ally.atkBuffPct = 0;
+        }
+        if (ally && ally.silenceTurns > 0) {
+          ally.silenceTurns = Math.max(0, ally.silenceTurns - 1);
+        }
+        if (boardChangedByTurn) renderPuzzleBoard();
+        updateBattleBars();
+      }
 
       // Real-time 1-second tick for Enemy DoTs (5s = 1 turn) & Ally HoTs
       dotSecAccum += dtSec;
