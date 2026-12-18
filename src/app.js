@@ -826,16 +826,16 @@
         }
         // _transcend.webp 별도 파일 미사용 시 _sprite.webp 공유
         if (h.cutinFrames === 2) {
-          heroImageTasks.push({ label: `필살기 컷인 1: ${h.name}`, src: `images/cutins/${h.id}_cutin_1.webp` });
-          heroImageTasks.push({ label: `필살기 컷인 2: ${h.name}`, src: `images/cutins/${h.id}_cutin_2.webp` });
+          heroImageTasks.push({ label: `오버드라이브 컷인 1: ${h.name}`, src: `images/cutins/${h.id}_cutin_1.webp` });
+          heroImageTasks.push({ label: `오버드라이브 컷인 2: ${h.name}`, src: `images/cutins/${h.id}_cutin_2.webp` });
         } else if (h.cutinFrames === 1) {
-          heroImageTasks.push({ label: `필살기 컷인: ${h.name}`, src: `images/cutins/${h.id}_cutin.webp` });
+          heroImageTasks.push({ label: `오버드라이브 컷인: ${h.name}`, src: `images/cutins/${h.id}_cutin.webp` });
         }
       });
 
       const voiceTasks = [];
       VOICED_HERO_IDS.forEach(vid => {
-        voiceTasks.push({ label: `필살기 보이스: voice_${vid}.mp3`, path: `Audio/voice_${vid}.mp3` });
+        voiceTasks.push({ label: `오버드라이브 보이스: voice_${vid}.mp3`, path: `Audio/voice_${vid}.mp3` });
         voiceTasks.push({ label: `보관함 보이스: voice_${vid}_lobby.mp3`, path: `Audio/voice_${vid}_lobby.mp3` });
       });
 
@@ -1822,7 +1822,7 @@
       leaderName: '타락의 낙인', leaderDesc: '적 보드 디버프 1칸당 내 공격력 +5% & 4콤보 이상 시 피해량 10% 흡혈',
       leaderMod: { atkPerEnemyDebuff: 0.05, lifestealCombo4: 0.10 },
       ult: '타락의 종언', ultDesc: '암흑 참격 + 적 공격력 25% 저하 + 암흑 3칸 부여 (적 제압·폭딜형)',
-      transcendDesc: '새벽별의 패왕 각성: 암속 데미지 +35% & 전투 시작 게이지 +15%', transcendMod: { elemBonus: { dark: 0.35 }, initUlt: 15 },
+      transcendDesc: '새벽별의 패왕 각성: 암속 데미지 +35% & 전투 시작 오버드라이브 게이지 +15%', transcendMod: { elemBonus: { dark: 0.35 }, initUlt: 15 },
       subDesc: '암속 데미지 +16% & 4콤보 이상 시 피해량 5% 흡혈', subMod: { elemBonus: { dark: 0.16 }, lifestealCombo4: 0.05 } },
 
     { id: 'michael', no: 'No.027', name: '천상의 대천사 미카엘', cat: '천사 / 화염·화염폭탄형', rarity: 'SSR', theme: '천계', starsDisp: '5성', elem: 'fire', baseHp: 1510, baseAtk: 149,
@@ -1835,25 +1835,25 @@
 
     { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 화염·정화연쇄형', rarity: 'SSR', theme: '천계', starsDisp: '5성', elem: 'fire', baseHp: 1490, baseAtk: 148,
       sub: '#d97706', trim: '#ef4444', hasUlt: true, cutinFrames: 2,
-      leaderName: '태양의 정화불꽃', leaderDesc: '매 턴 시작 시 내 보드 디버프 2칸 자동 정화 & 화염 데미지 +18%',
-      leaderMod: { turnStartPurify: 2, elemBonus: { fire: 0.18 } },
-      ult: '태양의 심판검', ultDesc: '기본 화염 타격 + 내 보드 모든 화염 구슬 일괄 폭발(대연쇄 유도) (보드·지원형)',
+      leaderName: '태양의 정화불꽃', leaderDesc: '4콤보마다 내 보드 디버프 1칸 정화 & 적에게 화상 1턴',
+      leaderMod: { purifyOnCombo4: 1, burnOnCombo4: 1 },
+      ult: '태양의 심판검', ultDesc: '기본 화염 타격 + 내 보드 화염 구슬 일괄 폭발 (보드·연쇄형)',
       transcendDesc: '태양의 대천사 각성: 화염 데미지 +35% & 턴 시작 디버프 정화', transcendMod: { elemBonus: { fire: 0.35 }, turnStartPurify: 1 },
-      subDesc: '화염 데미지 +16% & 턴 시작 시 내 보드 디버프 1칸 자동 정화', subMod: { elemBonus: { fire: 0.16 }, turnStartPurify: 1 } },
+      subDesc: '화염 데미지 +18% & 턴 시작 시 내 보드 디버프 1칸 자동 정화', subMod: { elemBonus: { fire: 0.18 }, turnStartPurify: 1 } },
 
     { id: 'zeus', no: 'No.001', name: '천공의 패왕 제우스', cat: '신 / 빛속·과전류연쇄형', rarity: 'SSR', theme: '그리스', starsDisp: '5성', elem: 'bolt', baseHp: 1380, baseAtk: 145,
       sub: '#0284c7', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
-      leaderName: '천공의 과전류', leaderDesc: '3콤보 이상 시 필살기 게이지 +8% 충전 & 적 보드 전기 블록 +1칸',
-      leaderMod: { combo3UltGain: 8, extraShockCombo3: 1 },
-      ult: '케라우노스 천벌', ultDesc: '기본 뇌격 타격 + 내 보드 중앙 십자 번개 폭파 + 라인 블록 1개 생성 (보드·지원형)',
-      transcendDesc: '천공의 패왕 각성: 빛속 데미지 +35% & 전투 시작 게이지 +20%', transcendMod: { elemBonus: { bolt: 0.35 }, initUlt: 20 },
-      subDesc: '빛속 데미지 +16% & 3콤보 이상 시 필살기 게이지 +4% 충전', subMod: { elemBonus: { bolt: 0.16 }, combo3UltGain: 4 } },
+      leaderName: '천공의 과전류', leaderDesc: '4콤보마다 오버드라이브 게이지 +8% 충전 & 적 보드 전기 블록 +1칸',
+      leaderMod: { combo4UltGain: 8, extraShockCombo4: 1 },
+      ult: '케라우노스 천벌', ultDesc: '기본 뇌격 타격 + 적 전기 3칸 + 내 보드 라인 블록 1개 생성 (보드·지원형)',
+      transcendDesc: '천공의 패왕 각성: 빛속 데미지 +35% & 전투 시작 오버드라이브 게이지 +20%', transcendMod: { elemBonus: { bolt: 0.35 }, initUlt: 20 },
+      subDesc: '빛속 데미지 +16% & 4콤보 이상 시 오버드라이브 게이지 +5% 충전', subMod: { elemBonus: { bolt: 0.16 }, combo4UltGain: 5 } },
 
     { id: 'athena', no: 'No.002', name: '전쟁의 여신 아테나', cat: '신 / 수속·재생수호형', rarity: 'SSR', theme: '그리스', starsDisp: '5성', elem: 'ice', baseHp: 1520, baseAtk: 130,
       sub: '#ca8a04', trim: '#eab308', hasUlt: true, cutinFrames: 2,
-      leaderName: '이지스의 수호', leaderDesc: '전투 시작 시 3턴간 매 턴 HP 6% 재생 보호막 & 받는 피해 14% 경감',
-      leaderMod: { initHotTurns: 3, initHotPct: 0.06, dmgReduce: 0.14 },
-      ult: '이지스의 성광', ultDesc: '기본 수속 타격 + 내 보드 방해 블록 최대 4칸 정화 + 2턴 도트 힐 (보드·지원형)',
+      leaderName: '이지스의 수호', leaderDesc: '받는 피해 14% 경감 & 4콤보마다 적 보드 빙결 1칸',
+      leaderMod: { dmgReduce: 0.14, extraFreezeCombo4: 1 },
+      ult: '이지스의 성광', ultDesc: '기본 수속 타격 + 내 보드 방해 블록 최대 3칸 정화 + HP 10% 즉시 회복 + 적 빙결 1칸 (정화·수호형)',
       transcendDesc: '전쟁의 여신 각성: 팀 최대 HP +22% & 받는 피해 10% 경감', transcendMod: { hpMult: 0.22, dmgReduce: 0.10 },
       subDesc: '팀 최대 HP +12% & 받는 피해 7% 감소', subMod: { hpMult: 0.12, dmgReduce: 0.07 } },
 
@@ -1861,17 +1861,17 @@
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
       leaderName: '명계의 심판', leaderDesc: '적 HP 50% 이하 시 최종 데미지 +21% & 4콤보 시 1턴간 적 공격력 8% 약화',
       leaderMod: { executeDmgPct: 0.21, enemyAtkWeaken: 0.08 },
-      ult: '타르타로스 심연', ultDesc: '심연 강타(고배율) + 적 보드 암흑 3칸 부여 (적 제압·폭딜형)',
+      ult: '타르타로스 심연', ultDesc: '심연 강타 + 적 보드 랜덤 디버프 블록 3칸 부여 (적 제압·폭딜형)',
       transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 처형 데미지 +15%', transcendMod: { elemBonus: { dark: 0.30 }, executeDmgPct: 0.15 },
-      subDesc: '암속 데미지 +16% & 적 HP 50% 이하 시 데미지 +15%', subMod: { elemBonus: { dark: 0.16 }, executeDmgPct: 0.15 } },
+      subDesc: '암속 데미지 +16% & 적 HP 50% 이하 시 최종 데미지 +12%', subMod: { elemBonus: { dark: 0.16 }, executeDmgPct: 0.12 } },
 
     { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 수속·해일빙결형', rarity: 'SSR', theme: '그리스', starsDisp: '5성', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
       leaderName: '심해의 격류', leaderDesc: '수속 구슬 4개 이상 동시 매칭 시 해일 추가타(ATK 65%) & 빙결 +1칸',
       leaderMod: { iceMatch4Tidal: true },
-      ult: '트라이던트 대격류', ultDesc: '해일 강타 + 적 보드 빙결 3칸 봉쇄 (적 제압·폭딜형)',
+      ult: '트라이던트 대격류', ultDesc: '해일 강타 + 적 보드 빙결 1칸 봉쇄 (적 제압·폭딜형)',
       transcendDesc: '대해의 지배자 각성: 수속 데미지 +35% & 받는 피해 12% 감소', transcendMod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.12 },
-      subDesc: '수속 데미지 +16% & 3콤보 이상 시 적 보드 빙결 +1칸 추가', subMod: { elemBonus: { ice: 0.16 }, extraFreezeCombo3: 1 } },
+      subDesc: '수속 데미지 +16% & 4콤보 이상 시 적 보드 빙결 +1칸 추가', subMod: { elemBonus: { ice: 0.16 }, extraFreezeCombo4: 1 } },
 
     // ==================== SR 4성 (7 Heroes) ====================
     { id: 'raphael', no: 'No.028', name: '치유의 대천사 라파엘', cat: '천사 / 수속·치유정화형', rarity: 'SR', theme: '천계', starsDisp: '4성', elem: 'ice', baseHp: 1240, baseAtk: 118,
@@ -1939,69 +1939,69 @@
 
     { id: 'minotaur', no: 'No.011', name: '미궁의 괴수 미노타우로스', cat: '야수 / 화염·돌파형', rarity: 'RP', theme: '그리스', starsDisp: '3성', elem: 'fire', baseHp: 1050, baseAtk: 98,
       sub: '#451a03', trim: '#f59e0b', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '미궁의 패자 각성: 팀 최대 HP +20% & 팀 공격력 +10%', transcendMod: { hpMult: 0.20, atkMult: 0.10 },
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 오버드라이브 없음', transcendDesc: '미궁의 패자 각성: 팀 최대 HP +20% & 팀 공격력 +10%', transcendMod: { hpMult: 0.20, atkMult: 0.10 },
       subDesc: '팀 공격력 +8% & 팀 최대 HP +6%', subMod: { atkMult: 0.08, hpMult: 0.06 } },
 
     { id: 'cerberus', no: 'No.012', name: '지옥의 파수견 케르베로스', cat: '야수 / 암속·선제게이지형', rarity: 'RP', theme: '마계', starsDisp: '3성', elem: 'dark', baseHp: 1020, baseAtk: 104,
       sub: '#0f172a', trim: '#ef4444', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '지옥의 파수견 각성: 암속 데미지 +24% & 초기 게이지 +15%', transcendMod: { elemBonus: { dark: 0.24 }, initUlt: 15 },
-      subDesc: '전투 시작 게이지 +12% & 암속 데미지 +8%', subMod: { initUlt: 12, elemBonus: { dark: 0.08 } } },
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 오버드라이브 없음', transcendDesc: '지옥의 파수견 각성: 암속 데미지 +24% & 전투 시작 오버드라이브 게이지 +15%', transcendMod: { elemBonus: { dark: 0.24 }, initUlt: 15 },
+      subDesc: '전투 시작 오버드라이브 게이지 +12% & 암속 데미지 +8%', subMod: { initUlt: 12, elemBonus: { dark: 0.08 } } },
 
     { id: 'hydra', no: 'No.013', name: '아홉 머리의 히드라', cat: '드래곤 / 목속·재생형', rarity: 'RP', theme: '환수', starsDisp: '3성', elem: 'leaf', baseHp: 1090, baseAtk: 96,
       sub: '#14532d', trim: '#a3e635', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '불사의 히드라 각성: 목속 데미지 +22% & 매 턴 HP 4% 재생', transcendMod: { elemBonus: { leaf: 0.22 }, regenPct: 0.04 },
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 오버드라이브 없음', transcendDesc: '불사의 히드라 각성: 목속 데미지 +22% & 매 턴 HP 4% 재생', transcendMod: { elemBonus: { leaf: 0.22 }, regenPct: 0.04 },
       subDesc: '매 턴 종료 HP 3% 재생', subMod: { regenPct: 0.03 } },
 
     { id: 'griffin', no: 'No.014', name: '폭풍의 환수 그리폰', cat: '환수 / 빛속·시간연장형', rarity: 'RP', theme: '환수', starsDisp: '3성', elem: 'bolt', baseHp: 1000, baseAtk: 102,
       sub: '#d97706', trim: '#fde047', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '폭풍의 환수 각성: 빛속 데미지 +22% & 턴 시간 +0.9초', transcendMod: { elemBonus: { bolt: 0.22 }, extraTime: 0.9 },
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 오버드라이브 없음', transcendDesc: '폭풍의 환수 각성: 빛속 데미지 +22% & 턴 시간 +0.9초', transcendMod: { elemBonus: { bolt: 0.22 }, extraTime: 0.9 },
       subDesc: '퍼즐 조작 시간 +0.7초 연장', subMod: { extraTime: 0.7 } },
 
     // ==================== R 2성 (2 Heroes) ====================
     { id: 'orc', no: 'No.022', name: '오크', cat: '아인 / 화염·돌격형', rarity: 'R', theme: '몬스터', starsDisp: '2성', elem: 'fire', baseHp: 1060, baseAtk: 100,
       sub: '#9a3412', trim: '#f97316', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '오크 전사장 각성: 팀 공격력 +14% & 화염 데미지 +20%', transcendMod: { atkMult: 0.14, elemBonus: { fire: 0.20 } },
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 오버드라이브 없음', transcendDesc: '오크 전사장 각성: 팀 공격력 +14% & 화염 데미지 +20%', transcendMod: { atkMult: 0.14, elemBonus: { fire: 0.20 } },
       subDesc: '팀 공격력 +8%', subMod: { atkMult: 0.08 } },
 
     { id: 'ghoul', no: 'No.023', name: '구울', cat: '언데드 / 암속·침식형', rarity: 'R', theme: '언데드', starsDisp: '2성', elem: 'dark', baseHp: 1010, baseAtk: 105,
       sub: '#3f3f46', trim: '#a855f7', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 필살기 없음', transcendDesc: '혈귀 구울 각성: 암속 데미지 +24% & 콤보 배율 +14%', transcendMod: { elemBonus: { dark: 0.24 }, comboBonus: 0.14 },
+      ult: '없음 (정예 패시브 특화)', ultDesc: '전용 오버드라이브 없음', transcendDesc: '혈귀 구울 각성: 암속 데미지 +24% & 콤보 배율 +14%', transcendMod: { elemBonus: { dark: 0.24 }, comboBonus: 0.14 },
       subDesc: '암속 데미지 +12%', subMod: { elemBonus: { dark: 0.12 } } },
 
     // ==================== N 1성 (7 Monsters) ====================
     { id: 'slime', no: 'No.016', name: '푸른 초원 슬라임', cat: '슬라임 / 수속·방어형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'ice', baseHp: 880, baseAtk: 78,
       sub: '#0284c7', trim: '#bae6fd', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '킹 슬라임 각성: 받는 피해 14% 감소', transcendMod: { dmgReduce: 0.14 },
+      ult: '없음 (하급 몬스터)', ultDesc: '오버드라이브 미보유', transcendDesc: '킹 슬라임 각성: 받는 피해 14% 감소', transcendMod: { dmgReduce: 0.14 },
       subDesc: '받는 피해 7% 감소', subMod: { dmgReduce: 0.07 } },
 
     { id: 'goblin', no: 'No.017', name: '숲속 약탈자 고블린', cat: '아인 / 목속·골드파밍형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'leaf', baseHp: 830, baseAtk: 84,
       sub: '#15803d', trim: '#fde047', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고블린 로드 각성: 골드 획득 +35% & 팀 공격력 +12%', transcendMod: { goldBonus: 0.35, atkMult: 0.12 },
+      ult: '없음 (하급 몬스터)', ultDesc: '오버드라이브 미보유', transcendDesc: '고블린 로드 각성: 골드 획득 +35% & 팀 공격력 +12%', transcendMod: { goldBonus: 0.35, atkMult: 0.12 },
       subDesc: '전투 골드 획득 +20%', subMod: { goldBonus: 0.20 } },
 
     { id: 'skeleton', no: 'No.018', name: '고대 묘지 스켈레톤', cat: '언데드 / 암속·게이지형', rarity: 'N', theme: '언데드', starsDisp: '1성', elem: 'dark', baseHp: 850, baseAtk: 82,
       sub: '#64748b', trim: '#cbd5e1', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '데스 나이트 각성: 암속 데미지 +20% & 초기 게이지 +12%', transcendMod: { elemBonus: { dark: 0.20 }, initUlt: 12 },
-      subDesc: '전투 시작 게이지 +7%', subMod: { initUlt: 7 } },
+      ult: '없음 (하급 몬스터)', ultDesc: '오버드라이브 미보유', transcendDesc: '데스 나이트 각성: 암속 데미지 +20% & 전투 시작 오버드라이브 게이지 +12%', transcendMod: { elemBonus: { dark: 0.20 }, initUlt: 12 },
+      subDesc: '전투 시작 오버드라이브 게이지 +7%', subMod: { initUlt: 7 } },
 
     { id: 'harpy', no: 'No.019', name: '절벽 새인간 하피', cat: '조인 / 빛속·시간형', rarity: 'N', theme: '환수', starsDisp: '1성', elem: 'bolt', baseHp: 820, baseAtk: 85,
       sub: '#be185d', trim: '#fbcfe8', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '폭풍의 하피 각성: 빛속 데미지 +20% & 턴 시간 +0.8초', transcendMod: { elemBonus: { bolt: 0.20 }, extraTime: 0.8 },
+      ult: '없음 (하급 몬스터)', ultDesc: '오버드라이브 미보유', transcendDesc: '폭풍의 하피 각성: 빛속 데미지 +20% & 턴 시간 +0.8초', transcendMod: { elemBonus: { bolt: 0.20 }, extraTime: 0.8 },
       subDesc: '퍼즐 조작 시간 +0.5초 연장', subMod: { extraTime: 0.5 } },
 
     { id: 'golem', no: 'No.020', name: '이끼 낀 돌 골렘', cat: '광물 / 화염·체력형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'fire', baseHp: 940, baseAtk: 76,
       sub: '#475569', trim: '#38bdf8', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '고대 수호 골렘 각성: 팀 최대 HP +22% & 받는 피해 10% 감소', transcendMod: { hpMult: 0.22, dmgReduce: 0.10 },
+      ult: '없음 (하급 몬스터)', ultDesc: '오버드라이브 미보유', transcendDesc: '고대 수호 골렘 각성: 팀 최대 HP +22% & 받는 피해 10% 감소', transcendMod: { hpMult: 0.22, dmgReduce: 0.10 },
       subDesc: '팀 최대 HP +8%', subMod: { hpMult: 0.08 } },
 
     { id: 'wolf', no: 'No.024', name: '늑대', cat: '야수 / 목속·연쇄형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'leaf', baseHp: 840, baseAtk: 86,
       sub: '#166534', trim: '#4ade80', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '무리 우두머리 늑대 각성: 콤보 배율 +18% & 목속 데미지 +18%', transcendMod: { comboBonus: 0.18, elemBonus: { leaf: 0.18 } },
+      ult: '없음 (하급 몬스터)', ultDesc: '오버드라이브 미보유', transcendDesc: '무리 우두머리 늑대 각성: 콤보 배율 +18% & 목속 데미지 +18%', transcendMod: { comboBonus: 0.18, elemBonus: { leaf: 0.18 } },
       subDesc: '연쇄(콤보) 배율 +8%', subMod: { comboBonus: 0.08 } },
 
     { id: 'kobold', no: 'No.025', name: '코볼트', cat: '아인 / 빛속·약탈형', rarity: 'N', theme: '몬스터', starsDisp: '1성', elem: 'bolt', baseHp: 825, baseAtk: 84,
       sub: '#854d0e', trim: '#facc15', hasUlt: false, cutinFrames: 0,
-      ult: '없음 (하급 몬스터)', ultDesc: '필살기 미보유', transcendDesc: '코볼트 광부왕 각성: 골드 획득 +32% & 턴 시간 +0.8초', transcendMod: { goldBonus: 0.32, extraTime: 0.8 },
+      ult: '없음 (하급 몬스터)', ultDesc: '오버드라이브 미보유', transcendDesc: '코볼트 광부왕 각성: 골드 획득 +32% & 턴 시간 +0.8초', transcendMod: { goldBonus: 0.32, extraTime: 0.8 },
       subDesc: '전투 골드 획득 +18%', subMod: { goldBonus: 0.18 } }
   ];
 
@@ -2426,7 +2426,7 @@
     firstClearStones: 1,
     repeatStoneChance: 0.22,
     luciferShardChance: 0.03,
-    gimmickDesc: '5초마다 [💀 파멸의 블럭] 2개 + 방해 블록 1개가 생성되며, 10초마다 루시퍼의 기본 공격이 발동합니다! 파멸의 블럭이 5개 누적되면 3초 경고 후 초월 필살기가 발동합니다!'
+    gimmickDesc: '5초마다 [💀 파멸의 블록] 2개 + 방해 블록 1개가 생성되며, 10초마다 루시퍼의 기본 공격이 발동합니다! 파멸의 블록이 5개 누적되면 3초 경고 후 초월 오버드라이브가 발동합니다!'
   };
 
   const ARENA_TIERS = [
@@ -3205,7 +3205,11 @@
       enemyFireBombCombo4: 0,
       turnStartPurify: 0,
       combo3UltGain: 0,
+      combo4UltGain: 0,
       extraShockCombo3: 0,
+      extraShockCombo4: 0,
+      purifyOnCombo4: 0,
+      burnOnCombo4: 0,
       initHotTurns: 0,
       initHotPct: 0,
       executeDmgPct: 0,
@@ -3250,7 +3254,11 @@
       if (m.enemyFireBombCombo4) links.enemyFireBombCombo4 += m.enemyFireBombCombo4;
       if (m.turnStartPurify) links.turnStartPurify += m.turnStartPurify;
       if (m.combo3UltGain) links.combo3UltGain += m.combo3UltGain;
+      if (m.combo4UltGain) links.combo4UltGain += m.combo4UltGain;
       if (m.extraShockCombo3) links.extraShockCombo3 += m.extraShockCombo3;
+      if (m.extraShockCombo4) links.extraShockCombo4 += m.extraShockCombo4;
+      if (m.purifyOnCombo4) links.purifyOnCombo4 += m.purifyOnCombo4;
+      if (m.burnOnCombo4) links.burnOnCombo4 += m.burnOnCombo4;
       if (m.initHotTurns) links.initHotTurns = Math.max(links.initHotTurns, m.initHotTurns);
       if (m.initHotPct) links.initHotPct = Math.max(links.initHotPct, m.initHotPct);
       if (m.executeDmgPct) links.executeDmgPct += m.executeDmgPct;
@@ -5547,7 +5555,7 @@
                 <span>ATK ${selHero.atk.toLocaleString()} → ${realNextAtk.toLocaleString()} (+38%)</span>
               </div>
               ${kit ? `<div style="margin-top:4px; font-size:0.63rem; color:#fde047; font-weight:800;">
-                ⚡ 6성 필살기 진화: <b>[${kit.ultTitle}]</b> (${Math.round(kit.ultMult * 100)}% 위력 + 광역/특수효과 강화)
+                ⚡ 6성 오버드라이브 진화: <b>[${kit.ultTitle}]</b> (${Math.round(kit.ultMult * 100)}% 위력 + 광역/특수효과 강화)
               </div>` : ''}
             `;
           })() : ''}
@@ -9209,7 +9217,7 @@ window.startTranscendRaid = function() {
       } else {
         if (ally.hero.hasUlt) {
           ally.ult = Math.min(100, ally.ult + 10);
-          msgEl.innerHTML = `<span style="color:#38bdf8;">후공 배정!</span> 보정으로 <b>필살기 게이지 +10%</b> 충전!`;
+          msgEl.innerHTML = `<span style="color:#38bdf8;">후공 배정!</span> 보정으로 <b>오버드라이브 +10%</b> 충전!`;
         } else {
           msgEl.innerHTML = `<span style="color:#38bdf8;">후공 배정!</span> 상대 턴 종료 후 공격합니다!`;
         }
@@ -9495,7 +9503,7 @@ window.startTranscendRaid = function() {
     if (doomCnt < 5 && soloDoomDeadlineMs > 0) {
       soloDoomDeadlineMs = 0;
       clearSoloPatternWarningVignette();
-      toast('✨ 파멸의 블럭을 파괴하여 루시퍼의 필살기 영창을 저지했습니다!');
+      toast('✨ 파멸의 블록을 파괴하여 루시퍼의 오버드라이브 영창을 저지했습니다!');
     }
     if (!banner) {
       banner = document.createElement('div');
@@ -9506,13 +9514,13 @@ window.startTranscendRaid = function() {
       const remDoomSec = Math.max(0, (soloDoomDeadlineMs - Date.now()) / 1000);
       banner.style.borderColor = '#ffffff';
       banner.style.background = 'linear-gradient(90deg, rgba(220,38,38,0.98), rgba(136,19,55,0.98))';
-      banner.textContent = `🚨 위험! 파멸 블럭 ${doomCnt}개 누적! ${remDoomSec.toFixed(1)}초 후 필살기 발동!`;
+      banner.textContent = `🚨 위험! 파멸 블록 ${doomCnt}개 누적! ${remDoomSec.toFixed(1)}초 후 오버드라이브 발동!`;
     } else {
       banner.style.borderColor = doomCnt >= 4 ? '#f43f5e' : '#fde047';
       banner.style.background = doomCnt >= 4
         ? 'linear-gradient(90deg, rgba(185,28,28,0.96), rgba(127,29,29,0.96))'
         : 'linear-gradient(90deg, rgba(127,29,29,0.92), rgba(88,28,135,0.92))';
-      banner.textContent = `💀 파멸의 블럭 직접 파괴: ${doomCnt} / 5개 (5개 누적 시 3초 후 필살기!)`;
+      banner.textContent = `💀 파멸의 블록 직접 파괴: ${doomCnt} / 5개 (5개 누적 시 3초 후 오버드라이브!)`;
     }
   }
 
@@ -9683,7 +9691,7 @@ window.startTranscendRaid = function() {
     try {
       GameVoice.playUlt('lucifer', true);
       if (window.TranscendLuciferFX) {
-        await window.TranscendLuciferFX.playUltimateCutin('타락의 종언 (기믹 실패)', '파멸 낙인 5개 누적! 초월 필살기 발동!', false);
+        await window.TranscendLuciferFX.playUltimateCutin('타락의 종언 (기믹 실패)', '파멸 낙인 5개 누적! 초월 오버드라이브 발동!', false);
       }
     } finally {
       isCutscenePlaying = false;
@@ -9704,7 +9712,7 @@ window.startTranscendRaid = function() {
     SFX.specialBomb();
     ally.hp = Math.max(0, ally.hp - doomDmg);
     updateBattleBars();
-    toast(`💥 초월 필살기 [타락의 종언] 직격! -${doomDmg.toLocaleString()} 피해!`);
+    toast(`💥 초월 오버드라이브 [타락의 종언] 직격! -${doomDmg.toLocaleString()} 피해!`);
     if (ally.hp <= 0) {
       clearInterval(turnInterval);
       finishBattle(false);
@@ -9867,7 +9875,7 @@ window.startTranscendRaid = function() {
             if (spawnedDoom > 0 || spawnedHaz > 0) {
               renderPuzzleBoard();
               SFX.specialBomb();
-              toast(`💀 파멸의 블럭 ${spawnedDoom}개 + 방해 블록(${DEBUFF_LABELS[hazType] || hazType}) ${spawnedHaz}개 생성!`);
+              toast(`💀 파멸의 블록 ${spawnedDoom}개 + 방해 블록(${DEBUFF_LABELS[hazType] || hazType}) ${spawnedHaz}개 생성!`);
             }
           }
           const curDoom = countDoomTilesOnBoard();
@@ -10623,7 +10631,7 @@ window.startTranscendRaid = function() {
         if (isUlt) enemy.ult = 0;
         if (enemySilenced) {
           enemy.silenceTurns = Math.max(0, enemy.silenceTurns - 1);
-          toast('🔇 침묵 효과로 적의 필살기·피버 발동이 봉인되었습니다!');
+          toast('🔇 침묵 효과로 적의 오버드라이브·피버 발동이 봉인되었습니다!');
         }
         if (enemy.hp <= 0) {
           finishBattle(true);
@@ -10729,16 +10737,16 @@ window.startTranscendRaid = function() {
     if (dotType === 'burn' && ally.hp > 0) {
       const bInfo = applyCharDot(ally, 'burn', enemy.atk, 2);
       updateBattleBars();
-      if (bInfo) toast(`상대 필살기! 🔥 화상 부여 (2턴간 매 턴 -${bInfo.dmg})!`);
+      if (bInfo) toast(`상대 오버드라이브! 🔥 화상 부여 (2턴간 매 턴 -${bInfo.dmg})!`);
     }
     if (atkDownPct > 0 && ally.hp > 0) {
       applyUnitAtkDown(ally, atkDownPct, 1);
-      toast(`🌑 상대 암흑 필살기! 다음 턴 내 공격력 -${Math.round(atkDownPct * 100)}% 저하!`);
+      toast(`🌑 상대 암흑 오버드라이브! 다음 턴 내 공격력 -${Math.round(atkDownPct * 100)}% 저하!`);
     }
     if (silenceTurns > 0 && ally.hp > 0) {
       ally.silenceTurns = Math.max(ally.silenceTurns || 0, silenceTurns);
       updateBattleBars();
-      toast(`🔇 상대 루시퍼 침묵 발동! ${silenceTurns}턴간 필살기·피버 봉인!`);
+      toast(`🔇 상대 루시퍼 침묵 발동! ${silenceTurns}턴간 오버드라이브·피버 봉인!`);
     }
     if (detonateBombs && ally.hp > 0) {
       let popped = 0;
@@ -10762,7 +10770,7 @@ window.startTranscendRaid = function() {
       renderPuzzleBoard();
       if (applied > 0) {
         const lbl = DEBUFF_LABELS[debuffType] || debuffType;
-        toast(`상대 필살기! 내 보드에 ${lbl} ${applied}칸 생성!`);
+        toast(`상대 오버드라이브! 내 보드에 ${lbl} ${applied}칸 생성!`);
       }
     }
     if (ally.hp <= 0) {
@@ -10843,7 +10851,7 @@ window.startTranscendRaid = function() {
       document.getElementById('boardLockMask').classList.remove('hidden');
       document.getElementById('boardLockMask').innerHTML = `${ICO.sword} ${enemy.name}의 공격 발동!`;
       const aiPreLine = isUlt
-        ? `각오해라! 필살기 [${ultName || '궁극기'}] 발동 직전!`
+        ? `각오해라! 오버드라이브 [${ultName || '궁극기'}] 발동 직전!`
         : `${enemy.name}의 일격이 날아온다! (${dmg.toLocaleString()} 피해 예고)`;
       showBossDialogueBanner(`⚔️ ${enemy.name} · 공격 예고`, aiPreLine, isUlt);
       await sleep(1100);
@@ -10977,9 +10985,9 @@ window.startTranscendRaid = function() {
       blastMode: null,
       boardMode: 'zeus_nova_only',
       transcendName: '신왕 각성: 천공의 절대뇌제',
-      transcendSummary: '빛속 피해 +40% · 턴 시간 +1.5초 · 3콤보마다 필살기 게이지 +8% 충전 & 적 보드 전기 블록 +1칸',
+      transcendSummary: '빛속 피해 +40% · 턴 시간 +1.5초 · 3콤보마다 오버드라이브 +8% 충전 & 적 보드 전기 블록 +1칸',
       mod: { elemBonus: { bolt: 0.40 }, extraTime: 1.5, combo3UltGain: 8, extraShockCombo3: 1 },
-      subTranscendDesc: '빛속 데미지 +28% & 3콤보 이상 시 필살기 게이지 +7% 충전 (6성 초월 강화)',
+      subTranscendDesc: '빛속 데미지 +28% & 3콤보 이상 시 오버드라이브 +7% 충전 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { bolt: 0.28 }, combo3UltGain: 7 }
     },
     athena: {
@@ -11092,7 +11100,7 @@ window.startTranscendRaid = function() {
       parts.push(`${dbNames[s.debuffType] || s.debuffType} ${s.debuffCount}칸`);
     }
     if (s.freezeExtra > 0) parts.push(`빙결 ${s.freezeExtra}칸`);
-    if (s.silenceTurns > 0) parts.push(`필살기·피버 침묵 ${s.silenceTurns}턴`);
+    if (s.silenceTurns > 0) parts.push(`오버드라이브·피버 침묵 ${s.silenceTurns}턴`);
     if (s.detonateEnemyBombs) parts.push(`기존 적 화염폭탄 즉시 기폭`);
     if (s.missingHpBonusMax > 0) parts.push(`잃은HP 비례 최대 +${Math.round(s.missingHpBonusMax * 100)}%`);
     if (s.frozenScaleBonusMax > 0) parts.push(`적 빙결 비례 최대 +${Math.round(s.frozenScaleBonusMax * 100)}%`);
@@ -11661,7 +11669,7 @@ window.startTranscendRaid = function() {
     if (!inBattle || !isMyTurn || resolving || !h.hasUlt || ally.ult < 100) return;
     if (ally.silenceTurns > 0) {
       SFX.invalid();
-      toast(`🔇 침묵 상태입니다! (${ally.silenceTurns}턴간 필살기 발동 불가)`);
+      toast(`🔇 침묵 상태입니다! (${ally.silenceTurns}턴간 오버드라이브 발동 불가)`);
       return;
     }
     resolving = true;
@@ -11864,7 +11872,7 @@ window.startTranscendRaid = function() {
     if (spec.lifestealRatio) extraNotes.push(`전용흡혈 ${Math.round(spec.lifestealRatio * 100)}%`);
     if (spec.healPct) extraNotes.push(`HP +${Math.round(ally.maxHp * spec.healPct)}`);
     if (detonatedBombsCount > 0) extraNotes.push(`기존 화염폭탄 ${detonatedBombsCount}칸 연쇄기폭(+${detonateBonusDmg.toLocaleString()})`);
-    if (spec.silenceTurns > 0) extraNotes.push(`적 필살기·피버 ${spec.silenceTurns}턴 침묵`);
+    if (spec.silenceTurns > 0) extraNotes.push(`적 오버드라이브·피버 ${spec.silenceTurns}턴 침묵`);
     if (spec.feverGain > 0) extraNotes.push(`피버 +${spec.feverGain}칸`);
     if (spec.shieldReducePct > 0 && spec.shieldTurns > 0) extraNotes.push(`${spec.shieldTurns}턴간 피해 -${Math.round(spec.shieldReducePct * 100)}% 이지스 결계`);
     if (spec.missingHpBonusMax > 0) extraNotes.push(`잃은체력 비례 +${Math.round(missingHpRatio * spec.missingHpBonusMax * 100)}%`);
@@ -12428,6 +12436,23 @@ window.startTranscendRaid = function() {
       turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
       notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo4}칸`);
     }
+    if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.combo4UltGain > 0) {
+      ally.ult = Math.min(100, ally.ult + ally.links.combo4UltGain);
+      notes.push(`⚡ 오버드라이브 +${ally.links.combo4UltGain}%`);
+    }
+    if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.extraShockCombo4 > 0) {
+      turnExtraShock = (turnExtraShock || 0) + ally.links.extraShockCombo4;
+      notes.push(`⚡ 적 전기블록 +${ally.links.extraShockCombo4}칸`);
+    }
+    if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.purifyOnCombo4 > 0) {
+      const pf = purifyPlayerDebuffs(ally.links.purifyOnCombo4);
+      if (pf > 0) notes.push(`☀️ 디버프 ${pf}칸 정화`);
+    }
+    if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.burnOnCombo4 > 0) {
+      turnDotType = 'burn';
+      turnBurnTurns = Math.max(turnBurnTurns || 1, ally.links.burnOnCombo4);
+      notes.push(`🔥 적 화상 ${ally.links.burnOnCombo4}턴`);
+    }
     if (comboCnt >= 4 && !turnCombo4Triggered) {
       turnCombo4Triggered = true;
       if (ally.links) {
@@ -12594,7 +12619,7 @@ window.startTranscendRaid = function() {
       callout.className = 'ss-ready-callout';
       callout.innerHTML = `
         <div class="ss-ready-ring"></div>
-        <div class="ss-ready-pill">⚡ OVERDRIVE READY! · ${heroObj ? heroObj.ult : '필살기 충전 완료'}</div>
+        <div class="ss-ready-pill">⚡ OVERDRIVE READY! · ${heroObj ? heroObj.ult : '오버드라이브 충전 완료'}</div>
       `;
       arenaEl.appendChild(callout);
       setTimeout(() => { if (callout.parentNode) callout.remove(); }, 1350);
@@ -12623,7 +12648,7 @@ window.startTranscendRaid = function() {
       btn.classList.add('no-skill');
       if (fillEl) fillEl.style.width = '0%';
       if (veilEl) veilEl.style.width = '100%';
-      document.getElementById('txtUltTitle').textContent = `필살기 미보유 (${ally.hero.rarity})`;
+      document.getElementById('txtUltTitle').textContent = `오버드라이브 미보유 (${ally.hero.rarity})`;
       document.getElementById('txtUltPct').textContent = `-`;
       return;
     }
@@ -14042,8 +14067,8 @@ window.startTranscendRaid = function() {
         screen: 'battleScreen',
         targetId: 'btnCastUlt',
         cardPos: 'pos-top',
-        badge: '퍼즐 전투 2/3 · 필살기 & 피버 게이지',
-        msg: '블록을 터뜨려 게이지가 100%가 되면 [OVERDRIVE]과 [RIFT FEVER] 버튼을 눌러 필살기를 발동할 수 있어요!',
+        badge: '퍼즐 전투 2/3 · 오버드라이브 & 피버 게이지',
+        msg: '블록을 터뜨려 게이지가 100%가 되면 [OVERDRIVE]과 [RIFT FEVER] 버튼을 눌러 오버드라이브를 발동할 수 있어요!',
         isInfoStep: true,
         nextBtnLabel: '다음 ▶'
       },
