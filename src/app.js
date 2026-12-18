@@ -4464,158 +4464,79 @@
       return;
     }
 
-    // Default Tab 1: Weekly Advent Dungeons (Step 1: Banner Selection -> Step 2: Difficulty Selection)
+    // Default Tab 1: Weekly Advent Dungeons (Inline Difficulty & Loot on Banner - Old Detail Page Removed)
     if (titleEl) titleEl.innerHTML = `${ICO.flame} 주간 강림 조각 던전`;
-    if (subBadgeEl) subBadgeEl.textContent = '주간 로테이션 2종 · 배너 선택';
+    if (subBadgeEl) subBadgeEl.textContent = '주간 로테이션 2종';
 
-    if (adventStageView === 'list') {
-      tabsEl.style.display = 'none';
-      dockEl.style.display = 'none';
-      stageEl.style.justifyContent = 'flex-start';
-      stageEl.innerHTML = `
-        <div style="width:100%; display:flex; flex-direction:column; gap:10px; overflow-y:auto; padding:2px 2px 10px 2px;">
-          <div style="background:rgba(15,23,42,0.86); border:1px solid rgba(250,204,21,0.45); border-radius:10px; padding:6px 10px; font-size:0.70rem; color:#fde68a; font-weight:900; text-align:center;">
-            🔥 이번 주 오픈된 강림 보스 배너를 터치하여 난이도를 선택하세요!
-          </div>
-          ${ADVENT_RAIDS.map((item, idx) => {
-            const bh = HEROES.find(x => x.id === item.heroId) || HEROES[0];
-            const itemOwned = !!save.owned[item.heroId];
-            const reqUnlock = RARITY_BASE_STARS[bh.rarity] || item.needShards;
-            const itemSh = itemOwned ? (save.owned[item.heroId].shards || 0) : (save.unownedShards[item.heroId] || 0);
-            const hardDone = save.adventCleared.includes(getAdventClearKey(item.id, 'hard'));
-            const normDone = save.adventCleared.includes(getAdventClearKey(item.id, 'normal'));
-            const easyDone = save.adventCleared.includes(getAdventClearKey(item.id, 'easy'));
-            return `
-              <div onclick="enterAdventBossDetail(${idx})" style="
-                position:relative; width:100%; aspect-ratio:16 / 9; border-radius:16px; overflow:hidden; cursor:pointer;
-                border:2px solid ${hardDone ? '#4ade80' : '#facc15'};
-                box-shadow:0 8px 22px rgba(0,0,0,0.88), 0 0 16px rgba(250,204,21,0.28);
-                background:#0f172a; flex-shrink:0;
-              ">
-                <img src="images/banners/advent_${item.heroId}.webp" style="width:100%; height:100%; object-fit:cover; display:block;" alt="${item.title}" />
-                <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(6,8,18,0.92) 0%, rgba(6,8,18,0.68) 46%, rgba(6,8,18,0.08) 100%);"></div>
-                <div style="position:absolute; inset:0; padding:11px 13px; display:flex; flex-direction:column; justify-content:space-between; text-align:left;">
-                  <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-                    <span style="background:rgba(190,24,93,0.92); border:1px solid #f9a8d4; color:#fff; font-size:0.60rem; font-weight:900; padding:2px 8px; border-radius:99px;">
-                      WEEKLY ADVENT · ${bh.starsDisp}
-                    </span>
-                    ${hardDone ? `<span style="background:rgba(6,78,59,0.92); border:1px solid #4ade80; color:#86efac; font-size:0.58rem; font-weight:900; padding:2px 7px; border-radius:99px;">HARD 정복완료</span>` : ''}
+    tabsEl.style.display = 'none';
+    dockEl.style.display = 'none';
+    stageEl.style.justifyContent = 'flex-start';
+    stageEl.innerHTML = `
+      <div style="width:100%; display:flex; flex-direction:column; gap:10px; overflow-y:auto; padding:2px 2px 10px 2px;">
+        <div style="background:rgba(15,23,42,0.86); border:1px solid rgba(250,204,21,0.45); border-radius:10px; padding:6px 10px; font-size:0.70rem; color:#fde68a; font-weight:900; text-align:center;">
+          🔥 배너에서 난이도를 선택하면 획득 가능한 보상이 표시됩니다!
+        </div>
+        ${ADVENT_RAIDS.map((item, idx) => {
+          const bh = HEROES.find(x => x.id === item.heroId) || HEROES[0];
+          const itemOwned = !!save.owned[item.heroId];
+          const reqUnlock = RARITY_BASE_STARS[bh.rarity] || item.needShards;
+          const itemSh = itemOwned ? (save.owned[item.heroId].shards || 0) : (save.unownedShards[item.heroId] || 0);
+          const hardDone = save.adventCleared.includes(getAdventClearKey(item.id, 'hard'));
+          const normDone = save.adventCleared.includes(getAdventClearKey(item.id, 'normal'));
+          const easyDone = save.adventCleared.includes(getAdventClearKey(item.id, 'easy'));
+          const curDk = selectedAdventDiffByIdx[idx] || 'normal';
+          const curDiff = ADVENT_DIFFS[curDk] || ADVENT_DIFFS.normal;
+          const curDropPct = Math.round(curDiff.shardChance * 100);
+          const curGold = Math.round(item.gold * curDiff.goldMult);
+          const curFirstCleared = save.adventCleared.includes(getAdventClearKey(item.id, curDk));
+          return `
+            <div style="
+              position:relative; width:100%; aspect-ratio:16 / 9; border-radius:16px; overflow:hidden;
+              border:2px solid ${hardDone ? '#4ade80' : '#facc15'};
+              box-shadow:0 8px 22px rgba(0,0,0,0.88), 0 0 16px rgba(250,204,21,0.28);
+              background:#0f172a; flex-shrink:0;
+            ">
+              <img src="images/banners/advent_${item.heroId}.webp" style="width:100%; height:100%; object-fit:cover; display:block;" alt="${item.title}" />
+              <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(6,8,18,0.94) 0%, rgba(6,8,18,0.72) 52%, rgba(6,8,18,0.12) 100%);"></div>
+              <div style="position:absolute; inset:0; padding:10px 12px; display:flex; flex-direction:column; justify-content:space-between; text-align:left;">
+                <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                  <span style="background:rgba(190,24,93,0.92); border:1px solid #f9a8d4; color:#fff; font-size:0.58rem; font-weight:900; padding:2px 7px; border-radius:99px;">
+                    WEEKLY ADVENT · ${bh.starsDisp}
+                  </span>
+                  ${hardDone ? `<span style="background:rgba(6,78,59,0.92); border:1px solid #4ade80; color:#86efac; font-size:0.56rem; font-weight:900; padding:2px 7px; border-radius:99px;">HARD 정복완료</span>` : ''}
+                </div>
+                <div style="max-width:68%;">
+                  <div style="font-size:1.02rem; font-weight:900; color:#fde047; text-shadow:0 2px 6px #000; line-height:1.2;">${item.title}</div>
+                  <div style="display:flex; align-items:center; gap:5px; margin-top:3px; flex-wrap:wrap;">
+                    <span style="font-size:0.62rem; color:#e2e8f0; font-weight:800;">보유 조각:</span>
+                    <img src="images/characters/${item.heroId}_sprite.webp" style="width:16px; height:16px; border-radius:4px; object-fit:cover; border:1px solid #f472b6;" alt="" />
+                    <span style="font-size:0.64rem; color:#fde047; font-weight:900;">${itemOwned ? `${itemSh}개` : `${itemSh}/${reqUnlock}`}</span>
                   </div>
-                  <div style="max-width:62%;">
-                    <div style="font-size:1.06rem; font-weight:900; color:#fde047; text-shadow:0 2px 6px #000; line-height:1.2;">${item.title}</div>
-                    <div style="display:flex; align-items:center; gap:5px; margin-top:4px;">
-                      <img src="images/characters/${item.heroId}_sprite.webp" style="width:18px; height:18px; border-radius:5px; object-fit:cover; border:1px solid #f472b6;" alt="" />
-                      <span style="font-size:0.66rem; color:#fde047; font-weight:900;">${itemOwned ? `${itemSh}` : `${itemSh} / ${reqUnlock}`}</span>
-                      <img src="images/icons/ico_gem.webp" style="width:15px; height:15px; object-fit:contain; margin-left:4px;" alt="" />
-                      <img src="images/icons/ico_gold.webp" style="width:15px; height:15px; object-fit:contain;" alt="" />
-                    </div>
-                    <div style="display:flex; gap:5px; margin-top:6px;">
-                      ${['easy', 'normal', 'hard'].map(dk => {
-                        const curDk = selectedAdventDiffByIdx[idx] || 'normal';
-                        const isSel = curDk === dk;
-                        const dDone = dk === 'easy' ? easyDone : (dk === 'normal' ? normDone : hardDone);
-                        const activeBg = dk === 'easy' ? 'rgba(22,163,74,0.95)' : (dk === 'normal' ? 'rgba(2,132,199,0.95)' : 'rgba(225,29,72,0.95)');
-                        const activeBd = dk === 'easy' ? '#86efac' : (dk === 'normal' ? '#7dd3fc' : '#fda4af');
-                        const lbl = dk.toUpperCase();
-                        return `<button type="button" onclick="selectAdventBannerDiff(event, ${idx}, '${dk}')" style="font-size:0.60rem; font-weight:900; padding:3px 8px; border-radius:7px; cursor:pointer; background:${isSel ? activeBg : 'rgba(15,23,42,0.84)'}; border:${isSel ? '2px solid #fef08a' : `1px solid ${dDone ? activeBd : '#475569'}`}; color:${isSel ? '#fff' : '#cbd5e1'}; box-shadow:${isSel ? '0 0 8px rgba(254,240,138,0.65)' : 'none'};">${lbl}${dDone ? ' ✔' : ''}</button>`;
-                      }).join('')}
-                    </div>
+                  <div style="display:flex; align-items:center; gap:5px; margin-top:5px; flex-wrap:wrap;">
+                    ${!curFirstCleared ? `<span style="display:inline-flex; align-items:center; gap:3px; background:rgba(15,23,42,0.88); border:1px solid #facc15; border-radius:6px; padding:1px 6px; font-size:0.60rem; font-weight:900; color:#fef08a;"><img src="images/icons/ico_gem.webp" style="width:13px; height:13px; object-fit:contain;" alt="" />+${curDiff.firstClearGems}</span>` : ''}
+                    <span style="display:inline-flex; align-items:center; gap:3px; background:rgba(15,23,42,0.88); border:1px solid #f472b6; border-radius:6px; padding:1px 6px; font-size:0.60rem; font-weight:900; color:#fbcfe8;"><img src="images/characters/${item.heroId}_sprite.webp" style="width:13px; height:13px; border-radius:3px; object-fit:cover;" alt="" />조각 +1 (${curDropPct}%)</span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; background:rgba(15,23,42,0.88); border:1px solid #94a3b8; border-radius:6px; padding:1px 6px; font-size:0.60rem; font-weight:900; color:#e2e8f0;"><img src="images/icons/ico_gold.webp" style="width:13px; height:13px; object-fit:contain;" alt="" />+${curGold.toLocaleString()}</span>
                   </div>
-                  <div>
-                    <button type="button" onclick="enterAdventFromBanner(event, ${idx}, '${item.id}')" style="display:inline-flex; align-items:center; gap:4px; background:linear-gradient(90deg,#f59e0b,#ea580c); border:1.5px solid #fef08a; color:#fff; font-size:0.70rem; font-weight:900; padding:5px 14px; border-radius:99px; box-shadow:0 3px 10px rgba(0,0,0,0.85); cursor:pointer;">
-                      ${(selectedAdventDiffByIdx[idx] || 'normal').toUpperCase()} 던전 입장 ▶
-                    </button>
+                  <div style="display:flex; gap:5px; margin-top:6px;">
+                    ${['easy', 'normal', 'hard'].map(dk => {
+                      const isSel = curDk === dk;
+                      const dDone = dk === 'easy' ? easyDone : (dk === 'normal' ? normDone : hardDone);
+                      const activeBg = dk === 'easy' ? 'rgba(22,163,74,0.95)' : (dk === 'normal' ? 'rgba(2,132,199,0.95)' : 'rgba(225,29,72,0.95)');
+                      const activeBd = dk === 'easy' ? '#86efac' : (dk === 'normal' ? '#7dd3fc' : '#fda4af');
+                      const lbl = dk.toUpperCase();
+                      return `<button type="button" onclick="selectAdventBannerDiff(event, ${idx}, '${dk}')" style="font-size:0.60rem; font-weight:900; padding:3px 8px; border-radius:7px; cursor:pointer; background:${isSel ? activeBg : 'rgba(15,23,42,0.84)'}; border:${isSel ? '2px solid #fef08a' : `1px solid ${dDone ? activeBd : '#475569'}`}; color:${isSel ? '#fff' : '#cbd5e1'}; box-shadow:${isSel ? '0 0 8px rgba(254,240,138,0.65)' : 'none'};">${lbl}${dDone ? ' ✔' : ''}</button>`;
+                    }).join('')}
                   </div>
                 </div>
+                <div>
+                  <button type="button" onclick="enterAdventFromBanner(event, ${idx}, '${item.id}')" style="display:inline-flex; align-items:center; gap:4px; background:linear-gradient(90deg,#f59e0b,#ea580c); border:1.5px solid #fef08a; color:#fff; font-size:0.70rem; font-weight:900; padding:5px 14px; border-radius:99px; box-shadow:0 3px 10px rgba(0,0,0,0.85); cursor:pointer;">
+                    ${curDk.toUpperCase()} 던전 입장 ▶
+                  </button>
+                </div>
               </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-      return;
-    }
-
-    // Step 2: Selected Advent Boss Difficulty Screen
-    const adv = ADVENT_RAIDS[selectedAdventIdx] || ADVENT_RAIDS[0];
-    const diff = ADVENT_DIFFS[selectedAdventDiff] || ADVENT_DIFFS.normal;
-    const h = HEROES.find(x => x.id === adv.heroId) || HEROES[0];
-    const isOwned = !!save.owned[adv.heroId];
-    const reqUnlock = RARITY_BASE_STARS[h.rarity] || adv.needShards;
-    const curShards = isOwned ? (save.owned[adv.heroId].shards || 0) : (save.unownedShards[adv.heroId] || 0);
-    const pct = Math.min(100, (curShards / reqUnlock) * 100);
-    const estHp = Math.round(adv.baseHp * diff.hpMult);
-    const estAtk = Math.round(adv.baseAtk * diff.atkMult);
-    const dropPct = Math.round(diff.shardChance * 100);
-    const isFirstCleared = save.adventCleared.includes(getAdventClearKey(adv.id, diff.key));
-
-    tabsEl.style.display = 'grid';
-    tabsEl.style.gridTemplateColumns = '1fr';
-    tabsEl.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(15,23,42,0.88); border:1px solid #475569; border-radius:11px; padding:5px 10px;">
-        <button type="button" onclick="backToAdventBannerList()" style="background:linear-gradient(90deg,#334155,#1e293b); border:1.5px solid #94a3b8; color:#f8fafc; border-radius:99px; padding:4px 11px; font-size:0.70rem; font-weight:900; cursor:pointer;">
-          ◀ 강림 배너 목록
-        </button>
-        <span style="font-size:0.70rem; font-weight:900; color:#f472b6;">${adv.epithet}</span>
-      </div>
-    `;
-
-    stageEl.style.justifyContent = 'center';
-    stageEl.innerHTML = `
-      <div style="font-size:1.05rem; font-weight:900; color:#fff; text-shadow:0 2px 8px #000, 0 0 16px rgba(244,114,182,0.65); margin-bottom:2px;">
-        ${adv.title} <span style="font-size:0.74rem; color:#fde047;">(${h.starsDisp})</span>
-      </div>
-      <div class="hero-float-box" style="margin-bottom:0;">
-        ${renderCharacterArtSVG(h, 215, true)}
-      </div>
-      <div style="font-size:0.72rem; font-weight:900; color:#fde68a; background:rgba(15,23,42,0.84); border:1px solid rgba(250,204,21,0.45); padding:4px 12px; border-radius:99px; margin-top:4px;">
-        [${diff.label}] HP ${estHp.toLocaleString()} · ATK ${estAtk.toLocaleString()} · 결계 ${Math.round((diff.dmgReduce ?? adv.dmgReduce) * 100)}%
-      </div>
-    `;
-
-    dockEl.style.display = 'block';
-    dockEl.innerHTML = `
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:8px;">
-        ${['easy', 'normal', 'hard'].map(dk => {
-          const dObj = ADVENT_DIFFS[dk];
-          const isSel = selectedAdventDiff === dk;
-          const dCleared = save.adventCleared.includes(getAdventClearKey(adv.id, dk));
-          const colMap = { easy: '#4ade80', normal: '#38bdf8', hard: '#fb7185' };
-          return `
-            <button onclick="selectAdventDiff('${dk}')" style="
-              padding:6px 4px; border-radius:10px; cursor:pointer; text-align:center;
-              background:${isSel ? 'linear-gradient(180deg, rgba(30,41,59,0.98), rgba(15,23,42,0.98))' : 'rgba(15,23,42,0.65)'};
-              border:${isSel ? `2px solid ${colMap[dk]}` : '1px solid #334155'};
-              color:${isSel ? colMap[dk] : '#94a3b8'}; font-weight:900; font-size:0.74rem;
-            ">
-              <div>${dObj.label} ${dCleared ? ICO.check : ''}</div>
-              <div style="font-size:0.56rem; color:#cbd5e1; margin-top:1px;">결계 ${Math.round((dObj.dmgReduce ?? adv.dmgReduce) * 100)}% · 조각 ${Math.round(dObj.shardChance * 100)}%</div>
-            </button>
+            </div>
           `;
         }).join('')}
-      </div>
-
-      <div class="loot-visual-strip" style="margin-bottom:6px;">
-        ${!isFirstCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gem.webp" alt="" /><span class="loot-qty-num">+${diff.firstClearGems}</span></div>` : ''}
-        <div class="loot-ico-pill tier-prism">
-          <div class="loot-shard-thumb"><img src="images/characters/${h.id}_sprite.webp" alt="" /></div>
-          <span class="loot-qty-num">+1 (${dropPct}%)</span>
-        </div>
-        <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">+${Math.round(adv.gold * diff.goldMult).toLocaleString()}</span></div>
-      </div>
-      <div style="display:flex; align-items:center; gap:6px; margin-bottom:7px;">
-        <img src="images/characters/${h.id}_sprite.webp" style="width:18px; height:18px; border-radius:5px; object-fit:cover; border:1px solid #f472b6;" alt="" />
-        <div class="shard-bar" style="flex:1; margin:0;"><div class="shard-fill" style="width:${pct}%"></div></div>
-        <span style="font-size:0.64rem; font-weight:900; color:#fde047;">${isOwned ? `${curShards}` : `${curShards}/${reqUnlock}`}</span>
-      </div>
-
-      <div style="display:flex; gap:6px;">
-        <button class="s-btn x5" style="flex:2; padding:10px 8px; font-size:0.82rem;" onclick="startAdventRaid('${adv.id}', '${diff.key}')">
-          ${ICO.sword} ${diff.label} 도전 (행동력 ${adv.stamCost} · 조각 ${dropPct}%)
-        </button>
-        ${!isOwned && curShards >= reqUnlock
-          ? `<button class="c-btn deck" style="flex:1; padding:10px 6px; font-size:0.78rem;" onclick="unlockHeroWithShards('${adv.heroId}', ${reqUnlock})">조각 해금!</button>`
-          : ''
-        }
       </div>
     `;
   }
@@ -11749,9 +11670,16 @@ window.startTranscendRaid = function() {
     }
 
     renderPuzzleBoard();
-    await ensurePlayableBoard(true);
     if (isMulti) {
       broadcastMyBoardSnapshot(Array.from(blasted), swipeChainCount, turnScoreDmg, true);
+    }
+    // Check if newly fallen tiles immediately form a match and trigger cascade!
+    const postCheck = detectMatches();
+    if (postCheck && postCheck.matched && postCheck.matched.size > 0) {
+      await sleep(220);
+      await executeSwap();
+    } else {
+      await ensurePlayableBoard(true);
     }
     return { blasted: blasted.size, note: noteTxt };
   }
