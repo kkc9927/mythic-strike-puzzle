@@ -9852,6 +9852,27 @@ window.startTranscendRaid = function() {
         if (ally && ally.silenceTurns > 0) {
           ally.silenceTurns = Math.max(0, ally.silenceTurns - 1);
         }
+        // 4) Decrement board debuff block turns (frozen, blind, burn, poison, shock, doom) every 5s
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const cell = grid[r] && grid[r][c];
+            if (!cell || (!cell.frozen && !cell.debuff)) continue;
+            const curT = (typeof cell.debuffTurns === 'number' && cell.debuffTurns > 0)
+              ? cell.debuffTurns
+              : (typeof cell.blindTurns === 'number' && cell.blindTurns > 0 ? cell.blindTurns : 2);
+            const rem = curT - 1;
+            if (rem <= 0) {
+              cell.frozen = false;
+              cell.debuff = null;
+              cell.blindTurns = 0;
+              cell.debuffTurns = 0;
+            } else {
+              cell.debuffTurns = rem;
+              if (cell.debuff === 'blind') cell.blindTurns = rem;
+            }
+            boardChangedByTurn = true;
+          }
+        }
         if (boardChangedByTurn) renderPuzzleBoard();
         updateBattleBars();
       }
@@ -11848,7 +11869,7 @@ window.startTranscendRaid = function() {
     if (isSoloRaidMode()) soloRaidTotalDealt += ultBonus;
 
     if (spec.dotType === 'burn' && enemy.hp > 0) {
-      if (isSoloRaidMode()) applySoloRealtimeDot('burn', ally.atk, 15);
+      if (isSoloRaidMode()) applySoloRealtimeDot('burn', ally.atk, 10);
       else applyCharDot(enemy, 'burn', ally.atk, turnBurnTurns || 2);
     }
 
