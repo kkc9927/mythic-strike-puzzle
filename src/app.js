@@ -3297,8 +3297,15 @@
       const awSubBoost = 1 + Math.max(0, s.stars || 0) * 0.05;
       const scaledSubMod = {};
       Object.entries(s.subMod).forEach(([k, v]) => {
+        const intKeys = new Set([
+          'enemyFireBombCombo3', 'enemyFireBombCombo4', 'extraShockCombo3', 'extraShockCombo4',
+          'extraFreezeCombo3', 'extraFreezeCombo4', 'extraPoisonCombo4', 'purifyOnCombo3',
+          'purifyOnCombo4', 'burnOnCombo3', 'burnOnCombo4', 'turnStartPurify',
+          'initEnemyBurnBombs', 'initEnemyFrozen', 'preEnemyTurnBlind', 'spawnSpecialOnCombo3',
+          'combo3ClearDot', 'firstMatchComboBonus', 'lowHpSmashBlocks', 'extraDebuff', 'extraFreeze'
+        ]);
         if (typeof v === 'number') {
-          scaledSubMod[k] = +(v * awSubBoost).toFixed(4);
+          scaledSubMod[k] = intKeys.has(k) ? Math.floor(v) : +(v * awSubBoost).toFixed(4);
         } else if (v && typeof v === 'object' && !Array.isArray(v)) {
           const inner = {};
           Object.entries(v).forEach(([ik, iv]) => {
@@ -8963,6 +8970,25 @@ window.startTranscendRaid = function() {
     }
 
     await ensurePlayableBoard(false);
+    // 안전장치: ensurePlayableBoard 또는 연쇄 직후 남아있는 3개 이상 매치가 있으면 한 번 더 정리
+    let safetyPass = 0;
+    let leftover = detectMatches();
+    while (leftover && leftover.matched && leftover.matched.size > 0 && safetyPass < 3) {
+      safetyPass++;
+      leftover.matched.forEach(k => {
+        const [lr, lc] = k.split(',').map(Number);
+        if (grid[lr]) grid[lr][lc] = null;
+      });
+      for (let c = 0; c < COLS; c++) {
+        const col = [];
+        for (let r = ROWS - 1; r >= 0; r--) if (grid[r][c]) col.push(grid[r][c]);
+        while (col.length < ROWS) col.push(createNewFallingTile());
+        for (let r = ROWS - 1, idx = 0; r >= 0; r--, idx++) grid[r][c] = col[idx];
+      }
+      renderPuzzleBoard();
+      await sleep(160);
+      leftover = detectMatches();
+    }
     resolving = false;
     updateTurnHUD();
 
@@ -12251,7 +12277,7 @@ window.startTranscendRaid = function() {
       shock:     { icon: '⚡', style: 'background:#713f12; border:1px solid #fde047; color:#fef9c3;' }
     };
     ['frozen', 'blind', 'burn', 'poison', 'shock'].forEach(k => {
-      const cnt = dbSource[k] || 0;
+      const cnt = Math.floor(dbSource[k] || 0);
       if (cnt > 0 && dbMeta[k]) {
         pills.push(`<span style="${dbMeta[k].style} ${pillBase}">${dbMeta[k].icon}${cnt}</span>`);
       }
