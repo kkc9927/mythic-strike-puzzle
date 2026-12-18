@@ -1837,7 +1837,7 @@
       sub: '#d97706', trim: '#ef4444', hasUlt: true, cutinFrames: 2,
       leaderName: '태양의 정화불꽃', leaderDesc: '4콤보마다 내 보드 디버프 1칸 정화 & 적에게 화상 1턴',
       leaderMod: { purifyOnCombo4: 1, burnOnCombo4: 1 },
-      ult: '태양의 심판검', ultDesc: '기본 화염 타격 + 내 보드 화염 구슬 일괄 폭발 (보드·연쇄형)',
+      ult: '태양의 심판검', ultDesc: '기본 화염 타격 + 적 화상(DoT) + 내 보드 화염 구슬 일괄 폭발 (보드·연쇄형)',
       transcendDesc: '태양의 대천사 각성: 화염 데미지 +35% & 턴 시작 디버프 정화', transcendMod: { elemBonus: { fire: 0.35 }, turnStartPurify: 1 },
       subDesc: '화염 데미지 +18% & 턴 시작 시 내 보드 디버프 1칸 자동 정화', subMod: { elemBonus: { fire: 0.18 }, turnStartPurify: 1 } },
 
@@ -1845,7 +1845,7 @@
       sub: '#0284c7', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
       leaderName: '천공의 과전류', leaderDesc: '4콤보마다 오버드라이브 게이지 +8% 충전 & 적 보드 전기 블록 +1칸',
       leaderMod: { combo4UltGain: 8, extraShockCombo4: 1 },
-      ult: '케라우노스 천벌', ultDesc: '기본 뇌격 타격 + 적 전기 3칸 + 내 보드 라인 블록 1개 생성 (보드·지원형)',
+      ult: '케라우노스 천벌', ultDesc: '기본 뇌격 타격 + 적 전기 3칸 부여 (보드·지원형)',
       transcendDesc: '천공의 패왕 각성: 빛속 데미지 +35% & 전투 시작 오버드라이브 게이지 +20%', transcendMod: { elemBonus: { bolt: 0.35 }, initUlt: 20 },
       subDesc: '빛속 데미지 +16% & 4콤보 이상 시 오버드라이브 게이지 +5% 충전', subMod: { elemBonus: { bolt: 0.16 }, combo4UltGain: 5 } },
 
@@ -8165,8 +8165,8 @@ window.startTranscendRaid = function() {
   const CHAR_TO_TYPE = { F: 'fire', I: 'ice', L: 'leaf', B: 'bolt', D: 'dark' };
   let enemySpecTimer = null;
 
-  const DEBUFF_TO_CODE = { frozen: 'Z', blind: 'B', burn: 'F', poison: 'X', shock: 'S' };
-  const CODE_TO_DEBUFF = { Z: 'frozen', B: 'blind', F: 'burn', X: 'poison', S: 'shock' };
+  const DEBUFF_TO_CODE = { frozen: 'Z', blind: 'B', timebomb: 'F', poison: 'X', shock: 'S' };
+  const CODE_TO_DEBUFF = { Z: 'frozen', B: 'blind', F: 'timebomb', X: 'poison', S: 'shock' };
   const SPEC_TO_CODE   = { line: 'L', bomb: 'M', nova: 'N' };
   const CODE_TO_SPEC   = { L: 'line', M: 'bomb', N: 'nova' };
 
@@ -8366,7 +8366,7 @@ window.startTranscendRaid = function() {
         const debuffCls = [
           cell.frozen ? 'frozen' : '',
           cell.debuff === 'blind' ? 'debuff-blind' : '',
-          cell.debuff === 'burn' ? 'debuff-burn' : '',
+          cell.debuff === 'timebomb' ? 'debuff-timebomb' : '',
           cell.debuff === 'shock' ? 'debuff-shock' : '',
           cell.debuff === 'poison' ? 'debuff-poison' : '',
           cell.debuff === 'doom' ? 'debuff-doom' : ''
@@ -8377,7 +8377,7 @@ window.startTranscendRaid = function() {
         const dbMeta = {
           frozen: { ico: '❄', bg: '#0284c7', bd: '#7dd3fc' },
           blind:  { ico: '🌑', bg: '#334155', bd: '#cbd5e1' },
-          burn:   { ico: '🔥', bg: '#dc2626', bd: '#fde047' },
+          timebomb: { ico: '💣', bg: '#dc2626', bd: '#fde047' },
           poison: { ico: '☠', bg: '#15803d', bd: '#86efac' },
           shock:  { ico: '⚡', bg: '#ca8a04', bd: '#fef08a' },
           doom:   { ico: '💀', bg: '#9f1239', bd: '#fda4af' }
@@ -8904,7 +8904,7 @@ window.startTranscendRaid = function() {
           }
           if (curTile.debuff === 'poison') poppedPoisonCount++;
           else if (curTile.debuff === 'shock') poppedShockCount++;
-          else if (curTile.debuff === 'burn') poppedBurnCount++;
+          else if (curTile.debuff === 'timebomb') poppedBurnCount++;
           else if (curTile.debuff === 'doom') {
             curTile.debuff = null;
             SFX.iceBreak();
@@ -9182,7 +9182,7 @@ window.startTranscendRaid = function() {
       // Opening passives apply immediately in non-dice solo raids (Gold & Transcendence Dungeons)
       // 6-Star USR / 5-Star Michael: Opening Burn Bombs on enemy board
       if (ally.links && ally.links.initEnemyBurnBombs > 0) {
-        grantEnemyBoardDebuff('burn', ally.links.initEnemyBurnBombs, 0);
+        grantEnemyBoardDebuff('timebomb', ally.links.initEnemyBurnBombs, 0);
         toast(`🔥 화염폭탄 ${ally.links.initEnemyBurnBombs}칸 투하!`);
       }
       // 6-Star USR Poseidon: Opening Frozen Tiles on enemy board
@@ -9251,9 +9251,9 @@ window.startTranscendRaid = function() {
         }
         // 6-Star USR Michael: Opening 4 Burn Bombs on enemy board
         if (ally.links && ally.links.initEnemyBurnBombs > 0) {
-          grantEnemyBoardDebuff('burn', ally.links.initEnemyBurnBombs, 0);
+          grantEnemyBoardDebuff('timebomb', ally.links.initEnemyBurnBombs, 0);
           if (isMulti) {
-            sendMultiRealtimePayload({ type: 'opening_debuff', debuffType: 'burn', count: ally.links.initEnemyBurnBombs });
+            sendMultiRealtimePayload({ type: 'opening_debuff', debuffType: 'timebomb', count: ally.links.initEnemyBurnBombs });
           }
           toast(`🔥 화염폭탄 ${ally.links.initEnemyBurnBombs}칸 투하!`);
         }
@@ -9362,7 +9362,7 @@ window.startTranscendRaid = function() {
     }
     if (turnExtraShock > 0) { grantEnemyBoardDebuff('shock', turnExtraShock, 0); turnExtraShock = 0; }
     if (turnEnemyFireBombs > 0) {
-      grantEnemyBoardDebuff('burn', turnEnemyFireBombs, 0);
+      grantEnemyBoardDebuff('timebomb', turnEnemyFireBombs, 0);
       turnEnemyFireBombs = 0;
     }
     if (turnEnemyFrozen > 0) { grantEnemyBoardDebuff('frozen', turnEnemyFrozen, 0); turnEnemyFrozen = 0; }
@@ -9889,7 +9889,7 @@ window.startTranscendRaid = function() {
               : (typeof cell.blindTurns === 'number' && cell.blindTurns > 0 ? cell.blindTurns : 2);
             const rem = curT - 1;
             if (rem <= 0) {
-              if (cell.debuff === 'burn') {
+              if (cell.debuff === 'timebomb') {
                 const bombDmg = Math.min(Math.round(ally.maxHp * 0.12), Math.max(60, Math.round(enemy.atk * 0.18)));
                 ally.hp = Math.max(1, ally.hp - bombDmg);
                 spawnUnitTickVisual(true, 'burn', `💣 -${bombDmg}`);
@@ -9954,7 +9954,7 @@ window.startTranscendRaid = function() {
           if (doomDropSecAccum >= 5.0) {
             doomDropSecAccum -= 5.0;
             const spawnedDoom = applyDebuffToBoard(2, 'doom');
-            const hazPool = ['frozen', 'blind', 'burn', 'poison', 'shock'];
+            const hazPool = ['frozen', 'blind', 'timebomb', 'poison', 'shock'];
             const hazType = hazPool[Math.floor(Math.random() * hazPool.length)];
             const spawnedHaz = applyDebuffToBoard(1, hazType);
             if (spawnedDoom > 0 || spawnedHaz > 0) {
@@ -10142,7 +10142,7 @@ window.startTranscendRaid = function() {
           const rem = curT - 1;
           if (rem <= 0) {
             if (cell.debuff === 'blind') unblinded++;
-            if (cell.debuff === 'burn') {
+            if (cell.debuff === 'timebomb') {
               const bombDmg = Math.min(Math.round(ally.maxHp * 0.12), Math.max(60, Math.round(enemy.atk * 0.18)));
               ally.hp = Math.max(1, ally.hp - bombDmg);
               spawnUnitTickVisual(true, 'burn', `💣 -${bombDmg}`);
@@ -10293,7 +10293,7 @@ window.startTranscendRaid = function() {
     if (turnExtraFreeze > 0) grantEnemyBoardDebuff('frozen', turnExtraFreeze, 0);
     if (turnExtraPoison > 0) grantEnemyBoardDebuff('poison', turnExtraPoison, 0);
     if (turnExtraShock > 0) grantEnemyBoardDebuff('shock', turnExtraShock, 0);
-    if (turnEnemyFireBombs > 0) grantEnemyBoardDebuff('burn', turnEnemyFireBombs, 0);
+    if (turnEnemyFireBombs > 0) grantEnemyBoardDebuff('timebomb', turnEnemyFireBombs, 0);
     if (turnEnemyFrozen > 0) grantEnemyBoardDebuff('frozen', turnEnemyFrozen, 0);
 
     if (turnAtkDownPct > 0 && enemy.hp > 0) {
@@ -10394,7 +10394,7 @@ window.startTranscendRaid = function() {
     }
     let cursor = 0;
     let totalEnemyDebuffTiles = 0;
-    ['frozen', 'burn', 'poison', 'shock', 'blind'].forEach(kind => {
+    ['frozen', 'timebomb', 'poison', 'shock', 'blind'].forEach(kind => {
       const cnt = eDb[kind] || 0;
       for (let k = 0; k < cnt && cursor < flatIndices.length; k++) {
         const idx = flatIndices[cursor++];
@@ -10612,8 +10612,8 @@ window.startTranscendRaid = function() {
               const [pr, pc] = key.split(',').map(Number);
               const cell = aiBoard[pr][pc];
               if (!cell) continue;
-              if (cell.debuff === 'burn') {
-                if (eDb.burn > 0) eDb.burn--;
+              if (cell.debuff === 'timebomb') {
+                if (eDb.timebomb > 0) eDb.timebomb--;
                 if (enemy.hp > 0) {
                   const bDmg = Math.max(70, Math.round(ally.atk * 0.48));
                   enemy.hp = Math.max(0, enemy.hp - bDmg);
@@ -10771,7 +10771,7 @@ window.startTranscendRaid = function() {
         } else {
           if (eElem === 'fire') {
             debuffCnt = isUlt ? Math.max(2, chCurve.hazardCnt) : (curStageObj && curStageObj.chIdx >= 2 ? 1 : 0);
-            enemyDebuffType = 'burn';
+            enemyDebuffType = 'timebomb';
             if (isUlt || Math.random() < (0.40 + (curStageObj ? curStageObj.chIdx * 0.10 : 0))) enemyDotType = 'burn';
           } else {
             debuffCnt = isUlt ? (3 + Math.floor(chCurve.hazardCnt / 2)) : chCurve.hazardCnt;
@@ -10850,7 +10850,7 @@ window.startTranscendRaid = function() {
       let popped = 0;
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
-          if (grid[r] && grid[r][c] && grid[r][c].debuff === 'burn') {
+          if (grid[r] && grid[r][c] && grid[r][c].debuff === 'timebomb') {
             grid[r][c].debuff = null;
             popped++;
           }
@@ -11006,7 +11006,7 @@ window.startTranscendRaid = function() {
       debuffType: 'blind',
       debuffCount: 5,
       silenceTurns: 1,
-      blastMode: 'cross',
+      blastMode: null,
       boardMode: null,
       transcendName: '새벽별의 패왕: 영겁의 낙인',
       transcendSummary: '적 디버프 칸당 공격력 +10% · 4콤보 시 피해량 15% 흡혈 · 적 턴 시작 시 암흑 블록 1개 부여',
@@ -11018,10 +11018,10 @@ window.startTranscendRaid = function() {
       ultTitle: '천상심판 · 세라핌 연쇄기폭',
       ultCategory: 'attack',
       ultMult: 4.25,
-      debuffType: 'burn',
+      debuffType: 'timebomb',
       debuffCount: 4,
       detonateEnemyBombs: true,
-      blastMode: 'cross',
+      blastMode: null,
       boardMode: null,
       transcendName: '군주 각성: 성창 선제기폭',
       transcendSummary: '화염 피해 +45% · 전투 시작 시 적 보드 화염폭탄 4개 투하 · 3콤보마다 화염폭탄 1개 투하',
@@ -11067,10 +11067,11 @@ window.startTranscendRaid = function() {
       dotType: 'burn',
       debuffType: null,
       debuffCount: 0,
+      blastMode: null,
       boardMode: 'uriel_conv_all_fire',
       transcendName: '대천사 각성: 불멸의 태양 화염',
-      transcendSummary: '화염 피해 +40% · 3콤보마다 적 화상(1턴) 부여 & 내 디버프 1칸 정화',
-      mod: { elemBonus: { fire: 0.40 }, purifyOnCombo3: 1, burnOnCombo3: 1 },
+      transcendSummary: '화염 피해 +40% · 3콤보마다 적 화상(2턴) 부여 & 내 디버프 1칸 정화',
+      mod: { elemBonus: { fire: 0.40 }, purifyOnCombo3: 1, burnOnCombo3: 2 },
       subTranscendDesc: '화염 데미지 +28% & 매 턴 시작 시 내 보드 디버프 2칸 자동 정화 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { fire: 0.28 }, turnStartPurify: 2 }
     },
@@ -11083,8 +11084,8 @@ window.startTranscendRaid = function() {
       blastMode: null,
       boardMode: 'zeus_nova_only',
       transcendName: '신왕 각성: 천공의 절대뇌제',
-      transcendSummary: '빛속 피해 +40% · 턴 시간 +1.5초 · 3콤보마다 오버드라이브 게이지 +8% & 적 전기 블록 +1칸',
-      mod: { elemBonus: { bolt: 0.40 }, extraTime: 1.5, combo3UltGain: 8, extraShockCombo3: 1 },
+      transcendSummary: '빛속 피해 +40% · 턴 시간 +1초 · 3콤보마다 오버드라이브 게이지 +8% & 적 전기 블록 +1칸',
+      mod: { elemBonus: { bolt: 0.40 }, extraTime: 1.0, combo3UltGain: 8, extraShockCombo3: 1 },
       subTranscendDesc: '빛속 데미지 +28% & 3콤보 이상 시 오버드라이브 게이지 +7% 충전 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { bolt: 0.28 }, combo3UltGain: 7 }
     },
@@ -11099,6 +11100,7 @@ window.startTranscendRaid = function() {
       atkBuffTurns: 1,
       debuffType: null,
       debuffCount: 0,
+      blastMode: null,
       boardMode: 'athena_purify_all',
       transcendName: '여신 각성: 난공불락의 이지스',
       transcendSummary: '팀 최대 HP +32% · 받는 피해 21% 감소 · 3콤보마다 적 빙결 +1칸',
@@ -11113,23 +11115,23 @@ window.startTranscendRaid = function() {
   // =========================================================================
   const HERO_ULT_SPEC = {
     // 1. 적 제압 · 폭딜형
-    lucifer:    { ultCategory: 'attack', baseMult: 2.75, stepMult: 0.22, baseAtkDown: 0.25, stepAtkDown: 0.02, debuffType: 'blind', baseDebuff: 3, stepDebuff: 0.4, boardMode: null },
-    michael:    { ultCategory: 'attack', baseMult: 2.85, stepMult: 0.22, debuffType: 'burn', baseDebuff: 3, stepDebuff: 0.4, boardMode: null },
-    hades:      { ultCategory: 'attack', baseMult: 3.15, stepMult: 0.25, debuffType: 'random', baseDebuff: 3, stepDebuff: 0.4, boardMode: null },
-    poseidon:   { ultCategory: 'attack', baseMult: 2.75, stepMult: 0.22, debuffType: 'frozen', baseDebuff: 1, stepDebuff: 0.2, boardMode: null },
-    apollo:     { ultCategory: 'attack', baseMult: 2.45, stepMult: 0.20, dotType: 'burn', debuffType: null, debuffCount: 0, boardMode: null },
-    heracles:   { ultCategory: 'attack', baseMult: 3.45, stepMult: 0.28, heavyImpact: true, debuffType: null, debuffCount: 0, boardMode: null },
-    medusa:     { ultCategory: 'attack', baseMult: 2.35, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, freezeExtra: 1, boardMode: null },
-    centaur:    { ultCategory: 'attack', baseMult: 2.15, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, boardMode: null },
+    lucifer:    { ultCategory: 'attack', baseMult: 2.75, stepMult: 0.22, baseAtkDown: 0.25, stepAtkDown: 0.02, debuffType: 'blind', baseDebuff: 3, stepDebuff: 0.4, blastMode: null, boardMode: null },
+    michael:    { ultCategory: 'attack', baseMult: 2.85, stepMult: 0.22, debuffType: 'timebomb', baseDebuff: 3, stepDebuff: 0.4, blastMode: null, boardMode: null },
+    hades:      { ultCategory: 'attack', baseMult: 3.15, stepMult: 0.25, debuffType: 'random', baseDebuff: 3, stepDebuff: 0.4, blastMode: null, boardMode: null },
+    poseidon:   { ultCategory: 'attack', baseMult: 2.75, stepMult: 0.22, debuffType: 'frozen', baseDebuff: 1, stepDebuff: 0.2, blastMode: null, boardMode: null },
+    apollo:     { ultCategory: 'attack', baseMult: 2.45, stepMult: 0.20, dotType: 'burn', debuffType: null, debuffCount: 0, blastMode: null, boardMode: null },
+    heracles:   { ultCategory: 'attack', baseMult: 3.45, stepMult: 0.28, heavyImpact: true, debuffType: null, debuffCount: 0, blastMode: null, boardMode: null },
+    medusa:     { ultCategory: 'attack', baseMult: 2.35, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, freezeExtra: 1, blastMode: null, boardMode: null },
+    centaur:    { ultCategory: 'attack', baseMult: 2.15, stepMult: 0.20, debuffType: 'poison', baseDebuff: 2, stepDebuff: 0.3, blastMode: null, boardMode: null },
 
     // 2. 내 보드판 · 전황 지원형
-    uriel:      { ultCategory: 'board', baseMult: 1.95, stepMult: 0.16, debuffType: null, debuffCount: 0, boardMode: 'uriel_all_fire' },
-    zeus:       { ultCategory: 'board', baseMult: 1.95, stepMult: 0.16, debuffType: 'shock', baseDebuff: 3, stepDebuff: 0.4, boardMode: 'zeus_cross_line' },
-    athena:     { ultCategory: 'board', baseMult: 1.85, stepMult: 0.15, baseHealPct: 0.10, stepHealPct: 0.015, freezeExtra: 1, debuffType: null, debuffCount: 0, boardMode: 'athena_purify3' },
-    raphael:    { ultCategory: 'board', baseMult: 1.65, stepMult: 0.14, baseHealPct: 0.18, stepHealPct: 0.025, debuffType: null, debuffCount: 0, boardMode: 'raphael_cleanse_all' },
-    artemis:    { ultCategory: 'board', baseMult: 1.80, stepMult: 0.15, debuffType: null, debuffCount: 0, boardMode: 'artemis_meteor6' },
-    hermes:     { ultCategory: 'board', baseMult: 1.75, stepMult: 0.15, debuffType: null, debuffCount: 0, boardMode: 'hermes_golden_shuffle' },
-    hephaestus: { ultCategory: 'board', baseMult: 1.85, stepMult: 0.15, debuffType: null, debuffCount: 0, boardMode: 'hephaestus_row_line2' }
+    uriel:      { ultCategory: 'board', baseMult: 1.95, stepMult: 0.16, dotType: 'burn', debuffType: null, debuffCount: 0, blastMode: null, boardMode: 'uriel_all_fire' },
+    zeus:       { ultCategory: 'board', baseMult: 1.95, stepMult: 0.16, debuffType: 'shock', baseDebuff: 3, stepDebuff: 0.4, blastMode: null, boardMode: null },
+    athena:     { ultCategory: 'board', baseMult: 1.85, stepMult: 0.15, baseHealPct: 0.10, stepHealPct: 0.015, freezeExtra: 1, debuffType: null, debuffCount: 0, blastMode: null, boardMode: 'athena_purify3' },
+    raphael:    { ultCategory: 'board', baseMult: 1.65, stepMult: 0.14, baseHealPct: 0.18, stepHealPct: 0.025, debuffType: null, debuffCount: 0, blastMode: null, boardMode: 'raphael_cleanse_all' },
+    artemis:    { ultCategory: 'board', baseMult: 1.80, stepMult: 0.15, debuffType: null, debuffCount: 0, blastMode: null, boardMode: 'artemis_meteor6' },
+    hermes:     { ultCategory: 'board', baseMult: 1.75, stepMult: 0.15, debuffType: null, debuffCount: 0, blastMode: null, boardMode: 'hermes_golden_shuffle' },
+    hephaestus: { ultCategory: 'board', baseMult: 1.85, stepMult: 0.15, debuffType: null, debuffCount: 0, blastMode: null, boardMode: 'hephaestus_row_line2' }
   };
 
   function getScaledUltSpec(h) {
@@ -11217,7 +11219,7 @@ window.startTranscendRaid = function() {
     if (s.healPct > 0) parts.push(`즉시 회복 ${Math.round(s.healPct * 100)}%`);
     if (s.hotPct > 0) parts.push(`도트힐 ${Math.round(s.hotPct * 100)}%/턴`);
     if (s.debuffType && s.debuffCount > 0) {
-      const dbNames = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑', random: '랜덤 디버프' };
+      const dbNames = { timebomb: '시한폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑', random: '랜덤 디버프' };
       parts.push(`${dbNames[s.debuffType] || s.debuffType} ${s.debuffCount}칸`);
     }
     if (s.freezeExtra > 0) parts.push(`적 빙결 ${s.freezeExtra}칸`);
@@ -11246,7 +11248,7 @@ window.startTranscendRaid = function() {
   };
 
   const DEBUFF_LABELS = {
-    burn:      '💣 시한폭탄 (2턴 후 자동 폭발 · 매칭 해체)',
+    timebomb:  '💣 시한폭탄 (2턴 후 자동 폭발 · 매칭 해체)',
     frozen:    '❄ 빙결 (이동불가·목속 정화)',
     blind:     '🌑 암흑 (색상 은폐·빛속 정화)',
     shock:     '⚡ 전기 블록 (폭발 시 시간 -0.5초·암속 정화)',
@@ -11889,9 +11891,9 @@ window.startTranscendRaid = function() {
     // Michael 6★ USR: Detonate existing enemy burn bombs immediately for bonus explosion damage
     let detonatedBombsCount = 0;
     let detonateBonusDmg = 0;
-    if (spec.detonateEnemyBombs && enemy.boardDebuffs && (enemy.boardDebuffs.burn || 0) > 0) {
-      detonatedBombsCount = enemy.boardDebuffs.burn;
-      enemy.boardDebuffs.burn = 0;
+    if (spec.detonateEnemyBombs && enemy.boardDebuffs && (enemy.boardDebuffs.timebomb || 0) > 0) {
+      detonatedBombsCount = enemy.boardDebuffs.timebomb;
+      enemy.boardDebuffs.timebomb = 0;
       detonateBonusDmg = Math.round(ally.atk * 0.45 * detonatedBombsCount);
     }
     const baseUltCore = Math.round(ally.atk * spec.mult * trBonus * missingHpMult * frozenScaleMult);
@@ -11995,7 +11997,7 @@ window.startTranscendRaid = function() {
     if (purifiedMsg) extraNotes.push(purifiedMsg);
     if (spec.dotType === 'burn') extraNotes.push('화상 3턴');
     if (ultDebuff && ultDebuffCnt > 0) {
-      const dbShort = { burn: '화염폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑', }[ultDebuff] || ultDebuff;
+      const dbShort = { timebomb: '시한폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑', }[ultDebuff] || ultDebuff;
       extraNotes.push(`적 ${dbShort} ${ultDebuffCnt}칸`);
     }
     if (freezeCnt > 0) extraNotes.push(`적 빙결 ${freezeCnt}칸`);
@@ -12211,7 +12213,7 @@ window.startTranscendRaid = function() {
   }
 
   function scanAllyBoardDebuffsFromGrid() {
-    const counts = { frozen: 0, blind: 0, burn: 0, poison: 0, shock: 0 };
+    const counts = { frozen: 0, blind: 0, timebomb: 0, poison: 0, shock: 0 };
     if (!Array.isArray(grid) || grid.length === 0) return counts;
     for (let r = 0; r < ROWS; r++) {
       if (!grid[r]) continue;
@@ -12277,11 +12279,11 @@ window.startTranscendRaid = function() {
     const dbMeta = {
       frozen:    { icon: '❄',  style: 'background:#0c4a6e; border:1px solid #7dd3fc; color:#e0f2fe;' },
       blind:     { icon: '🌑', style: 'background:#1e293b; border:1px solid #94a3b8; color:#f1f5f9;' },
-      burn:      { icon: '💣', style: 'background:#7f1d1d; border:1px solid #fb923c; color:#ffedd5;' },
+      timebomb:  { icon: '💣', style: 'background:#7f1d1d; border:1px solid #fb923c; color:#ffedd5;' },
       poison:    { icon: '🧪', style: 'background:#14532d; border:1px solid #4ade80; color:#dcfce7;' },
       shock:     { icon: '⚡', style: 'background:#713f12; border:1px solid #fde047; color:#fef9c3;' }
     };
-    ['frozen', 'blind', 'burn', 'poison', 'shock'].forEach(k => {
+    ['frozen', 'blind', 'timebomb', 'poison', 'shock'].forEach(k => {
       const cnt = Math.floor(dbSource[k] || 0);
       if (cnt > 0 && dbMeta[k]) {
         pills.push(`<span style="${dbMeta[k].style} ${pillBase}">${dbMeta[k].icon}${cnt}</span>`);
@@ -12292,6 +12294,8 @@ window.startTranscendRaid = function() {
   }
 
   function grantEnemyBoardDebuff(kind, count, freezeExtra = 0) {
+    count = Math.floor(count || 0);
+    freezeExtra = Math.floor(freezeExtra || 0);
     if (!enemy) return;
     if (!enemy.boardDebuffs) enemy.boardDebuffs = {};
     if (kind && count > 0) {
@@ -12305,7 +12309,7 @@ window.startTranscendRaid = function() {
     const isGuest2P = !!(activeBattleContext.mode === 'multi' && activeBattleContext.isGuestSlot);
     const enemyOnRight = !isGuest2P;
     if (arena && ((kind && count > 0) || freezeExtra > 0)) {
-      const iconMap = { burn: '🔥 화염폭탄', frozen: '❄ 빙결', poison: '☠ 독블록', shock: '⚡ 전기블록', blind: '🌑 암흑', };
+      const iconMap = { timebomb: '💣 시한폭탄', frozen: '❄ 빙결', poison: '☠ 독블록', shock: '⚡ 전기블록', blind: '🌑 암흑', };
       const parts = [];
       if (kind && count > 0) parts.push(`${iconMap[kind] || kind} +${count}칸`);
       if (freezeExtra > 0) parts.push(`🗿 빙결 +${freezeExtra}칸`);
@@ -12380,7 +12384,7 @@ window.startTranscendRaid = function() {
       let clearedTiles = 0;
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
-          if (grid[r][c] && grid[r][c].debuff === 'burn' && clearedTiles < maxTiles) {
+          if (grid[r][c] && grid[r][c].debuff === 'timebomb' && clearedTiles < maxTiles) {
             grid[r][c].debuff = null;
             clearedTiles++;
             clearedAny = true;
@@ -12572,7 +12576,7 @@ window.startTranscendRaid = function() {
       notes.push(`🔥 화상 즉시 부여(2턴)`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.enemyFireBombCombo4 > 0) {
-      grantEnemyBoardDebuff('burn', ally.links.enemyFireBombCombo4, 0);
+      grantEnemyBoardDebuff('timebomb', ally.links.enemyFireBombCombo4, 0);
       notes.push(`💣 적 시한폭탄 +${ally.links.enemyFireBombCombo4}칸`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.combo4UltGain > 0) {

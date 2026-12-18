@@ -41,7 +41,7 @@ html, body, #app, #app * {
   /* 2. 중앙 반투명 오버레이 완화 (구슬 본래 색상 시인성 확보) */
   .tile.frozen::after,
   .tile.debuff-blind::after,
-  .tile.debuff-burn::after,
+  .tile.debuff-timebomb::after,
   .tile.debuff-poison::after,
   .tile.debuff-shock::after,
   .tile.debuff-doom::after {
@@ -50,7 +50,7 @@ html, body, #app, #app * {
   }
   .tile.frozen .orb-tile-img,
   .tile.debuff-blind .orb-tile-img,
-  .tile.debuff-burn .orb-tile-img,
+  .tile.debuff-timebomb .orb-tile-img,
   .tile.debuff-poison .orb-tile-img,
   .tile.debuff-shock .orb-tile-img,
   .tile.debuff-doom .orb-tile-img {
