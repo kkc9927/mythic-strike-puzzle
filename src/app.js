@@ -989,11 +989,12 @@
       return;
     }
 
-    const openModals = ['gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'mailboxModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
+    const openModals = ['preBattlePartyModal', 'gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'mailboxModal', 'missionModal', 'gachaHistoryModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal'];
     for (const mid of openModals) {
       const mEl = document.getElementById(mid);
       if (mEl && !mEl.classList.contains('hidden')) {
-        if (mid === 'gachaStageModal') closeGachaStageModal();
+        if (mid === 'preBattlePartyModal') cancelPreBattlePartyModal();
+        else if (mid === 'gachaStageModal') closeGachaStageModal();
         else if (mid === 'waitingRoomModal') leaveWaitingRoom(true);
         else if (mid === 'multiModal') cancelMultiAndClose();
         else closeModals();
@@ -1677,20 +1678,7 @@
     try {
       const targets = [document.documentElement, document.body, document.getElementById('app')].filter(Boolean);
       const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
-      if (!isFs) {
-        for (const el of targets) {
-          if (el.requestFullscreen) {
-            el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-            break;
-          } else if (el.webkitRequestFullscreen) {
-            el.webkitRequestFullscreen();
-            break;
-          } else if (el.msRequestFullscreen) {
-            el.msRequestFullscreen();
-            break;
-          }
-        }
-      }
+      // Note: Do not auto-call requestFullscreen() on mobile during touch/splash to avoid browser gesture errors
       if (navigator.virtualKeyboard && 'overlaysContent' in navigator.virtualKeyboard) {
         navigator.virtualKeyboard.overlaysContent = true;
       }
@@ -1832,11 +1820,11 @@
 
     { id: 'michael', no: 'No.027', name: '천상의 대천사 미카엘', cat: '천사 / 화염·화염폭탄형', rarity: 'SSR', theme: '천계', starsDisp: '5성', elem: 'fire', baseHp: 1510, baseAtk: 149,
       sub: '#b91c1c', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
-      leaderName: '성창의 심판', leaderDesc: '4콤보 이상 시 적 보드 2칸을 즉시 폭발하는 화염폭탄 블록으로 변환',
-      leaderMod: { enemyFireBombCombo4: 2 },
+      leaderName: '성창의 심판', leaderDesc: '전투 시작 시 적에게 화염폭탄 4개 생성 & 4콤보마다 적에게 화염폭탄 블록 1개 생성',
+      leaderMod: { initEnemyBurnBombs: 4, enemyFireBombCombo4: 1 },
       ult: '천상의 성창 심판', ultDesc: '신성 화염 일격 + 적 보드 화염폭탄 3칸 투하 (적 제압·폭딜형)',
       transcendDesc: '천상 군주 각성: 화염 데미지 +35% & 팀 공격력 +12%', transcendMod: { elemBonus: { fire: 0.35 }, atkMult: 0.12 },
-      subDesc: '화염 데미지 +16% & 4콤보 이상 시 적 보드 화염폭탄 +1칸', subMod: { elemBonus: { fire: 0.16 }, enemyFireBombCombo4: 1 } },
+      subDesc: '화염 데미지 +16% & 4콤보마다 적 보드 화염폭탄 +1칸', subMod: { elemBonus: { fire: 0.16 }, enemyFireBombCombo4: 1 } },
 
     { id: 'uriel', no: 'No.021', name: '심판의 대천사 우리엘', cat: '천사 / 화염·정화연쇄형', rarity: 'SSR', theme: '천계', starsDisp: '5성', elem: 'fire', baseHp: 1490, baseAtk: 148,
       sub: '#d97706', trim: '#ef4444', hasUlt: true, cutinFrames: 2,
@@ -2423,7 +2411,7 @@
     title: '6성 초월 · 타락한 새벽별 루시퍼',
     epithet: '극악 1인칭 레이드 · LV.40 초월급 도전 콘텐츠',
     maxHp: 540000,
-    atk: 15200,
+    atk: 18240,
     dmgReduce: 0.66,
     stamCost: 10,
     timeLimitSec: 120.0,
@@ -2431,7 +2419,7 @@
     firstClearStones: 1,
     repeatStoneChance: 0.22,
     luciferShardChance: 0.03,
-    gimmickDesc: '5초마다 [💀 파멸의 블럭] 2개가 생성되며(해당 블록 직접 매칭 시 해제), 보드에 5개가 쌓이면 3초 경고 후 초월 필살기 [타락의 종언]이 발동합니다!'
+    gimmickDesc: '5초마다 [💀 파멸의 블럭] 2개 + 방해 블록 1개가 생성되며, 10초마다 루시퍼의 기본 공격이 발동합니다! 파멸의 블럭이 5개 누적되면 3초 경고 후 초월 필살기가 발동합니다!'
   };
 
   const ARENA_TIERS = [
@@ -2581,6 +2569,7 @@
         tierName: `${tier.icon} ${tier.name}`,
         streak: save.arenaStreak,
         heroId: build.main.id,
+        transcended: !!build.main.transcended,
         maxHp: build.totalHp,
         atk: build.totalAtk,
         power: build.totalHp + build.totalAtk * 5,
@@ -2762,7 +2751,8 @@
       listEl.innerHTML = items.map((u, idx) => {
         const rank = idx + 1;
         const isMe = currentUser && u.uid === currentUser.uid;
-        const h = HEROES.find(x => x.id === u.heroId) || HEROES[0];
+        const baseH = HEROES.find(x => x.id === u.heroId) || HEROES[0];
+        const h = { ...baseH, transcended: !!u.transcended };
         const topCls = rank === 1 ? 'top1' : (rank === 2 ? 'top2' : (rank === 3 ? 'top3' : ''));
         const rankDisp = rank === 1 ? '1위' : (rank === 2 ? '2위' : (rank === 3 ? '3위' : rank));
         return `
@@ -3143,7 +3133,7 @@
       }
     }
     const trKit = isTranscended ? TRANSCEND_OVERHAUL_KIT[id] : null;
-    const trMult = isTranscended ? 1.62 : 1.0;
+    const trMult = isTranscended ? 1.38 : 1.0;
     const mult = (1 + (st ? st.lv - 1 : 0) * 0.14) * (1 + filledStars * 0.22) * trMult;
     const isLuciferTr = (id === 'lucifer' && isTranscended);
     const effName = isLuciferTr ? '패왕 각성: 새벽별의 지배자 루시퍼' : base.name;
@@ -3175,7 +3165,7 @@
       shards: st ? (st.shards || 0) : (save.unownedShards[id] || 0),
       starsVisual: formatStarBar(filledStars, maxStars),
       hp: Math.round(base.baseHp * mult * 1.35),
-      atk: Math.round(base.baseAtk * mult)
+      atk: Math.max(1, Math.round(base.baseAtk * mult) - (isTranscended ? Math.round(200 * ((st ? Math.min(40, st.lv) : 1) / 40)) : 0))
     };
   }
 
@@ -3546,17 +3536,17 @@
       return `
         <div class="mission-row-card ${canClaim ? 'claimable' : ''} ${done ? 'done' : ''}">
           <div style="flex:1;">
-            <div style="font-size:0.78rem; font-weight:900; color:${canClaim ? '#fde047' : '#fff'};">${m.title}</div>
-            <div style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">${m.desc} (${Math.min(m.cur, m.max)}/${m.max})</div>
+            <div style="font-size:0.78rem; font-weight:900; color:${canClaim ? '#fde047' : '#ffffff'};">${m.title}</div>
+            <div style="font-size:0.65rem; color:#e2e8f0; margin-top:2px;">${m.desc} (${Math.min(m.cur, m.max)}/${m.max})</div>
             <div class="shard-bar" style="margin-top:5px;"><div class="shard-fill" style="width:${pct}%; background:linear-gradient(90deg,${activeMissionTab === 'daily' ? '#38bdf8,#818cf8' : '#f59e0b,#fde047'});"></div></div>
-            <div style="font-size:0.66rem; color:#38bdf8; font-weight:900; margin-top:3px;">보상: ${rewParts.join(' · ')}</div>
+            <div style="font-size:0.66rem; color:#7dd3fc; font-weight:900; margin-top:3px;">보상: ${rewParts.join(' · ')}</div>
           </div>
           <div>
             ${done
-              ? `<button class="c-btn" disabled style="padding:7px 10px;">${ICO.check} 완료</button>`
+              ? `<button class="c-btn" disabled style="padding:7px 10px; opacity:1; color:#86efac; border-color:#34d399; background:rgba(6,78,59,0.75);">${ICO.check} 완료</button>`
               : (canClaim
                   ? `<button class="c-btn deck" style="padding:8px 12px;" onclick="claimMissionReward('${m.id}')">수령하기</button>`
-                  : `<button class="c-btn" disabled style="padding:7px 10px;">진행중</button>`)}
+                  : `<button class="c-btn" disabled style="padding:7px 10px; opacity:1; color:#f1f5f9; border-color:#64748b; background:rgba(30,41,59,0.92);">진행중</button>`)}
           </div>
         </div>
       `;
@@ -3957,19 +3947,27 @@
     const battleEl = document.getElementById('battleScreen');
     const isBattleScreen = battleEl && !battleEl.classList.contains('hidden');
 
+    const preBattleEl = document.getElementById('preBattlePartyModal');
+    const isPreBattleOpen = preBattleEl && !preBattleEl.classList.contains('hidden');
+
     const modalIds = ['gachaStageModal', 'optionModal', 'waitingRoomModal', 'detailModal', 'mailboxModal', 'missionModal', 'gachaHistoryModal', 'gachaRatesModal', 'accountModal', 'leaderboardModal', 'staminaModal', 'multiModal', 'endModal', 'mythicConfirmModal'];
     const anyModalOpen = modalIds.some(id => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden');
     });
 
-    const showBack = !isSplash && !isStory && !isBattleScreen && (!isHome || anyModalOpen);
+    const showBack = !isSplash && !isStory && !isBattleScreen && !isPreBattleOpen && (!isHome || anyModalOpen);
     const topBack = document.getElementById('btnGlobalInGameBack');
     const floatBack = document.getElementById('btnFloatingInGameBack');
     if (topBack) topBack.classList.toggle('hidden', !showBack);
     if (floatBack) {
-      floatBack.classList.toggle('hidden', !showBack);
-      floatBack.style.display = showBack ? 'inline-flex' : 'none';
+      if (isPreBattleOpen) {
+        floatBack.classList.add('hidden');
+        floatBack.style.display = 'none';
+      } else {
+        floatBack.classList.toggle('hidden', !showBack);
+        floatBack.style.display = showBack ? 'inline-flex' : 'none';
+      }
     }
   }
   setInterval(syncInGameBackButtons, 250);
@@ -4131,7 +4129,6 @@
             </div>
             <div class="stage-loot-strip" title="획득 가능 보상">
               <span class="stage-loot-chip"><img src="images/icons/ico_gold.webp" alt="" /><span>+${st.gold}</span></span>
-              <span class="stage-loot-chip"><img src="images/icons/ico_sword.webp" alt="" /><span>+${st.exp}</span></span>
               <span class="stage-loot-chip" style="border-color:#f472b6;"><img src="images/characters/${bossHero.id}_sprite.webp" style="border-radius:4px;" alt="" /><span style="color:#f9a8d4;">${dropPctVal}%</span></span>
             </div>
           </div>
@@ -4335,7 +4332,6 @@
         <div class="loot-visual-strip" style="margin-bottom:8px;">
           ${!isTierCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gem.webp" alt="" /><span class="loot-qty-num">+${tier.firstClearGems}</span></div>` : ''}
           ${!isTierCleared ? `<div class="loot-ico-pill tier-gold"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">+${tier.firstClearGold.toLocaleString()}</span></div>` : ''}
-          <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_sword.webp" alt="" /><span class="loot-qty-num">+140</span></div>
         </div>
         ${!isTierUnlocked
           ? `<button class="c-btn" disabled style="width:100%; padding:11px; opacity:0.6;">🔒 이전 단계(${tier.reqPrevKey === 'easy' ? 'EASY' : 'NORMAL'}) 완파 후 해금됩니다</button>`
@@ -4400,7 +4396,6 @@
             <span class="loot-qty-num">+1~3 (${Math.round(cfg.luciferShardChance * 100)}%)</span>
           </div>
           <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">+6,500</span></div>
-          <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_sword.webp" alt="" /><span class="loot-qty-num">+380</span></div>
         </div>
         <button class="s-btn x5" style="width:100%; padding:11px; font-size:0.84rem;" onclick="startTranscendRaid()">
           ${ICO.flame} 초월 던전 도전 (행동력 ${cfg.stamCost})
@@ -4540,7 +4535,6 @@
           <span class="loot-qty-num">+1 (${dropPct}%)</span>
         </div>
         <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_gold.webp" alt="" /><span class="loot-qty-num">+${Math.round(adv.gold * diff.goldMult).toLocaleString()}</span></div>
-        <div class="loot-ico-pill"><img class="loot-item-img" src="images/icons/ico_sword.webp" alt="" /><span class="loot-qty-num">+${adv.exp}</span></div>
       </div>
       <div style="display:flex; align-items:center; gap:6px; margin-bottom:7px;">
         <img src="images/characters/${h.id}_sprite.webp" style="width:18px; height:18px; border-radius:5px; object-fit:cover; border:1px solid #f472b6;" alt="" />
@@ -4758,6 +4752,11 @@
       </div>
     `;
     modal.classList.remove('hidden');
+    const fb = document.getElementById('btnFloatingInGameBack');
+    if (fb) {
+      fb.classList.add('hidden');
+      fb.style.display = 'none';
+    }
   }
 
   window.selectPreBattleSlot = function(slotIdx) {
@@ -4923,7 +4922,7 @@
     const owned = save.owned[id];
     const em = ELEM_META[h.elem] || ELEM_META.fire;
     const sqIdx = save.squad.indexOf(id);
-    const lvCost = h.lv * 150;
+    const lvCost = getHeroLevelUpCost(h.lv);
     const isMaxStar = h.stars >= h.maxStars;
     const isPromotedSr = isPromotedSrHero(h);
     const shNeed = isPromotedSr ? 1 : SHARDS_PER_STAR;
@@ -5085,6 +5084,10 @@
     modal.classList.remove('hidden');
   };
 
+  function getHeroLevelUpCost(lv) {
+    return lv >= 30 ? lv * 450 : lv * 300;
+  }
+
   window.doLevelUp = function(id) {
     const st = save.owned[id];
     if (!st) return;
@@ -5093,7 +5096,7 @@
       toast(`최대 레벨(LV.${maxLv})에 도달했습니다!`);
       return;
     }
-    const cost = st.lv * 150;
+    const cost = getHeroLevelUpCost(st.lv);
     if (save.gold < cost) { toast('골드가 부족합니다!'); return; }
     save.gold -= cost;
     st.lv = Math.min(maxLv, st.lv + 1);
@@ -5526,12 +5529,12 @@
           </div>
           ${!selHero.transcended ? (() => {
             const kit = TRANSCEND_OVERHAUL_KIT[selHero.id];
-            const realNextHp = Math.round(selHero.hp * 1.62);
-            const realNextAtk = Math.round(selHero.atk * 1.62);
+            const realNextHp = Math.round(selHero.hp * 1.38);
+            const realNextAtk = Math.round(selHero.atk * 1.38);
             return `
               <div style="display:flex; justify-content:center; gap:12px; font-size:0.68rem; color:#86efac; font-weight:900; margin-top:4px;">
-                <span>HP ${selHero.hp.toLocaleString()} → ${realNextHp.toLocaleString()} (+62%)</span>
-                <span>ATK ${selHero.atk.toLocaleString()} → ${realNextAtk.toLocaleString()} (+62%)</span>
+                <span>HP ${selHero.hp.toLocaleString()} → ${realNextHp.toLocaleString()} (+38%)</span>
+                <span>ATK ${selHero.atk.toLocaleString()} → ${realNextAtk.toLocaleString()} (+38%)</span>
               </div>
               ${kit ? `<div style="margin-top:4px; font-size:0.63rem; color:#fde047; font-weight:800;">
                 ⚡ 6성 필살기 진화: <b>[${kit.ultTitle}]</b> (${Math.round(kit.ultMult * 100)}% 위력 + 광역/특수효과 강화)
@@ -6228,8 +6231,20 @@
     }
     singleArea.classList.remove('hidden');
     batchArea.classList.add('hidden');
-    batchBtn.classList.remove('hidden');
-    doneBtn.classList.add('hidden');
+    if (doneBtn) {
+      doneBtn.remove();
+    }
+    if (batchBtn) {
+      batchBtn.classList.remove('hidden');
+      batchBtn.style.display = '';
+      if (currentGachaDeck.length > 1) {
+        batchBtn.textContent = '일괄 확인';
+        batchBtn.onclick = revealAllGachaStage;
+      } else {
+        batchBtn.textContent = '닫기';
+        batchBtn.onclick = closeGachaStageModal;
+      }
+    }
     modal.classList.remove('hidden');
 
     renderCurrentSingleGachaCard();
@@ -6296,19 +6311,38 @@
       </div>
     `;
 
+    if (doneBtn) {
+      doneBtn.remove();
+    }
     if (!card.revealed) {
       hintEl.textContent = '카드를 터치하여 개봉하세요!';
-      if (total > 1) batchBtn.classList.remove('hidden');
-      else batchBtn.classList.add('hidden');
-      doneBtn.classList.add('hidden');
+      if (batchBtn) {
+        batchBtn.classList.remove('hidden');
+        batchBtn.style.display = '';
+        if (total > 1) {
+          batchBtn.textContent = '일괄 확인';
+          batchBtn.onclick = revealAllGachaStage;
+        } else {
+          batchBtn.textContent = '닫기';
+          batchBtn.onclick = closeGachaStageModal;
+        }
+      }
     } else if (gachaSingleIndex + 1 < total) {
       hintEl.textContent = `터치하여 다음 카드 (${gachaSingleIndex + 2}/${total}) 보기 ▶`;
-      batchBtn.classList.remove('hidden');
-      doneBtn.classList.add('hidden');
+      if (batchBtn) {
+        batchBtn.classList.remove('hidden');
+        batchBtn.style.display = '';
+        batchBtn.textContent = '일괄 확인';
+        batchBtn.onclick = revealAllGachaStage;
+      }
     } else {
       hintEl.textContent = total > 1 ? '터치하면 전체 10장 요약을 한눈에 봅니다!' : '소환이 완료되었습니다!';
-      batchBtn.classList.add('hidden');
-      doneBtn.classList.remove('hidden');
+      if (batchBtn) {
+        batchBtn.classList.remove('hidden');
+        batchBtn.style.display = '';
+        batchBtn.textContent = '닫기';
+        batchBtn.onclick = closeGachaStageModal;
+      }
     }
   }
 
@@ -6378,8 +6412,16 @@
         hintEl.textContent = `터치하여 다음 카드 (${gachaSingleIndex + 2}/${total}) 보기 ▶`;
       } else {
         hintEl.textContent = total > 1 ? '터치하면 전체 10장 요약을 한눈에 봅니다!' : '소환이 완료되었습니다!';
-        batchBtn.classList.add('hidden');
-        doneBtn.classList.remove('hidden');
+        if (doneBtn) {
+          doneBtn.classList.add('hidden');
+          doneBtn.style.display = 'none';
+        }
+        if (batchBtn) {
+          batchBtn.classList.remove('hidden');
+          batchBtn.style.display = '';
+          batchBtn.textContent = '닫기';
+          batchBtn.onclick = closeGachaStageModal;
+        }
       }
       return;
     }
@@ -6405,13 +6447,20 @@
 
     singleArea.classList.add('hidden');
     batchArea.classList.remove('hidden');
-    batchBtn.classList.add('hidden');
-    doneBtn.classList.remove('hidden');
+    if (doneBtn) {
+      doneBtn.remove();
+    }
+    if (batchBtn) {
+      batchBtn.classList.remove('hidden');
+      batchBtn.style.display = '';
+      batchBtn.textContent = '닫기';
+      batchBtn.onclick = closeGachaStageModal;
+    }
 
     titleEl.textContent = `차원 소환 결과 (${currentGachaDeck.length}장 일괄 확인)`;
     const isTutGachaStep = (typeof tutActive !== 'undefined' && tutActive && tutTrackKey === 'main');
     subEl.textContent = isTutGachaStep
-      ? '우측 상단 [확인 완료] 버튼을 터치해 튜토리얼을 계속하세요!'
+      ? '우측 상단 [닫기] 버튼을 터치해 튜토리얼을 계속하세요!'
       : '카드를 터치하면 영웅 상세 정보를 확인할 수 있습니다';
 
     batchArea.innerHTML = currentGachaDeck.map((card, idx) => {
@@ -6510,7 +6559,7 @@
   window.onBatchGachaCardTap = function(heroId) {
     if (typeof tutActive !== 'undefined' && tutActive && tutTrackKey === 'main') {
       SFX.invalid();
-      toast('💡 튜토리얼 중에는 우측 상단 [확인 완료] 버튼을 터치해 주세요!');
+      toast('💡 튜토리얼 중에는 우측 상단 [닫기] 버튼을 터치해 주세요!');
       return;
     }
     openHeroDetail(heroId);
@@ -6641,15 +6690,16 @@
   let activeBattleContext = { mode: 'stage', stageNo: 1, adventId: null, isAsyncRival: false, isGuestSlot: false };
 
   const sessionPlayerId = (() => {
+    const gen = () => 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
     try {
       let sid = sessionStorage.getItem('mythic_mp_sid');
       if (!sid) {
-        sid = 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-        sessionStorage.setItem('mythic_mp_sid', sid);
+        sid = gen();
+        try { sessionStorage.setItem('mythic_mp_sid', sid); } catch (_) {}
       }
       return sid;
     } catch (_) {
-      return 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      return gen();
     }
   })();
 
@@ -6677,6 +6727,7 @@
       uid: currentUser ? currentUser.uid : sessionPlayerId,
       nickname: sanitizeDisplayNickname(save.nickname),
       heroId: build.main.id,
+      transcended: !!build.main.transcended,
       maxHp: build.totalHp,
       atk: build.totalAtk,
       rp: save.arenaRp,
@@ -6778,7 +6829,8 @@
     }
 
     listEl.innerHTML = rooms.map(r => {
-      const h = HEROES.find(x => x.id === r.host.heroId) || HEROES[0];
+      const baseH = HEROES.find(x => x.id === r.host.heroId) || HEROES[0];
+      const h = { ...baseH, transcended: !!r.host.transcended };
       const rpDiff = Math.abs((r.host.rp || 1000) - save.arenaRp);
       const matchBadge = rpDiff <= 150
         ? `<span style="background:#065f46; border:1px solid #34d399; color:#6ee7b7; font-size:0.56rem; font-weight:900; padding:1px 5px; border-radius:4px;">비슷한 랭크</span>`
@@ -6815,7 +6867,7 @@
       if (!r || r.status !== 'waiting' || !r.host || r.guest) return;
       if (r.host.sid === sessionPlayerId) return;
       const age = now - (r.host.lastSeen || r.createdAt || 0);
-      if (age > 35000) return;
+      if (age > 12000) return;
       list.push({
         roomId: r.roomId || key,
         host: r.host,
@@ -6876,8 +6928,7 @@
         save.gems -= rechargeGemCost;
         save.dailyPvpCount = 0;
         persist();
-        updateHUD();
-        SFX.upgrade();
+            SFX.upgrade();
         toast('⚡ 1:1 아레나 일일 입장 횟수(5/5)가 충전되었습니다!');
         if (typeof onReadyAction === 'function') onReadyAction();
       }
@@ -6955,7 +7006,8 @@
       return;
     }
 
-    const h = HEROES.find(x => x.id === playerObj.heroId) || HEROES[0];
+    const baseH = HEROES.find(x => x.id === playerObj.heroId) || HEROES[0];
+    const h = { ...baseH, transcended: !!playerObj.transcended };
     const isReady = !!playerObj.ready;
     slotEl.className = `wait-player-card ${isReady ? 'is-ready' : ''}`;
     slotEl.innerHTML = `
@@ -7093,10 +7145,9 @@
     checkDailyReset();
     save.dailyPvpCount = (save.dailyPvpCount || 0) + 1;
     persist();
-    updateHUD();
     beginMatch(
       { mode: 'multi', isAsyncRival: false, isGuestSlot: !iAmHost },
-      { heroId: opp.heroId, maxHp: opp.maxHp, atk: opp.atk, label: oppLabel },
+      { heroId: opp.heroId, transcended: !!opp.transcended, maxHp: opp.maxHp, atk: opp.atk, label: oppLabel },
       { myD, enD, iGoFirst }
     );
   }
@@ -7132,6 +7183,10 @@
     roomRef.on('value', snap => {
       const val = snap.val();
       if (!val) {
+        if (mpMatchStartedLock && !inBattle) {
+          // Ignore transient null snapshot while transitioning from waiting room into battle
+          return;
+        }
         if (inBattle && isMulti) {
           if (enemy && enemy.hp <= 0) {
             finishBattle(true);
@@ -7147,6 +7202,7 @@
       }
 
       if (!val.host && role === 'guest') {
+        if (mpMatchStartedLock && !inBattle) return;
         if (inBattle && isMulti) {
           if (enemy && enemy.hp <= 0) {
             finishBattle(true);
@@ -7256,7 +7312,7 @@
     try {
       const snap = await roomRef.once('value');
       const room = snap.val();
-      const isStale = room && room.host && (Date.now() - (room.host.lastSeen || room.createdAt || 0) > 35000);
+      const isStale = room && room.host && (Date.now() - (room.host.lastSeen || room.createdAt || 0) > 12000);
 
       if (!room || !room.host || isStale) {
         if (statusEl) statusEl.textContent = `대기방 [${code}]이 이미 종료되었거나 존재하지 않습니다.`;
@@ -7307,7 +7363,7 @@
     try {
       const snap = await roomRef.once('value');
       const existing = snap.val();
-      const isStale = existing && existing.host && (Date.now() - (existing.host.lastSeen || existing.createdAt || 0) > 35000);
+      const isStale = existing && existing.host && (Date.now() - (existing.host.lastSeen || existing.createdAt || 0) > 12000);
 
       if (existing && existing.host && !isStale) {
         statusEl.textContent = `이미 활성화된 방 코드 [${code}]입니다! 목록에서 입장하거나 새 코드를 생성하세요.`;
@@ -7403,7 +7459,7 @@
       toast(`실제 유저 [${rTier} ${rName}] 덱과 비동기 매칭!`);
       beginMatch(
         { mode: 'async_pvp', isAsyncRival: true },
-        { heroId: rHero.id, maxHp: rHp, atk: rAtk, label: `${rTier} ${rName}` }
+        { heroId: rHero.id, transcended: !!chosenCloudRival.transcended, maxHp: rHp, atk: rAtk, label: `${rTier} ${rName}` }
       );
       return;
     }
@@ -7426,7 +7482,6 @@
     checkDailyReset();
     save.dailyPvpCount = (save.dailyPvpCount || 0) + 1;
     persist();
-    updateHUD();
     beginMatch(
       { mode: 'async_pvp', isAsyncRival: true },
       { heroId: rivalHero.id, maxHp: rivalHp, atk: rivalAtk, label: `${tier.icon} ${rivalName}` }
@@ -7531,8 +7586,7 @@
         }
         save.dailyGoldDungeonCount = (save.dailyGoldDungeonCount || 0) + 1;
         persist();
-        updateHUD();
-        SFX.upgrade();
+            SFX.upgrade();
         toast('⚡ 골드 던전 충전 완료! 바로 입장합니다.');
         beginMatch({ mode: 'gold_dungeon', tierKey: tier.key });
       }
@@ -8099,7 +8153,7 @@ window.startTranscendRaid = function() {
   function createNewFallingTile() {
     const t = TILES[Math.floor(Math.random() * TILES.length)].id;
     const r = Math.random();
-    const sp = r < 0.015 ? 'line' : (r < 0.03 ? 'bomb' : null);
+    const sp = r < 0.01 ? 'line' : (r < 0.02 ? 'bomb' : null);
     return { type: t, special: sp, frozen: false, isNew: true };
   }
 
@@ -8186,7 +8240,7 @@ window.startTranscendRaid = function() {
 
   function broadcastMyBoardSnapshot(popKeys, combo, scoreDmg, forceImmediate = false) {
     if (!isMulti || !mpRoomRef || !mpRoomRole || !inBattle) return;
-    const minIntervalMs = 140;
+    const minIntervalMs = 40;
     const elapsed = Date.now() - lastBoardWriteAt;
     if (forceImmediate || elapsed >= minIntervalMs) {
       flushBoardSnapshotNow(popKeys, combo, scoreDmg);
@@ -8364,7 +8418,7 @@ window.startTranscendRaid = function() {
       node.classList.remove('snap-back');
       void node.offsetWidth;
       node.classList.add('snap-back');
-      toast('❄ 빙결 블록은 이동 불가! 인접 블록을 터뜨려 해동하세요!');
+      toast('❄ 빙결 블록은 이동 불가! 같은 색 블록을 매칭해 함께 터뜨리세요!');
       return;
     }
 
@@ -8773,7 +8827,7 @@ window.startTranscendRaid = function() {
 
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
-      const baseChainMult = 1 + (c * 0.28 + c * c * 0.055) * chainScale;
+      const baseChainMult = 1 + (c * 0.22 + c * c * 0.035) * chainScale;
       const mult = +(baseChainMult * (isFeverActive ? 1.50 : 1.0)).toFixed(2);
 
       let elemMult = 1.0;
@@ -8789,7 +8843,7 @@ window.startTranscendRaid = function() {
       const spBonusMult = (hasSpecialPopped && ally.links && ally.links.specialTileDmgPct > 0)
         ? (1 + ally.links.specialTileDmgPct) : 1.0;
 
-      const addDmg = Math.round(ally.atk * (0.16 + count * 0.065) * mult * elemMult * spBonusMult);
+      const addDmg = Math.round(ally.atk * (0.11 + count * 0.045) * mult * elemMult * spBonusMult);
       turnScoreDmg += addDmg;
 
       // Poseidon Leader: Water (ice) 4+ simultaneous match -> Tidal bonus hit (ATK 65%) + Freeze +1
@@ -8836,6 +8890,10 @@ window.startTranscendRaid = function() {
         const [pr, pc] = k.split(',').map(Number);
         const curTile = grid[pr][pc];
         if (curTile) {
+          if (curTile.frozen) {
+            curTile.frozen = false;
+            thawedCount++;
+          }
           if (curTile.debuff === 'poison') poppedPoisonCount++;
           else if (curTile.debuff === 'shock') poppedShockCount++;
           else if (curTile.debuff === 'burn') poppedBurnCount++;
@@ -8848,22 +8906,17 @@ window.startTranscendRaid = function() {
         [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => {
           const nr = pr + dr, nc = pc + dc;
           if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc] && !res.matched.has(`${nr},${nc}`)) {
-            if (grid[nr][nc].frozen) {
-              grid[nr][nc].frozen = false;
-              thawedCount++;
-            }
             if (grid[nr][nc].debuff === 'blind') {
               grid[nr][nc].debuff = null;
               grid[nr][nc].blindTurns = 0;
             }
-
           }
         });
         grid[pr][pc] = null;
       }
       if (thawedCount > 0) {
         SFX.iceBreak();
-        toast(`❄ 인접 연쇄 폭발로 빙결 블록 ${thawedCount}칸 해동!`);
+        toast(`❄ 빙결 블록 ${thawedCount}칸 파괴 해제!`);
       }
       if (poppedPoisonCount > 0) {
         const pInfo = applyCharDot(ally, 'poison', enemy.atk, 3);
@@ -9649,7 +9702,7 @@ window.startTranscendRaid = function() {
     document.getElementById('boardLockMask').classList.add('hidden');
     document.getElementById('txtTurnOwner').textContent = isGold
       ? '💰 60초 황금 골렘 타임어택! 제한시간 내 최대한 파괴하세요!'
-      : '💀 1인칭 초월 레이드! 5초마다 생성되는 파멸 블럭(5개 누적 시 3초 후 필살기)을 파괴하세요!';
+      : '💀 1인칭 초월 레이드! 5초마다 파멸2+방해1 생성 · 10초마다 기본공격!';
     document.getElementById('txtTurnOwner').style.color = isGold ? '#fde047' : '#fda4af';
 
     renderPuzzleBoard();
@@ -9731,10 +9784,13 @@ window.startTranscendRaid = function() {
           if (doomDropSecAccum >= 5.0) {
             doomDropSecAccum -= 5.0;
             const spawnedDoom = applyDebuffToBoard(2, 'doom');
-            if (spawnedDoom > 0) {
+            const hazPool = ['frozen', 'blind', 'burn', 'poison', 'shock'];
+            const hazType = hazPool[Math.floor(Math.random() * hazPool.length)];
+            const spawnedHaz = applyDebuffToBoard(1, hazType);
+            if (spawnedDoom > 0 || spawnedHaz > 0) {
               renderPuzzleBoard();
               SFX.specialBomb();
-              toast(`💀 파멸의 블럭 ${spawnedDoom}개 생성! 인접 블록을 터뜨려 파괴하세요!`);
+              toast(`💀 파멸의 블럭 ${spawnedDoom}개 + 방해 블록(${DEBUFF_LABELS[hazType] || hazType}) ${spawnedHaz}개 생성!`);
             }
           }
           const curDoom = countDoomTilesOnBoard();
@@ -9764,7 +9820,7 @@ window.startTranscendRaid = function() {
         }
 
         patternSecAccum += dtSec;
-        if (patternSecAccum >= 9.0 && !soloPatternTelegraphed && !resolving) {
+        if (patternSecAccum >= 7.0 && !soloPatternTelegraphed && !resolving) {
           soloPatternTelegraphed = true;
           const nextStep = (soloRaidPatternCount % 3) + 1;
           const warnLines = {
@@ -9775,7 +9831,7 @@ window.startTranscendRaid = function() {
           const [sp, ln] = warnLines[nextStep];
           triggerSoloPatternWarningVignette(sp, ln, false);
         }
-        if (patternSecAccum >= 12.0 && !resolving) {
+        if (patternSecAccum >= 10.0 && !resolving) {
           patternSecAccum = 0;
           soloPatternTelegraphed = false;
           if (soloDoomDeadlineMs === 0) clearSoloPatternWarningVignette();
@@ -9937,9 +9993,9 @@ window.startTranscendRaid = function() {
       const count = leftover.matched.size;
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
-      const baseChainMult = 1 + (c * 0.28 + c * c * 0.055) * chainScale;
+      const baseChainMult = 1 + (c * 0.22 + c * c * 0.035) * chainScale;
       const mult = +(baseChainMult * (isFeverActive ? 1.50 : 1.0)).toFixed(2);
-      const addDmg = Math.round(ally.atk * (0.16 + count * 0.065) * mult);
+      const addDmg = Math.round(ally.atk * (0.11 + count * 0.045) * mult);
       turnScoreDmg += addDmg;
       SFX.match(swipeChainCount);
       PuzzleVFX.burstMatch(leftover.matched, swipeChainCount, isFeverActive);
@@ -10785,10 +10841,10 @@ window.startTranscendRaid = function() {
       blastMode: 'cross',
       boardMode: null,
       transcendName: '군주 각성: 성창 선제기폭',
-      transcendSummary: '화염 피해 +45% · 팀 공격력 +18% · 전투 시작 시 적 화염폭탄 4칸 선제 투하 · 3콤보 시 화염폭탄 +2칸 & 독 정화',
-      mod: { elemBonus: { fire: 0.45 }, atkMult: 0.18, extraDebuff: 2, purifyOnCombo: 'poison', initEnemyBurnBombs: 4 },
-      subTranscendDesc: '화염 데미지 +25% & 4콤보 이상 시 적 보드 화염폭탄 +2칸 (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { fire: 0.25 }, enemyFireBombCombo4: 2 }
+      transcendSummary: '화염 피해 +45% · 전투 시작 시 적 화염폭탄 4개 투하 · 4콤보마다 화염폭탄 1개 투하',
+      mod: { elemBonus: { fire: 0.45 }, initEnemyBurnBombs: 4 },
+      subTranscendDesc: '화염 데미지 +25% & 4콤보마다 적 보드 화염폭탄 +1칸 (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { fire: 0.25 }, enemyFireBombCombo4: 1 }
     },
     hades: {
       ultTitle: '명계 · 절대자의 심판',
@@ -10825,28 +10881,28 @@ window.startTranscendRaid = function() {
     uriel: {
       ultTitle: '성화광림 · 태초의 불꽃',
       ultCategory: 'board',
-      ultMult: 3.95,
+      ultMult: 3.75,
       dotType: 'burn',
       debuffType: null,
       debuffCount: 0,
       boardMode: 'uriel_conv_all_fire',
       transcendName: '대천사 각성: 불멸의 태양 화염',
-      transcendSummary: '화염 피해 +45% · 팀 공격력 +15% · 3콤보 시 화상(2턴) + 화염폭탄 +2칸 + 독정화 2칸',
-      mod: { elemBonus: { fire: 0.45 }, atkMult: 0.15, extraDebuff: 2, purifyOnCombo: 'poison' },
-      subTranscendDesc: '화염 데미지 +24% & 턴 시작 시 내 보드 디버프 2칸 자동 정화 (6성 초월 강화)',
+      transcendSummary: '화염 피해 +45% · 4콤보마다 화상(2턴) + 디버프 2칸 정화',
+      mod: { elemBonus: { fire: 0.45 } },
+      subTranscendDesc: '화염 데미지 +24% & 매 턴 시작 시 내 보드 디버프 2칸 자동 정화 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { fire: 0.24 }, turnStartPurify: 2 }
     },
     zeus: {
       ultTitle: '만신뇌격 · 창공의 심판',
       ultCategory: 'board',
-      ultMult: 4.05,
+      ultMult: 3.45,
       debuffType: 'shock',
       debuffCount: 5,
       blastMode: null,
       boardMode: 'zeus_nova_only',
       transcendName: '신왕 각성: 천공의 절대뇌제',
-      transcendSummary: '빛속 피해 +45% · 시작 게이지 +30% · 턴 시간 +1.5초 · 3콤보 시 전기 +2칸',
-      mod: { elemBonus: { bolt: 0.45 }, initUlt: 30, extraTime: 1.5, extraDebuff: 2 },
+      transcendSummary: '빛속 피해 +25% · 시작 게이지 +30% · 턴 시간 +1.5초 · 3콤보 시 전기 +2칸',
+      mod: { elemBonus: { bolt: 0.25 }, initUlt: 30, extraTime: 1.5, extraDebuff: 2 },
       subTranscendDesc: '빛속 데미지 +24% & 3콤보 이상 시 필살기 게이지 +7% 충전 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { bolt: 0.24 }, combo3UltGain: 7 }
     },
@@ -11581,7 +11637,10 @@ window.startTranscendRaid = function() {
     cutin.classList.add('hidden');
 
     const spec = getScaledUltSpec(h);
-    await playElementalUltVfx(h.elem || 'fire', true);
+    // 6성 초월 제우스는 자체 번개(playElementalUltVfx) 대신 전용 번개창 낙하 임팩트만 표시
+    if (!(h.id === 'zeus' && h.transcended && window.TranscendZeusFX)) {
+      await playElementalUltVfx(h.elem || 'fire', true);
+    }
     isCutscenePlaying = false;
 
     let blastCount = 0;
@@ -11610,10 +11669,12 @@ window.startTranscendRaid = function() {
     if (spec.detonateEnemyBombs && enemy.boardDebuffs && (enemy.boardDebuffs.burn || 0) > 0) {
       detonatedBombsCount = enemy.boardDebuffs.burn;
       enemy.boardDebuffs.burn = 0;
-      detonateBonusDmg = Math.round(ally.atk * 0.65 * detonatedBombsCount);
+      detonateBonusDmg = Math.round(ally.atk * 0.45 * detonatedBombsCount);
     }
     const baseUltCore = Math.round(ally.atk * spec.mult * trBonus * missingHpMult * frozenScaleMult);
-    const ultBonus = Math.max(40, Math.round((baseUltCore + blastBonusDmg + detonateBonusDmg) * 1.15 * (1 - enemyUltReduce) * 0.8));
+    const ultElemBonus = (ally.links && ally.links.elemBonus && h.elem) ? (ally.links.elemBonus[h.elem] || 0) : 0;
+    const ultElemMult = 1 + ultElemBonus;
+    const ultBonus = Math.max(40, Math.round((baseUltCore + blastBonusDmg + detonateBonusDmg) * 1.15 * ultElemMult * (1 - enemyUltReduce) * 1.0));
 
     await animateStrike(true, ultBonus, `${h.ult} -${ultBonus.toLocaleString()}`, true, h.elem);
 
@@ -12270,14 +12331,14 @@ window.startTranscendRaid = function() {
       }
     }
 
-    // 3. 4-Combo+ Hero Signature Passives (Michael, Medusa)
+    // 3. 4-Combo+ Hero Signature Passives (Michael: every 4 combos, Medusa: 4-combo+)
+    if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.enemyFireBombCombo4 > 0) {
+      turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
+      notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo4}칸`);
+    }
     if (comboCnt >= 4 && !turnCombo4Triggered) {
       turnCombo4Triggered = true;
       if (ally.links) {
-        if (ally.links.enemyFireBombCombo4 > 0) {
-          turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
-          notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo4}칸`);
-        }
         if (ally.links.extraFreezeCombo4 > 0) {
           turnExtraFreeze = (turnExtraFreeze || 0) + ally.links.extraFreezeCombo4;
           notes.push(`❄ 적 빙결 +${ally.links.extraFreezeCombo4}칸`);
@@ -12311,8 +12372,7 @@ window.startTranscendRaid = function() {
       } else {
         turnExtraFreeze = (turnExtraFreeze || 0) + 1;
       }
-      const sp7 = spawnRandomSpecialTilesOnBoard(1, true);
-      notes.push(`💥 7콤보: 적 방해 +1칸${sp7 > 0 ? ' · 랜덤 버프블록 +1' : ''}`);
+      notes.push(`💥 7콤보: 적 방해 +1칸`);
     }
     if (comboCnt >= 9 && !turnCombo9Triggered) {
       turnCombo9Triggered = true;
@@ -12349,7 +12409,8 @@ window.startTranscendRaid = function() {
       } else {
         turnExtraFreeze = (turnExtraFreeze || 0) + 1;
       }
-      notes.push('👑 10콤보+: 최종 데미지 +10% · 적 방해 +1칸');
+      const sp10 = spawnRandomSpecialTilesOnBoard(1, true);
+      notes.push(`👑 10콤보+: 최종 데미지 +10% · 적 방해 +1칸${sp10 > 0 ? ' · 랜덤 버프블록 +1' : ''}`);
     }
 
     updateBattleBars();
@@ -12677,7 +12738,7 @@ window.startTranscendRaid = function() {
         const clearBonusMult = brokeGolem ? 1.20 : 1.00;
         const earnedGold = Math.max(500, Math.round(soloRaidTotalDealt * tier.goldRatio * clearBonusMult * goldMult));
         save.gold += earnedGold;
-        const rankedUp = grantAccountExp(70);
+        const rankedUp = grantAccountExp(25);
 
         title.textContent = brokeGolem ? `황금 거신골렘 완파! (보너스 +20%)` : `골드 던전 정산 완료! (미완파)`;
         if (subEl) subEl.textContent = `[${tier.label}] 120초 누적 데미지 정산 결과`;
@@ -12984,20 +13045,20 @@ window.startTranscendRaid = function() {
 
   const FEATURE_UNLOCK_RULES = {
     collectionScreen: {
-      minLv: 2,
+      minLv: 5,
       title: '컬렉션 도감 해금!',
       guideKey: 'unlock_collection',
       lines: [
-        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '지휘관님, 계정 LV.2 달성 축하드려요! 방금 본부의 [차원 컬렉션 도감] 시스템이 가동되었습니다!' },
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '지휘관님, 계정 LV.5 달성 축하드려요! 방금 본부의 [차원 컬렉션 도감] 시스템이 가동되었습니다!' },
         { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '여러 차원에서 영입한 영웅들을 도감에 등록하기만 해도 아군 전체의 HP와 공격력이 영구 상승해요!' }
       ]
     },
     alchemyScreen: {
-      minLv: 3,
+      minLv: 10,
       title: '차원 조각 연성소 해금!',
       guideKey: 'unlock_alchemy',
       lines: [
-        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '계정 LV.3 돌파! 이제 [차원 조각 연성소]에서 남는 영웅 조각을 상위 등급 조각이나 초월석으로 변환할 수 있어요!' },
+        { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '계정 LV.10 돌파! 이제 [차원 조각 연성소]에서 남는 영웅 조각을 상위 등급 조각이나 초월석으로 변환할 수 있어요!' },
         { speaker: '오퍼레이터 루나', side: 'left', bg: 'images/ui/story_hq_bg.webp', text: '재료가 부족할 때 연성소를 적극 활용하면 최정예 영웅도 훨씬 빠르게 각성시킬 수 있답니다!' }
       ]
     },
@@ -13025,17 +13086,40 @@ window.startTranscendRaid = function() {
     const lv = save.accountLv || 1;
     const alcBtn = document.getElementById('btnNavAlchemy');
     const alcLock = document.getElementById('lockBadgeAlchemy');
-    if (alcBtn && alcLock) {
-      const locked = lv < 3;
-      alcBtn.classList.toggle('is-locked-feature', locked);
-      alcLock.classList.toggle('hidden', !locked);
+    if (alcBtn) {
+      const alcLocked = lv < FEATURE_UNLOCK_RULES.alchemyScreen.minLv;
+      alcBtn.classList.toggle('is-locked-feature', alcLocked);
+      if (alcLock) {
+        if (alcLocked) {
+          alcLock.classList.remove('hidden');
+          alcLock.style.display = 'inline-block';
+          alcLock.textContent = `🔒 LV.${FEATURE_UNLOCK_RULES.alchemyScreen.minLv}`;
+        } else {
+          alcLock.remove();
+        }
+      }
+      // Clean any hardcoded lock icon inside button text once unlocked
+      if (!alcLocked) {
+        alcBtn.innerHTML = alcBtn.innerHTML.replace(/🔒\s*/g, '');
+      }
     }
     const colBtn = document.getElementById('btnNavCollection');
     const colLock = document.getElementById('lockBadgeCollection');
-    if (colBtn && colLock) {
-      const locked = lv < 2;
-      colBtn.classList.toggle('is-locked-feature', locked);
-      colLock.classList.toggle('hidden', !locked);
+    if (colBtn) {
+      const colLocked = lv < FEATURE_UNLOCK_RULES.collectionScreen.minLv;
+      colBtn.classList.toggle('is-locked-feature', colLocked);
+      if (colLock) {
+        if (colLocked) {
+          colLock.classList.remove('hidden');
+          colLock.style.display = 'inline-block';
+          colLock.textContent = `🔒 LV.${FEATURE_UNLOCK_RULES.collectionScreen.minLv}`;
+        } else {
+          colLock.remove();
+        }
+      }
+      if (!colLocked) {
+        colBtn.innerHTML = colBtn.innerHTML.replace(/🔒\s*/g, '');
+      }
     }
     const trBtn = document.getElementById('btnRosterTranscend');
     if (trBtn) {
