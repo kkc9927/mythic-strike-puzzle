@@ -33,6 +33,61 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="src/transcend_lucifer.css" />
 <link rel="stylesheet" href="src/transcend_zeus.css" />
+<!-- 모바일 게임 전용: 핀치 줌 / 더블탭 줌 / 이미지 선택·드래그·롱터치 메뉴 전역 차단 -->
+<style>
+  html, body, #app, #app * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  html, body {
+    touch-action: pan-x pan-y !important;
+    overscroll-behavior: none !important;
+  }
+  input, textarea {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default !important;
+  }
+  img {
+    -webkit-user-drag: none !important;
+    user-drag: none !important;
+    -webkit-touch-callout: none !important;
+  }
+</style>
+<script>
+(function lockMobileViewportAndSelection() {
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (evt) {
+    document.addEventListener(evt, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  var lastTouchEnd = 0;
+  document.addEventListener('touchend', function (e) {
+    var now = Date.now();
+    if (now - lastTouchEnd <= 300) {
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag !== 'input' && tag !== 'textarea' && tag !== 'button') e.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+  document.addEventListener('contextmenu', function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag !== 'input' && tag !== 'textarea') e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) {
+    if (e.target && e.target.tagName && e.target.tagName.toLowerCase() === 'img') e.preventDefault();
+  });
+  document.addEventListener('wheel', function (e) {
+    if (e.ctrlKey) e.preventDefault();
+  }, { passive: false });
+})();
+</script>
 </head>
 <body style="background:#090b10 !important; background-color:#090b10 !important; margin:0; padding:0;">
 <script>
@@ -887,7 +942,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
-<script src="src/app.js?v=59"></script>
+<script src="src/app.js?v=60"></script>
 <script src="src/transcend_lucifer.js"></script>
 <script src="src/transcend_zeus.js"></script>
 </body>
