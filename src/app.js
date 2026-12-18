@@ -1867,7 +1867,7 @@
 
     { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 수속·해일빙결형', rarity: 'SSR', theme: '그리스', starsDisp: '5성', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
-      leaderName: '심해의 격류', leaderDesc: '수속 구슬 4개 이상 동시 매칭 시 해일 추가타(ATK 65%) & 빙결 +1칸',
+      leaderName: '심해의 격류', leaderDesc: '수속 구슬 5개 이상 동시 매칭 시 해일 추가타(ATK 10%~65%) & 빙결 +1칸',
       leaderMod: { iceMatch4Tidal: true },
       ult: '트라이던트 대격류', ultDesc: '해일 강타 + 적 보드 빙결 1칸 봉쇄 (적 제압·폭딜형)',
       transcendDesc: '대해의 지배자 각성: 수속 데미지 +35% & 받는 피해 12% 감소', transcendMod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.12 },
@@ -3686,10 +3686,30 @@
 
   function toast(msg) {
     const el = document.getElementById('toast');
+    if (!el) return;
+    if (typeof inBattle !== 'undefined' && inBattle) {
+      el.style.top = 'auto';
+      el.style.bottom = '50%';
+      el.style.fontSize = '0.72rem';
+      el.style.padding = '5px 12px';
+      el.style.maxWidth = '92%';
+      el.style.whiteSpace = 'nowrap';
+      el.style.overflow = 'hidden';
+      el.style.textOverflow = 'ellipsis';
+    } else {
+      el.style.top = '';
+      el.style.bottom = '';
+      el.style.fontSize = '';
+      el.style.padding = '';
+      el.style.maxWidth = '';
+      el.style.whiteSpace = '';
+      el.style.overflow = '';
+      el.style.textOverflow = '';
+    }
     el.textContent = msg;
     el.style.opacity = '1';
     clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.opacity = '0'; }, 2300);
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, 2000);
   }
 
   const ELEM_META = {
@@ -8871,12 +8891,16 @@ window.startTranscendRaid = function() {
 
       // Poseidon Leader: Water (ice) 4+ simultaneous match -> Tidal bonus hit (ATK 65%) + Freeze +1
       let stepTotalRaw = addDmg;
-      if (ally.links && ally.links.iceMatch4Tidal && count >= 4 && res.matchedColors && res.matchedColors.includes('ice')) {
-        const tidalBonus = Math.round(ally.atk * 0.65);
+      const isPoseidonTr = !!(ally.hero && ally.hero.id === 'poseidon' && ally.hero.transcended);
+      const minIceOrbs = isPoseidonTr ? 4 : 5;
+      if (ally.links && ally.links.iceMatch4Tidal && count >= minIceOrbs && res.matchedColors && res.matchedColors.includes('ice')) {
+        const tidalRatio = Math.min(0.65, 0.10 + (count - minIceOrbs) * 0.05);
+        const tidalPct = Math.round(tidalRatio * 100);
+        const tidalBonus = Math.round(ally.atk * tidalRatio);
         turnScoreDmg += tidalBonus;
         stepTotalRaw += tidalBonus;
         turnExtraFreeze = (turnExtraFreeze || 0) + 1;
-        toast(`🌊 심해의 격류! 수속 4+매칭 해일 추가타 (+${tidalBonus}) & 빙결 +1칸!`);
+        toast(`🌊 해일 +${tidalBonus} (ATK ${tidalPct}%) · 빙결 +1`);
       }
       if (isSoloRaidMode()) {
         applySoloImmediatePuzzleStrike(stepTotalRaw, swipeChainCount);
@@ -9174,23 +9198,15 @@ window.startTranscendRaid = function() {
     if (ctx.mode === 'gold_dungeon' || ctx.mode === 'transcend_raid') {
       inBattle = true;
       // Opening passives apply immediately in non-dice solo raids (Gold & Transcendence Dungeons)
-      if (ally.links && ally.links.initHotTurns > 0 && ally.links.initHotPct > 0) {
-        const hotVal = Math.max(50, Math.round(ally.maxHp * ally.links.initHotPct));
-        applyCharHot(ally, hotVal, ally.links.initHotTurns);
-        toast(`🛡️ 이지스의 수호 발동! ${ally.links.initHotTurns}턴(틱)간 매 5초 +${hotVal} HP 재생!`);
-      }
-      if (ally.links && ally.links.enemyAtkWeaken > 0) {
-        applyUnitAtkDown(enemy, ally.links.enemyAtkWeaken, 99);
-      }
       // 6-Star USR / 5-Star Michael: Opening Burn Bombs on enemy board
       if (ally.links && ally.links.initEnemyBurnBombs > 0) {
         grantEnemyBoardDebuff('burn', ally.links.initEnemyBurnBombs, 0);
-        toast(`🔥 성창 선제기폭! 개막 적 보드 화염폭탄 ${ally.links.initEnemyBurnBombs}칸 투하!`);
+        toast(`🔥 화염폭탄 ${ally.links.initEnemyBurnBombs}칸 투하!`);
       }
       // 6-Star USR Poseidon: Opening Frozen Tiles on enemy board
       if (ally.links && ally.links.initEnemyFrozen > 0) {
         grantEnemyBoardDebuff('frozen', ally.links.initEnemyFrozen, 0);
-        toast(`❄️ 심해의 빙하봉쇄! 개막 적 보드 빙결 ${ally.links.initEnemyFrozen}칸 봉쇄!`);
+        toast(`❄️ 적 빙결 ${ally.links.initEnemyFrozen}칸 봉쇄!`);
       }
       updateBattleBars();
       updateTurnHUD();
@@ -9257,7 +9273,7 @@ window.startTranscendRaid = function() {
           if (isMulti) {
             sendMultiRealtimePayload({ type: 'opening_debuff', debuffType: 'burn', count: ally.links.initEnemyBurnBombs });
           }
-          toast(`🔥 성창 선제기폭! 개막 적 보드 화염폭탄 ${ally.links.initEnemyBurnBombs}칸 투하!`);
+          toast(`🔥 화염폭탄 ${ally.links.initEnemyBurnBombs}칸 투하!`);
         }
         // 6-Star USR Poseidon: Opening 4 Frozen Tiles on enemy board
         if (ally.links && ally.links.initEnemyFrozen > 0) {
@@ -9265,7 +9281,7 @@ window.startTranscendRaid = function() {
           if (isMulti) {
             sendMultiRealtimePayload({ type: 'opening_debuff', debuffType: 'frozen', count: ally.links.initEnemyFrozen });
           }
-          toast(`❄️ 심해의 빙하봉쇄! 개막 적 보드 빙결 ${ally.links.initEnemyFrozen}칸 봉쇄!`);
+          toast(`❄️ 적 빙결 ${ally.links.initEnemyFrozen}칸 봉쇄!`);
         }
         if (iGoFirst) startMyTurn();
         else startEnemyTurn();
@@ -10965,7 +10981,7 @@ window.startTranscendRaid = function() {
       blastMode: null,
       boardMode: null,
       transcendName: '해신 각성: 심해의 빙하봉쇄',
-      transcendSummary: '수속 피해 +35% · 받는 피해 -15% · 전투 시작 시 적 빙결 3칸 선제 봉쇄 · 3콤보 시 빙결 +1칸',
+      transcendSummary: '수속 피해 +35% · 전투 시작 시 적 빙결 3칸 선제 봉쇄 · 수속 구슬 4개 이상 동시 매칭 시 해일 추가타(ATK 10%~65%) & 빙결 +1칸',
       mod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.15, extraDebuff: 1, initEnemyFrozen: 3 },
       subTranscendDesc: '수속 데미지 +24% & 3콤보 이상 시 적 보드 빙결 +1칸 추가 (6성 초월 강화)',
       subTranscendMod: { elemBonus: { ice: 0.24 }, extraFreezeCombo3: 1 }
