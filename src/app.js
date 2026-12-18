@@ -3142,17 +3142,10 @@
     const trKit = isTranscended ? TRANSCEND_OVERHAUL_KIT[id] : null;
     const trMult = isTranscended ? 1.38 : 1.0;
     const mult = (1 + (st ? st.lv - 1 : 0) * 0.14) * (1 + filledStars * 0.22) * trMult;
-    const isLuciferTr = (id === 'lucifer' && isTranscended);
-    const effName = isLuciferTr ? '패왕 각성: 새벽별의 지배자 루시퍼' : base.name;
-    const effLeaderName = isLuciferTr
-      ? '새벽별의 패왕: 영겁의 낙인'
-      : ((trKit && trKit.transcendName) ? trKit.transcendName : base.leaderName);
-    const effLeaderDesc = isLuciferTr
-      ? '적 디버프 칸당 공격력 +10% · 4콤보시 흡혈 15% · 적 턴 시작 시 블록1개를 암흑 블록으로 변경'
-      : ((trKit && trKit.transcendSummary) ? trKit.transcendSummary : base.leaderDesc);
-    const effLeaderMod = isLuciferTr
-      ? { atkPerEnemyDebuff: 0.10, lifestealCombo4: 0.15, preEnemyTurnBlind: 1 }
-      : base.leaderMod;
+    const effName = (id === 'lucifer' && isTranscended) ? '패왕 각성: 새벽별의 지배자 루시퍼' : base.name;
+    const effLeaderName = (trKit && trKit.transcendName) ? trKit.transcendName : base.leaderName;
+    const effLeaderDesc = (trKit && trKit.transcendSummary) ? trKit.transcendSummary : base.leaderDesc;
+    const effLeaderMod = (trKit && trKit.mod) ? trKit.mod : base.leaderMod;
     return {
       ...base,
       name: effName,
