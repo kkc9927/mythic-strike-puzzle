@@ -1812,16 +1812,16 @@
     // ==================== SSR 5성 (7 Heroes) ====================
     { id: 'lucifer', no: 'No.026', name: '타락한 새벽별 루시퍼', cat: '타락천사 / 암속·낙인흡혈형', rarity: 'SSR', theme: '천계', starsDisp: '5성', elem: 'dark', baseHp: 1470, baseAtk: 150,
       sub: '#4c1d95', trim: '#e11d48', hasUlt: true, cutinFrames: 2,
-      leaderName: '타락의 낙인', leaderDesc: '적 보드 디버프 1칸당 내 공격력 +7% & 4콤보 이상 시 피해량 10% 흡혈',
-      leaderMod: { atkPerEnemyDebuff: 0.07, lifestealCombo4: 0.10 },
+      leaderName: '타락의 낙인', leaderDesc: '적 보드 디버프 1칸당 내 공격력 +5% & 4콤보 이상 시 피해량 10% 흡혈',
+      leaderMod: { atkPerEnemyDebuff: 0.05, lifestealCombo4: 0.10 },
       ult: '타락의 종언', ultDesc: '암흑 참격 + 적 공격력 25% 저하 + 암흑 3칸 부여 (적 제압·폭딜형)',
       transcendDesc: '새벽별의 패왕 각성: 암속 데미지 +35% & 전투 시작 게이지 +15%', transcendMod: { elemBonus: { dark: 0.35 }, initUlt: 15 },
       subDesc: '암속 데미지 +16% & 4콤보 이상 시 피해량 5% 흡혈', subMod: { elemBonus: { dark: 0.16 }, lifestealCombo4: 0.05 } },
 
     { id: 'michael', no: 'No.027', name: '천상의 대천사 미카엘', cat: '천사 / 화염·화염폭탄형', rarity: 'SSR', theme: '천계', starsDisp: '5성', elem: 'fire', baseHp: 1510, baseAtk: 149,
       sub: '#b91c1c', trim: '#f59e0b', hasUlt: true, cutinFrames: 2,
-      leaderName: '성창의 심판', leaderDesc: '전투 시작 시 적에게 화염폭탄 4개 생성 & 4콤보마다 적에게 화염폭탄 블록 1개 생성',
-      leaderMod: { initEnemyBurnBombs: 4, enemyFireBombCombo4: 1 },
+      leaderName: '성창의 심판', leaderDesc: '전투 시작 시 적에게 화염폭탄 3개 생성 & 4콤보마다 적에게 화염폭탄 블록 1개 생성',
+      leaderMod: { initEnemyBurnBombs: 3, enemyFireBombCombo4: 1 },
       ult: '천상의 성창 심판', ultDesc: '신성 화염 일격 + 적 보드 화염폭탄 3칸 투하 (적 제압·폭딜형)',
       transcendDesc: '천상 군주 각성: 화염 데미지 +35% & 팀 공격력 +12%', transcendMod: { elemBonus: { fire: 0.35 }, atkMult: 0.12 },
       subDesc: '화염 데미지 +16% & 4콤보마다 적 보드 화염폭탄 +1칸', subMod: { elemBonus: { fire: 0.16 }, enemyFireBombCombo4: 1 } },
@@ -1852,11 +1852,11 @@
 
     { id: 'hades', no: 'No.003', name: '명계의 지배자 하데스', cat: '마족 / 암속·처형약화형', rarity: 'SSR', theme: '그리스', starsDisp: '5성', elem: 'dark', baseHp: 1440, baseAtk: 142,
       sub: '#4c1d95', trim: '#c084fc', hasUlt: true, cutinFrames: 2,
-      leaderName: '명계의 심판', leaderDesc: '적 HP 50% 이하 시 최종 데미지 +24% 처형 & 적 공격력 12% 상시 약화',
-      leaderMod: { executeDmgPct: 0.24, enemyAtkWeaken: 0.12 },
+      leaderName: '명계의 심판', leaderDesc: '적 HP 50% 이하 시 최종 데미지 +21% & 4콤보 시 1턴간 적 공격력 8% 약화',
+      leaderMod: { executeDmgPct: 0.21, enemyAtkWeaken: 0.08 },
       ult: '타르타로스 심연', ultDesc: '심연 강타(고배율) + 적 보드 암흑 3칸 부여 (적 제압·폭딜형)',
       transcendDesc: '명계의 지배자 각성: 암속 데미지 +30% & 처형 데미지 +15%', transcendMod: { elemBonus: { dark: 0.30 }, executeDmgPct: 0.15 },
-      subDesc: '암속 데미지 +16% & 적 HP 50% 이하 시 데미지 +12%', subMod: { elemBonus: { dark: 0.16 }, executeDmgPct: 0.12 } },
+      subDesc: '암속 데미지 +16% & 적 HP 50% 이하 시 데미지 +15%', subMod: { elemBonus: { dark: 0.16 }, executeDmgPct: 0.15 } },
 
     { id: 'poseidon', no: 'No.004', name: '대해의 지배자 포세이돈', cat: '신 / 수속·해일빙결형', rarity: 'SSR', theme: '그리스', starsDisp: '5성', elem: 'ice', baseHp: 1560, baseAtk: 135,
       sub: '#0369a1', trim: '#7dd3fc', hasUlt: true, cutinFrames: 2,
@@ -3297,6 +3297,7 @@
       applyMod(scaledSubMod);
     });
 
+    links.dmgReduce = Math.min(0.70, links.dmgReduce || 0);
     const colRes = getCollectionResonanceStats();
     links.comboBonus += colRes.comboBonusPct;
     links.initUlt += (colRes.loreInitUlt || 0);
@@ -10834,17 +10835,17 @@ window.startTranscendRaid = function() {
     michael: {
       ultTitle: '천상심판 · 세라핌 연쇄기폭',
       ultCategory: 'attack',
-      ultMult: 4.35,
+      ultMult: 4.25,
       debuffType: 'burn',
       debuffCount: 4,
       detonateEnemyBombs: true,
       blastMode: 'cross',
       boardMode: null,
       transcendName: '군주 각성: 성창 선제기폭',
-      transcendSummary: '화염 피해 +45% · 전투 시작 시 적 화염폭탄 4개 투하 · 4콤보마다 화염폭탄 1개 투하',
+      transcendSummary: '화염 피해 +45% · 전투 시작 시 적 화염폭탄 4개 투하 · 3콤보마다 화염폭탄 1개 투하',
       mod: { elemBonus: { fire: 0.45 }, initEnemyBurnBombs: 4 },
-      subTranscendDesc: '화염 데미지 +25% & 4콤보마다 적 보드 화염폭탄 +1칸 (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { fire: 0.25 }, enemyFireBombCombo4: 1 }
+      subTranscendDesc: '화염 데미지 +24% & 3콤보마다 적 보드 화염폭탄 +1칸 (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { fire: 0.24 }, enemyFireBombCombo4: 1 }
     },
     hades: {
       ultTitle: '명계 · 절대자의 심판',
@@ -10855,26 +10856,25 @@ window.startTranscendRaid = function() {
       blastMode: 'random6',
       boardMode: null,
       transcendName: '명왕 각성: 심연의 절대군주',
-      transcendSummary: '암속 피해 +46% · 3콤보마다 적에게 무작위 디버프 투하 · 적 HP 50% 이하 시 최종 데미지 +24% & 적 공격력 12% 상시 약화',
-      mod: { elemBonus: { dark: 0.46 }, extraDebuff: 1 },
-      subTranscendDesc: '암속 데미지 +26% & 적 HP 50% 이하 시 +24% 증가 (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { dark: 0.26 }, executeDmgPct: 0.24 }
+      transcendSummary: '암속 피해 +38% · 적 HP 50% 이하 시 최종 데미지 +35% · 4콤보 시 적 공격력 15% 약화',
+      mod: { elemBonus: { dark: 0.38 }, executeDmgPct: 0.14, enemyAtkWeaken: 0.15 },
+      subTranscendDesc: '암속 데미지 +24% & 적 HP 50% 이하 시 +20% 증가 (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { dark: 0.24 }, executeDmgPct: 0.20 }
     },
     poseidon: {
       ultTitle: '대해격류 · 어비스 빙하해일',
       ultCategory: 'attack',
       ultMult: 4.65,
-      hotPct: 0.14,
       debuffType: 'frozen',
-      debuffCount: 4,
+      debuffCount: 3,
       frozenScaleBonusMax: 0.50,
-      blastMode: 'cross',
+      blastMode: null,
       boardMode: null,
       transcendName: '해신 각성: 심해의 빙하봉쇄',
-      transcendSummary: '수속 피해 +45% · 받는 피해 -18% · 전투 시작 시 적 빙결 4칸 선제 봉쇄 · 3콤보 시 빙결 +2칸 & 화상 해제',
-      mod: { elemBonus: { ice: 0.45 }, dmgReduce: 0.18, extraDebuff: 2, purifyOnCombo: 'burn', initEnemyFrozen: 4 },
-      subTranscendDesc: '수속 데미지 +24% & 3콤보 이상 시 적 보드 빙결 +2칸 추가 (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { ice: 0.24 }, extraFreezeCombo3: 2 }
+      transcendSummary: '수속 피해 +35% · 받는 피해 -15% · 전투 시작 시 적 빙결 3칸 선제 봉쇄 · 3콤보 시 빙결 +1칸',
+      mod: { elemBonus: { ice: 0.35 }, dmgReduce: 0.15, extraDebuff: 1, initEnemyFrozen: 3 },
+      subTranscendDesc: '수속 데미지 +24% & 3콤보 이상 시 적 보드 빙결 +1칸 추가 (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { ice: 0.24 }, extraFreezeCombo3: 1 }
     },
 
     // 2) 내 보드판·전황 지원형
@@ -10887,10 +10887,10 @@ window.startTranscendRaid = function() {
       debuffCount: 0,
       boardMode: 'uriel_conv_all_fire',
       transcendName: '대천사 각성: 불멸의 태양 화염',
-      transcendSummary: '화염 피해 +45% · 4콤보마다 화상(2턴) + 디버프 2칸 정화',
-      mod: { elemBonus: { fire: 0.45 } },
-      subTranscendDesc: '화염 데미지 +24% & 매 턴 시작 시 내 보드 디버프 2칸 자동 정화 (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { fire: 0.24 }, turnStartPurify: 2 }
+      transcendSummary: '화염 피해 +40% · 3콤보마다 화상(1턴) + 디버프 1칸 정화',
+      mod: { elemBonus: { fire: 0.40 } },
+      subTranscendDesc: '화염 데미지 +28% & 매 턴 시작 시 내 보드 디버프 2칸 자동 정화 (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { fire: 0.28 }, turnStartPurify: 2 }
     },
     zeus: {
       ultTitle: '만신뇌격 · 창공의 심판',
@@ -10901,29 +10901,29 @@ window.startTranscendRaid = function() {
       blastMode: null,
       boardMode: 'zeus_nova_only',
       transcendName: '신왕 각성: 천공의 절대뇌제',
-      transcendSummary: '빛속 피해 +25% · 시작 게이지 +30% · 턴 시간 +1.5초 · 3콤보 시 전기 +2칸',
-      mod: { elemBonus: { bolt: 0.25 }, initUlt: 30, extraTime: 1.5, extraDebuff: 2 },
-      subTranscendDesc: '빛속 데미지 +24% & 3콤보 이상 시 필살기 게이지 +7% 충전 (6성 초월 강화)',
-      subTranscendMod: { elemBonus: { bolt: 0.24 }, combo3UltGain: 7 }
+      transcendSummary: '빛속 피해 +40% · 턴 시간 +1.5초 · 3콤보마다 필살기 게이지 +8% 충전 & 적 보드 전기 블록 +1칸',
+      mod: { elemBonus: { bolt: 0.40 }, extraTime: 1.5, combo3UltGain: 8, extraShockCombo3: 1 },
+      subTranscendDesc: '빛속 데미지 +28% & 3콤보 이상 시 필살기 게이지 +7% 충전 (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { bolt: 0.28 }, combo3UltGain: 7 }
     },
     athena: {
       ultTitle: '성전여신 · 이지스의 성역',
       ultCategory: 'board',
       ultMult: 3.35,
-      hotPct: 0.14,
       healPct: 0.15,
-      feverGain: 5,
-      shieldReducePct: 0.30,
+      shieldHpPct: 0.10,
       shieldTurns: 1,
-      debuffType: 'frozen',
-      debuffCount: 3,
-      blastMode: 'row',
+      atkBuffPct: 0.30,
+      atkBuffTurns: 1,
+      debuffType: null,
+      debuffCount: 0,
+      blastMode: null,
       boardMode: 'athena_cleanse_all',
       transcendName: '여신 각성: 난공불락의 이지스',
-      transcendSummary: '팀 최대 HP +32% · 받는 피해 -21% (5성 14% → 초월 21%) · 4콤보 시 도트힐(6%/2턴) & 빙결 +1칸',
-      mod: { hpMult: 0.32, dmgReduce: 0.07, hotOnComboPct: 0.06, extraDebuff: 1 },
-      subTranscendDesc: '팀 최대 HP +18% & 받는 피해 15% 감소 (6성 초월 강화)',
-      subTranscendMod: { hpMult: 0.18, dmgReduce: 0.15 }
+      transcendSummary: '팀 최대 HP +32% · 받는 피해 -21% (5성 14% → 초월 21%) · 3콤보마다 적 빙결 +1칸',
+      mod: { hpMult: 0.32, dmgReduce: 0.07, extraDebuff: 1 },
+      subTranscendDesc: '수속 데미지 +21% & 팀 최대 HP +18% & 받는 피해 15% 감소 (6성 초월 강화)',
+      subTranscendMod: { elemBonus: { ice: 0.21 }, hpMult: 0.18, dmgReduce: 0.15 }
     }
   };
 
