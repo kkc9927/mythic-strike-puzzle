@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+const CACHE_NAME = 'mythic-offline-pack-v5.01';
+=======
 const CACHE_NAME = 'mythic-offline-pack-v4.95';
+>>>>>>> 5c8ccd0561e759edddeb2c812868bca45ed16e37
 
 const HERO_IDS = [
   'lucifer', 'michael', 'uriel', 'zeus', 'athena', 'hades', 'poseidon',
@@ -102,7 +106,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (req.destination === 'image' || req.url.includes('/images/')) {
+  if (req.destination === 'image' || req.destination === 'audio' || req.url.includes('/images/') || req.url.includes('/Audio/')) {
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then(cached => {
         if (cached) return cached;

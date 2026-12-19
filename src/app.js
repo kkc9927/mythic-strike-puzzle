@@ -29,7 +29,7 @@
     elemDark: `<svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="#fff"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
   };
 
-  function showMythicConfirm(title, bodyText, onConfirm) {
+  function showMythicConfirm(title, bodyText, onConfirm, onCancel = null) {
     const modal = document.getElementById('mythicConfirmModal');
     document.getElementById('mythicConfirmTitle').textContent = title;
     document.getElementById('mythicConfirmBody').textContent = bodyText;
@@ -41,7 +41,7 @@
       okBtn.onclick = null;
       cancelBtn.onclick = null;
     };
-    cancelBtn.onclick = () => { cleanup(); };
+    cancelBtn.onclick = () => { cleanup(); if (typeof onCancel === 'function') onCancel(); };
     okBtn.onclick = () => { cleanup(); onConfirm(); };
   }
 
@@ -74,20 +74,27 @@
     }, () => {});
   }
 
-  for (let cIdx = 3; cIdx <= 10; cIdx++) {
-    const cPath = getComboVoicePath(cIdx);
-    fetch(cPath)
-      .then(r => r.ok ? r.arrayBuffer() : null)
-      .then(arrBuf => {
-        if (arrBuf && arrBuf.byteLength > 100) {
-          comboVoiceArrayBufCache[cIdx] = arrBuf;
-          comboVoiceBlobCache[cIdx] = URL.createObjectURL(new Blob([arrBuf], { type: 'audio/wav' }));
-          decodeComboVoiceBuffer(cIdx);
-        } else {
-          comboVoiceMissing[cIdx] = true;
-        }
-      })
-      .catch(() => { comboVoiceMissing[cIdx] = true; });
+  async function preloadComboVoiceAssets() {
+    const tasks = [];
+    for (let cIdx = 3; cIdx <= 10; cIdx++) {
+      if (comboVoiceArrayBufCache[cIdx] || comboVoiceMissing[cIdx]) continue;
+      const cPath = getComboVoicePath(cIdx);
+      tasks.push(
+        fetch(cPath)
+          .then(r => r.ok ? r.arrayBuffer() : null)
+          .then(arrBuf => {
+            if (arrBuf && arrBuf.byteLength > 100) {
+              comboVoiceArrayBufCache[cIdx] = arrBuf;
+              comboVoiceBlobCache[cIdx] = URL.createObjectURL(new Blob([arrBuf], { type: 'audio/wav' }));
+              decodeComboVoiceBuffer(cIdx);
+            } else {
+              comboVoiceMissing[cIdx] = true;
+            }
+          })
+          .catch(() => { comboVoiceMissing[cIdx] = true; })
+      );
+    }
+    if (tasks.length > 0) await Promise.all(tasks);
   }
 
   let cachedKoFemaleVoice = null;
@@ -586,9 +593,10 @@
         const isTr = isHeroTranscendedNow(heroId, isTranscended);
         const pTr = `Audio/voice_${heroId}_transcend.mp3`;
         const pBase = `Audio/voice_${heroId}.mp3`;
+        const pLobby = `Audio/voice_${heroId}_lobby.mp3`;
         return isTr
           ? playFile(resolveVoiceSrc(pTr), resolveVoiceSrc(pBase), null)
-          : playFile(resolveVoiceSrc(pBase), null, null);
+          : playFile(resolveVoiceSrc(pBase), resolveVoiceSrc(pLobby), null);
       },
       playLobby(heroId, btnDomId = null, isTranscended = null) {
         queueToken++;
@@ -1018,10 +1026,20 @@
     }
 
     if (inBattle) {
-      showMythicConfirm('전투 포기 확인', '전투를 포기하고 로비로 돌아가시겠습니까? (패배 처리됩니다)', () => {
-        if (isMulti) sendMultiRealtimePayload({ type: 'surrender' });
-        finishBattle(false);
-      });
+      const pauseNote = isMulti ? '' : ' [일시정지됨]';
+      setSinglePlayerPause(true);
+      showMythicConfirm(
+        `전투 포기 확인${pauseNote}`,
+        '전투를 포기하고 로비로 돌아가시겠습니까? (패배 처리됩니다)',
+        () => {
+          setSinglePlayerPause(false);
+          if (isMulti) sendMultiRealtimePayload({ type: 'surrender' });
+          finishBattle(false);
+        },
+        () => {
+          setSinglePlayerPause(false);
+        }
+      );
       return;
     }
 
@@ -1146,19 +1164,20 @@
       }, () => {});
     }
 
-    Object.entries(sfxPaths).forEach(([key, src]) => {
-      fetch(src)
-        .then(r => r.ok ? r.arrayBuffer() : null)
-        .then(ab => {
-          if (!ab) return;
-          if (ctx) {
-            decodeBufferFromArrayBuf(key, ab);
-          } else {
-            pendingDecodes.push([key, ab]);
-          }
-        })
-        .catch(() => {});
-    });
+    setTimeout(() => {
+      ['click', 'gacha_tap'].forEach((key) => {
+        const src = sfxPaths[key];
+        if (!src || sfxBuffers[key]) return;
+        fetch(src)
+          .then(r => r.ok ? r.arrayBuffer() : null)
+          .then(ab => {
+            if (!ab) return;
+            if (ctx) decodeBufferFromArrayBuf(key, ab);
+            else pendingDecodes.push([key, ab]);
+          })
+          .catch(() => {});
+      });
+    }, 120);
 
     function flushPendingDecodes() {
       if (!ctx || pendingDecodes.length === 0) return;
@@ -1349,6 +1368,9 @@
         }
         if (onAssetStep) await onAssetStep(`효과음 준비: sfx_${sk}.wav`);
       }));
+      await preloadComboVoiceAssets();
+      if (window.TranscendLuciferFX && window.TranscendLuciferFX.warmup) await window.TranscendLuciferFX.warmup();
+      if (window.TranscendZeusFX && window.TranscendZeusFX.warmup) await window.TranscendZeusFX.warmup();
     }
 
     return {
@@ -2101,7 +2123,7 @@
     const auraFilter = silhouette
       ? 'brightness(0) contrast(1.2) drop-shadow(0 0 8px rgba(148,163,184,0.45))'
       : (isTr
-        ? 'brightness(1.08) saturate(1.18) drop-shadow(0 0 12px #ffffff) drop-shadow(0 0 22px #fde047) drop-shadow(0 0 34px #f472b6) drop-shadow(0 10px 16px rgba(0,0,0,0.92))'
+        ? 'brightness(1.07) saturate(1.14) drop-shadow(0 0 14px rgba(250,204,21,0.88))'
         : 'drop-shadow(0 10px 16px rgba(0,0,0,0.88))');
     const primarySrc = isTr ? `images/characters/${h.id}_transcend.webp` : `images/characters/${h.id}_sprite.webp`;
     const fallbackSvg = encodeURIComponent(
@@ -3189,10 +3211,6 @@
       goldBonus: 0,
       hpMult: 0,
       atkMult: 0,
-      purifyList: [],
-      hotOnComboPct: 0,
-      comboHealPct: 0,
-      lifestealOnCombo: 0,
       lifestealCombo4: 0,
       atkPerEnemyDebuff: 0,
       enemyFireBombCombo3: 0,
@@ -3206,12 +3224,11 @@
       burnOnCombo3: 0,
       purifyOnCombo4: 0,
       burnOnCombo4: 0,
-      initHotTurns: 0,
-      initHotPct: 0,
       executeDmgPct: 0,
       enemyAtkWeaken: 0,
       iceMatch4Tidal: false,
       extraFreezeCombo3: 0,
+      extraFreezeCombo4: 0,
       combo3HealPct: 0,
       combo3ClearDot: 0,
       vsBurnDmgPct: 0,
@@ -3221,7 +3238,6 @@
       specialTileDmgPct: 0,
       lowHpBerserkAtk: 0,
       lowHpSmashBlocks: 0,
-      extraFreezeCombo4: 0,
       extraPoisonCombo4: 0,
       initEnemyBurnBombs: 0,
       initEnemyFrozen: 0,
@@ -3241,10 +3257,6 @@
       if (m.goldBonus) links.goldBonus += m.goldBonus;
       if (m.hpMult) links.hpMult += m.hpMult;
       if (m.atkMult) links.atkMult += m.atkMult;
-      if (m.purifyOnCombo && !links.purifyList.includes(m.purifyOnCombo)) links.purifyList.push(m.purifyOnCombo);
-      if (m.hotOnComboPct) links.hotOnComboPct = Math.max(links.hotOnComboPct, m.hotOnComboPct);
-      if (m.comboHealPct) links.comboHealPct += m.comboHealPct;
-      if (m.lifestealOnCombo) links.lifestealOnCombo = Math.max(links.lifestealOnCombo, m.lifestealOnCombo);
       if (m.lifestealCombo4) links.lifestealCombo4 = Math.max(links.lifestealCombo4, m.lifestealCombo4);
       if (m.atkPerEnemyDebuff) links.atkPerEnemyDebuff += m.atkPerEnemyDebuff;
       if (m.enemyFireBombCombo3) links.enemyFireBombCombo3 += m.enemyFireBombCombo3;
@@ -3258,12 +3270,11 @@
       if (m.burnOnCombo3) links.burnOnCombo3 += m.burnOnCombo3;
       if (m.purifyOnCombo4) links.purifyOnCombo4 += m.purifyOnCombo4;
       if (m.burnOnCombo4) links.burnOnCombo4 += m.burnOnCombo4;
-      if (m.initHotTurns) links.initHotTurns = Math.max(links.initHotTurns, m.initHotTurns);
-      if (m.initHotPct) links.initHotPct = Math.max(links.initHotPct, m.initHotPct);
       if (m.executeDmgPct) links.executeDmgPct += m.executeDmgPct;
       if (m.enemyAtkWeaken) links.enemyAtkWeaken = Math.max(links.enemyAtkWeaken, m.enemyAtkWeaken);
       if (m.iceMatch4Tidal) links.iceMatch4Tidal = true;
       if (m.extraFreezeCombo3) links.extraFreezeCombo3 += m.extraFreezeCombo3;
+      if (m.extraFreezeCombo4) links.extraFreezeCombo4 += m.extraFreezeCombo4;
       if (m.combo3HealPct) links.combo3HealPct = Math.max(links.combo3HealPct, m.combo3HealPct);
       if (m.combo3ClearDot) links.combo3ClearDot += m.combo3ClearDot;
       if (m.vsBurnDmgPct) links.vsBurnDmgPct += m.vsBurnDmgPct;
@@ -3273,7 +3284,6 @@
       if (m.specialTileDmgPct) links.specialTileDmgPct += m.specialTileDmgPct;
       if (m.lowHpBerserkAtk) links.lowHpBerserkAtk = Math.max(links.lowHpBerserkAtk, m.lowHpBerserkAtk);
       if (m.lowHpSmashBlocks) links.lowHpSmashBlocks = Math.max(links.lowHpSmashBlocks, m.lowHpSmashBlocks);
-
       if (m.extraPoisonCombo4) links.extraPoisonCombo4 += m.extraPoisonCombo4;
       if (m.initEnemyBurnBombs) links.initEnemyBurnBombs = Math.max(links.initEnemyBurnBombs, m.initEnemyBurnBombs);
       if (m.initEnemyFrozen) links.initEnemyFrozen += m.initEnemyFrozen;
@@ -3981,6 +3991,14 @@
   }
 
   function syncInGameBackButtons() {
+    if (typeof inBattle !== 'undefined' && inBattle) {
+      const fb = document.getElementById('btnFloatingInGameBack');
+      if (fb && !fb.classList.contains('hidden')) {
+        fb.classList.add('hidden');
+        fb.style.display = 'none';
+      }
+      return;
+    }
     const splashEl = document.getElementById('titleSplashScreen');
     const isSplash = !splashEl || !splashEl.classList.contains('hidden');
     const storyEl = document.getElementById('storySceneOverlay');
@@ -7239,6 +7257,15 @@
           dbList.push(CODE_TO_DEBUFF[lb.debuffStr[i]] || '');
         }
       }
+      if (enemy) {
+        const realCounts = {};
+        for (let i = 0; i < dbList.length; i++) {
+          const dk = dbList[i];
+          if (dk) realCounts[dk] = (realCounts[dk] || 0) + 1;
+        }
+        enemy.boardDebuffs = realCounts;
+        renderStatusPills('bEnemyStatusRow', enemy);
+      }
       renderEnemySpectatorBoard(lb.boardStr, lb.popKeys || [], lb.combo || 1, lb.scoreDmg || 0, dbList, lb.specStr || '');
     });
 
@@ -7253,18 +7280,19 @@
       if (act.type === 'board_sync' && inBattle && isMulti && !isMyTurn) {
         renderEnemySpectatorBoard(act.boardStr, act.popKeys || [], act.combo || 1, act.scoreDmg || 0);
       } else if (act.type === 'ult_cast' && inBattle && isMulti) {
-        onEnemyUltImmediate(act.dmg, (act.freeze || 0) + (act.freezeExtra || 0), act.debuffType || (act.freezeExtra ? 'frozen' : null), 0, act.dotType, act.ultName, act.atkDownPct || 0, act.silenceTurns || 0, !!act.detonateEnemyBombs);
+        onEnemyUltImmediate(act.dmg, act.freeze || 0, act.debuffType || null, act.freezeExtra || 0, act.dotType, act.ultName, act.atkDownPct || 0, act.silenceTurns || 0, !!act.detonateEnemyBombs);
       } else if (act.type === 'opening_debuff' && inBattle && isMulti) {
         if (act.debuffType && act.count > 0) {
           const applied = applyDebuffToBoard(act.count, act.debuffType);
           renderPuzzleBoard();
+          if (isMyTurn) broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg, true);
           if (applied > 0) {
             const lbl = DEBUFF_LABELS[act.debuffType] || act.debuffType;
-            toast(`⚡ 상대 6성 초월 개막 기믹! 내 보드에 ${lbl} ${applied}칸 투하!`);
+            toast(`⚡ 상대 패시브 발동! 내 보드에 ${lbl} ${applied}칸 부여!`);
           }
         }
       } else if (act.type === 'turn_attack' && inBattle && isMulti) {
-        onEnemyTurnComplete(act.dmg, act.freeze, act.isUlt, act.ultName, act.debuffType, act.dotType, act.atkDownPct || 0);
+        onEnemyTurnComplete(act.dmg, act.freeze, act.isUlt, act.ultName, act.debuffType, act.dotType, act.atkDownPct || 0, act.extraDebuffs || null, act.burnTurns || 2);
       } else if (act.type === 'surrender' && inBattle && isMulti) {
         toast('상대방이 항복했습니다!');
         finishBattle(true);
@@ -7614,6 +7642,31 @@ window.startTranscendRaid = function() {
   let resolving = false;
   let isCutscenePlaying = false;
   let pendingUltCast = false;
+<<<<<<< HEAD
+  let isBattlePaused = false;
+  let pauseStartedAtMs = 0;
+
+  function setSinglePlayerPause(paused) {
+    if (!inBattle || isMulti) {
+      isBattlePaused = false;
+      pauseStartedAtMs = 0;
+      return;
+    }
+    if (paused && !isBattlePaused) {
+      isBattlePaused = true;
+      pauseStartedAtMs = Date.now();
+      cleanupDragState();
+    } else if (!paused && isBattlePaused) {
+      const pausedDur = pauseStartedAtMs > 0 ? Math.max(0, Date.now() - pauseStartedAtMs) : 0;
+      if (pausedDur > 0 && typeof soloDoomDeadlineMs === 'number' && soloDoomDeadlineMs > 0) {
+        soloDoomDeadlineMs += pausedDur;
+      }
+      isBattlePaused = false;
+      pauseStartedAtMs = 0;
+    }
+  }
+=======
+>>>>>>> 5c8ccd0561e759edddeb2c812868bca45ed16e37
 
   let turnScoreDmg = 0;
   let enemyTurnScoreDmg = 0;
@@ -7638,6 +7691,9 @@ window.startTranscendRaid = function() {
     let ctx = null;
     let rafId = null;
     let lastAnchor = null;
+    let cachedGeom = null;
+    let geomDirty = true;
+    window.addEventListener('resize', () => { geomDirty = true; }, { passive: true });
 
     const particles = [];
     const rings = [];
@@ -7653,11 +7709,15 @@ window.startTranscendRaid = function() {
       rainbow: ['#fde047', '#f472b6', '#67e8f9', '#86efac', '#e879f9', '#ffffff']
     };
 
-    function ensureCanvas() {
+    function refreshGeometry() {
       if (!canvas) canvas = document.getElementById('puzzleVfxCanvas');
-      if (!canvas) return null;
+      const container = document.getElementById('boardContainer');
+      const gridEl = document.getElementById('puzzleGrid');
+      if (!canvas || !container || !gridEl) return null;
       const rect = canvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return null;
+      const cRect = container.getBoundingClientRect();
+      const gRect = gridEl.getBoundingClientRect();
       const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       const targetW = Math.round(rect.width * dpr);
       const targetH = Math.round(rect.height * dpr);
@@ -7667,23 +7727,30 @@ window.startTranscendRaid = function() {
       }
       if (!ctx) ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { width: rect.width, height: rect.height };
+      cachedGeom = {
+        width: rect.width,
+        height: rect.height,
+        dpr,
+        offX: gRect.left - cRect.left,
+        offY: gRect.top - cRect.top,
+        cellW: gRect.width / COLS,
+        cellH: gRect.height / ROWS
+      };
+      geomDirty = false;
+      return cachedGeom;
+    }
+
+    function ensureCanvas() {
+      if (!geomDirty && cachedGeom && ctx) return cachedGeom;
+      return refreshGeometry();
     }
 
     function getTileCenter(r, c) {
-      const container = document.getElementById('boardContainer');
-      const gridEl = document.getElementById('puzzleGrid');
-      if (!container || !gridEl) return null;
-      const cRect = container.getBoundingClientRect();
-      const gRect = gridEl.getBoundingClientRect();
-      const pad = 6;
-      const innerW = gRect.width - pad * 2;
-      const innerH = gRect.height - pad * 2;
-      const cellW = innerW / COLS;
-      const cellH = innerH / ROWS;
+      const g = (!geomDirty && cachedGeom) ? cachedGeom : refreshGeometry();
+      if (!g) return null;
       return {
-        x: (gRect.left - cRect.left) + pad + (c + 0.5) * cellW,
-        y: (gRect.top - cRect.top) + pad + (r + 0.5) * cellH
+        x: g.offX + (c + 0.5) * g.cellW,
+        y: g.offY + (r + 0.5) * g.cellH
       };
     }
 
@@ -8288,22 +8355,15 @@ window.startTranscendRaid = function() {
         const dbCls = dbKind === 'frozen' ? 'frozen' : (dbKind ? `debuff-${dbKind}` : '');
         const nextCls = ['tile', spCls, isPop ? 'pop' : '', dbCls].filter(Boolean).join(' ');
         if (tileEl.className !== nextCls) tileEl.className = nextCls;
-        if (spKind) {
-          if (tileEl.dataset.spKind !== spKind) {
-            tileEl.dataset.spKind = spKind;
-            tileEl.innerHTML = getSpecialTileSVG(spKind);
-          }
-        } else {
-          tileEl.dataset.spKind = '';
-          const img = tileEl.firstElementChild;
-          if (img && img.tagName === 'IMG') {
-            if (img.dataset.orbType !== t) {
-              img.dataset.orbType = t;
-              img.src = `images/icons/orb_${t}.webp`;
-            }
-          } else {
-            tileEl.innerHTML = renderCuteBlockSVG(t);
-          }
+        const specDbIco = { frozen: '❄', blind: '🌑', timebomb: '💣', poison: '☠', shock: '⚡' }[dbKind] || '';
+        const sigKey = `${spKind}|${t}|${dbKind}`;
+        if (tileEl.dataset.specSig !== sigKey) {
+          tileEl.dataset.specSig = sigKey;
+          const coreHtml = spKind ? getSpecialTileSVG(spKind) : renderCuteBlockSVG(t);
+          const badgeHtml = specDbIco
+            ? `<span style="position:absolute;top:1px;left:1px;background:rgba(9,13,24,0.88);border:1px solid #cbd5e1;border-radius:6px;padding:0 3px;font-size:0.60rem;line-height:1.15;font-weight:900;color:#fff;z-index:6;pointer-events:none;">${specDbIco}</span>`
+            : '';
+          tileEl.innerHTML = `${coreHtml}${badgeHtml}`;
         }
       }
     } else {
@@ -8400,7 +8460,7 @@ window.startTranscendRaid = function() {
     if (!el.dataset.boundGridDelegation) {
       el.dataset.boundGridDelegation = '1';
       el.addEventListener('pointerdown', (ev) => {
-        if (!inBattle || !isMyTurn || resolving) return;
+        if (!inBattle || !isMyTurn || resolving || isBattlePaused) return;
         const node = ev.target && ev.target.closest ? ev.target.closest('.tile') : null;
         if (!node || !el.contains(node)) return;
         ev.preventDefault();
@@ -8532,7 +8592,7 @@ window.startTranscendRaid = function() {
     const { r, c, moved, targetR, targetC } = dragState;
     cleanupDragState();
 
-    if (!inBattle || !isMyTurn || resolving) return;
+    if (!inBattle || !isMyTurn || resolving || isBattlePaused) return;
 
     if (targetR !== -1 && targetC !== -1) {
       sel = null;
@@ -8762,6 +8822,66 @@ window.startTranscendRaid = function() {
     return { matched, specialSpawns, matchedColors };
   }
 
+  async function resolveLeftoverMatchesNow(grantScore = true) {
+    let safetyPass = 0;
+    let leftover = detectMatches();
+    while (leftover && leftover.matched && leftover.matched.size > 0 && safetyPass < 25 && inBattle) {
+      safetyPass++;
+      if (grantScore) {
+        swipeChainCount++;
+        if (swipeChainCount > maxTurnChain) maxTurnChain = swipeChainCount;
+        const cnt = leftover.matched.size;
+        const chainScale = 1 + ((ally && ally.links && ally.links.comboBonus) || 0);
+        const c = swipeChainCount - 1;
+        const baseChainMult = 1 + (c * 0.22 + c * c * 0.035) * chainScale;
+        const mult = +(baseChainMult * (isFeverActive ? 1.65 : 1.0)).toFixed(2);
+        const addD = Math.round((ally ? ally.atk : 100) * (0.11 + cnt * 0.045) * mult);
+        turnScoreDmg += addD;
+        SFX.match(Math.min(6, swipeChainCount));
+        PuzzleVFX.burstMatch(leftover.matched, swipeChainCount, isFeverActive);
+        if (swipeChainCount >= 2) showBoardComboPopup(swipeChainCount, mult);
+        renderPuzzleBoard(leftover.matched);
+        updateTurnHUD();
+        await sleep(180);
+      }
+      leftover.matched.forEach(k => {
+        const [lr, lc] = k.split(',').map(Number);
+        if (grid[lr] && grid[lr][lc]) {
+          if (grid[lr][lc].debuff === 'doom') {
+            grid[lr][lc].debuff = null;
+            updateSoloDoomBanner();
+          }
+          grid[lr][lc] = null;
+        }
+      });
+      for (let c = 0; c < COLS; c++) {
+        const col = [];
+        for (let r = ROWS - 1; r >= 0; r--) if (grid[r][c]) col.push(grid[r][c]);
+        while (col.length < ROWS) col.push(createNewFallingTile());
+        for (let r = ROWS - 1, idx = 0; r >= 0; r--, idx++) grid[r][c] = col[idx];
+      }
+      renderPuzzleBoard();
+      if (isMulti) {
+        broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg);
+      }
+      await sleep(160);
+      leftover = detectMatches();
+    }
+  }
+
+  // Idle board match watchdog: guarantees 3+ same-color blocks never sit unpopped
+  setInterval(() => {
+    if (!inBattle || !isMyTurn || resolving || isCutscenePlaying || isBattlePaused || dragState) return;
+    const chk = detectMatches();
+    if (chk && chk.matched && chk.matched.size > 0) {
+      resolving = true;
+      resolveLeftoverMatchesNow(true).finally(() => {
+        resolving = false;
+        updateTurnHUD();
+      });
+    }
+  }, 260);
+
   async function executeSwap(r1, c1, r2, c2) {
     try {
     resolving = true;
@@ -8833,7 +8953,7 @@ window.startTranscendRaid = function() {
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
       const baseChainMult = 1 + (c * 0.22 + c * c * 0.035) * chainScale;
-      const mult = +(baseChainMult * (isFeverActive ? 1.50 : 1.0)).toFixed(2);
+      const mult = +(baseChainMult * (isFeverActive ? 1.65 : 1.0)).toFixed(2);
 
       let elemMult = 1.0;
       if (res.matchedColors && res.matchedColors.length > 0) {
@@ -8848,21 +8968,25 @@ window.startTranscendRaid = function() {
       const spBonusMult = (hasSpecialPopped && ally.links && ally.links.specialTileDmgPct > 0)
         ? (1 + ally.links.specialTileDmgPct) : 1.0;
 
-      const addDmg = Math.round(ally.atk * (0.11 + count * 0.045) * mult * elemMult * spBonusMult);
+      const atkBuffMult = (ally.atkBuffTurns > 0 && ally.atkBuffPct > 0) ? (1 + ally.atkBuffPct) : 1.0;
+      const addDmg = Math.round(ally.atk * atkBuffMult * (0.11 + count * 0.045) * mult * elemMult * spBonusMult);
       turnScoreDmg += addDmg;
 
       // Poseidon Leader: Water (ice) 4+ simultaneous match -> Tidal bonus hit (ATK 65%) + Freeze +1
       let stepTotalRaw = addDmg;
-      const isPoseidonTr = !!(ally.hero && ally.hero.id === 'poseidon' && ally.hero.transcended);
-      const minIceOrbs = isPoseidonTr ? 4 : 5;
-      if (ally.links && ally.links.iceMatch4Tidal && count >= minIceOrbs && res.matchedColors && res.matchedColors.includes('ice')) {
-        const tidalRatio = Math.min(0.65, 0.10 + (count - minIceOrbs) * 0.05);
-        const tidalPct = Math.round(tidalRatio * 100);
-        const tidalBonus = Math.round(ally.atk * tidalRatio);
-        turnScoreDmg += tidalBonus;
-        stepTotalRaw += tidalBonus;
-        turnExtraFreeze = (turnExtraFreeze || 0) + 1;
-        toast(`🌊 해일 +${tidalBonus} (ATK ${tidalPct}%) · 빙결 +1`);
+      if (ally.links && ally.links.iceMatch4Tidal && count >= 4) {
+        let iceMatchedCnt = 0;
+        for (const mk of res.matched) {
+          const [ir, ic] = mk.split(',').map(Number);
+          if (grid[ir] && grid[ir][ic] && grid[ir][ic].type === 'ice') iceMatchedCnt++;
+        }
+        if (iceMatchedCnt >= 4) {
+          const tidalBonus = Math.round(ally.atk * atkBuffMult * 0.65);
+          turnScoreDmg += tidalBonus;
+          stepTotalRaw += tidalBonus;
+          turnExtraFreeze = (turnExtraFreeze || 0) + 1;
+          toast(`🌊 심해의 격류 해일! +${tidalBonus.toLocaleString()} (ATK 65%) · 빙결 +1`);
+        }
       }
       if (isSoloRaidMode()) {
         applySoloImmediatePuzzleStrike(stepTotalRaw, swipeChainCount);
@@ -8971,30 +9095,7 @@ window.startTranscendRaid = function() {
     }
 
     await ensurePlayableBoard(false);
-    // 안전장치: ensurePlayableBoard 또는 연쇄 직후 남아있는 3개 이상 매치를 콤보로 끝까지 정리
-    let safetyPass = 0;
-    let leftover = detectMatches();
-    while (leftover && leftover.matched && leftover.matched.size > 0 && safetyPass < 10) {
-      safetyPass++;
-      swipeChainCount++;
-      if (swipeChainCount > maxTurnChain) maxTurnChain = swipeChainCount;
-      const cnt = leftover.matched.size;
-      const addD = Math.round(ally.atk * (0.11 + cnt * 0.045));
-      turnScoreDmg += addD;
-      leftover.matched.forEach(k => {
-        const [lr, lc] = k.split(',').map(Number);
-        if (grid[lr]) grid[lr][lc] = null;
-      });
-      for (let c = 0; c < COLS; c++) {
-        const col = [];
-        for (let r = ROWS - 1; r >= 0; r--) if (grid[r][c]) col.push(grid[r][c]);
-        while (col.length < ROWS) col.push(createNewFallingTile());
-        for (let r = ROWS - 1, idx = 0; r >= 0; r--, idx++) grid[r][c] = col[idx];
-      }
-      renderPuzzleBoard();
-      await sleep(160);
-      leftover = detectMatches();
-    }
+    await resolveLeftoverMatchesNow(true);
     resolving = false;
     updateTurnHUD();
 
@@ -9016,6 +9117,11 @@ window.startTranscendRaid = function() {
     isMulti = ctx.mode === 'multi';
 
     const build = getSquadBuild();
+    resolving = false;
+    isCutscenePlaying = false;
+    isBattlePaused = false;
+    pauseStartedAtMs = 0;
+    cleanupDragState();
     feverChainCharge = 0;
     isFeverActive = false;
     pendingUltCast = false;
@@ -9185,6 +9291,7 @@ window.startTranscendRaid = function() {
     }
     fillEntireBoardClean();
     renderPuzzleBoard();
+    window.dispatchEvent(new Event('resize'));
 
     if (ctx.mode === 'gold_dungeon' || ctx.mode === 'transcend_raid') {
       inBattle = true;
@@ -9246,18 +9353,7 @@ window.startTranscendRaid = function() {
       setTimeout(() => {
         diceModal.classList.add('hidden');
         inBattle = true;
-        // Athena Leader: Battle start 3-turn 6% HP regeneration shield
-        if (ally.links && ally.links.initHotTurns > 0 && ally.links.initHotPct > 0) {
-          const hotVal = Math.max(50, Math.round(ally.maxHp * ally.links.initHotPct));
-          applyCharHot(ally, hotVal, ally.links.initHotTurns);
-          updateBattleBars();
-          toast(`🛡️ 이지스의 수호 발동! ${ally.links.initHotTurns}턴간 매 턴 +${hotVal} HP 재생!`);
-        }
-        // Hades Leader: Permanent enemy ATK weakening
-        if (ally.links && ally.links.enemyAtkWeaken > 0) {
-          applyUnitAtkDown(enemy, ally.links.enemyAtkWeaken, 99);
-          updateBattleBars();
-        }
+
         // 6-Star USR Michael: Opening 4 Burn Bombs on enemy board
         if (ally.links && ally.links.initEnemyBurnBombs > 0) {
           grantEnemyBoardDebuff('timebomb', ally.links.initEnemyBurnBombs, 0);
@@ -9568,138 +9664,73 @@ window.startTranscendRaid = function() {
   function triggerBoardRaidSlashImpact(isUlt = false) {
     const boardContainer = document.getElementById('boardContainer');
     const gridEl = document.getElementById('puzzleGrid');
-    const appEl = document.getElementById('app');
     if (!boardContainer) return;
 
     if (gridEl) {
       gridEl.classList.remove('board-raid-slash-hit');
       void gridEl.offsetWidth;
       gridEl.classList.add('board-raid-slash-hit');
-      setTimeout(() => gridEl.classList.remove('board-raid-slash-hit'), 550);
-    }
-
-    // Trigger Transcendence Lucifer's canvas scythe slash directly across the center of the puzzle board (normal attack only)!
-    if (!isUlt && appEl && window.TranscendLuciferFX && typeof window.TranscendLuciferFX.spawnBoardSlash === 'function') {
-      const aRect = appEl.getBoundingClientRect();
-      const gRect = (gridEl || boardContainer).getBoundingClientRect();
-      const cx = (gRect.left - aRect.left) + gRect.width * 0.5;
-      const cy = (gRect.top - aRect.top) + gRect.height * 0.5;
-      window.TranscendLuciferFX.spawnBoardSlash(cx, cy, 1.65, -28);
-      setTimeout(() => {
-        window.TranscendLuciferFX.spawnBoardSlash(cx, cy, 1.55, 28);
-      }, 90);
+      setTimeout(() => gridEl.classList.remove('board-raid-slash-hit'), 320);
     }
 
     const overlay = document.createElement('div');
     overlay.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:35; overflow:hidden; display:flex; align-items:center; justify-content:center;';
+
     const vfxImg = document.createElement('img');
+    vfxImg.alt = '';
     if (isUlt) {
-      // Dynamic multi-phase Black Hole Vortex VFX
-      const bhBackdrop = document.createElement('div');
-      bhBackdrop.style.cssText = `
-        position:absolute; inset:0; pointer-events:none;
-        background:radial-gradient(circle at 50% 50%, rgba(168,85,247,0.42) 0%, rgba(244,63,94,0.28) 38%, rgba(5,2,12,0.86) 80%);
-        opacity:0; transition:opacity 0.22s ease-out;
-      `;
-      overlay.appendChild(bhBackdrop);
-
-      const bhRing = document.createElement('div');
-      bhRing.style.cssText = `
-        position:absolute; top:50%; left:50%;
-        width:90px; height:90px; border-radius:50%;
-        border:4px solid #f43f5e;
-        box-shadow:0 0 28px #a855f7, inset 0 0 24px #f43f5e;
-        transform:translate(-50%, -50%) scale(0.2);
-        opacity:0; pointer-events:none;
-        transition:transform 0.42s cubic-bezier(0.16,1,0.3,1), opacity 0.35s ease-out;
-      `;
-      overlay.appendChild(bhRing);
-
       vfxImg.src = 'images/vfx/lucifer_transcend_blackhole.webp';
-      vfxImg.alt = '';
       vfxImg.style.cssText = `
         position:absolute; top:50%; left:50%;
-        width:138%; height:auto; max-height:138%;
+        width:112%; height:auto; max-height:112%;
         object-fit:contain;
-        transform:translate(-50%, -50%) scale(0.12) rotate(-140deg);
+        transform:translate(-50%, -50%) scale(0.35) rotate(-45deg);
         opacity:0;
         mix-blend-mode:screen;
-        filter:drop-shadow(0 0 36px #a855f7) drop-shadow(0 0 64px #f43f5e) brightness(1.32) contrast(1.18);
-        transition:transform 0.42s cubic-bezier(0.16,1,0.3,1), opacity 0.22s ease-out;
+        transition:transform 0.20s cubic-bezier(0.16,1,0.3,1), opacity 0.16s ease-out;
       `;
       overlay.appendChild(vfxImg);
 
-      // Phase 1: Gravity Pull-in + Rapid Spin
+      const flash = document.createElement('div');
+      flash.style.cssText = 'position:absolute; inset:0; background:radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(244,63,94,0.35) 50%, transparent 80%); opacity:0.9; transition:opacity 0.26s ease-out; pointer-events:none;';
+      overlay.appendChild(flash);
+
       requestAnimationFrame(() => {
-        bhBackdrop.style.opacity = '1';
-        bhRing.style.opacity = '0.95';
-        bhRing.style.transform = 'translate(-50%, -50%) scale(2.8)';
         vfxImg.style.opacity = '1';
-        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.18) rotate(12deg)';
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.06) rotate(12deg)';
+        flash.style.opacity = '0';
       });
-
-      // Phase 2: Singularity Implosion (compresses briefly before blast)
       setTimeout(() => {
-        vfxImg.style.transition = 'transform 0.24s ease-in, filter 0.24s ease-in';
-        vfxImg.style.transform = 'translate(-50%, -50%) scale(0.82) rotate(95deg)';
-        vfxImg.style.filter = 'drop-shadow(0 0 48px #fff) drop-shadow(0 0 72px #f43f5e) brightness(1.75)';
-        if (typeof triggerFullAppShake === 'function') triggerFullAppShake(true, false);
-        if (typeof triggerHaptic === 'function') triggerHaptic([60, 30, 120]);
-      }, 460);
-
-      // Phase 3: Supernova Expansion Burst + Screen Flash
-      setTimeout(() => {
-        const flash = document.createElement('div');
-        flash.style.cssText = 'position:absolute; inset:0; background:radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(244,63,94,0.45) 45%, transparent 80%); opacity:1; transition:opacity 0.38s ease-out; pointer-events:none;';
-        overlay.appendChild(flash);
-        requestAnimationFrame(() => { flash.style.opacity = '0'; });
-        setTimeout(() => flash.remove(), 400);
-
-        bhRing.style.transition = 'transform 0.38s ease-out, opacity 0.38s ease-out';
-        bhRing.style.transform = 'translate(-50%, -50%) scale(5.4)';
-        bhRing.style.opacity = '0';
-
-        vfxImg.style.transition = 'transform 0.42s cubic-bezier(0.2,0.8,0.2,1), opacity 0.42s ease-out';
-        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.68) rotate(220deg)';
+        vfxImg.style.transition = 'transform 0.22s ease-out, opacity 0.20s ease-out';
         vfxImg.style.opacity = '0';
-        bhBackdrop.style.opacity = '0';
-      }, 740);
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.25) rotate(50deg)';
+      }, 240);
+      boardContainer.appendChild(overlay);
+      setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 480);
     } else {
       vfxImg.src = 'images/vfx/lucifer_transcend_slash.webp';
-      vfxImg.alt = '';
       vfxImg.style.cssText = `
         position:absolute; top:50%; left:50%;
-        width:122%; height:auto; max-height:138%;
+        width:112%; height:auto; max-height:120%;
         object-fit:contain;
-        transform:translate(-50%, -50%) scale(0.35) rotate(-6deg);
+        transform:translate(-50%, -50%) scale(0.45) rotate(-6deg);
         opacity:0;
         mix-blend-mode:screen;
-        filter:drop-shadow(0 0 24px #f43f5e) drop-shadow(0 0 42px #a855f7) brightness(1.18);
-        transition:transform 0.16s cubic-bezier(0.16,1,0.3,1), opacity 0.24s ease-out;
+        transition:transform 0.14s cubic-bezier(0.16,1,0.3,1), opacity 0.16s ease-out;
       `;
       overlay.appendChild(vfxImg);
+
       requestAnimationFrame(() => {
         vfxImg.style.opacity = '1';
-        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.00) rotate(0deg)';
+        vfxImg.style.transform = 'translate(-50%, -50%) scale(1.0) rotate(0deg)';
       });
       setTimeout(() => {
         vfxImg.style.opacity = '0';
         vfxImg.style.transform = 'translate(-50%, -50%) scale(1.08) rotate(3deg)';
-      }, 320);
+      }, 190);
+      boardContainer.appendChild(overlay);
+      setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 360);
     }
-    requestAnimationFrame(() => { crackLine.style.opacity = '0'; });
-
-    const flash = document.createElement('div');
-    flash.style.cssText = `
-      position:absolute; inset:0;
-      background:radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(244,63,94,0.42) 55%, transparent 85%);
-      opacity:1; transition:opacity 0.40s ease-out;
-    `;
-    overlay.appendChild(flash);
-    requestAnimationFrame(() => { flash.style.opacity = '0'; });
-
-    boardContainer.appendChild(overlay);
-    setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 680);
   }
 
   async function executeTranscendRaidBossPattern() {
@@ -9753,15 +9784,7 @@ window.startTranscendRaid = function() {
 
     showBossDialogueBanner('💥 6성 초월 루시퍼 · 타락의 종언', '진정한 힘이란… 어둠 속에서 피어나는 법이지. 타락의 종언!', true);
 
-    isCutscenePlaying = true;
-    try {
-      GameVoice.playUlt('lucifer', true);
-      if (window.TranscendLuciferFX) {
-        await window.TranscendLuciferFX.playUltimateCutin('타락의 종언 (기믹 실패)', '파멸 낙인 5개 누적! 초월 오버드라이브 발동!', false);
-      }
-    } finally {
-      isCutscenePlaying = false;
-    }
+    GameVoice.playUlt('lucifer', true);
 
     const red = Math.min(0.70, (ally.links.dmgReduce || 0) + (ally.shieldTurns > 0 ? ally.shieldReducePct : 0));
     const doomDmg = Math.max(1200, Math.round(enemy.atk * 1.65 * (1 - red)));
@@ -9817,7 +9840,18 @@ window.startTranscendRaid = function() {
     document.getElementById('txtTurnOwner').style.color = isGold ? '#fde047' : '#fda4af';
 
     renderPuzzleBoard();
-    ensurePlayableBoard(false);
+    ensurePlayableBoard(false).then(() => {
+      if (inBattle && isMyTurn && !resolving) {
+        const check = detectMatches();
+        if (check && check.matched && check.matched.size > 0) {
+          resolving = true;
+          resolveLeftoverMatchesNow(true).finally(() => {
+            resolving = false;
+            updateTurnHUD();
+          });
+        }
+      }
+    });
     updateFeverHUD();
     updateTurnHUD();
 
@@ -9831,7 +9865,7 @@ window.startTranscendRaid = function() {
 
     turnInterval = setInterval(() => {
       if (!inBattle || !isSoloRaidMode()) return;
-      if (isCutscenePlaying) {
+      if (isCutscenePlaying || isBattlePaused) {
         lastTickMs = Date.now();
         return;
       }
@@ -9858,13 +9892,16 @@ window.startTranscendRaid = function() {
       if (turn5sAccum >= 5.0) {
         turn5sAccum -= 5.0;
         let boardChangedByTurn = false;
-        // 1) Uriel & Turn-start auto purify
+        // 1) Uriel & Turn-start auto purify + 6★ Lucifer virtual enemy-turn blind mark
         if (ally && ally.links && ally.links.turnStartPurify > 0) {
-          const purified = purifyPlayerDebuffs(ally.links.turnStartPurify);
+          const purified = purifyAnyBoardDebuffs(ally.links.turnStartPurify);
           if (purified > 0) {
             boardChangedByTurn = true;
             toast(`☀️ 턴 정화 (5초): 디버프 ${purified}칸 자동 정화!`);
           }
+        }
+        if (ally && ally.links && ally.links.preEnemyTurnBlind > 0) {
+          grantEnemyBoardDebuff('blind', ally.links.preEnemyTurnBlind, 0);
         }
         // 2) Turn-end regen passive
         if (ally && ally.links && ally.links.regenPct > 0 && ally.hp > 0 && ally.hp < ally.maxHp) {
@@ -9879,7 +9916,7 @@ window.startTranscendRaid = function() {
         }
         if (ally && ally.shieldTurns > 0) {
           ally.shieldTurns = Math.max(0, ally.shieldTurns - 1);
-          if (ally.shieldTurns <= 0) ally.shieldReducePct = 0;
+          if (ally.shieldTurns <= 0) { ally.shieldReducePct = 0; ally.shieldHp = 0; }
         }
         if (ally && ally.atkBuffTurns > 0) {
           ally.atkBuffTurns = Math.max(0, ally.atkBuffTurns - 1);
@@ -10063,7 +10100,7 @@ window.startTranscendRaid = function() {
     }
     if (ally.shieldTurns > 0) {
       ally.shieldTurns = Math.max(0, ally.shieldTurns - 1);
-      if (ally.shieldTurns <= 0) ally.shieldReducePct = 0;
+      if (ally.shieldTurns <= 0) { ally.shieldReducePct = 0; ally.shieldHp = 0; }
       updateBattleBars();
     }
     if (isFeverActive) {
@@ -10110,7 +10147,7 @@ window.startTranscendRaid = function() {
     let lastTickMs = Date.now();
     turnInterval = setInterval(() => {
       if (!inBattle || !isMyTurn) return;
-      if ((typeof tutActive !== 'undefined' && tutActive) || isCutscenePlaying) {
+      if ((typeof tutActive !== 'undefined' && tutActive) || isCutscenePlaying || isBattlePaused) {
         lastTickMs = Date.now();
         return;
       }
@@ -10184,7 +10221,7 @@ window.startTranscendRaid = function() {
       const chainScale = 1 + (ally.links.comboBonus || 0);
       const c = swipeChainCount - 1;
       const baseChainMult = 1 + (c * 0.22 + c * c * 0.035) * chainScale;
-      const mult = +(baseChainMult * (isFeverActive ? 1.50 : 1.0)).toFixed(2);
+      const mult = +(baseChainMult * (isFeverActive ? 1.65 : 1.0)).toFixed(2);
       const addDmg = Math.round(ally.atk * (0.11 + count * 0.045) * mult);
       turnScoreDmg += addDmg;
       SFX.match(swipeChainCount);
@@ -10225,6 +10262,11 @@ window.startTranscendRaid = function() {
 
     // Dynamic ATK & Damage Multipliers from Leader/Sub Passives
     let dynamicAtkMult = 1.0;
+    if (ally.atkBuffTurns > 0 && ally.atkBuffPct > 0) {
+      dynamicAtkMult += ally.atkBuffPct;
+      ally.atkBuffTurns = Math.max(0, ally.atkBuffTurns - 1);
+      if (ally.atkBuffTurns <= 0) ally.atkBuffPct = 0;
+    }
     // Lucifer Leader: +7% ATK per enemy board debuff tile
     if (ally.links && ally.links.atkPerEnemyDebuff > 0 && enemy && enemy.boardDebuffs) {
       const totalEDb = Object.values(enemy.boardDebuffs).reduce((a, b) => a + (b || 0), 0);
@@ -10269,7 +10311,7 @@ window.startTranscendRaid = function() {
 
     if (turnDotType === 'burn' && enemy.hp > 0) {
       const bInfo = applyCharDot(enemy, 'burn', ally.atk, turnBurnTurns || 2);
-      if (bInfo) toast(`🔥 화상 부여! (3턴간 매 턴 -${bInfo.dmg}${bInfo.stacks > 1 ? ` · ${bInfo.stacks}중첩` : ''})`);
+      if (bInfo) toast(`🔥 화상 부여! (${bInfo.turns}턴간 매 턴 -${bInfo.dmg}${bInfo.stacks > 1 ? ` · ${bInfo.stacks}중첩` : ''})`);
     }
 
     // Lifesteal from Ultimate OR Lucifer Leader/Sub 4+ combo passive
@@ -10310,7 +10352,23 @@ window.startTranscendRaid = function() {
     }
 
     if (isMulti) {
-      sendMultiRealtimePayload({ type: 'turn_attack', dmg: finalDmg, freeze: turnFreezeSend, debuffType: turnDebuffType, dotType: turnDotType, atkDownPct: turnAtkDownPct, isUlt: false });
+      const extraDebuffs = [];
+      const totalExtraFrz = (turnExtraFreeze || 0) + (turnEnemyFrozen || 0);
+      if (totalExtraFrz > 0) extraDebuffs.push({ kind: 'frozen', count: totalExtraFrz });
+      if (turnExtraPoison > 0) extraDebuffs.push({ kind: 'poison', count: turnExtraPoison });
+      if (turnExtraShock > 0) extraDebuffs.push({ kind: 'shock', count: turnExtraShock });
+      if (turnEnemyFireBombs > 0) extraDebuffs.push({ kind: 'timebomb', count: turnEnemyFireBombs });
+      sendMultiRealtimePayload({
+        type: 'turn_attack',
+        dmg: finalDmg,
+        freeze: turnFreezeSend,
+        debuffType: turnDebuffType,
+        dotType: turnDotType,
+        burnTurns: turnBurnTurns || 2,
+        atkDownPct: turnAtkDownPct,
+        extraDebuffs,
+        isUlt: false
+      });
     }
 
     if (enemy.hp <= 0) {
@@ -10331,33 +10389,12 @@ window.startTranscendRaid = function() {
 
   function applyPreEnemyTurnBlindPassive() {
     if (!inBattle || !ally || !ally.links || !ally.links.preEnemyTurnBlind || ally.links.preEnemyTurnBlind <= 0) return;
-    if (!Array.isArray(grid) || grid.length === 0) return;
     const cnt = ally.links.preEnemyTurnBlind;
-    const candidates = [];
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const cell = grid[r][c];
-        if (cell && !cell.frozen && !cell.special) {
-          candidates.push([r, c]);
-        }
-      }
+    grantEnemyBoardDebuff('blind', cnt, 0);
+    if (isMulti) {
+      sendMultiRealtimePayload({ type: 'opening_debuff', debuffType: 'blind', count: cnt });
     }
-    for (let i = candidates.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-    }
-    let changed = 0;
-    for (let k = 0; k < Math.min(cnt, candidates.length); k++) {
-      const [rr, cc] = candidates[k];
-      grid[rr][cc].debuff = 'blind';
-      grid[rr][cc].blindTurns = 2;
-      grid[rr][cc].debuffTurns = 2;
-      changed++;
-    }
-    if (changed > 0) {
-      renderPuzzleBoard();
-      toast(`🌑 새벽별의 패왕: 영겁의 낙인! 적 턴 시작 시 블록 ${changed}개를 암흑블록으로 변경 (카운터 갱신)`);
-    }
+    toast(`🌑 영겁의 낙인! 적 턴 시작 시 적 보드에 암흑 블록 ${cnt}개 부여!`);
   }
 
   function startEnemyTurn() {
@@ -10544,7 +10581,9 @@ window.startTranscendRaid = function() {
 
     ensureAiBoardPlayable();
     const initSnap = serializeAiBoard();
-    renderEnemySpectatorBoard(initSnap.bStr, [], 0, 0, initSnap.dbArr, initSnap.sStr);
+    if (!isMulti) {
+      renderEnemySpectatorBoard(initSnap.bStr, [], 0, 0, initSnap.dbArr, initSnap.sStr);
+    }
     processTurnTickEffects(false);
     if (enemy.hp <= 0) {
       setTimeout(() => finishBattle(true), 450);
@@ -10688,7 +10727,7 @@ window.startTranscendRaid = function() {
               }
             }
             updateFeverHUD();
-            const aiFeverMult = isEnemyFeverActive ? 1.55 : 1.0;
+            const aiFeverMult = isEnemyFeverActive ? 1.65 : 1.0;
             simDmg += Math.round(enemy.atk * (0.14 + popKeys.length * 0.045) * (1 + (simCombo - 1) * 0.25) * hinderFactor * aiFeverMult);
             updateBattleBars();
 
@@ -10707,8 +10746,13 @@ window.startTranscendRaid = function() {
 
     let lastAiTickMs = Date.now();
     let enemyTurnCompleted = false;
+    let enemyMultiOvertimeSec = 0;
     turnInterval = setInterval(() => {
       if (!inBattle || isMyTurn || enemyTurnCompleted) return;
+      if (!isMulti && isBattlePaused) {
+        lastAiTickMs = Date.now();
+        return;
+      }
       const nowMs = Date.now();
       const dtSec = Math.min(0.35, (nowMs - lastAiTickMs) / 1000);
       lastAiTickMs = nowMs;
@@ -10717,6 +10761,17 @@ window.startTranscendRaid = function() {
       document.getElementById('txtTurnClock').textContent = `${eSec.toFixed(1)}s`;
       document.getElementById('barTurnTimer').style.width = `${Math.min(100, (eSec / simSec) * 100)}%`;
 
+      if (isMulti && eSec <= 0) {
+        enemyMultiOvertimeSec = (enemyMultiOvertimeSec || 0) + dtSec;
+        if (enemyMultiOvertimeSec >= 12.0) {
+          enemyTurnCompleted = true;
+          clearInterval(turnInterval);
+          turnInterval = null;
+          toast('상대 턴 응답 지연으로 내 턴으로 전환합니다.');
+          onEnemyTurnComplete(0, 0, false, '', null, null, 0, null);
+          return;
+        }
+      }
       if (eSec <= 0 && !isMulti) {
         enemyTurnCompleted = true;
         clearInterval(turnInterval);
@@ -10795,7 +10850,9 @@ window.startTranscendRaid = function() {
   }
 
   function applyDebuffToBoard(count, debuffKind) {
-    const kind = debuffKind || 'frozen';
+    const randPool = ['frozen', 'blind', 'timebomb', 'poison', 'shock'];
+    const isRandomKind = (debuffKind === 'random');
+    const kind = (!debuffKind || isRandomKind) ? 'frozen' : debuffKind;
     const candidates = [];
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
@@ -10810,18 +10867,27 @@ window.startTranscendRaid = function() {
     }
     const chosen = candidates.slice(0, count);
     chosen.forEach(([rr, cc]) => {
-      if (kind === 'frozen') {
+      const effKind = isRandomKind ? randPool[Math.floor(Math.random() * randPool.length)] : kind;
+      if (effKind === 'frozen') {
         grid[rr][cc].frozen = true;
-      } else {
-        grid[rr][cc].debuff = kind;
         grid[rr][cc].debuffTurns = 2;
-        if (kind === 'blind') {
+      } else {
+        grid[rr][cc].debuff = effKind;
+        grid[rr][cc].debuffTurns = 2;
+        if (effKind === 'blind') {
           grid[rr][cc].blindTurns = 2;
         }
       }
       grid[rr][cc].justSpawnedSpecial = true;
-      if (isMyTurn) PuzzleVFX.spawnSpecialVfx(rr, cc, 'debuff');
+      if (isMyTurn || isSoloRaidMode()) PuzzleVFX.spawnSpecialVfx(rr, cc, 'debuff');
     });
+    if (chosen.length > 0 && inBattle) {
+      if (isMyTurn || isSoloRaidMode()) {
+        renderPuzzleBoard();
+      } else if (ally) {
+        renderStatusPills('bAllyStatusRow', ally);
+      }
+    }
     return chosen.length;
   }
 
@@ -10839,6 +10905,7 @@ window.startTranscendRaid = function() {
       await playElementalUltVfx(enemy.hero.elem || 'dark', false);
     }
     await animateStrike(false, dmg, `${ultName} -${dmg}`, true);
+    if (ally.shieldHp > 0 && dmg > 0) { const ab = Math.min(ally.shieldHp, dmg); ally.shieldHp -= ab; dmg -= ab; }
     ally.hp = Math.max(0, ally.hp - dmg);
     updateBattleBars();
     if (dotType === 'burn' && ally.hp > 0) {
@@ -10886,7 +10953,7 @@ window.startTranscendRaid = function() {
     }
   }
 
-  async function onEnemyTurnComplete(dmg, freezeCnt, isUlt, ultName, debuffTypeOverride = null, dotTypeOverride = null, atkDownPct = 0) {
+  async function onEnemyTurnComplete(dmg, freezeCnt, isUlt, ultName, debuffTypeOverride = null, dotTypeOverride = null, atkDownPct = 0, extraDebuffs = null, burnTurns = 2) {
     if (!inBattle) return;
     let damageApplied = false;
     let turnHandedOver = false;
@@ -10894,13 +10961,14 @@ window.startTranscendRaid = function() {
     const applyEnemyHitAndDebuffs = () => {
       if (damageApplied || !inBattle) return;
       damageApplied = true;
+      if (ally.shieldHp > 0 && dmg > 0) { const ab = Math.min(ally.shieldHp, dmg); ally.shieldHp -= ab; dmg -= ab; }
       ally.hp = Math.max(0, ally.hp - dmg);
       updateBattleBars();
 
       if (dotTypeOverride === 'burn' && ally.hp > 0) {
-        const bInfo = applyCharDot(ally, 'burn', enemy.atk, 2);
+        const bInfo = applyCharDot(ally, 'burn', enemy.atk, burnTurns || 2);
         updateBattleBars();
-        if (bInfo) toast(`상대 화염 공격! 🔥 화상 부여 (2턴간 매 턴 -${bInfo.dmg})!`);
+        if (bInfo) toast(`상대 화염 공격! 🔥 화상 부여 (${bInfo.turns}턴간 매 턴 -${bInfo.dmg})!`);
       }
       if (atkDownPct > 0 && ally.hp > 0) {
         applyUnitAtkDown(ally, atkDownPct, 1);
@@ -10916,6 +10984,13 @@ window.startTranscendRaid = function() {
             toast(`상대 공격! ${lbl} ${applied}칸 부여!`);
           }
         }
+      }
+      if (Array.isArray(extraDebuffs) && extraDebuffs.length > 0 && ally.hp > 0) {
+        extraDebuffs.forEach(item => {
+          if (item && item.kind && item.count > 0) {
+            applyDebuffToBoard(item.count, item.kind);
+          }
+        });
       }
     };
 
@@ -11234,17 +11309,17 @@ window.startTranscendRaid = function() {
     if (s.freezeExtra > 0) parts.push(`적 빙결 ${s.freezeExtra}칸`);
     if (s.silenceTurns > 0) parts.push(`오버드라이브·피버 침묵 ${s.silenceTurns}턴`);
     if (s.detonateEnemyBombs) parts.push(`기존 적 화염폭탄 즉시 기폭(1개당 ATK 45%)`);
-    if (s.frozenScaleBonusMax > 0) parts.push(`적 빙결 칸당 추가 피해 +5%`);
+    if (s.frozenScaleBonusMax > 0) parts.push(`적 빙결 칸당 추가 피해 +10%(최대 +${Math.round(s.frozenScaleBonusMax * 100)}%)`);
     if (s.shieldHpPct > 0 && s.shieldTurns > 0) parts.push(`${s.shieldTurns}턴간 HP ${Math.round(s.shieldHpPct * 100)}% 방어막`);
     if (s.atkBuffPct > 0 && s.atkBuffTurns > 0) parts.push(`${s.atkBuffTurns}턴간 공격력 +${Math.round(s.atkBuffPct * 100)}%`);
-    if (s.dotType === 'burn') parts.push(`적 화상 도트(2턴·적턴 틱)`);
+    if (s.dotType === 'burn') parts.push(`적 화상 도트(2턴)`);
     if (s.boardMode === 'uriel_all_fire') parts.push(`내 보드 화염구슬 일괄 폭발`);
-    if (s.boardMode === 'zeus_cross_line') parts.push(`내 보드 라인 블록 1개 생성`);
-    if (s.boardMode === 'zeus_nova_only') parts.push(`내 보드 노바 블록 생성`);
+    if (s.boardMode === 'zeus_nova_only') parts.push(`내 보드 노바 블록 1개 생성`);
     if (s.boardMode === 'athena_purify3') parts.push(`내 보드 방해 블록 최대 3칸 정화`);
     if (s.boardMode === 'athena_purify_all' || s.boardMode === 'uriel_conv_all_fire' || s.boardMode === 'raphael_cleanse_all') parts.push(`내 보드 디버프 전체 정화`);
-    if (s.blastMode === 'random6') parts.push(`무작위 6칸 폭파`);
-    if (s.blastMode === 'cross') parts.push(`십자 폭파`);
+    if (s.boardMode === 'artemis_meteor6' || s.blastMode === 'random6') parts.push(`방해 우선 무작위 6칸 폭파`);
+    if (s.boardMode === 'hermes_golden_shuffle') parts.push(`2연쇄+ 황금 배열 재정렬`);
+    if (s.boardMode === 'hephaestus_row_line2') parts.push(`가로 1줄 폭파 + 라인블록 2개 생성`);
     return parts.join(' · ');
   }
 
@@ -11538,55 +11613,32 @@ window.startTranscendRaid = function() {
   async function triggerUltBoardBlast(mode) {
     if (!mode) return { blasted: 0, note: '' };
 
-    // 1) Athena: Purify up to 4 (or all in 6-star USR) debuff/frozen tiles on my board
-    if (mode === 'athena_purify4' || mode === 'athena_cleanse_all') {
-      const limit = mode === 'athena_cleanse_all' ? 99 : 4;
-      const purified = purifyAnyBoardDebuffs(limit);
+    // 1) Athena (5★ up to 3, 6★ all) & 6★ Uriel: Purify debuff/frozen tiles on my board
+    if (mode === 'athena_purify3' || mode === 'athena_purify_all' || mode === 'uriel_conv_all_fire') {
+      const isFull = (mode === 'athena_purify_all' || mode === 'uriel_conv_all_fire');
+      const purified = purifyAnyBoardDebuffs(isFull ? 99 : 3);
       if (purified > 0) SFX.iceBreak();
+      if (isMulti) broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg, true);
       return {
         blasted: 0,
-        note: mode === 'athena_cleanse_all'
-          ? (purified > 0 ? `모든 상태이상 완전 정화(${purified}칸)` : '완전 정화 결계 전개')
-          : (purified > 0 ? `방해블록 ${purified}칸 정화` : '보드 청정 유지')
+        note: isFull
+          ? (purified > 0 ? `내 보드 디버프 전체 정화(${purified}칸)` : '완전 정화 결계 전개')
+          : (purified > 0 ? `방해 블록 ${purified}칸 정화` : '보드 청정 유지')
       };
     }
 
-    // 2) Raphael: Complete cleanse of all board status ailments (frozen, poison, blind, burn, shock) + dots
+    // 2) Raphael: Complete cleanse of all board status ailments + DoTs
     if (mode === 'raphael_cleanse_all') {
       const purified = purifyAnyBoardDebuffs(99);
       if (ally.dots && ally.dots.length > 0) ally.dots = [];
       updateBattleBars();
       if (purified > 0) SFX.iceBreak();
+      if (isMulti) broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg, true);
       return { blasted: 0, note: `상태이상 완전 정화(${purified}칸)` };
     }
 
-    // 3) Apollo: Convert 2 random non-fire elements on my board into Fire orbs
-    if (mode === 'apollo_conv_fire') {
-      const nonFire = ['ice', 'leaf', 'bolt', 'dark'];
-      for (let i = nonFire.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [nonFire[i], nonFire[j]] = [nonFire[j], nonFire[i]];
-      }
-      const chosen = new Set(nonFire.slice(0, 2));
-      let convCnt = 0;
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          if (grid[r][c] && chosen.has(grid[r][c].type)) {
-            grid[r][c].type = 'fire';
-            grid[r][c].isNew = true;
-            convCnt++;
-          }
-        }
-      }
-      SFX.specialBomb();
-      renderPuzzleBoard();
-      if (isMulti) broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg, true);
-      return { blasted: 0, note: `화염 구슬 ${convCnt}칸 변환` };
-    }
-
-    // 4) Hermes: Rearrange my board into a guaranteed 2+ chain golden layout
+    // 3) Hermes: Rearrange my board into a guaranteed 2+ chain golden layout
     if (mode === 'hermes_golden_shuffle') {
-      // Shuffle existing tiles cleanly first
       const pool = [];
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c]) pool.push(grid[r][c]);
       for (let i = pool.length - 1; i > 0; i--) {
@@ -11598,7 +11650,6 @@ window.startTranscendRaid = function() {
         grid[r][c] = pool[idx++];
         if (grid[r][c]) { grid[r][c].isNew = true; grid[r][c].frozen = false; grid[r][c].debuff = null; }
       }
-      // Guarantee immediate 1st match (row 5 cols 1,2,3 = bolt) + cascading 2nd match (row 4 cols 1,2 + row 3 col 3 = fire)
       const setCell = (r, c, t) => { if (grid[r] && grid[r][c]) { grid[r][c].type = t; grid[r][c].isNew = true; } };
       setCell(5, 1, 'bolt'); setCell(5, 2, 'bolt'); setCell(5, 3, 'bolt');
       setCell(4, 1, 'fire'); setCell(4, 2, 'fire'); setCell(3, 3, 'fire');
@@ -11606,89 +11657,18 @@ window.startTranscendRaid = function() {
       SFX.specialBomb();
       renderPuzzleBoard();
       if (isMulti) broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg, true);
+      await sleep(180);
+      await resolveLeftoverMatchesNow(true);
+      await ensurePlayableBoard(true);
       return { blasted: 0, note: '2연쇄+ 황금 배열 재정렬' };
     }
 
-    // 5) Medusa (3 leaf specials) & Centaur (2 leaf specials): Thaw all frozen tiles + evolve leaf orbs into specials
-    if (mode === 'medusa_thaw_leaf3' || mode === 'centaur_thaw_leaf2') {
-      const spTarget = mode === 'medusa_thaw_leaf3' ? 3 : 2;
-      let thawed = 0;
-      const leafCoords = [];
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          if (!grid[r][c]) continue;
-          if (grid[r][c].frozen) { grid[r][c].frozen = false; thawed++; }
-          if (grid[r][c].type === 'leaf' && !grid[r][c].special) leafCoords.push([r, c]);
-        }
-      }
-      for (let i = leafCoords.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [leafCoords[i], leafCoords[j]] = [leafCoords[j], leafCoords[i]];
-      }
-      let evolved = 0;
-      leafCoords.slice(0, spTarget).forEach(([r, c], k) => {
-        grid[r][c].special = (k % 2 === 0) ? 'line' : 'bomb';
-        grid[r][c].isNew = true;
-        evolved++;
-      });
-      if (thawed > 0) SFX.iceBreak();
-      SFX.specialBomb();
-      renderPuzzleBoard();
-      if (isMulti) broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg, true);
-      return { blasted: 0, note: `빙결해동(${thawed}) · 특수블록 ${evolved}개 진화` };
-    }
-
-    // 6) Blast-based Board Ultimates
-    const blasted = new Set();
-    let noteTxt = '';
-    let postSpawnSpecials = [];
-
-    if (mode === 'lucifer_dark4') {
-      const darks = [];
-      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] && grid[r][c].type === 'dark') darks.push(`${r},${c}`);
-      for (let i = darks.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [darks[i], darks[j]] = [darks[j], darks[i]]; }
-      darks.slice(0, 4).forEach(k => blasted.add(k));
-      noteTxt = `암속 구슬 ${blasted.size}칸 폭파`;
-    } else if (mode === 'michael_bomb2') {
-      // Two 3x3 area detonations around (1,1) and (4,4)
-      [[1, 1], [4, 4]].forEach(([cr, cc]) => {
-        for (let rr = cr - 1; rr <= cr + 1; rr++) {
-          for (let cc2 = cc - 1; cc2 <= cc + 1; cc2++) {
-            if (rr >= 0 && rr < ROWS && cc2 >= 0 && cc2 < COLS && grid[rr][cc2]) blasted.add(`${rr},${cc2}`);
-          }
-        }
-      });
-      noteTxt = `3×3 광역 폭탄 2기 기폭(${blasted.size}칸)`;
-    } else if (mode === 'uriel_conv_all_fire') {
-      // 6성 초월 우리엘 전용: 내 보드 디버프 전체 정화 (5성 화염구슬 일괄 폭발 완전 분리)
-      const cleaned = purifyBoardDebuffs(36);
-      noteTxt = cleaned > 0 ? `내 보드 디버프 전체 정화(${cleaned}칸)` : `내 보드 디버프 정화 완료`;
-    } else if (mode === 'uriel_all_fire') {
-      let convElemLabel = '';
-      if (mode === 'uriel_conv_all_fire') {
-        const nonFire = ['ice', 'leaf', 'bolt', 'dark'].filter(el => {
-          for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] && grid[r][c].type === el) return true;
-          return false;
-        });
-        if (nonFire.length > 0) {
-          const pickEl = nonFire[Math.floor(Math.random() * nonFire.length)];
-          for (let r = 0; r < ROWS; r++) {
-            for (let c = 0; c < COLS; c++) {
-              if (grid[r][c] && grid[r][c].type === pickEl) grid[r][c].type = 'fire';
-            }
-          }
-          convElemLabel = '1속성 화염 변환 후 ';
-        }
-      }
-      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] && grid[r][c].type === 'fire') blasted.add(`${r},${c}`);
-      noteTxt = `${convElemLabel}화염 구슬 일괄 폭발(${blasted.size}칸)`;
-    } else if (mode === 'zeus_nova_only') {
+    // 4) 6★ Zeus: Spawn 1 Rainbow Nova special tile
+    if (mode === 'zeus_nova_only') {
       const cands = [];
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
-          if (grid[r][c] && !grid[r][c].special && !grid[r][c].frozen) {
-            cands.push([r, c]);
-          }
+          if (grid[r][c] && !grid[r][c].special && !grid[r][c].frozen) cands.push([r, c]);
         }
       }
       if (cands.length > 0) {
@@ -11701,30 +11681,17 @@ window.startTranscendRaid = function() {
         if (isMulti) broadcastMyBoardSnapshot([], swipeChainCount, turnScoreDmg, true);
       }
       return { blasted: 0, note: '레인보우 노바 1개 생성' };
-    } else if (mode === 'zeus_8way_nova') {
-      const cr = 2, cc = 3;
-      for (let i = 0; i < COLS; i++) if (grid[cr][i]) blasted.add(`${cr},${i}`);
-      for (let r = 0; r < ROWS; r++) if (grid[r][cc]) blasted.add(`${r},${cc}`);
-      for (let d = -5; d <= 5; d++) {
-        if (cr + d >= 0 && cr + d < ROWS && cc + d >= 0 && cc + d < COLS && grid[cr + d][cc + d]) blasted.add(`${cr + d},${cc + d}`);
-        if (cr + d >= 0 && cr + d < ROWS && cc - d >= 0 && cc - d < COLS && grid[cr + d][cc - d]) blasted.add(`${cr + d},${cc - d}`);
-      }
-      postSpawnSpecials.push({ count: 1, spType: 'nova' });
-      noteTxt = `8방위 케라우노스(${blasted.size}칸) + 레인보우 노바 생성`;
-    } else if (mode === 'zeus_cross_line' || mode === 'cross') {
-      const cr = 2, cc = 3;
-      for (let i = 0; i < COLS; i++) if (grid[cr][i]) blasted.add(`${cr},${i}`);
-      for (let r = 0; r < ROWS; r++) if (grid[r][cc]) blasted.add(`${r},${cc}`);
-      postSpawnSpecials.push({ count: 1, spType: 'line' });
-      noteTxt = `십자 번개 폭파(${blasted.size}칸) + 라인 생성`;
-    } else if (mode === 'hades_bot2') {
-      for (let r = ROWS - 2; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c]) blasted.add(`${r},${c}`);
-      noteTxt = `하단 2줄 일괄 소거(${blasted.size}칸)`;
-    } else if (mode === 'poseidon_all_ice') {
-      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] && grid[r][c].type === 'ice') blasted.add(`${r},${c}`);
-      noteTxt = `수속 구슬 일괄 폭발(${blasted.size}칸)`;
-    } else if (mode === 'artemis_meteor6' || mode === 'random5') {
-      const targetCnt = mode === 'artemis_meteor6' ? 6 : 5;
+    }
+
+    // 5) Blast-based Board Ultimates (5★ Uriel, 4★ Artemis, 6★ Hades, 4★ Hephaestus)
+    const blasted = new Set();
+    let noteTxt = '';
+    const postSpawnSpecials = [];
+
+    if (mode === 'uriel_all_fire') {
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] && grid[r][c].type === 'fire') blasted.add(`${r},${c}`);
+      noteTxt = `화염 구슬 일괄 폭발(${blasted.size}칸)`;
+    } else if (mode === 'artemis_meteor6' || mode === 'random6') {
       const debuffKeys = [];
       const normalKeys = [];
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
@@ -11733,16 +11700,13 @@ window.startTranscendRaid = function() {
         else normalKeys.push(`${r},${c}`);
       }
       for (let i = normalKeys.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [normalKeys[i], normalKeys[j]] = [normalKeys[j], normalKeys[i]]; }
-      [...debuffKeys, ...normalKeys].slice(0, targetCnt).forEach(k => blasted.add(k));
-      noteTxt = `유성우 ${blasted.size}칸 폭파`;
-    } else if (mode === 'hephaestus_row_line2' || mode === 'row') {
+      [...debuffKeys, ...normalKeys].slice(0, 6).forEach(k => blasted.add(k));
+      noteTxt = `방해 우선 ${blasted.size}칸 폭파`;
+    } else if (mode === 'hephaestus_row_line2') {
       const cr = Math.floor(ROWS / 2);
       for (let i = 0; i < COLS; i++) if (grid[cr][i]) blasted.add(`${cr},${i}`);
       postSpawnSpecials.push({ count: 2, spType: 'line' });
       noteTxt = `가로 1줄 폭파 + 라인블록 2개 생성`;
-    } else if (mode === 'heracles_center3x3') {
-      for (let rr = 1; rr <= 3; rr++) for (let cc = 1; cc <= 3; cc++) if (grid[rr][cc]) blasted.add(`${rr},${cc}`);
-      noteTxt = `중앙 3×3(9칸) 즉시 분쇄`;
     }
 
     if (blasted.size === 0) return { blasted: 0, note: noteTxt };
@@ -11788,11 +11752,11 @@ window.startTranscendRaid = function() {
     // Check if newly fallen tiles immediately form a match and trigger cascade!
     const postCheck = detectMatches();
     if (postCheck && postCheck.matched && postCheck.matched.size > 0) {
-      await sleep(220);
-      await executeSwap();
-    } else {
-      await ensurePlayableBoard(true);
+      await sleep(180);
+      await resolveLeftoverMatchesNow(true);
     }
+    await ensurePlayableBoard(true);
+    await resolveLeftoverMatchesNow(true);
     return { blasted: blasted.size, note: noteTxt };
   }
 
@@ -11809,7 +11773,11 @@ window.startTranscendRaid = function() {
 
   async function triggerAllyOverdrive() {
     const h = ally && ally.hero;
+<<<<<<< HEAD
+    if (!inBattle || !isMyTurn || isBattlePaused || !h || !h.hasUlt || ally.ult < 100) return;
+=======
     if (!inBattle || !isMyTurn || !h || !h.hasUlt || ally.ult < 100) return;
+>>>>>>> 5c8ccd0561e759edddeb2c812868bca45ed16e37
     if (ally.silenceTurns > 0) {
       pendingUltCast = false;
       SFX.invalid();
@@ -11915,7 +11883,8 @@ window.startTranscendRaid = function() {
       enemy.boardDebuffs.timebomb = 0;
       detonateBonusDmg = Math.round(ally.atk * 0.45 * detonatedBombsCount);
     }
-    const baseUltCore = Math.round(ally.atk * spec.mult * trBonus * missingHpMult * frozenScaleMult);
+    const ultAtkBuffMult = (ally.atkBuffTurns > 0 && ally.atkBuffPct > 0) ? (1 + ally.atkBuffPct) : 1.0;
+    const baseUltCore = Math.round(ally.atk * ultAtkBuffMult * spec.mult * trBonus * missingHpMult * frozenScaleMult);
     const ultElemBonus = (ally.links && ally.links.elemBonus && h.elem) ? (ally.links.elemBonus[h.elem] || 0) : 0;
     const ultElemMult = 1 + ultElemBonus;
     const ultBonus = Math.max(40, Math.round((baseUltCore + blastBonusDmg + detonateBonusDmg) * 1.15 * ultElemMult * (1 - enemyUltReduce) * 1.0));
@@ -11982,6 +11951,15 @@ window.startTranscendRaid = function() {
       ally.shieldReducePct = Math.max(ally.shieldReducePct || 0, spec.shieldReducePct);
       ally.shieldTurns = Math.max(ally.shieldTurns || 0, spec.shieldTurns);
     }
+    if (spec.shieldHpPct > 0 && spec.shieldTurns > 0) {
+      const shVal = Math.max(50, Math.round(ally.maxHp * spec.shieldHpPct));
+      ally.shieldHp = Math.max(ally.shieldHp || 0, shVal);
+      ally.shieldTurns = Math.max(ally.shieldTurns || 0, spec.shieldTurns);
+    }
+    if (spec.atkBuffPct > 0 && spec.atkBuffTurns > 0) {
+      ally.atkBuffPct = Math.max(ally.atkBuffPct || 0, spec.atkBuffPct);
+      ally.atkBuffTurns = Math.max(ally.atkBuffTurns || 0, spec.atkBuffTurns);
+    }
     if (spec.feverGain > 0 && !isFeverActive) {
       feverChainCharge = Math.min(16, feverChainCharge + spec.feverGain);
       if (feverChainCharge >= 16) triggerMythicFeverMode();
@@ -11998,7 +11976,7 @@ window.startTranscendRaid = function() {
         dmg: ultBonus,
         freeze: ultDebuffCnt,
         debuffType: ultDebuff,
-
+        freezeExtra: freezeCnt,
         silenceTurns: spec.silenceTurns || 0,
         detonateEnemyBombs: !!spec.detonateEnemyBombs,
         dotType: spec.dotType || null,
@@ -12014,7 +11992,7 @@ window.startTranscendRaid = function() {
     if (boardUltNote) extraNotes.push(boardUltNote);
     else if (blastCount > 0) extraNotes.push(`블록 ${blastCount}칸 폭파`);
     if (purifiedMsg) extraNotes.push(purifiedMsg);
-    if (spec.dotType === 'burn') extraNotes.push('화상 3턴');
+    if (spec.dotType === 'burn') extraNotes.push('화상 2턴');
     if (ultDebuff && ultDebuffCnt > 0) {
       const dbShort = { timebomb: '시한폭탄', frozen: '빙결', poison: '독블록', shock: '전기블록', blind: '암흑', }[ultDebuff] || ultDebuff;
       extraNotes.push(`적 ${dbShort} ${ultDebuffCnt}칸`);
@@ -12038,6 +12016,9 @@ window.startTranscendRaid = function() {
     }
     } finally {
       isCutscenePlaying = false;
+      if (inBattle && isMyTurn) {
+        await resolveLeftoverMatchesNow(true);
+      }
       resolving = false;
       updateTurnHUD();
     }
@@ -12293,6 +12274,12 @@ window.startTranscendRaid = function() {
     if (unitObj.silenceTurns > 0) {
       pills.push(`<span style="background:#581c87; border:1px solid #f472b6; color:#fdf4ff; ${pillBase}" title="침묵 ${unitObj.silenceTurns}턴">🔇${unitObj.silenceTurns}</span>`);
     }
+    if (unitObj.atkBuffTurns > 0 && unitObj.atkBuffPct > 0) {
+      pills.push(`<span style="background:#7c2d12; border:1px solid #fde047; color:#fef08a; ${pillBase}" title="공격력 +${Math.round(unitObj.atkBuffPct * 100)}%">⚔+${Math.round(unitObj.atkBuffPct * 100)}%</span>`);
+    }
+    if (unitObj.shieldHp > 0) {
+      pills.push(`<span style="background:#0c4a6e; border:1px solid #bae6fd; color:#e0f2fe; ${pillBase}" title="방어막 ${unitObj.shieldHp}">🛡️+${unitObj.shieldHp}</span>`);
+    }
     if (unitObj === ally) {
       const passRed = Math.min(0.40, (unitObj.links && unitObj.links.dmgReduce) ? unitObj.links.dmgReduce : 0);
       const actRed = (unitObj.shieldTurns > 0 && unitObj.shieldReducePct > 0) ? unitObj.shieldReducePct : 0;
@@ -12334,7 +12321,15 @@ window.startTranscendRaid = function() {
     if (!enemy) return;
     if (!enemy.boardDebuffs) enemy.boardDebuffs = {};
     if (kind && count > 0) {
-      enemy.boardDebuffs[kind] = (enemy.boardDebuffs[kind] || 0) + count;
+      if (kind === 'random') {
+        const rPool = ['frozen', 'blind', 'timebomb', 'poison', 'shock'];
+        for (let i = 0; i < count; i++) {
+          const rk = rPool[Math.floor(Math.random() * rPool.length)];
+          enemy.boardDebuffs[rk] = (enemy.boardDebuffs[rk] || 0) + 1;
+        }
+      } else {
+        enemy.boardDebuffs[kind] = (enemy.boardDebuffs[kind] || 0) + count;
+      }
     }
     if (freezeExtra > 0) {
       enemy.boardDebuffs.frozen = (enemy.boardDebuffs.frozen || 0) + freezeExtra;
@@ -12370,7 +12365,7 @@ window.startTranscendRaid = function() {
   function applyCharDot(targetObj, dotType, attackerAtk, turns = 2) {
     if (!targetObj || !dotType) return null;
     const isBurn = (dotType === 'burn');
-    const effTurns = isBurn ? 3 : turns;
+    const effTurns = Math.max(1, turns || 2);
     const meta = dotType === 'poison'
       ? { label: '☠맹독', mult: 0.34 }
       : { label: '🔥화상', mult: 0.38 };
@@ -12596,54 +12591,68 @@ window.startTranscendRaid = function() {
       }
     }
 
-    // 3. 4-Combo+ Hero Signature Passives (Michael: every 4 combos, Medusa: 4-combo+)
+    // 3. 3-Combo & 4-Combo Hero Signature Passives (Synced cleanly across Single, Solo Raid & Realtime Multi)
     if (comboCnt >= 3 && comboCnt % 3 === 0 && ally.links && ally.links.enemyFireBombCombo3 > 0) {
       turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo3;
       notes.push(`🔥 적 화염폭탄 +${ally.links.enemyFireBombCombo3}칸`);
     }
     if (comboCnt >= 3 && comboCnt % 3 === 0 && ally.links && ally.links.purifyOnCombo3 > 0) {
-      const purified = purifyBoardDebuffs(ally.links.purifyOnCombo3);
+      const purified = purifyAnyBoardDebuffs(ally.links.purifyOnCombo3);
       if (purified > 0) notes.push(`✨ 정화 ${purified}칸`);
     }
     if (comboCnt >= 3 && comboCnt % 3 === 0 && ally.links && ally.links.burnOnCombo3 > 0) {
-      if (isSoloRaidMode()) applySoloRealtimeDot('burn', ally.atk, 10);
-      else applyCharDot(enemy, 'burn', ally.atk, 2);
-      notes.push(`🔥 화상 즉시 부여(2턴)`);
+      const bTurns3 = ally.links.burnOnCombo3;
+      if (isSoloRaidMode()) {
+        applySoloRealtimeDot('burn', ally.atk, bTurns3 * 5);
+      } else {
+        turnDotType = 'burn';
+        turnBurnTurns = Math.max(turnBurnTurns || 1, bTurns3);
+      }
+      notes.push(`🔥 화상(${bTurns3}턴)`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.enemyFireBombCombo4 > 0) {
-      grantEnemyBoardDebuff('timebomb', ally.links.enemyFireBombCombo4, 0);
-      notes.push(`💣 적 시한폭탄 +${ally.links.enemyFireBombCombo4}칸`);
+      turnEnemyFireBombs = (turnEnemyFireBombs || 0) + ally.links.enemyFireBombCombo4;
+      notes.push(`💣 적 화염폭탄 +${ally.links.enemyFireBombCombo4}칸`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.combo4UltGain > 0) {
-      ally.ult = Math.min(100, ally.ult + ally.links.combo4UltGain);
-      updateTurnHUD();
-      notes.push(`⚡ 오버드라이브 +${ally.links.combo4UltGain}%`);
+      if (ally.hero && ally.hero.hasUlt) {
+        ally.ult = Math.min(100, ally.ult + ally.links.combo4UltGain);
+        updateTurnHUD();
+        notes.push(`⚡ 오버드라이브 +${ally.links.combo4UltGain}%`);
+      }
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.extraShockCombo4 > 0) {
-      grantEnemyBoardDebuff('shock', ally.links.extraShockCombo4, 0);
+      turnExtraShock = (turnExtraShock || 0) + ally.links.extraShockCombo4;
       notes.push(`⚡ 적 전기블록 +${ally.links.extraShockCombo4}칸`);
     }
+    if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.extraFreezeCombo4 > 0) {
+      turnExtraFreeze = (turnExtraFreeze || 0) + ally.links.extraFreezeCombo4;
+      notes.push(`❄ 적 빙결 +${ally.links.extraFreezeCombo4}칸`);
+    }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.purifyOnCombo4 > 0) {
-      const pf = purifyPlayerDebuffs(ally.links.purifyOnCombo4);
+      const pf = purifyAnyBoardDebuffs(ally.links.purifyOnCombo4);
       if (pf > 0) notes.push(`☀️ 디버프 ${pf}칸 정화`);
     }
     if (comboCnt >= 4 && comboCnt % 4 === 0 && ally.links && ally.links.burnOnCombo4 > 0) {
-      const bTurns = ally.links.burnOnCombo4;
-      if (isSoloRaidMode()) applySoloRealtimeDot('burn', ally.atk, bTurns * 5);
-      else applyCharDot(enemy, 'burn', ally.atk, bTurns);
-      notes.push(`🔥 적 화상 즉시 부여(${bTurns}턴)`);
+      const bTurns4 = ally.links.burnOnCombo4;
+      if (isSoloRaidMode()) {
+        applySoloRealtimeDot('burn', ally.atk, bTurns4 * 5);
+      } else {
+        turnDotType = 'burn';
+        turnBurnTurns = Math.max(turnBurnTurns || 1, bTurns4);
+      }
+      notes.push(`🔥 적 화상(${bTurns4}턴)`);
     }
     if (comboCnt >= 4 && !turnCombo4Triggered) {
       turnCombo4Triggered = true;
       if (ally.links) {
-        if (ally.links.extraFreezeCombo4 > 0) {
-          grantEnemyBoardDebuff('frozen', ally.links.extraFreezeCombo4, 0);
-          notes.push(`❄ 적 빙결 +${ally.links.extraFreezeCombo4}칸`);
-        }
         if (ally.links.extraPoisonCombo4 > 0) {
-          grantEnemyBoardDebuff('poison', ally.links.extraPoisonCombo4, 0);
-          if (isSoloRaidMode()) applySoloRealtimeDot('poison', ally.atk, 10);
+          turnExtraPoison = (turnExtraPoison || 0) + ally.links.extraPoisonCombo4;
           notes.push(`☠ 독 블록 +${ally.links.extraPoisonCombo4}칸`);
+        }
+        if (ally.links.enemyAtkWeaken > 0) {
+          turnAtkDownPct = Math.max(turnAtkDownPct || 0, ally.links.enemyAtkWeaken);
+          notes.push(`⚔ 적 공격력 -${Math.round(ally.links.enemyAtkWeaken * 100)}% 약화`);
         }
       }
     }
@@ -12951,7 +12960,22 @@ window.startTranscendRaid = function() {
     if (!inBattle) return;
     clearSoloUrgentVisuals();
     inBattle = false;
+    isMyTurn = false;
+    resolving = false;
+    isCutscenePlaying = false;
+    pendingUltCast = false;
+    isBattlePaused = false;
+    pauseStartedAtMs = 0;
+    cleanupDragState();
+    clearEnemySpectatorState();
     clearInterval(turnInterval);
+    turnInterval = null;
+    const cutinEl = document.getElementById('ultCutin');
+    if (cutinEl) cutinEl.classList.add('hidden');
+    const lockMaskEl = document.getElementById('boardLockMask');
+    if (lockMaskEl) lockMaskEl.classList.add('hidden');
+    const confirmEl = document.getElementById('mythicConfirmModal');
+    if (confirmEl) confirmEl.classList.add('hidden');
     isFeverActive = false;
     const auraFrame = document.getElementById('screenFeverAuraFrame');
     if (auraFrame) auraFrame.classList.add('hidden');
@@ -12968,7 +12992,6 @@ window.startTranscendRaid = function() {
 
     if (isPvpMode) {
       checkDailyReset();
-      save.dailyPvpCount++;
       if (victory) {
         save.arenaStreak++;
         const streakBonusRp = Math.min(20, (save.arenaStreak - 1) * 5);
@@ -13272,32 +13295,41 @@ window.startTranscendRaid = function() {
   document.getElementById('btnSurrender').addEventListener('click', () => {
     if (!inBattle) return;
     SFX.click();
+    const pauseNote = isMulti ? '' : ' [일시정지됨]';
+    setSinglePlayerPause(true);
     showMythicConfirm(
-      '전투 항복 확인',
-      '정말 항복하시겠습니까? (현재 전투에서 패배 처리됩니다)',
+      `전투 항복 확인${pauseNote}`,
+      isMulti
+        ? '정말 항복하시겠습니까? (실시간 대전은 일시정지되지 않으며 즉시 패배 처리됩니다)'
+        : '게임이 일시정지되었습니다. 정말 항복하시겠습니까? (취소 시 이어서 진행합니다)',
       () => {
+        setSinglePlayerPause(false);
         if (!inBattle) return;
         if (isMulti) sendMultiRealtimePayload({ type: 'surrender' });
         finishBattle(false);
+      },
+      () => {
+        setSinglePlayerPause(false);
       }
     );
   });
 
   function sleep(ms) {
     return new Promise(resolve => {
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        clearTimeout(t1);
-        clearInterval(tPoll);
-        resolve();
-      };
-      const endAt = Date.now() + Math.max(0, ms);
-      const t1 = setTimeout(finish, ms);
-      const tPoll = setInterval(() => {
-        if (Date.now() >= endAt) finish();
-      }, 60);
+      let rem = Math.max(0, ms);
+      if (rem === 0) { resolve(); return; }
+      let last = Date.now();
+      const iv = setInterval(() => {
+        const now = Date.now();
+        const dt = now - last;
+        last = now;
+        if (inBattle && !isMulti && isBattlePaused) return;
+        rem -= dt;
+        if (rem <= 0) {
+          clearInterval(iv);
+          resolve();
+        }
+      }, 40);
     });
   }
 

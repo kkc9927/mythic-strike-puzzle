@@ -22,18 +22,22 @@
 <link rel="apple-touch-icon" href="images/icons/app_icon_rsp.webp" />
 <link rel="manifest" href="manifest.json" />
 <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(regs => {
-      regs.forEach(r => r.unregister());
-    }).catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js?v=85').catch(() => {});
+    });
   }
 </script>
 
-<link rel="stylesheet" href="src/style.css" />
+<link rel="stylesheet" href="src/style.css?v=85" />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="src/transcend_lucifer.css" />
 <link rel="stylesheet" href="src/transcend_zeus.css" />
+<<<<<<< HEAD
+<link rel="stylesheet" href="src/custom_patches.css?v=85" />
+=======
 <link rel="stylesheet" href="src/custom_patches.css?v=79" />
+>>>>>>> 5c8ccd0561e759edddeb2c812868bca45ed16e37
 <script src="src/viewport_init.js?v=74"></script>
 
 </head>
@@ -867,8 +871,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
+<<<<<<< HEAD
+<script src="src/app.js?v=85"></script>
+<script src="src/transcend_lucifer.js?v=85"></script>
+<script src="src/transcend_zeus.js?v=85"></script>
+=======
 <script src="src/app.js?v=78"></script>
 <script src="src/transcend_lucifer.js"></script>
 <script src="src/transcend_zeus.js"></script>
+>>>>>>> 5c8ccd0561e759edddeb2c812868bca45ed16e37
 </body>
 </html>
